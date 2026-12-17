@@ -9,7 +9,7 @@ afcb108582f703c12a72883d32612366f01d0838714076ee18bded694f1836e2  ./Lean/Audit.l
 f50a492418060087479efff8b41f03cda3ef86b14c34556707d7abc15ea153b6  ./Lean/lake-manifest.json
 da15133b67e8ba0cdec8da2c3765a64a15977bd7b3f18ac0f87071d980ec3604  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-132ad417dcf2e460b0f950f028dde69b1af26bf52c52da65239fb2607a4c6173  ./README.md
+64b1799594dae1e9dfcc865db3003437526c6e7342fd5d28fac8ab408297d8ac  ./README.md
 c36917c5ffe793098262cafba4e814d33d33a174f6f875c8eded4f2ee88157e7  ./papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.pdf
 77024e99133134e3ba5ac155e59092a5e7926c144d0ee8a827ca5a7496ac65ed  ./papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
 ae98b1c4531a27bc70eedd8863b097f4883161caf679b89cc73970ae5977aeeb  ./papers/cubic-minimization-arbitrary-rank/PROOF-AUDIT.md

@@ -1,0 +1,42 @@
+Lean 4.19.0 (6caaee842e94)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+$ lake build
+Build completed successfully.
+$ lake env lean verification/RankThreeCheck.lean
+Verified 29 declarations and their transitive axiom dependencies.
+$ lake env lean verification/RankFourCheck.lean
+EndToEndManuscriptVerification.solveFromCoeffs_correct: [propext, Quot.sound, Classical.choice]
+EndToEndManuscriptVerification.strictlyPositiveFromCoeffs_correct: [propext, Quot.sound, Classical.choice]
+RankFourPaper.optimizer_correct: [propext, Quot.sound, Classical.choice]
+RankFourPaper.threshold_correct: [propext, Quot.sound, Classical.choice]
+RankFourPaper.strictlyPositive_correct: [propext, Quot.sound, Classical.choice]
+RankFourPaper.threshold_certificates: [propext, Quot.sound, Classical.choice]
+CubicRankFourOptimizer.solveRankFour_correct: [propext, Quot.sound, Classical.choice]
+CubicRankFourThreshold.rankFour_threshold_in_NP: [propext, Quot.sound, Classical.choice]
+CubicRankFourThreshold.rankFour_threshold_NP_complete: [propext, Quot.sound, Classical.choice]
+RankFourPaper.threshold_padding: [propext, Classical.choice, Quot.sound]
+RankFourPaper.Example.norm_step: [propext, Quot.sound]
+RankFourPaper.Example.orbit_spec: [propext, Quot.sound, Classical.choice]
+RankFourPaper.Example.slice_one: [propext, Quot.sound, Classical.choice]
+$ lake env lean --run verification/Replay.lean
+Replayed 40/279 modules
+Replayed 80/279 modules
+Replayed 120/279 modules
+Replayed 160/279 modules
+Replayed 200/279 modules
+Replayed 240/279 modules
+Kernel replay accepted: RankThreePaper.exactMinimum
+Kernel replay accepted: RankThreePaper.strictPositivity
+Kernel replay accepted: RankThreePaper.checkedAnswer
+Kernel replay accepted: EndToEndManuscriptVerification.solveFromCoeffs_correct
+Kernel replay accepted: EndToEndManuscriptVerification.strictlyPositiveFromCoeffs_correct
+Kernel replay accepted: CubicRankFourOptimizer.solveRankFour_correct
+Kernel replay accepted: RankFourPaper.optimizer_correct
+Kernel replay accepted: RankFourPaper.threshold_correct
+Kernel replay accepted: RankFourPaper.strictlyPositive_correct
+Kernel replay accepted: RankFourPaper.threshold_certificates
+Kernel replay accepted: RankFourPaper.threshold_padding
+Kernel replay accepted: CubicRankFourThreshold.rankFour_threshold_in_NP
+Kernel replay accepted: CubicRankFourThreshold.rankFour_threshold_NP_complete
+Replayed 279 project modules with 20249 constants

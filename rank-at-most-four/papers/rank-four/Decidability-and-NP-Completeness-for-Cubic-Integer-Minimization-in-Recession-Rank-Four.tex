@@ -1,0 +1,228 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.14in,right=1.14in,top=0.97in,bottom=0.99in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Decidability and NP-Completeness for Cubic Integer Minimization in Recession Rank Four},pdfauthor={Jason Gray}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Cubic integer minimization in recession rank four}\fancyhead[R]{\small Jason Gray}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Nm}{N}
+\newcommand{\proofurl}{https://github.com/jasongray1649/Math/blob/main/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Cubic-Integer-Optimization/Recession-Rank-Four/Recession-Rank-Four-Source-and-Lean.zip}
+\newcommand{\norminf}[1]{\lVert #1\rVert_\infty}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{1.2em}\setlength{\emergencystretch}{1.5em}\raggedbottom
+\begin{document}\thispagestyle{plain}
+\begingroup\renewcommand{\thefootnote}{*}
+\begin{center}{\fontsize{16}{20}\selectfont\bfseries Decidability and NP-Completeness for\\[2pt]Cubic Integer Minimization in Recession Rank Four\par}\vspace{7pt}
+{\large Jason Gray}\footnote{Astra (OpenAI) assisted with the mathematics, formalization, and preparation of the manuscript.}\par\vspace{3pt}{\small December 3, 2026}\end{center}\endgroup
+\begin{abstract}
+A rational polynomial of degree at most three can be minimized over the lattice points of a rational polyhedron whose recession cone spans at most four dimensions. The algorithm detects lattice infeasibility and unboundedness below and otherwise returns a minimizing point in the original coordinates. The binary threshold problem is NP-complete in variable ambient dimension, with hardness already at recession rank exactly four. The main geometric step concerns a cubic surface with an irrational singularity on a face. Its three conjugates determine a rational facet. After a shear, the sign of one affine difference decides whether a fixed lattice slice escapes to minus infinity or the fourth coordinate can be eliminated. Every yes-instance then has a short lattice point or a short certificate for a norm in a cubic order. Lean verifies the optimizer, the polynomial witness and gate bounds, and the reduction from three-literal satisfiability.
+\end{abstract}
+
+\section{The rank-four theorem}
+Let $P=\{x\in\R^n:Ax\le b\}$ with $A,b$ rational. Its \emph{recession rank} is the dimension of the real span of $\{v:Av\le0\}$. This convention also specifies the input rank when $P$ is empty. A bounded coordinate can carry information even though it contributes nothing to the recession rank. We write $\N=\{0,1,\ldots\}$.
+\begin{theorem}\label{main}
+Given $A,b$ and the rational coefficients of $f$ of total degree at most three, there is a computable algorithm which, whenever the recession rank is at most four, returns one of the following correct answers: $P\cap\Z^n$ is empty, $f$ is unbounded below on $P\cap\Z^n$, or $x_*\in P\cap\Z^n$ attains the global minimum. For rational $t$, the decision problem
+\begin{equation}\label{target}
+                 \exists x\in P\cap\Z^n\qquad f(x)\le t
+\end{equation}
+is NP-complete on this class. Its verifier has polynomial witness length and polynomial Boolean gate count in the binary input length. The formalized hardness reduction has recession rank exactly four.
+\end{theorem}
+The dimension $n$ is arbitrary. The exact optimizer through three recession directions~\cite{rankthree} is the lower-dimensional step in the proof. The proof below constructs short certificates for the arithmetic case that occurs on such a slice. The encoding lists the rational entries of each inequality and the nonzero terms of the objective, with their variable indices. Universal strict positivity is coNP-complete, by complementing \eqref{target} for $f-t$ at zero. Exhausting the certificates gives a deterministic $2^{\mathrm{poly}(L)}$ decision bound for input length $L$. The running time of the optimizer, which writes an actual attaining vector, is a separate question.
+
+The first three coordinates of the following example are the norm example of~\cite{rankthree}. A quadratic coupling to the fourth coordinate changes what happens at infinity. Put $\theta^3=2$ and
+\[
+ F(x,y,z,h)=x^3+2y^3+4z^3-6xyz+h^3-hx, \qquad (x,y,z,h)\in\N^4 .
+\]
+The ternary cubic is $\Nm(x+\theta y+\theta^2z)$. Its real factor is positive on the punctured orthant and its other two factors are conjugates. Thus the face $h=0$ has minimum zero, and its least nonzero norm is one. Multiplication by $1+\theta+\theta^2$ sends $(x,y,z)$ to $(x+2y+2z,x+y+2z,x+y+z)$ and preserves the norm. Starting at $(1,1,1)$, the first coordinate tends to infinity. On $h=1$ the same points have value $2-x$. The escaping sequence is one lattice layer away from a face on which the objective is bounded below. Section~\ref{shear} gives the calculation for an arbitrary lower-degree perturbation.
+
+\section{Reducing the polyhedron and its rational directions}\label{cells}
+Intersect $P$ with the closed coordinate orthants. Homogenize each piece at $(1,x)$ and slice its pointed cone by setting the signed coordinate sum equal to one. The slice is a polytope. Its vertices are obtained by solving independent active rows. Clearing row denominators and taking minors gives integral generators of polynomial bit length in the original input. Write $(1,x)$ as a nonnegative combination of at most $n+1$ independent generators. Each coefficient of a positive-height generator is at most one. From the coefficients of the height-zero generators subtract their integer parts. The remainder is an integer point $(1,a)$ of the same cone. We have proved a finite cover by feasible sets
+\begin{equation}\label{cell}
+        a+V\N^k,\qquad Aa\le b,\quad AV\le0,\quad k\le4 ,
+\end{equation}
+with independent columns of $V$ and with $a,V$ of polynomial bit length. Indeed the anchor is bounded in norm by $(n+1)$ times the largest generator norm. Enumerating all bounded anchors and feasible independent columns gives such a cover even in the presence of lines. After substitution and positive denominator clearing write the cell objective as $g=C+Q+\ell+c$, in homogeneous parts of degrees $3,2,1,0$. For a threshold we subtract its scaled value. A finite solver merges cell answers by returning unboundedness if any cell is unbounded, and otherwise comparing the attained values. Formula~\eqref{cell} returns the ambient point.
+
+We use the following elementary consequence of real quantifier elimination~\cite{bpr}. In bounded dimension and degree, with a bounded number of input polynomials of coefficient magnitude at most $H\ge2$, a bounded semialgebraic coordinate has supremum of magnitude $H^{O(1)}$. An isolated algebraic coordinate has bounded degree and a defining polynomial with coefficients of magnitude $H^{O(1)}$. In particular a nonzero isolated value has magnitude at least $H^{-O(1)}$. To see the height assertion, eliminate with the coefficients treated as parameters of a fixed formula. After specialization the univariate sign boundaries are roots of the remaining nonzero polynomials, to which the elementary root bound applies. We use this fact on cells of at most four variables. All references below to a \emph{short} integer or rational datum mean polynomial bit length in the original binary input. Rational algebraic tests in the description of the algorithm can equivalently be performed by enumerating isolating intervals and testing their defining identities.
+
+\begin{lemma}[Descent on a rational direction]\label{rational}
+On $\N^k$ a negative leading direction implies unboundedness below. Suppose $C\ge0$ there as a real form on the orthant. Write $D_{v}C(x)$ for the derivative at $x$ in direction $v$. If $d\ge0$ is a nonzero integral singular vector of $C$ with $Q(d)\le0$, exact minimization reduces to a quadratic threshold test and finitely many cells with fewer rays, or yields unboundedness. A nonzero rational direction $v$ with $D_vC\equiv0$ also gives a rank drop or unboundedness, without a sign condition on $v$ or $Q(v)$.
+\end{lemma}
+\begin{proof}
+An open negative sector contains a rational ray, and the highest term dominates on its integral multiples. If $d$ is singular, the polynomial $g(x+jd)$ in the integer $j$ has quadratic coefficient $Q(d)$. A negative coefficient proves unboundedness. If $Q(d)=0$, its slope is $g(x+d)-g(x)$, a quadratic in $x$. If this is ever negative, the entire forward ray is feasible. Otherwise subtract $d$ at no increase in cost until some $x_i<d_i$ with $d_i>0$. Each such coordinate slab loses a ray.
+
+For a radical direction, clear denominators and orient $v$ so some $v_i>0$. The backward difference $g(x)-g(x-v)$ is affine, say $a\cdot x+b$. Along the fiber $x+\Z v$ its increment is the constant $a\cdot v$. A finite fiber for a concave or affine function has a least endpoint. On a half-infinite fiber the same endpoint suffices unless the cost tends to $-\infty$. In the affine case, a negative constant slope on such a fiber is detected by linear feasibility on the lattice. A strictly convex fiber has a least endpoint or a point where the two neighboring differences straddle zero. The endpoints lie in coordinate slabs of width $\norminf{v}$; the straddling points satisfy $-(a\cdot v)\le a\cdot x+b\le0$. In the convex case $a\ne0$. Each slab is a finite union of rational levels and each nontrivial level has lower recession rank. The rational radical is the kernel of the matrix of the coefficients of $D_vC$. Minors give a short integral vector in it. All the displayed widths and affine levels then have short descriptions.
+\end{proof}
+
+For completeness the quadratic test here can itself be done by rank descent. Write a quadratic on an orthant as $B(x,x)+l(x)+c$, with symmetric rational $B$. A negative quadratic direction gives an integer escape. Otherwise at a zero $d$ of the copositive form, $(Bd)_i=0$ on its support $I$ and $(Bd)_i\ge0$ off $I$, by taking the feasible coordinate derivatives. If $l(d)\le0$, these rational linear conditions together with the support and sign of $l$ give an integral $v$ with the same properties. Negative $l(v)$ gives escape; zero $l(v)$ makes the forward difference $2B(x,v)$ nonnegative. Subtract to a coordinate slab as before. If $l$ is positive at all normalized quadratic zeros, the full quadratic tends uniformly to $+\infty$, by compactness. Enumerate the bounded sublevel at the origin. This also proves the short-point threshold assertion for quadratics: solve the fixed-dimensional rational linear systems by minors, take a sufficiently large short multiple on a negative ray, and use the real sublevel bound in the coercive case. A negative quadratic or cubic open sector admits a short rational direction by applying the fixed-format bound to the reciprocal radius of an inscribed ball.
+
+One more reduction deals with all regular leading zeros. Normalize directions by $x\ge0$, $\norminf{x}=1$, and set $T(x)=D_{\mathbf1}C(x)$. At a zero of a copositive $C$ every coordinate derivative is nonnegative; $T=0$ there means $\nabla C=0$. If $Q>0$ at every normalized singular zero, some integer $B\ge0$ satisfies $Q+BT>0$ at every leading zero. This follows by compactness, first near $T=0$ and then on its complement. In $g(x+B\mathbf1)$ this is precisely the quadratic part. The translated objective tends uniformly to $+\infty$. Its sublevel at the translated origin is bounded and computable. Outside the translate some coordinate is less than $B$. The real-algebraic bound gives a short $B$ and a short radius for any given short threshold.
+
+\section{The singular directions of a cubic surface}\label{surfaces}
+We may now assume $C$ is copositive and consider a normalized singular zero with $Q(d)\le0$. If $Q(d)<0$, rounding $md$ down gives unboundedness: the rounding error is bounded, the linear variation of $C$ at $d$ vanishes, and $g(\lfloor md\rfloor)=m^2Q(d)+O(m)$. The same conclusion at a nonsingular leading zero with $Q(d)<0$ follows with an upper bound, since the inward coordinate derivatives are nonnegative and the rounding error is nonpositive.
+
+A rational linear space of singular vectors through $d$ yields the direction of Lemma~\ref{rational}. Intersect the space with the orthant and express $d$ with positive weights on rational rays. Pull $Q$ back to the weights. Strict negativity persists under rational approximation. If no positive vector gives strict negativity, a positive zero of the pulled-back quadratic is in its rational radical. Solve that linear system with positive weights and clear denominators. The same argument works on each rational singular stratum. In the height estimates the relevant rational kernel has short defining coefficients, or the short choice follows by the lexicographic argument in Section~\ref{bits}.
+
+This disposes of rationally reducible leading cubics. Indeed write $C=L B$ with rational linear $L$ and quadratic $B$. At a singular zero with $L\ne0$, the gradient of $B$ vanishes, giving a rational kernel of singular vectors. At $L=B=0$ use the active coordinate space intersected with $\ker L$. On its feasible part the inward derivative in any coordinate with $L(e_i)\ne0$ gives $L(e_i)B(x)\ge0$. At a relative interior zero, $B$ therefore vanishes on the radical of its restriction, which contains $d$ and is defined over $\Q$. If a rationally irreducible cubic splits geometrically, its absolutely irreducible factors are three conjugate linear forms. This follows by transitivity on factors and degree three in characteristic zero. In four variables their common kernel gives a radical over $\C$, hence also over $\Q$ by the coefficient matrix in Lemma~\ref{rational}.
+
+\begin{lemma}[The conjugate span]\label{conjugates}
+Let $C$ be an absolutely irreducible rational cubic in four variables. If its projective singular locus contains a line, that line is the whole singular locus and is defined over $\Q$. Otherwise there are at most four geometric singular points. An irrational singular zero $d$ in the interior of the nonnegative orthant of a copositive $C$, normalized by $d_j=1$, generates a cubic field with one real place. Its three conjugate vectors are independent and span a rational hyperplane. The same field and span conclusions hold at an irrational boundary singularity, where the span is a coordinate hyperplane.
+\end{lemma}
+\begin{proof}
+The chord between two singular points lies on the surface: each endpoint is a double root of the restriction. More generally a cubic vanishes on the sum of two singular vector spaces by polarization. A singular projective line and a singular point off it would therefore give a plane on the surface and a linear factor. A unique singular line descends to $\Q$; its reduced row equations are invariant under conjugation.
+
+Suppose there is no singular line. Three collinear singular points force all gradient quadrics to vanish on their line. On the span of three independent singular vectors the restriction in their coordinates must be $\kappa XYZ$, since singularity kills every monomial with a repeated index; $\kappa\ne0$ by irreducibility. In a minimal dependence on four or five singular points a sum of three nonzero multiples of the first three would then have nonzero cubic value. Its negative belongs to a singular ray or a chord, where the value is zero. Thus distinct singular points are independent in groups of up to five; five cannot occur. Their normalized coordinates are algebraic, since they belong to a finite algebraic set over $\Q$. Embeddings of the coordinate field give distinct independent points.
+
+Put $H_d(u)=D_d C(u)$, the coefficient of $s^2$ in $C(d+su)$. At an interior zero this is positive semidefinite. If $H_d(u)=0$, local nonnegativity for both signs of $s$ gives $C(u)=0$ and the nearby line consists of local zeros, hence of singular points. Thus $H_d$ is positive off $\R d$. In particular every real singular vector is in $\R d$, as $\nabla C(u)=0$ implies $H_d(u)=0$. The coordinate field has exactly one real place and degree at most four, so irrationality forces degree three.
+
+On the boundary all conjugates lie in the active coordinate space, so their number is at most three. A quadratic point would lie on a rational affine line in its face, locally interior to that face at $d$. The restriction of $C$ to the line has a repeated irrational root and degree at most three, so vanishes identically. Each inward coordinate derivative is then nonnegative near the root and zero there. Its restriction, of degree at most two, likewise vanishes identically. This gives a singular line. Degree three follows, and all three active coordinates are positive. Three real embeddings would give both signs of $\kappa XYZ$ arbitrarily near $d$ in that face. The three conjugates therefore span its entire hyperplane and the field has signature $(1,1)$. In the interior case four coordinates in a cubic field satisfy a nonzero integral linear relation, which holds on the three conjugates as well.
+\end{proof}
+
+\begin{lemma}[Ordinary zeros give a rank drop]\label{ordinary}
+Suppose $C$ is copositive, $d\ge0$ is singular, and $H_d$ is positive off $\R d$. At an interior $d$ suppose also $a\cdot d=0$ for a nonzero integral row $a$. Finitely many coordinate slabs and, in the interior case, one slab $|a\cdot x|\le W$ contain a representative of no greater cost than every $x\in\N^4$.
+\end{lemma}
+\begin{proof}
+Set $t=\min_{d_i>0}x_i/d_i$ and $x=td+ru$, with $r=\norminf{x-td}$. For $r>0$, $u$ is on the nonnegative unit shell and has a zero on the support of $d$. This compact set is disjoint from $\R d$, so $H_d(u)\ge c_1>0$. The exact excess above $g(td)$ is
+\[
+ r^3C(u)+tr^2H_d(u)+tr\,DQ(d)[u]+r^2Q(u)+r\ell(u).
+\]
+Rounding $td$ down costs at most $K(1+t)$ by the same expansion with bounded error. For $r,t$ above a fixed bound, $c_1tr^2$ pays for the rounding and for the absolute values of the last three terms. Otherwise $t$ is bounded, giving a bounded coordinate, or $r$ is bounded. In the latter case a missing coordinate is bounded at a boundary ray, and $|a\cdot x|\le r\sum|a_i|$ in the interior. The rounded point also satisfies the corresponding bound. Each slab is a union of lower-rank levels. The positive minimum defining $c_1$ can be isolated by real algebraic tests or bounded by a rational mesh. The relation $a$ follows from Lemma~\ref{conjugates}.
+\end{proof}
+
+\section{The last facet and the sign of the shear}\label{shear}
+At the remaining boundary zero write $k$ for the missing coordinate and $E=\{x_k=0\}$. Choose coordinates $X,Y,Z$ in the basis of its three conjugate singular vectors on $E$. There the form is $\kappa XYZ$. In $C(w+hv)$ the term linear in $h$ is a combination of $XY,YZ,ZX$: the square terms vanish by singularity at the basis vectors. Changing $v$ by a unique vector in $E$ cancels the three mixed coefficients. The solution is invariant under conjugation, so the shear is rational. With $v_k=1$, $h=x_k$ and $w=x-hv$, we obtain
+\[
+           C(x)=C(w)+h^2 L(w)+a h^3 .
+\]
+Here $L$ is a rational linear form on $E$. Its value at $d$ is nonnegative by testing the positive normal direction. If it is positive, then $L(w)+ah$ is positive near $d$ and $w$ remains in the facet orthant there. Hence $C$ is locally nonnegative on both sides of the facet, and the interior argument for $H_d$ in Lemma~\ref{conjugates} proves ordinary transverse positivity. Lemma~\ref{ordinary} applies. If $L(d)=0$, conjugacy gives $L=0$ on $E$. Testing at $d+hv$ for small positive $h$ gives $a\ge0$; equality makes $v$ a radical direction. We are left with $a>0$.
+
+Choose a positive multiple $s$ of $v$ in $\Z^4$. Since the projection to $E$ is unchanged by $s$, there are a rational row $q$ and constant $b_0$ such that
+\begin{equation}\label{diff}
+   g(x)-g(x-s)=a\{x_k^3-(x_k-s_k)^3\}-q\cdot x-b_0 .
+\end{equation}
+Only the terms of degree at most two in $g$ contribute to the affine part of this identity. The following is the step specific to four directions.
+\begin{proposition}\label{signed}
+Assume the scalar split above, the absence of a complex singular line, and $Q(d)\le0$. If $q\cdot d>0$, the objective is unbounded below on one fixed coordinate level. If $q\cdot d=0$, finitely many coordinate slabs suffice for exact optimization. If $q\cdot d<0$, coordinate slabs together with the rational halfspace $q\cdot x\ge0$ suffice, and every full-dimensional cell in that halfspace has regular leading zeros.
+\end{proposition}
+\begin{proof}
+Take $x_m=\lfloor md\rfloor$ on the facet. Singularity gives $g(x_m)\le K(1+m)+m^2Q(d)$. For a fixed $j\ge1$, telescoping \eqref{diff} at $x_m+is$, $1\le i\le j$, gives
+\[
+                g(x_m+js)=g(x_m)-j q\cdot x_m+B_j ,
+\]
+where $B_j$ is independent of $m$ because $(x_m)_k=0$. For positive slope take $j q\cdot d>K$. The three active coordinates of $md$ dominate any fixed shift, so the points are eventually feasible and tend to $-\infty$ on $x_k=js_k$.
+
+For zero slope $q$ vanishes on all of $E$ by conjugacy. The right side of \eqref{diff} is a quadratic in $x_k$ with positive leading coefficient $3as_k$. At large $x_k$, a feasible subtraction of $s$ decreases cost. If subtraction is blocked, some coordinate is in a fixed slab. Otherwise $x_k$ strictly decreases and the process terminates.
+
+For negative slope the same comparison works on $q\cdot x\le0$, since $-q\cdot x\ge0$ there. Stop also if a subtraction enters $q\cdot x\ge0$. To examine the latter halfspace, note first that $H_d$ is positive semidefinite: each $u$ can be oriented so $d+\epsilon u$ is feasible for small $\epsilon>0$, and the second variation is even in $u$. If $y$ is another real singular vector, $H_d(y)=0$ forces its mixed polar against every $z$ to vanish by semidefiniteness. Polarization now shows that every vector in $\mathrm{span}(d,y)$ is singular. Thus $y\in\R d$. The clipped recession cone contains no nonzero nonnegative multiple of $d$. On each full-dimensional cell its ray matrix is invertible; the chain rule excludes a singular zero of the pulled-back leading form. The regular translation argument of Section~\ref{cells} applies. Smaller cells already have at most three rays.
+\end{proof}
+
+\section{Returning the minimum and certifying a ternary slice}\label{norm}
+A slab in the preceding argument is given in the original lattice by rational linear inequalities. Its recession span lies in a proper hyperplane of the four-dimensional cell space. The rank-three optimization theorem~\cite{rankthree} therefore applies to the full restricted polynomial, including its quadratic and linear terms. It gives exactly the three possible answers needed to merge the slab with its neighbors. No coordinate parametrization of the lattice on an irrational line is needed.
+
+To assemble the optimizer, form the finite cover \eqref{cell}. Cells with at most three rays go directly to the rank-three solver. On a four-ray cell, negative cubic directions and rational-direction descent are settled by Section~\ref{cells}. In the remaining copositive case a rational singular stratum gives Lemma~\ref{rational}. An ordinary irrational zero gives Lemma~\ref{ordinary}. Lemma~\ref{conjugates} and the shear calculation leave only the scalar facet of Proposition~\ref{signed}. Every nonterminal call decreases the recession rank, except for the full-dimensional cells of its clipped halfspace; their leading zeros are regular, as proved there. The tests for signs, rational kernels, algebraic directions and widths are effective. The implementation enumerates finite certificates and uses the first accepted one. The existence proofs ensure termination, and each acceptance test certifies its own answer. Evaluating $a+Vy_*$ sends a cell minimizer back to the ambient lattice. This proves the optimization part of Theorem~\ref{main}.
+
+The arithmetic content of a three-ray leaf matters for complexity. We derive the form needed by the binary verifier. After the rational descent cases, a ternary copositive leading cubic is the product of three conjugate independent linear forms. Indeed an absolutely irreducible plane cubic has at most one singular point, since the chord through two would be a component. A unique singular point is rational. In the remaining triangle the three vertices are independent and conjugate, so a real singular vertex $d$ has degree three and is on no rational plane. In the orthant it is strictly positive. Three real embeddings would give both signs of the product near $d$, so the field $K$ has one real and one complex place. With $d_1=1$, the trace map $z\mapsto(\Tr(d_1z),\Tr(d_2z),\Tr(d_3z))$ identifies the leading form with a multiple of $\Nm(z)$. Its three conjugate coordinates give the three factors. Orient the real axis so the multiple is positive.
+
+When $Q(d)=0$ the quadratic is removed by a rational translation. The map $(v,w)\mapsto D_vC(X)+X_1(w\cdot X)$ from pairs of rational rows to ternary quadrics is an isomorphism: evaluation at $d$ forces $w=0$ in its kernel by independence, and the radical test then forces $v=0$. Both spaces have dimension six. Applying the same evaluation to $Q$ gives $Q=D_vC$. This is exactly the quadratic term of $C(X+v)$. In an integral power basis the resulting chart is $z=o+My$, $y\in\N^3$, $\det M\ne0$. In the real and complex embeddings $(s,w)=(\sigma z,\tau z)$ its objective is
+\begin{equation}\label{affnorm}
+        \kappa s|w|^2+\gamma s+\lambda(w)+c',\qquad \kappa>0 .
+\end{equation}
+Each column of $M$ has positive real embedding, and the positive real axis points strictly into the orthant in cell coordinates. A zero drift $\gamma$ annihilates a rational linear row on the axis and forces the entire row to vanish. This is the pure norm case.
+
+Here is how a verifier certifies a large norm representative without writing it. Let $R=\Z[\theta]$, $m=|\det M|$, let $e$ represent 1, and fix a claimed positive norm $h$. A packet gives integral ternary cubics $G_i$, triples of quadratic maps $q_i$, and a terminal integer matrix $H$. The identities checked are
+\begin{equation}\label{normid}
+ G_0=\Nm,\qquad G_{i+1}(q_i(X))=G_i(X)^2,\qquad \Nm(HX)=hG_k(X).
+\end{equation}
+Starting with $r_0=e\bmod m$, compute $r_{i+1}=q_i(r_i)\bmod m$ and test $Hr_k-o\in M\Z^3$. Following the same recurrence over the integers gives $G_i(x_i)=1$ and $x_i\equiv r_i\pmod m$. Since $mR\subseteq M\Z^3$, $Hx_k$ has norm $h$ in the specified coset. A positive norm-one unit congruent to one modulo $mR$ moves that representative into the feasible orthant: its real powers expand, its complex absolute values shrink, and its inverse chart eventually points along $d>0$.
+
+\begin{lemma}[Compression in a cubic order]\label{chain}
+Suppose the coefficients of the monic defining cubic of $R$, the entries of $o,M$, and the positive upper bound for $h$ have magnitude at most $2^S$. Whenever the coset represents $h>0$, a packet satisfying \eqref{normid} exists with $O(S+1)$ steps and $O(S+1)$ bits per coefficient.
+\end{lemma}
+\begin{proof}
+Let $B=2^{O(S+1)}$ dominate $h,m$, the covolume of the order in $\R\times\C$, and the norms of the embedding matrix and its inverse. Such a bound follows from Cauchy's root bound and the nonzero integral discriminant. For any $v\ge1$, take the symmetric cylinder $|s|\le Bv$, $|w|\le B/\sqrt v$. Half the cylinder has volume greater than the lattice covolume, so two distinct points agree modulo $R$ and their difference supplies a nonzero order element $\eta$. Choose its sign so $s>0$. Integrality of $s|w|^2$ gives
+\[
+ B^{-2}v\le s\le Bv,\qquad (Bv)^{-1/2}\le |w|\le Bv^{-1/2},\qquad
+                         1\le\Nm(\eta)\le B^3 .
+\]
+At scales $v_j=(4B^3)^j$ the real embeddings at least double between consecutive choices. The principal lattices $\eta_jR$ have index at most $B^3$, so their column Hermite matrices assume only $B^{O(1)}$ possible values. Two coincide among the first $B^{O(1)}+1$ choices. The quotient of their generators is therefore a positive expanding unit with logarithmic real size at most $B^{O(1)}$. Some power of exponent at most $\max(1,m^3)$ is one modulo $mR$. This supplies the congruence unit used above and preserves the same logarithmic bound.
+
+Multiply a represented element $z$ by an integral power of that unit to arrange $1\le V=\sigma z<\sigma u$. Choose $k\ge1$ with $2^{-k}\log V\le1$; $k=O(S+1)$ suffices. Balance elements $\eta_i$ at scales $V^{2^{i-k}}$, imposing $\eta_0=1$, $\eta_k=z$. The endpoints meet the same estimates after increasing $B$ by a fixed power. Let $H_i$ be a Hermite basis of $\eta_iR$, $\nu_i=\Nm(\eta_i)$ and $\rho_i=\eta_{i+1}/\eta_i^2$. All embeddings of $\rho_i$ have magnitude $B^{O(1)}$, as the scales square exactly. Its denominator divides $\nu_i^2$ by the characteristic polynomial of multiplication by $\eta_i$. Put
+\[
+ G_i(X)=\Nm(H_iX)/\nu_i,\qquad
+ q_i(X)=H_{i+1}^{-1}\bigl(\rho_i(H_iX)^2\bigr).
+\]
+The columns of $H_i$ give an integral basis of $\eta_iR$, so $G_i$ is the norm after a unimodular integral change of variables. The inclusion $\rho_i(\eta_iR)^2\subseteq\eta_{i+1}R$ gives integrality of every coefficient of $q_i$ by applying it to pairs of columns. The Hermite entries, the rational coordinates of $\rho_i$ and the fixed multiplication table have $O(S+1)$ bits. These formulas prove the same bound for every coefficient recorded. Multiplicativity gives \eqref{normid} with $H=H_k$. The exact recurrence starts at $H_0e=1$ and ends at $H_kx_k=z$, so the residue test passes.
+\end{proof}
+For the binary verifier one may pad the balancing schedule. The checked inner layout takes $k=108S+288$ and field width $w=1329S+7195$. Each of the $k$ stages contains ten cubic coefficients, eighteen quadratic coefficients, three residues and three quotients. Nineteen further fields contain the terminal map, claimed value, lift and initial residue data. Encoding each integer as a difference of two $w$-bit words gives $2w(19+34k)$ bits. Each fixed-arity stage costs at most $C_0(w+1)^2$ gates for an absolute constant $C_0$, so the inner gate count is at most $(k+2)C_0(w+1)^2$.
+
+\section{Why threshold witnesses are short}\label{bits}
+The qualitative search may try many irrelevant widths. Membership in NP requires that one successful witness have polynomial length in the \emph{original} instance. We give the height argument because a large unit power need not have short coordinates.
+\begin{proposition}\label{short}
+Every soluble instance of \eqref{target} at recession rank at most four has either a short feasible lattice point satisfying its threshold or a short description of a ternary pure-norm slice and a certificate as in Lemma~\ref{chain}.
+\end{proposition}
+\begin{proof}
+Start with a cell \eqref{cell} containing an actual solution. A coordinate or integral-row slab of short width splits into levels; name the one containing a point still meeting the threshold. Add its two inequalities, apply the minor construction of Section~\ref{cells} to this occupied slice, and compose the two affine maps. This produces a feasible cell of strictly smaller rank with short anchor and rays in the original coordinates. The number of levels can be exponential; specifying one level costs only its binary length. There are at most four rank drops. We justify the widths in the three cases where existence of a finite width alone would leave a gap.
+
+\emph{Directions and levels.} On a cell all polynomial degrees, dimensions and numbers of monomials are bounded. For an isolated singular point, elimination gives defining equations and conjugate bounds of short bit length. Multiplying its coordinates by the product of their leading defining coefficients makes them algebraic integers. Integer relations among the conjugate vectors can now be found by taking traces against a field basis: the trace pairing is nondegenerate, the conjugate sizes bound the integer matrix entries, and minors give a short normal. Ordinary curvature is bounded below by a positive inverse power of the coefficient height by the same real-algebraic bound. Lemma~\ref{ordinary} therefore uses short widths. In the regular translation case, eliminate in $B$ and then in the radius of the translated sublevel. Negative leading directions have short integer multiples below threshold. If $Q(d)<0$ at a leading zero, take the minimum of $Q$ on the normalized leading zeros. Its separation from zero bounds the required scale in the floor estimate of Section~\ref{surfaces}.
+
+For rational singular strata there is also a direct way to control denominators. In the rational factor case a rational linear factor, normalized in one coefficient, is isolated among the finitely many linear factors and has short coefficients by elimination. The restricted radicals in Section~\ref{surfaces} then have short rows. The unique singular line of a cubic surface likewise has short rational row equations: in a fixed Grassmann chart it is the unique solution of the equations saying the gradient vanishes identically on that line. Rational isolated points have short denominators by the rational-root bound. On a rational singular subspace with $Q\ge0$ on its feasible cone, intersect with the support of the zero in question. The zero is interior relative to this rational linear space, so the restricted quadratic has zero derivative there. Solve the resulting linear equations with the support and one coordinate normalized to one. Minors give a short rational solution. In all cases a nonnegative integral singular direction with $Q=0$ now has short coordinates. For this direction a negative slope is a quadratic threshold with a short witness by Section~\ref{cells}; a short multiple reaches the required value. Otherwise its endpoint slabs have short width. For a radical direction the affine levels in Lemma~\ref{rational} have short coefficients and bounds. A descending half-infinite concave fiber reaches the threshold with a short point, using a short feasible base for any required linear slope test. This accounts also for cells with only one or two rays.
+
+\emph{The scalar facet.} In the exceptional four-ray cell the rational normal shear $v_k=1$ has short coefficients. One can solve for it by requiring $D_vC$ to be a multiple of $x_k^2$. This is a rational linear system in $v$ and the multiplier; two solutions with $v_k=1$ have difference tangent to the facet, where the ternary norm has injective first polar. Thus the solution is unique and minors bound its common denominator. The integral step $s$, $a$, and all coefficients of \eqref{diff} have short descriptions. For $q\cdot d>0$ the isolated nonzero algebraic number $q\cdot d$ has a reciprocal of short bit length. Hence the level $js_k$ in Proposition~\ref{signed} can be chosen short regardless of how far out the first hit occurs. For zero slope the quadratic difference gives a short slab width directly.
+
+For $q\cdot d<0$, a cost-preserving subtraction works in $q\cdot x\le0$ outside short coordinate slabs. On $q\cdot x\ge0$ choose $d_j=1$ and consider
+\[
+                    \widetilde g(x)=g(x)-(q\cdot x)x_j .
+\]
+There $\widetilde g\le g$. We may assume $Q$ is nonnegative on leading zeros, having handled negative values above. The quadratic part of $\widetilde g$ is then strictly positive at every normalized singular zero, since all are positive multiples of $d$. Apply the regular translation bound to $\widetilde g$. Every threshold hit of $g$ on this halfspace has a short coordinate: outside the translate one coordinate is small, and in the translate all coordinates are bounded. We retain the original hit and original objective on its occupied coordinate level. This one-sided use of the comparison preserves the threshold in the required direction.
+
+\emph{The ternary chart.} The conjugate bounds above give a short order presentation. For example multiply the coordinates of $d$ by a common short denominator to make them integral; an irrational one generates the cubic field. The power-basis trace matrix and its inverse have short rational entries by the conjugate bound and Cramer's rule. The translation removing $Q$ solves six rational coefficient equations in three unknowns, giving a short denominator. The matrices for the lattice coset and the rational affine remainder in \eqref{affnorm} consequently have short entries. For $\gamma>0$ and $s\ge1$, completing the square in \eqref{affnorm} gives $g\ge \gamma s+c'-\|\lambda\|^2/(4\kappa s)$. Bounding $s$ bounds every nonnegative parameter because the real embeddings of the columns are positive. Thus each real sublevel is bounded; elimination bounds the radius. Nonpositive norms similarly give short coordinates from the upper bound on $s$.
+
+For negative drift we need a short hit even if the first returning unit is enormous. Write $H\ge2$ for a bound on the chart heights and on the absolute threshold. Given $u\ge1$, any target in $\R\times\C$ is within real error $H^{O(1)}u^2$ and complex error $H^{O(1)}/u$ of a point of $o+M\Z^3$. Indeed a symmetric cylinder of real radius $B u^2$ and complex radius $B/u$ has volume $2\pi B^3$. For $B$ exceeding a fixed multiple of the lattice covolume, two points of its half-sized copy coincide modulo $R$. Their difference supplies a nonzero $\eta$ with these place bounds. The three independent vectors $m\eta,m\eta\theta,m\eta\theta^2$ lie in $M\Z^3$; round the coordinates of the translated target in this basis. The unit axis is strictly inside the cone of feasible parameters. The nonzero axis margins, including $|\gamma|$, exceed $H^{-O(1)}$ by algebraic separation. Take $u=H^{O(1)}$ large enough to ensure $\kappa|w|^2<|\gamma|/2$ in the resulting cylinder about the real axis. Center it at a positive real height $H^{O(1)}$ larger than the real error and large enough for all facet inequalities and the threshold. The point there has polynomial bit length and meets the threshold. For zero drift, only a positive norm in the coset can require a chain. The certificate for \eqref{normid} has short width.
+\end{proof}
+
+The norm verifier must certify the original input. Its witness specifies the order, the coset $z=o+My$, the ambient affine map $x=p+Vy$, a positive scale and a norm bound. It verifies the order and real embedding data, the bound, and the affine polynomial identity by evaluation on $\{0,1,2,3\}^3$ (interpolate in each variable). Each original inequality pulled back to this chart is constant and feasible or strictly feasible along the expanding real axis. These conditions are checked on its actual coefficients; four evaluations determine an affine row. In particular for a feasible cell $AV\le0$ and an interior axis direction, any nonconstant row decreases strictly along that direction. An accepted positive norm can therefore be moved into all rows at once by the congruence unit. The ambient image is integral and its objective has the certified value. This proves soundness even when the witness supplied to the verifier comes from no prior geometric computation.
+
+For a point witness the checker evaluates the rational inequalities and the sparse polynomial directly in signed binary arithmetic. For the norm witness the rank and degree of the order are fixed, the number of facet tests is linear in the number of input rows, and all chart fields have polynomial width. Schoolbook signed addition, multiplication and comparison, including coefficient comparisons in \eqref{normid}, have polynomial gate count. The actual counted verifier returns both the Boolean answer and its gate cost. The bound holds for every witness of its allowed length. The raw size account charges all row numerators and denominators, the coefficient payloads, term and row counts, and the threshold. A nonempty row list charges at least one bit per column; an empty list under the rank promise has $n\le4$. Including indices and delimiters in a binary string only increases this length. A uniform checker reads those fields and builds the indicated additions and products with polynomial overhead.
+
+Finally let a three-literal CNF have $p$ variables and $m$ clauses. Use
+\[
+    P=[0,1]^p\times\R_{\ge0}^4,\qquad
+    f(z,y)=\sum_{D}\prod_{\lambda\in D} e_\lambda(z)
+                                      +\sum_{j=1}^4y_j^3 ,
+\]
+where $e_{z_i}=1-z_i$ and $e_{\neg z_i}=z_i$. On Boolean inputs the product is one exactly for an unsatisfied clause, including clauses with repeated literals. A lattice point has $f\le0$ exactly when its Boolean assignment satisfies all clauses and $y=0$. There are $2p+4$ rows and at most $8m+4$ terms before collection, each written in polynomial time. The recession cone is $\{0\}^p\times\R_{\ge0}^4$. This gives hardness at exact rank four with variable ambient dimension. If the input language explicitly requires the rank bound, test each row for universal tightness on $Av\le0$ by linear programming. The common kernel of the universally tight rows is the span of the cone: summing one slack witness for each remaining row gives relative interior in that kernel. Thus deciding the rank condition also takes polynomial time.
+
+\begin{corollary}
+The threshold problem on the fixed orthant $\N^4$ is NP-complete, even for integral objectives and threshold one.
+\end{corollary}
+\begin{proof}
+Wei proved NP-hardness for deciding $g(x)\le1$ on $\N^3$ for integral cubics~\cite{wei}. Send $g$ to $g(x)+h^3$ on $\N^4$. A ternary witness extends with $h=0$, and dropping the last coordinate of any quaternary witness can only decrease the value. The map adds one monomial. Membership follows from Theorem~\ref{main}. The formalization verifies this padding equivalence; the ternary hardness input is Wei's theorem.
+\end{proof}
+
+\section*{Formal verification}
+The \href{\proofurl}{source and Lean package} includes the lower-rank proofs. The entry module is \code{RankFourPaper.lean}. 
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}@{}}
+\toprule
+Mathematical statement & Lean declaration \\ \midrule
+Optimizer and attainment & \code{RankFourPaper.optimizer_correct} \\
+Threshold and positivity & \code{RankFourPaper.threshold_correct} and \code{RankFourPaper.strictlyPositive_correct} \\
+Witness equivalence and both polynomial bounds & \code{RankFourPaper.threshold_certificates} \\
+Exact-rank four clause reduction & \code{CubicRankFourThreshold.}\newline\code{rankFour_threshold_NP_complete} \\
+Fourth-coordinate padding & \code{RankFourPaper.threshold_padding} \\
+Example on the neighboring slice & \code{RankFourPaper.Example.orbit_spec} and \code{RankFourPaper.Example.slice_one} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The optimizer's only mathematical input hypotheses are the recession-rank bound and validity of the degree-three coefficient encoding. The certificate theorem quantifies over a single pair of polynomials valid for all ambient dimensions. The formal cost measures Boolean gates for arithmetic on the prescribed binary layout. The interpretation as a standard binary decision problem uses the elementary encoding and uniformity argument above. 
+
+The package pins Lean 4.19.0 and Mathlib revision \code{c44e0c8e}. Run \code{lake exe cache get}, then \code{lake build} and \code{lake env lean Audit.lean}. The audit checks the transitive axioms of the paper's end statements against \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The package also includes a kernel replay of the local proof modules. It can be read and built independently of the working research archive.
+
+\begingroup\small\begin{thebibliography}{3}\setlength{\itemsep}{2pt}
+\bibitem{rankthree} J. Gray, \emph{Computing Cubic Integer Minima on Polyhedra of Recession Rank at Most Three}, December 1, 2026. \href{https://github.com/jasongray1649/Math/blob/e3048256d50a1543b7f746042cd23d637cfd2066/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Cubic-Integer-Optimization/Recession-Rank-Three/Cubic-Integer-Minimization-Through-Recession-Rank-Three.pdf}{Verified manuscript}.
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006. \href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+\bibitem{wei} L. Wei, \emph{Cubic Optimization over Three Nonnegative Integers Is NP-hard}, \href{https://arxiv.org/abs/2611.07269}{arXiv:2611.07269}, 2026.
+\end{thebibliography}\endgroup
+\end{document}

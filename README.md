@@ -59,6 +59,16 @@ pdflatex -interaction=nonstopmode -halt-on-error Cubic-Integer-Minimization-in-A
 pdflatex -interaction=nonstopmode -halt-on-error Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
 ```
 
+## Recession rank three, four, and five
+
+This repository also holds the three earlier papers of the series, which treat the same problem when the recession rank is at most three, four, and five. Each is kept as it was written, under its own date.
+
+- **Rank three (December 1, 2026).** Jason Gray, *Computing Cubic Integer Minima on Polyhedra of Recession Rank at Most Three*. [PDF](rank-at-most-four/papers/rank-three/Cubic-Integer-Minimization-Through-Recession-Rank-Three.pdf) · [LaTeX source](rank-at-most-four/papers/rank-three/Cubic-Integer-Minimization-Through-Recession-Rank-Three.tex)
+- **Rank four (December 3, 2026).** Jason Gray, *Decidability and NP-Completeness for Cubic Integer Minimization in Recession Rank Four*. [PDF](rank-at-most-four/papers/rank-four/Decidability-and-NP-Completeness-for-Cubic-Integer-Minimization-in-Recession-Rank-Four.pdf) · [LaTeX source](rank-at-most-four/papers/rank-four/Decidability-and-NP-Completeness-for-Cubic-Integer-Minimization-in-Recession-Rank-Four.tex)
+- **Rank five (December 3, 2026).** Jason Gray, *Deciding Cubic Integer Minimization in Recession Rank Five*. [PDF](rank-five/Deciding-Cubic-Integer-Minimization-in-Recession-Rank-Five.pdf) · [LaTeX source](rank-five/Deciding-Cubic-Integer-Minimization-in-Recession-Rank-Five.tex) · [Arithmetic budgets](rank-five/Rank-Five-Arithmetic-Budgets.md) · [Baker core exponent](rank-five/Baker-Core-Exponent.md)
+
+The Lean 4.19.0 project for recession rank at most four is in [`rank-at-most-four/`](rank-at-most-four/), with its own README and `verify.sh`. The workflow in this repository builds only the arbitrary-rank formalization in `Lean/`.
+
 ## License
 
 The Lean formalization and code are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

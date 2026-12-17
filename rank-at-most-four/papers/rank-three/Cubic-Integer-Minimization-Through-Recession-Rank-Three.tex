@@ -1,0 +1,172 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,left=1.25in,right=1.25in,top=1.04in,bottom=1.05in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Computing Cubic Integer Minima on Polyhedra of Recession Rank at Most Three},pdfauthor={Jason Gray},pdfsubject={An exact minimum on the lattice points of a rational polyhedron}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cubic integer minimization}
+\fancyhead[R]{\small Jason Gray}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{fieldlemma}{Field lemma}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Nm}{N}
+\newcommand{\companion}{https://github.com/jasongray1649/Math/tree/main/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Cubic-Integer-Optimization/Recession-Rank-Three}
+\linespread{1.02}
+\setlength{\parindent}{1.22em}
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+\thispagestyle{plain}
+\begingroup
+\renewcommand{\thefootnote}{*}
+\begin{center}
+{\LARGE\bfseries Computing Cubic Integer Minima on Polyhedra\\[3pt]of Recession Rank at Most Three\par}
+\vspace{6pt}{\large Jason Gray}\footnote{Astra (OpenAI) assisted with the mathematics, formalization and preparation of the manuscript.}\par\vspace{3pt}
+{\small December 1, 2026}
+\end{center}
+\endgroup
+\begin{abstract}
+Let $P\subseteq\R^n$ be a rational polyhedron whose recession cone spans at most three dimensions. We give an algorithm for minimizing a rational polynomial $f$ of degree at most three on $P\cap\Z^n$. It detects infeasibility and unboundedness below and otherwise returns a minimizing lattice point. Strict positivity of $f$ on $P\cap\Z^n$ is therefore decidable for arbitrary $n$. In the exceptional ternary case, the coordinates of a singular direction $(1,\alpha,\beta)$ form a rational basis of a cubic field. After a rational linear change of variables the leading cubic is a scalar multiple of the field norm. Multiplication by a norm-one unit then gives a descent on the lattice. The algorithm and its proof of correctness are formalized in Lean.
+\end{abstract}
+
+\section{An unbounded set of minimizers}
+
+Let $\theta=\sqrt[3]{2}$. The polynomial
+\[
+ N(x,y,z)=x^3+2y^3+4z^3-6xyz
+\]
+is the norm of $x+\theta y+\theta^2z$. On the lattice points of $x,y,z\ge0$, $x+y+z\ge1$, its minimum is one. Indeed the real conjugate is positive and the other two conjugates have positive product, so the norm is a positive integer. At $(1,1,1)$ it equals one. Multiplication by $1+\theta+\theta^2$ acts by
+\[
+ (x,y,z)\longmapsto(x+2y+2z,\ x+y+2z,\ x+y+z).
+\]
+This gives the successive minimizers $(1,1,1),(5,4,3),(19,15,12),\ldots$, with every coordinate tending to infinity. If $\omega$ is a primitive cube root of unity, the complex factor $x+\omega\theta y+\omega^2\theta^2z$ vanishes on the ray $x=\theta y=\theta^2z$. Its direction has three rationally independent coordinates. The ray contains no nonzero lattice point. Yet along the displayed orbit the real conjugate tends to infinity, and the squared modulus of the complex conjugate, its reciprocal, tends to zero.
+
+After clearing denominators, lattice values are integers. A nonempty set of them that is bounded below has a least element. How can one recognize it when even its level set may extend to infinity? Let $P=\{x\in\R^n:Ax\le b\}$ have rational data. Its \emph{recession rank} is the dimension of the real span of $\{v:Av\le0\}$. For nonempty $P$ this cone consists of the directions in which one may travel indefinitely from any point of $P$.
+
+\begin{theorem}
+Let $P$ have recession rank at most three and let $f\in\Q[X_1,\ldots,X_n]$ have total degree at most three. From the inequalities and coefficients one can decide whether $P\cap\Z^n$ is empty, whether $f$ is unbounded below there, or whether $f$ attains a minimum there. In the last case the algorithm returns a minimizing point in the original coordinates.
+\end{theorem}
+
+In particular, strict positivity on $P\cap\Z^n$ is decidable. It holds on the empty set, fails in the unbounded case, and otherwise is equivalent to $f(x_*)>0$ at the returned point $x_*$.
+
+\newpage
+\section{A field at a singular ray}\label{sec:field}
+
+In the example the field was given first and its norm supplied the cubic. Can one recover the multiplication in a field from the geometry of a cubic? Normalize a singular direction to have first coordinate one. The products of its coordinates are the values of the six quadratic monomials there. If the three first derivatives are independent, they supply three relations among those values.
+
+\begin{fieldlemma}
+Let $d=(1,\alpha,\beta)>0$ be a singular zero of a rational ternary cubic form $C$ that is nonnegative on the orthant. If $1,\alpha,\beta$ are rationally independent and $v\mapsto D_vC$ is injective over $\Q$, then $K=\Q+\Q\alpha+\Q\beta$ is a field. In rational linear coordinates $C$ is a nonzero scalar multiple of its norm. The field has one real embedding and a conjugate pair of complex embeddings.
+\end{fieldlemma}
+\begin{proof}
+Consider the map to the space of ternary quadratic forms given by
+\begin{equation}\label{quadrics}
+ (v,w)\longmapsto D_v C+X_1(w\cdot X),\qquad (v,w)\in\Q^3\oplus\Q^3 .
+\end{equation}
+A relation, evaluated at $d$, gives $w\cdot d=0$, since $\nabla C(d)=0$. Independence gives $w=0$, then injectivity gives $v=0$. Both spaces have dimension six. It follows that the value at $d$ of \emph{every} rational quadric lies in $K$. In particular $\alpha^2,\alpha\beta,\beta^2\in K$. Multiplication by a nonzero member of $K$ is an injective endomorphism of a finite-dimensional rational space, hence is surjective. This proves that $K$ is a cubic field.
+
+Write $(b_1,b_2,b_3)=(1,\alpha,\beta)$. For each embedding $\sigma:K\to\C$ put $u_\sigma=(\sigma b_1,\sigma b_2,\sigma b_3)$. These three vectors form a basis over $\C$ by nondegeneracy of the trace pairing. Each is a singular zero of $C$ by conjugacy. Expand $C(\sum t_\sigma u_\sigma)$ in this basis. A cube coefficient is $C(u_\sigma)$, and a coefficient with a repeated index is a directional derivative at $u_\sigma$. All vanish. The sole surviving monomial is $\kappa\prod t_\sigma$, with $\kappa\ne0$ since $C$ is nonzero. The rational isomorphism $\Phi(z)=(\Tr_{K/\Q}(zb_j))_{j=1}^3$ now gives
+\[
+       C(\Phi(z))=\kappa\,\Nm_{K/\Q}(z),\qquad
+       \kappa=C(\Phi(1))\in\Q .
+\]
+If the conjugate axes $d,u_2,u_3$ were all real, then $d+t u_2\pm t u_3$ would both be interior for small positive $t$. Their values $\pm\kappa t^2$ contradict nonnegativity. This proves the signature.
+\end{proof}
+
+Absorb $\kappa$ in the linear argument of the norm, leaving the positive scalar $1/\kappa^2$. In embedding coordinates the form is therefore a positive multiple of $S(x)|T(x)|^2$, where $S$ is real linear and $T$ complex valued. Each coordinate vector represents a nonzero field element. Its images under both embeddings are nonzero, so nonnegativity forces $S$ to be positive on each coordinate vector. Consequently $S(x)>0$ on the nonzero orthant. As $x\mapsto(S(x),T(x))$ is a real isomorphism onto $\R\times\C$, the only zeros there form the ray through $d$.
+
+\newpage
+\section{Reduction to three variables}\label{sec:reduce}
+
+Write $\N=\{0,1,\ldots\}$. We first cover $P\cap\Z^n$ by finitely many sets of the form
+\begin{equation}\label{cell}
+ a+\N v_1+\cdots+\N v_k ,
+\end{equation}
+where the $v_i$ are independent integral recession directions. To construct the cover, clear the row denominators and look for a nonzero recession vector $v$. This takes finitely many rational feasibility tests, one for each condition $\pm v_i\ge1$. Clearing denominators gives an integral vector. If no such vector exists, the feasible polyhedron is empty or bounded and its lattice points can be enumerated.
+
+Suppose a row $u$ has $uv<0$. From any feasible lattice point subtract $v$ until the next subtraction would leave $P$. At the last feasible point some such row has integral slack $e$ with $0\le e<-uv$. Fixing the row and $e$ confines that point to a rational hyperplane. Recurse on each of these finitely many slices, then adjoin $\N v$ to each resulting set. The new generators are independent because all directions of the slice lie in $\ker u$ and $v$ does not. If every row annihilates $v$, orient $v$ so that $v_j>0$ for some $j$. Reduce the $j$th coordinate modulo $v_j$, recurse on each of the $v_j$ slices, and extend each set in the two directions $\pm v$. In both constructions the recession rank drops on the slices. This proves the cover and $k\le3$.
+
+Substitution in \eqref{cell} gives a polynomial of degree at most three on $\N^k$. An empty cover gives the empty answer. One unbounded cell gives unboundedness. Otherwise we take the least of the attained values. The cases $k\le2$ are known. In particular, Del Pia, Hildebrand, Weismantel and Zemmer give an algorithm for integer cubic minimization throughout the plane~\cite{plane}. It remains to minimize
+\[
+ g=C+Q+L+c\qquad\text{on }\N^3,
+\]
+where $C,Q,L$ are homogeneous of degrees three, two and one.
+
+A negative value of $C$ on the closed positive orthant gives a negative rational direction by continuity. Clear its denominators and take multiples to see that $g$ is unbounded below. The existence of such a direction is decidable. Write a direction as $((1-r)w,rw,y)$, with $0\le r\le1$ and $w,y\ge0$, and normalize $w+y=1$. For fixed $r$ one has a univariate cubic on $[0,1]$. Its endpoints and the roots of its derivative decide its sign. The quadratic formula, with signs retained before squaring, expresses the test by signs of finitely many rational polynomials in $r$, including the cases where the derivative drops in degree.
+
+For a mesh on which to make these comparisons, take $R$ to be the square-free part of the product of the nonzero comparison polynomials, and find $A_0,B_0\in\Q[r]$ with $A_0R+B_0R'=1$. Write $M(H)$ for the sum of the absolute coefficients of $H$. Between two distinct roots $u<v$ of $R$ in $[0,1]$, Rolle's theorem gives a zero of $R'$. The mean value theorem then yields
+\[
+             1=|B_0(u)R'(u)|\le M(B_0)M(R'')(v-u).
+\]
+Divide $[0,1]$ into $1+\lceil M(B_0)M(R'')\rceil$ equal intervals. Each contains at most one root. Every nonroot in an interval can be joined to an endpoint without meeting a root, so the comparison signs agree there. Nonnegativity on the mesh fibers extends by continuity to every fiber. We henceforth assume $C\ge0$ on the orthant.
+
+\newpage
+\section{Descent along a rational direction}\label{sec:rational}
+
+Put $s(x)=x_1+x_2+x_3$ and normalize directions on $F=\{d\ge0:\|d\|_\infty=1\}$. At a zero of $C$ on $F$ each inward coordinate derivative is nonnegative. Translation into the orthant will handle every leading zero except possibly those satisfying
+\begin{equation}\label{critical}
+ C(d)=0,\qquad \nabla C(d)=0,\qquad Q(d)\le0 .
+\end{equation}
+Suppose first that no such direction exists. Put $e=(1,1,1)$. On the compact set where $C=0$ and $Q\le0$, the sum $D_e C$ of the three derivatives is strictly positive. Thus for some integer $B\ge0$ the quadratic term $Q_B=Q+B D_e C$ of $g(x+Be)$ is positive at every leading zero. The part of the integer orthant outside this translate has a coordinate less than $B$ and is a finite union of binary slices.
+
+Compactness gives an integer $M>0$ for which $MC+sQ_B$ is positive throughout $F$. A fine rational grid certifies a positive lower bound $\eta$ there, using a coefficient bound on the first derivatives between grid points. By homogeneity, wherever $s(x)\ge M$ we have
+\[
+ C(x)+Q_B(x)\ \ge\ \frac{MC(x)+s(x)Q_B(x)}{s(x)}
+ \ \ge\ \frac{\eta}{3}\|x\|_\infty^2 .
+\]
+The affine remainder grows at most linearly. We can therefore bound the sublevel set at the translated origin and find a minimum by a finite search. Trying integer translates, values of $M$, and mesh sizes finds these bounds from the coefficients.
+
+Now suppose a direction satisfying \eqref{critical} has a rational relation among its coordinates. We claim there is a nonzero integral $v\ge0$ satisfying the same three conditions. This is immediate on a rational ray. Otherwise a rational plane through $d$ cuts the orthant in a cone with two rational generators, and $d$ has irrational slope in its interior. The restriction of $C$ is a nonnegative binary cubic. Any interior zero has even multiplicity. An irrational repeated root and its conjugates would require degree at least four, so the restriction vanishes identically. On this cone $D_e C$ is nonnegative and vanishes at $d$. The same repeated-root argument applies to this rational quadratic. Thus every coordinate derivative vanishes throughout the cone. In the two generators write $Q=A u^2+B'uv+Ev^2$. If $A\le0$ or $E\le0$, use that generator. Otherwise a nonpositive value forces the minimum of $A+B't+Et^2$ to occur at the positive rational slope $t=-B'/(2E)$. Clearing denominators gives the claimed $v$, even when the minimum is exactly zero.
+
+If $Q(v)<0$, the multiples of $v$ give unboundedness. If $Q(v)=0$, then $t\mapsto g(x+tv)$ is affine, since its cubic coefficient vanishes and its quadratic coefficient is $D_x C(v)+Q(v)=0$. Each lattice fiber starts at a point in one of the strips $0\le x_i<v_i$. Its slope is the quadratic polynomial $g(x+v)-g(x)$. Binary minimization on the strips decides whether any slope is negative. If so the corresponding fiber is unbounded below. Otherwise each fiber attains its least value at its starting point, where binary minimization again suffices.
+
+There is one more way a rational direction can intervene. If $D_v C$ vanishes identically for some nonzero rational $v$, clear denominators. The forward difference now has the form $g(x+v)-g(x)=a\cdot x+b$. On each fiber it increases by the constant $h=a\cdot v$ at every step. If $h>0$, a minimum occurs at an endpoint or in the slab $0\le a\cdot x+b\le h$. If $h\le0$, a finite fiber has its minimum at an endpoint. A one-sided infinite fiber can be oriented forward. It is unbounded below if $h<0$, or if $h=0$ and its slope is negative. In the remaining case its endpoint suffices. Endpoints lie on bounded-coordinate strips, and the slab has recession rank at most two. Thus these tests too reduce to binary minimization.
+
+\newpage
+\section{Descent by a unit}
+
+Suppose a direction satisfies \eqref{critical} and neither rational descent applies. Its coordinates are rationally independent and hence all positive. The field lemma identifies $C$ with a norm whose only nonzero orthant zeros lie on the ray through $d$. We now minimize an arbitrary lower-degree perturbation of this norm.
+
+If $Q(d)>0$, the finite bound of Section~\ref{sec:rational} applies. If $Q(d)<0$, round $td$ to a lattice point as $t\to\infty$. The rounding error stays bounded. Since $C(d)=0$ and $\nabla C(d)=0$, the cubic contributes $O(t)$, while the quadratic contributes $t^2 Q(d)+O(t)$. This gives unboundedness. If $Q(d)=0$, write $Q$ by \eqref{quadrics} and evaluate at $d$. Once again $w=0$, so $Q=D_p C$ for a rational vector $p$. This is exactly the quadratic term of $C(x+p)$. We are left with
+\begin{equation}\label{translated}
+                     g(x)=C(x+p)+\ell(x)+b_0
+\end{equation}
+for a rational linear form $\ell$ and a constant $b_0$.
+
+Dirichlet's unit theorem gives a norm-one unit with real value $a$ strictly between zero and one, after squaring and choosing the inverse if needed. Some positive power preserves the translated lattice. Indeed, after clearing denominators that lattice is a coset of a full sublattice of $\mathcal O_K$. The sublattice contains $m\mathcal O_K$ for some $m>0$, so the translated lattice is a union of cosets of $m\mathcal O_K$. A power of the unit is one modulo $m\mathcal O_K$ and so preserves each coset. Use this power, still writing $a$ for its real value. Multiplication now induces an integral affine automorphism $U(x)=Bx+q$ preserving $C(x+p)$. On the zero ray it satisfies $Bd=ad$, because that ray is the real embedding axis.
+
+First take $\ell=0$. Apply $U$ as long as the point stays in the orthant and its coordinate sum decreases. From any starting point this descent reaches an integer point in the union of four rational polyhedra, obtained by imposing on the orthant one of the conditions
+\begin{equation}\label{four}
+ (Ux)_i\le-1\quad(1\le i\le3),\qquad s(Ux)\ge s(x).
+\end{equation}
+The value is preserved at every step. The recession cones of these four pieces all miss the ray through $d$, since $Bd=ad$ is strictly positive in every coordinate and $s(Bd)<s(d)$. On each piece the cubic is thus positive in every nonzero recession direction. On a cell \eqref{cell} the leading form in the parameters $m_i$ is $C(\sum m_iv_i)$. Independence of the generators makes $\sum m_iv_i$ nonzero on the normalized parameter directions. The leading form thus has a positive lower bound there, which a rational grid detects. Its cubic growth dominates all lower terms and bounds the search on the cell.
+
+In the opening example this step is multiplication by $\theta-1$, the inverse of $1+\theta+\theta^2$. It takes $(19,15,12)$ back through $(5,4,3)$ and $(1,1,1)$ to $(1,0,0)$. The next step leaves the orthant.
+
+\newpage
+\noindent It remains to account for the linear term in \eqref{translated}. If $\ell(d)>0$, add a fifth piece, where $\ell(Ux)\ge\ell(x)$. Its recession cone also misses $d$, since $\ell(Bd)-\ell(d)=(a-1)\ell(d)<0$. Outside the five pieces $U$ decreases both the coordinate sum and the objective. The same descent applies. If $\ell(d)=0$, rational independence gives $\ell=0$. 
+For $\ell(d)<0$ use the inverse unit. Its linear part $D=B^{-1}$ expands the real embedding by $h=a^{-1}>1$ and contracts the complex pair. Thus for each coordinate vector $e_j$,
+\[
+              h^{-k}D^k e_j\ \longrightarrow\ \frac{S(e_j)}{S(d)}\,d .
+\]
+Indeed the two sides have the same real observation, and the complex observation on the left tends to zero. The limit is strictly positive in every coordinate and has negative $\ell$-value. For large $k$ every entry of $D^k$ is positive and every coefficient of $\ell D^k-\ell$ is negative. The corresponding affine iterate therefore maps $[H,\infty)^3$ into itself and decreases $\ell$ by at least one there for large integral $H$. Iteration gives unboundedness.
+
+The field and its units entered the existence proof. To compute the answer from the input, enumerate rational directions and translates, integral affine maps, and mesh sizes. Polynomial identities for differences and norm symmetries can be checked by coefficient comparison. Positivity on the recession cells of \eqref{four} and of the fifth piece can be checked by the grid bounds.
+
+There is one subtlety with the negative quadratic test. A grid for $MC-sQ$ proves $Q<0$ at every leading zero, a condition that holds vacuously if there are none. Require also an affine map witnessing that $C-s$ is unbounded below. Such a map exists in the field case by the inverse-unit argument with $\ell=-s$. Conversely, unboundedness forces $C$ to have a zero on $F$, since a strictly positive cubic there dominates $s$. At any such zero $u$, round $tu$ in each coordinate so that the rounding error $\delta_i$ has $\delta_i\partial_i C(u)\le0$. Then $g(tu+\delta)\le t^2 Q(u)+O(t)$, and the negative quadratic test is sound even at a boundary zero.
+
+Whenever a direction satisfies \eqref{critical}, it gives either the rational descent of Section~\ref{sec:rational} or the field of Section~\ref{sec:field}. In the absence of such a direction the translated finite search succeeds. Thus the algorithm terminates on every ternary cell. Combining the answers and lifting any minimizing point by \eqref{cell} proves the theorem.
+
+\medskip\noindent\textit{Formalization.} The \href{\companion}{accompanying Lean proof} includes the algorithm, the strict-positivity corollary, and a guide matching the steps of the proof to their formal statements.
+
+\smallskip\noindent\textit{Acknowledgment.} Astra (OpenAI) assisted with the mathematics, formalization and preparation of the manuscript.
+
+\begin{thebibliography}{1}
+\bibitem{plane} A.~Del Pia, R.~Hildebrand, R.~Weismantel and K.~Zemmer,
+\emph{Minimizing cubic and homogeneous polynomials over integers in the plane},
+Math. Oper. Res. \textbf{41} (2016), \href{https://doi.org/10.1287/moor.2015.0738}{511--530}.
+\end{thebibliography}
+\end{document}
