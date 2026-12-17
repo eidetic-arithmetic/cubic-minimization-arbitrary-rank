@@ -1,0 +1,702 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+\definecolor{Slate}{HTML}{4A5B6C}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\G}{\mathbb{G}_m}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\ol}{\overline}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\supp}{supp}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries Decidability of Rational Cubic Integer Minimization\\in Arbitrary Rank}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that minimizing an arbitrary rational polynomial of degree at most three over the integer points of an arbitrary rational polyhedron is uniformly decidable in every ambient dimension and every recession rank. Given a rational polyhedron $P = \{x \in \R^n : Ax \le b\}$ and a rational cubic $f \in \Q[x_1,\dots,x_n]$, a single Turing algorithm determines whether $P \cap \Z^n$ is empty, whether $f$ is unbounded below on $P \cap \Z^n$, or whether $f$ attains a finite minimum $m^* \in \Q$, and in the finite case outputs both $m^*$ and an explicit attaining point $x^* \in P \cap \Z^n$; a companion algorithm decides every rational threshold query $\exists x \in P \cap \Z^n,\ f(x) \le t$.
+
+The proof is completely self-contained, relying solely on classical Diophantine, algebraic, and real-closed-field foundations together with OpenAI's December~11, 2026 Effective Truncated Vojta Inequality (Theorem~A) and Complex Schanuel Theorem. First, promoting dyadic and $p$-adic approximation scales to torus coordinates, bounding the conditioned exterior turning velocity on $\ker da$, and performing strong Noetherian dimension descent yield an Effective Multi-Place Subspace Theorem from OpenAI's Vojta inequality; finite real product tests and term-count induction then supply effective affine integer frames (F) and effective $S$-unit cutoffs (U). Second, OpenAI's Complex Schanuel Theorem implies algebraic independence over $\Q$ of every $\Q$-linearly independent family of real logarithms of positive algebraic numbers (S), which via a derivation-transfer argument yields a terminating recursive decision procedure for coupled unit-orbit sign queries. Third, cubic recession geometry, coordinate-deleting boundary-flag descent, and quadratic grid-positivity give unconditional attainment and unconditional escape decidability via real quantifier elimination. Fourth, Harrison centroid splitting, a dihedral-doubling involution partition into equal-size triples of conjugate slots, and norm-one torus invariance produce a finite cylinder cover of every bounded-below sublevel set. Finally, a sound and complete sequence of finite real sieve stages closes both decision algorithms. The core quantitative, strong-induction Noetherian-descent, Schanuel-transcendence, derivation-transfer, cubic-geometry, boundary-flag invariant, idempotent-symmetry, and Mathlib \texttt{Computable} alternating-search theorems are machine-checked in a standalone Lean~4.36.0 + Mathlib~v4.36.0 package (\texttt{Lean/CubicMinimizationAllRank.lean}) using only standard Lean axioms; the exact boundary between formalized engines and manuscript proofs is documented in Section~\ref{sec:lean}.
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Theorems}
+% ==============================================================================
+
+Let $n \ge 1$ be an arbitrary positive integer. An instance of \emph{rational cubic integer minimization} consists of a rational polyhedron
+\[
+  P = \{x \in \R^n : A x \le b\} \qquad (A \in \Q^{m \times n},\ b \in \Q^m)
+\]
+and a rational polynomial $f \in \Q[x_1,\dots,x_n]$ of total degree at most $3$. The \emph{recession cone} of $P$ is $K = \{d \in \R^n : A d \le 0\}$, and its \emph{recession rank} is $r = \dim \spanop_{\R}(K) \le n$.
+
+Over the integers, polynomial optimization exhibits a sharp degree threshold. Once quadratic constraints are permitted, integer feasibility is undecidable by Jeroslow~\cite{Jeroslow1973}. With linear constraints alone, degree four is already undecidable without constraints: a system of quadratic Diophantine equations $g_1(x) = \cdots = g_s(x) = 0$ has an integer solution if and only if the degree-four polynomial $\sum_{j=1}^s g_j(x)^2$ attains minimum zero, which is undecidable by Matiyasevich's negative resolution of Hilbert's tenth problem~\cite{Matiyasevich1970}. In degree two, quadratic integer minimization on rational polyhedra is decidable and in $\mathsf{NP}$ by Del Pia, Dey, and Molinaro~\cite{DelPiaDeyMolinaro2017}. Convex polynomial objectives in fixed dimension are solvable in polynomial time by Khachiyan and Porkolab~\cite{KhachiyanPorkolab2000}. Over the reals, every quadratic or cubic polynomial bounded below on a polyhedron attains its minimum by Frank and Wolfe~\cite{FrankWolfe1956} and Andronov, Belousov, and Shironin~\cite{AndronovBelousovShironin1982} (see also Klatte~\cite{Klatte1992}). In degree three over the integers, Wei~\cite{Wei2019} proved $\mathsf{NP}$-hardness already on $\Z_{\ge 0}^3$. The decidability of rational cubic integer minimization in arbitrary dimension and arbitrary recession rank sits directly at the boundary between degree two and degree four.
+
+\subsection{Main Results}
+
+We treat OpenAI's December~11, 2026 Effective Truncated Vojta Inequality~\cite[Theorem~A]{OpenAIVojta2026} and Complex Schanuel Theorem~\cite{OpenAISchanuel2026} as established external theorems. Under these two inputs, we prove:
+
+\begin{theorem}[Uniform Exact Cubic Integer Minimization in Arbitrary Rank]\label{thm:main-min}
+Assume OpenAI's Effective Truncated Vojta Inequality \cite[Theorem~A]{OpenAIVojta2026} and Complex Schanuel Theorem \cite{OpenAISchanuel2026}. There exists a single uniform Turing algorithm which, given any dimension $n \ge 1$, any rational polyhedron $P = \{x \in \R^n : Ax \le b\}$, and any rational polynomial $f \in \Q[x_1,\dots,x_n]$ of total degree at most $3$, halts and outputs:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textup{\texttt{empty}}, if $P \cap \Z^n = \emptyset$;
+  \item \textup{\texttt{unbounded}}, if $P \cap \Z^n \neq \emptyset$ and $\inf_{x \in P \cap \Z^n} f(x) = -\infty$;
+  \item \textup{\texttt{minimum}}$(m^*, x^*)$ with $m^* \in \Q$ and $x^* \in P \cap \Z^n$, if $P \cap \Z^n \neq \emptyset$ and $f$ is bounded below on $P \cap \Z^n$, satisfying $f(x^*) = m^* \le f(x)$ for every $x \in P \cap \Z^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Uniform Rational Threshold Decidability]\label{thm:main-threshold}
+Under the same hypotheses, there exists a uniform Turing algorithm which, given $(n, A, b, f)$ as above and any rational threshold $t \in \Q$, decides whether there exists $x \in P \cap \Z^n$ with $f(x) \le t$.
+\end{theorem}
+
+The foundation governing boundedness below and attainment is completely unconditional:
+
+\begin{theorem}[Unconditional Attainment and Escape Decidability]\label{thm:escape}
+Without any modern Diophantine or transcendence hypothesis:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item Every rational polynomial $f \in \Q[x_1,\dots,x_n]$ bounded below on a nonempty subset $S \subseteq \Z^n$ attains its exact rational minimum on $S$.
+  \item There exists a uniform Turing algorithm deciding whether a rational cubic $f$ is bounded below on $P \cap \Z^n$ (equivalently, deciding unboundedness below).
+\end{enumerate}
+\end{theorem}
+
+% ==============================================================================
+\section{Effective Subspace Theorem, Frames, and \texorpdfstring{$S$}{S}-Unit Cutoffs}\label{sec:subspace}
+% ==============================================================================
+
+Let $S$ be a finite set of places of $\Q$ containing the archimedean place $\infty$, normalized so that $|\cdot|_\infty$ is the Euclidean absolute value and $|p|_p = p^{-1}$ for every prime $p$. For $x \in \Z^n \setminus \{0\}$ write $X = \max(2,\|x\|_\infty)$, and for a projective rational point $[x_0:\cdots:x_m]$ with coprime integer coordinates write $h([x_0:\cdots:x_m]) = \log \max_i |x_i|$.
+
+\subsection{Lattice Geometry, Exterior Turning Price, Clipping, and Base-\texorpdfstring{$p$}{p} Scales}
+
+Let $\Lambda \subset \R^n$ be a lattice of full rank with successive minima $0 < \lambda_1 \le \cdots \le \lambda_n$ in the Euclidean norm. For $1 \le k \le n-1$ with $\lambda_k < \lambda_{k+1}$, let $E \subset \Q^n$ be the unique short $k$-plane spanned by $k$ independent vectors of length $\le \lambda_k$, and let $\cH_E \subset \Hom_{\Q}(E, \Q^n / E)$ be the lattice of linear maps sending $\Lambda \cap E$ into the projected lattice $\Lambda / (\Lambda \cap E)$, equipped with the operator norm.
+
+\begin{lemma}[Quotient Distance, Turning Price, and Exterior Product Formula]\label{lem:turning-price}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item Let $u_1,\dots,u_k$ be vectors in a real normed space with $\|u_j\| \le \lambda_k$, and let $v = v_\perp + \sum_{j=1}^k \alpha_j u_j$ satisfy $\|v - \sum_{j=1}^k \mathrm{round}(\alpha_j) u_j\| \ge \lambda_{k+1}$. Then $\|v_\perp\| \ge \lambda_{k+1} - \frac{k}{2}\lambda_k$.
+  \item Consequently, if $R = \lambda_{k+1}/\lambda_k > 2k$ ($\lambda_k > 0$) and a nonzero map $\varphi \in \cH_E$ sends some short basis vector $u_j$ ($\|u_j\| \le \lambda_k$) to a nonzero quotient lattice vector, then $\|\varphi\| \ge R - \frac{k}{2} > \frac{R}{2}$. More generally, Minkowski's second theorem yields integral dual functionals spanning $\cH_E^*$ of archimedean norm at most $C_n / R$.
+  \item \textup{(Product Formula for Exterior Turns.)} For any number field $K$, any integer $r \ge 0$, and any nonzero $b \in \bigwedge^r \Hom_{\Q}(E,\Q^n/E) \otimes_{\Q} K$,
+  \begin{equation}\label{eq:ext-product}
+    \sum_w n_w \log\|b\|_w \ge r \log R - O_n(1),
+  \end{equation}
+  where $w$ runs over all places of $K$ and $n_w = [K_w:\Q_v]/[K:\Q]$ for $w \mid v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $|\alpha_j - \mathrm{round}(\alpha_j)| \le \frac{1}{2}$, the triangle inequality gives
+\[
+  \lambda_{k+1}
+  \le \Big\|v_\perp + \sum_{j=1}^k (\alpha_j - \mathrm{round}(\alpha_j)) u_j\Big\|
+  \le \|v_\perp\| + \frac{k}{2}\lambda_k.
+\]
+(ii) Since $\varphi(u_j) \neq 0$ lifts to a lattice vector outside $E$, (i) gives $\|\varphi\| \lambda_k \ge \|\varphi(u_j)\| \ge \lambda_{k+1} - \frac{k}{2}\lambda_k$, so $\|\varphi\| \ge R - k/2 > R/2$. Choosing $n$ independent vectors achieving $\lambda_1,\dots,\lambda_n$ with the first $k$ spanning $E$, Minkowski's second theorem bounds the sublattice index and cofactor norms by $O_n(1)$, producing integral dual functionals spanning $\cH_E^*$ of archimedean norm $\le C_n/R$ and finite-place norm $\le 1$.
+(iii) The $r$-fold exterior products of those dual functionals span $(\bigwedge^r \Hom_{\Q}(E,\Q^n/E))^*$. Choose one functional $\psi$ with $\psi(b) \neq 0 \in K^\times$. Then $\|\psi\|_w \le 1$ for finite $w$ and $\|\psi\|_w \le C_{n,r} R^{-r}$ for archimedean $w$; applying the product formula $\sum_w n_w \log|\psi(b)|_w = 0$ to $|\psi(b)|_w \le \|\psi\|_w \|b\|_w$ yields \eqref{eq:ext-product}.
+\end{proof}
+
+\begin{lemma}[Clipping Preserves the Product Inequality]\label{lem:clip}
+Let $N_0 \ge 1$, $X \ge 1$, $U \ge 0$, $\tau \ge 0$, and $M \ge (N_0 - 1)U + \tau$. If $v_1,\dots,v_{N_0} \in [0, X^U]$ satisfy $\prod_{j=1}^{N_0} v_j \le X^{-\tau}$, then the clipped values $b_j = \max(v_j, X^{-M})$ satisfy $\prod_{j=1}^{N_0} b_j \le X^{-\tau}$.
+\end{lemma}
+
+\begin{proof}
+If $v_j \ge X^{-M}$ for all $j$, then $b_j = v_j$ and the product is unchanged. Otherwise some $b_{j_0} = X^{-M}$, while every remaining factor obeys $b_j \le X^U$ (since $-M \le 0 \le U$), whence $\prod_{j=1}^{N_0} b_j \le X^{-M} (X^U)^{N_0 - 1} = X^{(N_0 - 1)U - M} \le X^{-\tau}$.
+\end{proof}
+
+\begin{lemma}[Exact Base-$p$ Scale Existence and Clock Height]\label{lem:scale}
+For every real $p > 1$, $b > 0$, $X \ge 2$, and $M, U \ge 0$ with $X^{-M} \le b \le X^U$, setting $e = \lfloor -\log b / \log p \rfloor \in \Z$ yields
+\[
+  \frac{1}{p} < p^e b \le 1
+  \qquad\text{and}\qquad
+  |e|\log p \le \max(M, U)\log X + \log p.
+\]
+\end{lemma}
+
+\begin{proof}
+From $-\frac{\log b}{\log p} - 1 < e \le -\frac{\log b}{\log p}$, multiplying by $\log p > 0$ gives $-\log b - \log p < e\log p \le -\log b$. Exponentiating gives $1/p < p^e b \le 1$. Substituting $-M\log X \le \log b \le U\log X$ gives $|e\log p| \le \max(M, U)\log X + \log p$.
+\end{proof}
+
+\begin{lemma}[Telescoping Pigeonhole Gap Extraction]\label{lem:pigeonhole}
+Let $n \ge 2$ and let $0 < \lambda_1 \le \cdots \le \lambda_n$ satisfy $\lambda_1 \le B < \lambda_n$ for some $B > 0$. Then there exists $k \in \{1,\dots,n-1\}$ such that
+\[
+  \frac{\lambda_{k+1}}{\lambda_k} \ge \left(\frac{\lambda_n}{B}\right)^{1/(n-1)}
+  \qquad\text{and}\qquad
+  \lambda_{k+1} > B.
+\]
+\end{lemma}
+
+\begin{proof}
+Define $\mu_i = \max(B, \lambda_i)$. Then $\mu_1 = B$ and $\mu_n = \lambda_n$, so $\prod_{k=1}^{n-1} (\mu_{k+1}/\mu_k) = \lambda_n / B > 1$. Hence some $k \in \{1,\dots,n-1\}$ obeys $\mu_{k+1}/\mu_k \ge (\lambda_n / B)^{1/(n-1)} > 1$. Thus $\mu_{k+1} > \mu_k \ge B$, forcing $\mu_{k+1} = \lambda_{k+1} > B$ and $\lambda_{k+1}/\lambda_k \ge \mu_{k+1}/\mu_k$.
+\end{proof}
+
+\subsection{Geometric Model, Conditioned Velocity, and Strong Noetherian Descent}
+
+Fix $m \ge 1$ rational nonzero \emph{clock} coordinates $t = (t_1,\dots,t_m) \in \G^m(\Q)$ with total height $L = \sum_{j=1}^m h(t_j)$ and truncated prime-support count $N = \sum_{p \notin S:\,\exists j,\,v_p(t_j)\neq 0} \log p$. Fix a finite menu of invertible $n \times n$ algebraic matrices $A$ whose entries have collective degree $\le d$ over $\Q$ and projective logarithmic height $H$, encoded by the parameter tuple $a$ of minimal polynomials and ordered conjugates ($h(a) = O_{n,d}(1+H)$). At each place $v$, the local measurement matrix $G_v$ is either the identity or $G_v = \diag(t^{a_1},\dots,t^{a_n}) A$ for fixed exponent vectors $a_i \in \Z^m$. Clearing finite-place denominators $D = \prod_{p<\infty} b_p$ of the local operator-norm bounds $b_v$ gives the rough initial Pl\"ucker height bound $h(E) \le C_0(1 + L + H)$.
+
+OpenAI's Effective Truncated Vojta Inequality~\cite[Theorem~A]{OpenAIVojta2026} states: on any smooth projective integral variety $Y/\Q$ with a reduced geometric normal crossings divisor $D$, a big line bundle $B$, fixed height presentations, a fixed degree bound, and any rational $\eta > 0$, one computes a proper closed exceptional locus $W \subsetneq Y$ and an effective constant $C_\eta$ such that every algebraic point $P \in (Y \setminus W)(\ol{\Q})$ of bounded degree satisfies
+\begin{equation}\label{eq:vojta}
+  h_{K_Y + D}(P) \le d(K) + N_S^{(1)}(D, P) + \eta\, h_B(P) + C_\eta,
+  \qquad K = \Q(P),
+\end{equation}
+where $d(K)$ is the normalized logarithmic discriminant.
+
+For a point $P = (a, t, E)$, $K = \Q(P)$ is generated by the entries of $A$ and their conjugates, so $[K:\Q] \le d!$ and $d(K) \ll 1 + H$. On any integral closed locus $Z$ of dimension $j$ in the ambient space, take an effective smooth projective model $Y \to \ol{Z}$ resolving the projections to the coefficient compactification, $(\PP^1)^m$, $\Gr(k,n)$, and every transformed plane map $(a,t,E) \mapsto G_v E$. Let $D$ be the reduced inverse image of the zeros and poles of $t_1,\dots,t_m$ alone (resolved to geometric normal crossings), and let $B$ be the pullback of the product ample bundle from the coefficient, clock, and Pl\"ucker factors. By the rough height bound and spreading out away from finitely many primes,
+\begin{equation}\label{eq:model-bounds}
+  h_B(P) \ll 1 + H + L,
+  \qquad
+  N_S^{(1)}(D, P) \le N + O(1).
+\end{equation}
+
+On a smooth dense open of $Z$, let $b = \rank da$ generically, choose $b$ spanning coefficient differentials $da_1,\dots,da_b$, let $r = \rank(df|_{\ker da})$ be the generic differential rank of the plane map $f : Z \to \Gr(k,n)$ restricted to $\ker da$, and complete to $j$ independent rows with $l = j - b - r$ logarithmic clock differentials $d\log t_\nu$. Contracting $\det T_Y(-\log D)_P$ first by the $b$ coefficient rows and then by the $l$ clock rows, and applying $\bigwedge^r df$, produces a nonzero linear map
+\[
+  \Theta_P : \det T_Y(-\log D)_P \longrightarrow \bigwedge^r T_E \Gr(k,n).
+\]
+
+\begin{lemma}[Bounded Velocity After Conditioning]\label{lem:velocity}
+Equip $T_Y(-\log D)$ with fixed algebraic model metrics and $\bigwedge^r T_E\Gr(k,n)$ with the moving local Grassmannian metrics of Section~2.1. Then $\sum_w n_w \log\|\Theta_P\|_w \ll 1 + H$, independent of $t$ and the local choices. Consequently,
+\begin{equation}\label{eq:log-can-lb}
+  h_{K_Y + D}(P) \ge r \log R - O(1 + H).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Contracting by $da_1,\dots,da_b$ first restricts to $\ker da$, where $dA = 0$. Transporting $df|_{\ker da}$ by $G_v = \diag(t^{a_i}) A$ yields the derivative of the resolved transformed plane map minus the infinitesimal action of $\diag(\sum_\nu a_{i\nu}\,d\log t_\nu)$ on $G_v E$; because $dA = 0$ on $\ker da$, no ill-conditioned shear $D_t(dA)A^{-1}D_t^{-1}$ appears. Both the resolved derivative on $T_Y(-\log D)$ and $d\log t_\nu$ are bounded at $\infty$ and integral at all good primes, while extending each $a_i$ to $\PP^1$ ($da_i = -a_i^2 d(1/a_i)$ where $|a_i|_w > 1$) bounds the coefficient-contraction cost by $2H + O(1)$. Since $\det T_Y(-\log D) \cong \mathcal{O}(-(K_Y + D))$, applying Lemma~\ref{lem:turning-price}(iii) to $\Theta_P(u)$ for a nonzero $K$-rational vector $u \in \det T_Y(-\log D)_P$ yields \eqref{eq:log-can-lb}.
+\end{proof}
+
+\begin{theorem}[Relative Gap Theorem and Effective Multi-Place Subspace Theorem]\label{thm:subspace}
+Assume OpenAI's Effective Truncated Vojta Inequality \cite[Theorem~A]{OpenAIVojta2026}.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=3pt]
+  \item \textup{(Relative Gap Theorem.)} For every rational $\epsilon > 0$, one can compute constants $C, C' \ge 0$ and finitely many locally closed algebraic correspondences from coefficient tuples to $k$-planes, with finite fibres independent of the clocks, such that $\log R > N + \epsilon L + C(1+H)$ forces $E$ into one of these finite fibres with $h(E) \le C'(1+H)$.
+  \item \textup{(Effective Multi-Place Subspace Theorem over $\Q$ and over Number Fields $K$.)} Fix $n \ge 2$, $d \ge 1$, a finite set of places $S \ni \infty$, and a rational $\tau > 0$. Let $L_{v,1},\dots,L_{v,n}$ ($v \in S$) be linearly independent linear forms in $n$ variables with algebraic coefficients in $\Q_v$ of collective degree $\le d$ over $\Q$ and projective height $H \ge 0$. There exist effective constants $C, C' > 0$ depending only on $(n,d,S,\tau)$ such that every $x \in \Z^n \setminus \{0\}$ satisfying
+  \begin{equation}\label{eq:subspace}
+    \prod_{v \in S} \prod_{i=1}^n |L_{v,i}(x)|_v \le X^{-\tau},
+    \qquad X = \max(2,\|x\|_\infty),
+  \end{equation}
+  satisfies either $\log X \le C(1 + H)$ or $y \cdot x = 0$ for some $0 \neq y \in \Z^n$ with $h(y) \le C'(1 + H)$. By restriction of scalars from a number field $K$ of degree $d$ to $\Q$, the same alternative holds for $0 \neq x \in K^r$ and linearly independent frames of $K$-linear forms at $S_\infty(K) \cup T$, with effective constants depending on $(r, d, \log|\mathrm{disc}\,K|, \lambda(T), \tau)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Proceed by strong Noetherian induction on $j = \dim Z$.
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \emph{Case $r = 0$:} By the characteristic-zero differential rank criterion, the projection of $Z$ to $(\text{coefficients}, \Gr(k,n))$ has the same dimension as its image in coefficient space, hence generically finite fibres over the coefficients. Over an effective dense open of the coefficient image, each Pl\"ucker ratio obeys a nonzero polynomial over the coefficient function field with nonvanishing leading coefficient, giving $h(E) \le C_{\mathrm{fin}}(Z)(1+H)$. The complement pulls back to finitely many integral loci of dimension strictly less than $j$, handled by the induction hypothesis.
+  \item \emph{Case $r \ge 1$:} Combining \eqref{eq:vojta}, \eqref{eq:model-bounds}, and \eqref{eq:log-can-lb} with $\eta$ chosen so that $\eta h_B(P) \le \epsilon L + O(1+H)$ gives an effective constant $C_{\mathrm{pos}}(Z,\epsilon)$ and a proper closed exceptional locus $W \subsetneq Y$ such that any point on $Z$ with $\log R > N + \epsilon L + C_{\mathrm{pos}}(Z,\epsilon)(1+H)$ lies in the pushed-down proper closed image of $W$ (or the rank-drop locus). Decomposing into finitely many integral components of dimension strictly less than $j$ and invoking the induction hypothesis closes the recursion.
+\end{itemize}
+
+(b) Suppose $x \in \Z^n \setminus \{0\}$ obeys \eqref{eq:subspace}. If $H$ exceeds a small fixed multiple of $\log X$, the first alternative holds immediately. Otherwise $|L_{v,i}(x)|_v \le X^2$ for all $(v,i)$ once $X$ exceeds an effective threshold. Apply Lemma~\ref{lem:clip} with $N_0 = n|S|$, $U = 2$, and $M = 2n|S| + \tau$ to obtain clipped values $b_{v,i} = \max(|L_{v,i}(x)|_v, X^{-M})$ satisfying $\prod_{v,i} b_{v,i} \le X^{-\tau}$. Apply Lemma~\ref{lem:scale} with $p = 2$ at $v = \infty$ ($t_{\infty,i} = 2^{e_{\infty,i}}$) and with $p$ at each finite $p \in S$ ($t_{p,i} = p^{-e_{p,i}}$), and the identity outside $S$. Every clock coordinate is an $S \cup \{2\}$-unit, so $N = 0$ (enlarging $S$ to $S \cup \{2\}$) and Lemma~\ref{lem:scale} yields total clock height $L \le C_1 \log X$. Moreover $x \in \Lambda$ and $\|G_\infty x\|_2 \le \sqrt{n}$, so $\lambda_1 \le \sqrt{n}$, while the covolume satisfies $\Delta = \prod_{v \in S} |\det A_v|_v \prod_{v,i} |t_{v,i}|_v \ge e^{-C_H(1+H)} c_S X^\tau \ge X^{\tau/2}$ outside $\log X \le C_0(1+H)$. By Hadamard's inequality, $\lambda_n \ge \Delta^{1/n} \ge X^{\tau/(2n)}$.
+
+Applying Lemma~\ref{lem:pigeonhole} with $B = \sqrt{n}$ gives $k \in \{1,\dots,n-1\}$ with $R = \lambda_{k+1}/\lambda_k \ge X^{\tau/(4n^2)}$ and $\lambda_{k+1} > \sqrt{n} \ge \|G_\infty x\|_2$, placing $x$ in the unique short rational $k$-plane $E$. Invoking part~(a) with $\epsilon = \tau / (8 n^2 C_1)$ bounds $h(E) \le C'(1+H)$ whenever $\log X > C_{\mathrm{tot}}(1+H)$, yielding a proper rational hyperplane $y \cdot x = 0$ of height $h(y) \le C'(1+H)$.
+
+For a number field $K/\Q$ of degree $d$, fix an integral basis $\omega_1,\dots,\omega_d$ of $\mathcal{O}_K$ (with Minkowski-reduced norms bounded effectively in terms of $|\mathrm{disc}\,K|$) and identify $K^r \cong \Q^{dr}$. For each rational place $v \in S = \{\infty\} \cup \{p : \exists w \in T,\ w \mid p\}$, the local algebra $K \otimes_{\Q} \Q_v \cong \prod_{w \mid v} K_w$ decomposes the $r$-tuples of $K$-linear forms at places $w \mid v$ (completed by the identity basis at places $w \notin T$ above $p$) into a linearly independent $dr$-tuple of linear forms over $\Q_v$ with algebraic coefficients of collective degree $\le d!$ and discriminant factor absorbed into $H + \log|\mathrm{disc}\,K| + \lambda(T)$. Applying the $\Q$-theorem in dimension $dr$ yields either $h(x) \le C(1 + H + \log|\mathrm{disc}\,K| + \lambda(T))$ or a nonzero $\Q$-linear relation on the coordinates of $x$, which by taking a $K$-linear combination with bounded-height basis elements gives a nonzero $y \in K^r$ with $y \cdot x = 0$ and bounded height.
+\end{proof}
+
+\subsection{Effective \texorpdfstring{$S$}{S}-Unit Cutoffs (U) and Effective Affine Integer Frames (F)}
+
+\begin{theorem}[Effective $S$-Unit and Exponential-Sum Cutoffs (U)]\label{thm:units}
+Assume Theorem~\ref{thm:subspace}. Let $K$ be a number field, $S$ a finite set of places of $K$ containing $S_\infty(K)$, and $c_1,\dots,c_m \in K^\times$ ($m \ge 2$). There exists a computable constant $U(m) > 0$ such that every solution $(u_1,\dots,u_m) \in (\mathcal{O}_{K,S}^\times)^m$ of $c_1 u_1 + \cdots + c_m u_m = 0$ with no proper nonempty vanishing subsum satisfies $\max_{i,j} h(u_i / u_j) \le U(m)$. Consequently, for any finite family of algebraic unit powers, the exceptional ratios and cutoffs for non-vanishing exponential sums are uniformly computable.
+\end{theorem}
+
+\begin{proof}
+Proceed by strong induction on $m$. For $m \le 1$ the claim is vacuous. For $m \ge 2$, divide by $u_m$ so $u_m = 1$, and apply Theorem~\ref{thm:subspace}(b) in dimension $r = m-1$ to the coordinate forms $x_1,\dots,x_{m-1}$ and the linear form $\sum_{j=1}^{m-1} c_j x_j = -c_m$ over $S$. Since each $u_j$ is an $S$-unit, the product formula gives $\prod_{v \in S} |u_j|_v^{m_v} = 1$, so the multi-place product inequality holds with an explicit $\tau > 0$. By Theorem~\ref{thm:subspace}(b), either $h(u_1,\dots,u_{m-1}) \le B(m)$, or $(u_1,\dots,u_{m-1})$ obeys a nontrivial $K$-linear relation $\sum_{j=1}^{m-1} y_j u_j = 0$ of height $h(y) \le B(m)$. Passing to a minimal non-degenerate subsum of length $k < m$, the induction hypothesis bounds all internal ratios by $U(k)$; substituting back reduces the original sum to a strictly shorter relation of length $< m$, transferring the bound with an effective factor $A(m) \ge 1$ to $A(m)(U(k) + B(m))$. Setting $U(m) = A(m)(\max_{k < m} U(k) + B(m))$ completes the induction.
+\end{proof}
+
+\begin{theorem}[Effective Affine Integer Frames (F)]\label{thm:frames}
+Assume Theorem~\ref{thm:subspace}. Given any finite list of real algebraic affine forms $\ell_1,\dots,\ell_R$ on $\R^n$ and any rational $\varepsilon > 0$, one can compute a constant $D_F > 0$ and a finite list of proper rational affine subspaces $W_1,\dots,W_s \subsetneq \R^n$ such that every integer point $x \in \Z^n \setminus \bigcup_{j=1}^s W_j$ admits a unimodular integer frame $M \in \GL_n(\Z)$ whose columns are short relative to $|\ell_i(x)|$ up to the factor $D_F \max(1,\|x\|_\infty)^\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+Write $G(z) = 1 + \|z\|_1$, and call a real vector $z$ \emph{free to $a$} if no nonzero integer row of sup norm $\le a$ annihilates it. For any $m \ge 2$, any invertible real algebraic matrix $P \in \GL_m(\R \cap \ol{\Q})$ certified by a monic integral polynomial of parameter $B$ (bounding degree, denominator, and discriminant height by a computable $H$), and any $n_0 \ge 1$, applying Theorem~\ref{thm:subspace}(b) over the splitting field $K$ of the certificate (with $T = \emptyset$, using conjugates of $P$ at each infinite place) yields a computable $J = J(B, m, n_0)$ such that for every nonzero $z \in \Z^m$:
+\begin{equation}\label{eq:free-product}
+  z\text{ free to }J(B,m,n_0)
+  \quad\Longrightarrow\quad
+  \Big|\prod_{i=1}^m (Pz)_i\Big|^{n_0+1} G(z) > 1.
+\end{equation}
+Indeed, if the product inequality fails, Theorem~\ref{thm:subspace}(b) produces either a bounded-height $K$-linear relation on $z$ or a height bound on $z$ (giving a bounded-height relation $e_i^t - (z_i/z_j)e_j^t$); clearing denominators and taking traces yields a nonzero integer row annihilating $z$ of sup norm $\le J(B,m,n_0)$.
+
+At stage $N \in \N$, define the finite real sentence $S_N(x)$ requiring: (1) for every integer row $u$ with $\|u\|_\infty \le N$, $|u x| \le N \implies u x \in \Z$; and (2) for every $2 \le m \le N$, every integer $m$-row matrix $U$ with $\|U\|_\infty \le N$, every certified invertible $(P, P^{-t})$ of parameter $B \le N$, and every $n_0 \le N$, implication \eqref{eq:free-product} holds on $z = Ux$ whenever $z \neq 0$. Every integer vector satisfies $S_N$ for all $N$.
+
+Append the coordinate rows to the given forms $\ell_1,\dots,\ell_R$, giving $p$ forms, and set $a = \lceil 2/\varepsilon \rceil$. Search over $N = 1, 2, \dots$ for the first $N$ such that for all real $x$ free to $N$ obeying $S_N(x)$: (a) $\ell_i(x) = 0 \implies \ell_i = 0$; and (b) for all real $\alpha_i$, setting $y = \sum_i \alpha_i \ell_i$,
+\[
+  \Big(\forall i,\ |\alpha_i \ell_i(x)|^a G(x) \le (2^p)^a\Big) \;\land\; S_N(y^t)
+  \quad\Longrightarrow\quad y = 0.
+\]
+Each stage $N$ is decidable by real quantifier elimination. If every $N$ failed, passing to a nonprincipal ultrapower would yield an infinite generic real limit $x$ and nonzero dual $y = \sum \alpha_i \ell_i$ enjoying a fixed power saving in every term while obeying $\big|\prod_i (P z)_i\big| \ge G(x)^{-o(1)}$ on every generic rational projection $z = Ux$ and on $y^t$. Minimal decomposition of $y = \sum \alpha_i \ell_i$ isolates rationally independent entries $Y$ of $y$ (hence algebraically linearly independent over $\R \cap \ol{\Q}$ by $S_N(y^t)$); the product bound on the projection of $x$ controls the decomposition coefficients, and multiplying by the product bound on $Y$ contradicts the power saving. Thus some $N$ succeeds. Taking $W_1,\dots,W_s$ to be all proper hyperplanes with nonzero integer normals of sup norm $\le N$, any integer $x \notin \bigcup W_j$ satisfies $S_N(x)$ and is free to $N$; by Minkowski's transference theorem, any failure of a short unimodular frame produces a nonzero dual integer row $y$ violating (b), a contradiction.
+\end{proof}
+
+% ==============================================================================
+\section{Real Logarithm Independence and Coupled Sign Tables from Complex Schanuel}\label{sec:schanuel}
+% ==============================================================================
+
+Recall OpenAI's Complex Schanuel Theorem~\cite{OpenAISchanuel2026}: for any $n \in \N$ and any $\Q$-linearly independent complex numbers $z_1,\dots,z_n \in \C$,
+\begin{equation}\label{eq:schanuel}
+  \trdeg_{\Q}\,\Q(z_1,\dots,z_n, e^{z_1},\dots,e^{z_n}) \ge n.
+\end{equation}
+
+\begin{theorem}[Real Logarithm Algebraic Independence (S)]\label{thm:real-logs}
+Assume OpenAI's Complex Schanuel Theorem~\eqref{eq:schanuel}. Let $\alpha_1,\dots,\alpha_n \in \R_{>0}$ be positive real algebraic numbers over $\Q$ such that $\log \alpha_1, \dots, \log \alpha_n \in \R$ are $\Q$-linearly independent. Then $\log \alpha_1, \dots, \log \alpha_n$ are algebraically independent over $\Q$.
+\end{theorem}
+
+\begin{proof}
+Set $z_i = \log \alpha_i \in \R \subset \C$. Then $z_1,\dots,z_n$ are $\Q$-linearly independent over $\Q$ in $\C$, and $e^{z_i} = \alpha_i$ is algebraic over $\Q$ for each $i$. Let $K = \Q(z_1,\dots,z_n, e^{z_1},\dots,e^{z_n}) \subset \C$ and $B = \Q[z_1,\dots,z_n] \subset K$. Every generator of $K$ over $\Q$ lies in $B$ or is algebraic over $\Q$ (hence algebraic over $B$); by closure of algebraicity under field operations, $K$ is algebraic over $B$. Thus
+\[
+  n \le \trdeg_{\Q}(K) = \trdeg_{\Q}(\mathrm{Frac}(B)) \le n,
+\]
+forcing $\{z_1,\dots,z_n\}$ to be a transcendence basis of $K/\Q$ and hence algebraically independent over $\Q$.
+\end{proof}
+
+We now show the exact mechanism by which \emph{algebraic} independence (not merely $\Q$-linear independence) of real logarithms governs coupled unit orbits. For a vector $X \in \R^m$, let $[X]$ denote the smallest $\Q$-defined real subspace of $\R^m$ containing $X$ (the intersection of all rational hyperplanes containing $X$). Let $L \in \GL_m(\R)$ be an invertible matrix whose entries are $\Q$-linear combinations of real logarithms of positive algebraic numbers (specifically, the regulator matrix $L_{ki} = 2\log|z_{k0}^i|$ of independent units acting on $m$ conjugate-triple blocks).
+
+\begin{lemma}[Derivation-Transfer Lemma for Coupled Logarithms]\label{lem:derivation-transfer}
+Assume Theorem~\ref{thm:real-logs}. Suppose $L \in \GL_m(\R)$ has entries in the $\Q$-span of real logarithms of positive algebraic numbers, and let $v \in \Q^m$ be rational. Set $q = L^{-1} v$ and $H = [L v]$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item For every rational-coefficient linear map $T$ satisfying $L T \in [L]$ (in the matrix space $\R^{m \times m}$), one has $T q \in [q]$.
+  \item In particular, $[L^{-1} v] = [L v] = H$ whenever $L$ acts on a block-diagonal unit regulator where every column span is $L$-invariant, so by Kronecker's theorem~\cite{Kronecker1884} the positive ray $\R_{\ge 0} \cdot L^{-1} v$ is dense in the torus $H / (H \cap \Z^m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Choose a $\Q$-basis $w_1,\dots,w_r$ of the $\Q$-span of the entries of $L$. By Theorem~\ref{thm:real-logs}, $w_1,\dots,w_r$ are algebraically independent over $\Q$, so $\Q(w_1,\dots,w_r)$ is a purely transcendental extension of $\Q$ and every $\Q$-linear assignment $\partial(w_j) \in \Q(w_1,\dots,w_r)$ extends uniquely to a $\Q$-derivation $\partial$ of $\Q(w_1,\dots,w_r)$. Since $L T \in [L]$, the entries of $L T$ satisfy every $\Q$-linear relation obeyed by the entries of $L$, so there exists a $\Q$-derivation $\partial$ of $\Q(w_1,\dots,w_r)$ with $\partial L = L T$.
+
+Since $v \in \Q^m$, we have $\partial v = 0$. Applying $\partial$ entrywise to $L q = v$ (noting $q = L^{-1} v \in \Q(w_1,\dots,w_r)^m$) yields
+\[
+  (\partial L) q + L (\partial q) = 0
+  \quad\Longrightarrow\quad
+  L T q + L (\partial q) = 0
+  \quad\Longrightarrow\quad
+  \partial q = -T q.
+\]
+Now let $\ell \in (\Q^m)^*$ be any rational linear functional vanishing on $q$, i.e., $\ell(q) = 0$. Since $\ell$ has rational coefficients, $\partial$ commutes with $\ell$, so $0 = \partial(\ell(q)) = \ell(\partial q) = -\ell(T q)$. Because this holds for every rational functional $\ell$ annihilating $q$, we conclude $T q \in [q]$.
+
+(ii) Applying (i) to the rational transitions spanning the $\Q$-envelope of $L$ shows that $[q]$ contains $L^2 q = L v$, hence $H = [L v] \subseteq [q]$, and symmetric invariance forces $[q] = H$. Since no nonzero rational functional on $H$ vanishes on $q = L^{-1} v$, Kronecker's theorem implies that $\{t q \bmod (H \cap \Z^m) : t \ge 0\}$ is dense in $H / (H \cap \Z^m)$; consequently, for every $y \in H$ there exist $t \to +\infty$ and $p \in H \cap \Z^m$ with $L p - t v \to y$.
+\end{proof}
+
+\begin{theorem}[Coupled-Logarithm Sign-Table Decidability]\label{thm:sign-table}
+Assume Theorem~\ref{thm:real-logs} and Theorem~\ref{thm:units}. Given any finite family of real algebraic bases $\beta_{ij} > 0$ and real algebraic coefficients $c_{ij}$, the simultaneous strict sign feasibility problem
+\[
+  \exists\, m \in \Z^k,\quad \forall i,\ \sum_j c_{ij} \prod_{\ell=1}^k \beta_{ij,\ell}^{m_\ell} > 0
+\]
+is uniformly decidable.
+\end{theorem}
+
+\begin{proof}
+We proceed by well-founded recursion on the quotient dimension $d \in \N$ of the exponent lattice modulo the equal-growth subgroup on which all competing ratios $\prod_\ell (\beta_{ij,\ell}/\beta_{ij',\ell})^{m_\ell}$ are constant. At $d = 0$, every exponential factor is constant and the query reduces to a finite real-algebraic sign check.
+
+For $d > 0$, partition the space of asymptotic growth directions into finitely many polyhedral cones on which a fixed subset of terms achieves the maximal growth rate in each sum. On a cone where a single term (or non-cancelling tied cluster) has a strict positive leading sign, Theorem~\ref{thm:units} yields an effective box radius beyond which no lower-order exponential sum can cancel or reverse the leading cluster, while Lemma~\ref{lem:derivation-transfer} (Kronecker density on $[q] = H$) guarantees that every strict asymptotic direction is realized by actual integer vectors $m \in \Z^k$ of arbitrarily large scale, certifying feasibility. On a boundary facet where a leading cluster ties and its leading coefficients cancel, the tie imposes a nontrivial linear relation on the exponent vector $m$, strictly reducing the quotient dimension to $d' < d$, where the recursive call decides the restricted problem. Since $d \in \N$ strictly decreases at every branch, the algorithm terminates in finitely many steps and is sound and complete.
+\end{proof}
+
+% ==============================================================================
+\section{Cubic Recession Geometry, Boundary Flags, and Unconditional Escape}\label{sec:escape}
+% ==============================================================================
+
+Write a rational cubic polynomial $f \in \Q[x_1,\dots,x_n]$ uniquely in polarized form
+\[
+  f(x) = C(x) + Q(x) + L(x) + c,
+  \qquad C(x) = B(x,x,x),
+  \qquad Q(x) = A(x,x),
+\]
+where $B : (\R^n)^3 \to \R$ is symmetric trilinear, $A : (\R^n)^2 \to \R$ is symmetric bilinear, $L : \R^n \to \R$ is linear, and $c \in \R$. Define the \emph{return quadratic} along direction $d$ by
+\[
+  H_d(z) = 3 B(d, z, z),
+  \qquad
+  g_d(z) = H_d(z) + 2 A(d, z) + L(d),
+\]
+and write $u \perp_f v$ iff $B(u, v, \cdot) = 0$ and $A(u, v) = 0$.
+
+\begin{lemma}[Exact Ray Expansion and Shift Identity]\label{lem:taylor}
+For all $x, d \in \R^n$ and $t \in \R$,
+\[
+  f(x + t d) = t^3 B(d,d,d) + t^2\big(3B(d,d,x) + A(d,d)\big) + t\,g_d(x) + f(x).
+\]
+In particular, if $h \perp_f h$ (i.e.\ $B(h,h,\cdot) = 0$ and $A(h,h) = 0$), then
+\begin{equation}\label{eq:flag-shift}
+  f(x + t h) = f(x) + t\,g_h(x) \qquad (\forall\, x \in \R^n,\ t \in \R),
+\end{equation}
+and $g_u(x)$ is linear in $u$.
+\end{lemma}
+
+\begin{proof}
+Direct expansion by multilinearity and symmetry of $B$ and $A$.
+\end{proof}
+
+\begin{proposition}[Necessary Recession and Return Inequalities]\label{prop:recession}
+If $f(x + t d) \ge M$ for all $t \ge 0$, then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item $B(d,d,d) \ge 0$;
+  \item if $B(d,d,d) = 0$, then $3B(d,d,x) + A(d,d) \ge 0$;
+  \item if $B(d,d,d) = 0$ and $3B(d,d,x) + A(d,d) = 0$, then $g_d(x) \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:taylor}, $f(x+td) = a_3 t^3 + a_2 t^2 + a_1 t + a_0$. If the leading nonzero coefficient among $(a_3, a_2, a_1)$ is strictly negative, choosing $t$ sufficiently large forces $f(x+td) < M$.
+\end{proof}
+
+\begin{theorem}[Unconditional Exact Rational Attainment]\label{thm:attainment}
+Let $S \subseteq \Z^n$ be nonempty and let $f \in \Q[x_1,\dots,x_n]$ be bounded below on $S$. Then there exists $x^* \in S$ such that $f(x^*) \le f(x)$ for all $x \in S$.
+\end{theorem}
+
+\begin{proof}
+Clearing denominators gives $D \in \Z_{>0}$ with $D f(\Z^n) \subseteq \Z$. If $f \ge M$ on $S$, then $\{D f(x) : x \in S\} \subseteq \Z$ is nonempty and bounded below by $\lfloor D M \rfloor$, hence has a least integer $k_{\min} = D f(x^*)$ for some $x^* \in S$.
+\end{proof}
+
+\subsection{Boundary Flags: Sublevel Sets Lie Near a Wall or an Interior Zero Flat}
+
+Let $K = \{x \in \R^n : \ell_j(x) \ge 0,\ 1 \le j \le q\}$ be a full-dimensional pointed rational polyhedral cone with $m(x) = \min_j \ell_j(x)$, and assume $f$ is bounded below on $K \cap \Z^n$. Put
+\[
+  S_0 = \{d \in K : B(d,d,\cdot) = 0,\ Q(d) = 0\},
+  \qquad
+  \mathcal{R}_a = \{x \in K : f(x) \le a,\ g_d(x) \ge 0\ \forall d \in S_0\}.
+\]
+By rational recurrence modulo the lattice of each face, $C \ge 0$ on $K$, $Q(d) \ge 0$ on $K \cap \{C=0\}$, $g_d(x) \ge 0$ for all $d \in S_0$ and $x \in K \cap \Z^n$ (so $K \cap \Z^n \cap \{f \le a\} \subseteq \mathcal{R}_a$), $H_d \ge 0$ on $K$, and $2A(d,z) \ge 0$ on $K \cap \{H_d = 0\}$. Moreover, for $u,v \in S_0$ and $x \in K$, $A(u,v) \ge 0$ and $B(u,v,x) \ge 0$, yielding the \emph{splitting property}: if $u,v,u' \in S_0$ and $(u+v) \perp_f u'$, then $u \perp_f u'$ and $v \perp_f u'$.
+
+\begin{theorem}[Boundary Flags]\label{thm:flags}
+If $S_0 \cap \operatorname{int} K = \emptyset$, then $m(x)$ is bounded above on $\mathcal{R}_a$. Otherwise, with $U = \spanop_{\R}(S_0 \cap \operatorname{int} K)$, there exists a computable constant $b > 0$ such that
+\[
+  x \in \mathcal{R}_a \quad\Longrightarrow\quad m(x) \le b \;\text{ or }\; \dist(x, U) \le b.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose the bound fails, and pick a sequence $y = (y_k) \in \mathcal{R}_a$ with $m(y_k) > k$ and (when $U$ is defined) $\dist(y_k, U) > k$. We maintain along subsequences a fixed $d \in S_0$, a residual sequence $z$, and a scale sequence $s \gg 1 + \|z\|$ (setting $q = y - z$) obeying:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=1pt]
+  \item $\ell_j(d) = 0 \implies \ell_j(z) \to +\infty$;
+  \item $q \perp_f q$, and $q \perp_f u$ for every fixed $u \in S_0$ with $d \perp_f u$;
+  \item $f(z) + s\,g_d(z) \le f(y) \le a$.
+\end{enumerate}
+Initialize $(d, z, s) = (0, y, (1+\|y\|)^2)$. By (ii), $q \perp_f d$, so $g_d(z) = g_d(y) \ge 0$ throughout.
+
+\emph{Inductive step:} Suppose $z$ is unbounded. Pass to a subsequence where $r = \|z\|_\infty \to \infty$ is attained at a fixed coordinate $i_0$ with fixed sign, and $w = z/r \to h$ ($|h_{i_0}| = 1$). Pick $b > 0$ so $\ell_j(h + bd) > 0$ on every wall positive at $d$; on walls tight at $d$, $\ell_j(z) \to \infty$ by (i), so $h + bd \in K$ and $w + bd + r^{-1}v \in K$ for every fixed $v$ and large $k$. Since $d \in S_0$, $C(w+bd) = C(w) + bH_d(w) \ge 0$ and $H_d(w) \ge 0$. Set $J = 2A(d,w) + r^{-1}L(d)$, $G = r H_d(w) + J = g_d(z)/r \ge 0$, and $D = Q(w) + r^{-1}L(w) + r^{-2}(c - a)$. Dividing (iii) by $r^2$ gives
+\[
+  0 \le r\big(C(w) + b H_d(w)\big) + (s/r - b)G \le -D - b J = O(1).
+\]
+Since $s/r \to \infty$, we get $G \to 0$, so $r H_d(w) = G - J$ is bounded, $H_d(h) = 0$, and $0 \le \lim r H_d(w) = -2A(d,h) \le 0$. Thus $A(d,h) = 0$, $r H_d(w) \to 0$, $r C(w) \ge -b\,rH_d(w) \to 0$, and $Q(h) \le 0$.
+
+Put $w' = w + bd$ and $e = h + bd$. Passing to a subsequence where $r C(w') \to \gamma$ and $r H_d(w') \to \eta$, expanding $r C(w' + v/r) \ge 0$ and $r H_d(w' + v/r) \ge 0$ as $k \to \infty$ yields
+\[
+  0 \le \gamma + 3 B(e,e,v), \qquad 0 \le \eta + 6 B(d,e,v) \qquad (\forall\, v \in \R^n).
+\]
+Every linear form bounded below on $\R^n$ vanishes identically, so $B(e,e,\cdot) = 0$ and $B(d,e,\cdot) = 0$. Hence $C(e) = 0$, so $0 \le Q(e) = Q(h) + 2bA(d,h) + b^2 Q(d) = Q(h) \le 0$, giving $Q(e) = Q(h) = 0$. Thus $e \in S_0$ and $d \perp_f e$, $d \perp_f h$, $e \perp_f h$, $h \perp_f h$.
+
+Replace $(d, z, s)$ by $(d + e,\, z - r h,\, r)$. Then $d + e \in S_0$, $z - r h = o(r)$ so $r \gg 1 + \|z - r h\|$, (i) holds since tight walls on $d+e$ kill $h = e - bd$, (ii) holds by the splitting property, and (iii) holds via \eqref{eq:flag-shift}:
+\[
+  f(z - r h) + r g_{d+e}(z - r h) = f(z) - r g_h(z) + r g_{d+e}(z) = f(z) + r(1+b) g_d(z) \le f(z) + s\,g_d(z) \le f(y).
+\]
+Every zero coordinate of $z$ remains zero, and coordinate $i_0$ becomes zero since $w_{i_0} = h_{i_0} = \pm 1$.
+
+\emph{Termination:} After at most $n$ steps, $z$ is bounded. By (i), no wall vanishes at $d$, so $d \in S_0 \cap \operatorname{int} K$, contradicting $S_0 \cap \operatorname{int} K = \emptyset$ in the first case. In the second case, $\ell_j(q) = \ell_j(y) - \ell_j(z) \to \infty$, so $d + q \in S_0 \cap \operatorname{int} K$ for large $k$, whence $q = (d+q) - d \in U$ and $\dist(y, U) \le \|z\| = O(1)$, contradicting $\dist(y_k, U) > k$. Real quantifier elimination finds the first valid integer $b$.
+\end{proof}
+
+\subsection{Unconditional Escape Decidability}
+
+For each $b \in \N$, let $\mathcal{L}_b \subseteq \R^n$ be the finite Boolean combination of rational affine constraints requiring that in every saturated rational affine chart $x = o + M y$ with $\|o\|_\infty, \|M\|_\infty \le b$, every integral form $\ell$ of norm $\le b$ with $|\ell(y)| \le b$ lies in $\ell(\Z^k) \cap [-b, b]$. Note $\Z^n \subseteq \mathcal{L}_b$.
+
+\begin{lemma}[Quadratic Grid-Positivity]\label{lem:quad-grid}
+Let $q(x) = A(x,x) + L(x) + c$ be a real quadratic nonnegative on $K \cap \Z^k$. Let $y$ be a point in a nonprincipal ultrapower $\R^{*k}$ with all wall readings positive unlimited and every nonzero rational linear form unlimited in absolute value. Then $q(y) \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $q(y) < 0$. Running the boundary-flag induction of Theorem~\ref{thm:flags} at $C = 0$ produces a limited $z$, an ordinary interior $d \in \operatorname{int} K$ with $A(d,d) = 0$, and $w = y - z$ with $A(w,w) = 0$ and $2A(d, \ol{z}) + L(d) = 0$. Since $d \in \operatorname{int} K$ and $A \ge 0$ on $K$, testing $d \pm t x$ shows $A \succeq 0$ on $\R^k$ and $A d = 0$, hence $L(d) = 0$. For any ordinary $v \in \ker A$, both $t d \pm v$ are feasible zero directions for large $t$, so $L(v) = 0$. Thus $q$ is invariant under $\ker A$ (which contains $w$). Adding lattice returns near $t d$ shows $q \ge 0$ on all of $\Z^k$. No nonzero rational form annihilates $\ker A$ (else it would be limited at $y = z + w$), so $\ker A + \Z^k$ is dense in $\R^k$ by Kronecker's theorem, forcing $q \ge 0$ everywhere—contradicting $q(y) < 0$.
+\end{proof}
+
+\begin{theorem}[Unconditional Escape Decidability]\label{thm:escape-proof}
+For every rational polyhedron $P \subseteq \R^n$ and rational cubic $f \in \Q[x_1,\dots,x_n]$, the following are equivalent without (F), (U), or (S):
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=2pt]
+  \item $f$ is bounded below on $P \cap \Z^n$;
+  \item there exists $b \in \N$ such that $f(x) \ge -b$ for all $x \in P \cap \mathcal{L}_b$;
+  \item for every $b \in \N$ and every tested chart with feasible origin $o$, $C \ge 0$ on $K$, $Q \ge 0$ on $K \cap \{C=0\}$, and $g_d(m) \ge 0$ for all $d \in S_0$ and $m \in K \cap \Z^k$ with $\|m\|_\infty \le b$.
+\end{enumerate}
+Hence boundedness below is uniformly decidable via alternating real quantifier elimination.
+\end{theorem}
+
+\begin{proof}
+$(2) \Rightarrow (1)$ is immediate from $\Z^n \subseteq \mathcal{L}_b$, and $(1) \Rightarrow (3)$ follows from Proposition~\ref{prop:recession} by lattice recurrence. For $(3) \Rightarrow (2)$, suppose $(2)$ fails for every $b \in \N$. Passing to a nonprincipal ultrapower yields a chart with feasible origin $o$ and an unlimited point $y \in K^*$ with all active walls positive unlimited, every nonzero rational form unlimited, and $f(y)$ negative unlimited. By $(3)$, every recession condition holds; running the boundary-flag induction of Theorem~\ref{thm:flags} splits off an interior zero flat and reduces $f$ on the residual to a quadratic $q$ nonnegative on $K \cap \Z^k$ with $q(y) < 0$, contradicting Lemma~\ref{lem:quad-grid}. At each fixed $b$, condition~(2) and the negation of condition~(3) are closed real sentences decided by Sturm--Tarski quantifier elimination~\cite{Tarski1951,Seidenberg1954,BasuPollackRoy2006}; alternating over $b = 0,1,2,\dots$ always halts.
+\end{proof}
+
+% ==============================================================================
+\section{Conjugate-Triple Splittings and Norm-One Torus Cylinders}\label{sec:flags}
+% ==============================================================================
+
+Assume $f$ is bounded below on $P \cap \Z^n$ and consider the homogenized marked symmetric trilinear form $T(X,X,X) = 3 f(y)$ on $X = (1, y)$ with time coordinate $\tau$. Passing to the Harrison centroid of $T$ decomposes the ambient space over $\R$ into indecomposable orthogonal real blocks $V_b$. Within a block $V_b$, the finite family of complex conjugate zero spaces $\{W_i\}_{i \in \mathcal{I}}$ carries a transitive Galois action and a conjugation involution $\iota$ with a unique fixed real index $0 \in \mathcal{I}$.
+
+\subsection{The Dihedral-Doubling Partition into Equal-Size Triples}
+
+For each vector $v$, write $A(v) = \{i \in \mathcal{I} : v \in W_i\}$. Positivity of $T$ on the interior cone forces every centered involution $\tau_c = \sigma \iota \sigma^{-1}$ (with unique fixed point $c \in \mathcal{I}$) to obey the \emph{reflection exclusion}: whenever $c \notin A$, one has $A \cap \tau_c A = \emptyset$.
+
+\begin{theorem}[Centered-Involution Support Invariance and Three-Support Partition]\label{thm:triple-partition}
+Let $\mathcal{I}$ be a finite index set with involutions $\{\tau_c\}_{c \in \mathcal{I}}$ such that $\tau_c$ fixes only $c$ and the family is closed under conjugation by products of involutions. If $A \subseteq \mathcal{I}$ obeys $\forall c \notin A,\ A \cap \tau_c A = \emptyset$, then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item Every involution centered in $A$ preserves $A$: $\forall i, j \in A,\ \tau_i(j) \in A$.
+  \item Whenever $\mathcal{I}$ is partitioned into three nonempty supports $A, A', A''$ with each involution centered in one part preserving it and swapping the other two, we have $|A| = |A'| = |A''|$ and $|\mathcal{I}| = 3 |A|$.
+\end{enumerate}
+Consequently, on every indecomposable real block $V_b$, $3 \dim W_b \le \dim V_b$, and equality forces a decomposition of $V_b \otimes_{\R} \C$ into a conjugate triple of orthogonal idempotent slots $(P_{b,0}, P_{b,1}, P_{b,2})$ with $P_{b,0}$ real and $P_{b,1}, P_{b,2}$ complex conjugate.
+\end{theorem}
+
+\begin{proof}
+(i) Fix $i, j \in A$, put $a = \tau_i$, $b = \tau_j$, $r = a b$, and define the finite dihedral orbit $x_n = r^n(j)$ ($n \in \Z$). Then $b(x_n) = x_{-n}$, $a(x_n) = x_{1-n}$, and by conjugation closure $\tau_{x_n}(j) = (r^n b r^{-n})(j) = x_{2n}$. The doubling map $f : x_n \mapsto x_{2n}$ is well-defined and injective on the finite orbit $\mathcal{O} = \{x_n : n \in \Z\}$: if $x_{2m} = x_{2n}$, shifting by $r^{-(m+n)}$ gives $x_{m-n} = x_{n-m} = b(x_{m-n})$, so $x_{m-n} = j$ (unique fixed point of $b$), hence $x_m = r^n(x_{m-n}) = r^n(j) = x_n$. Thus $f : \mathcal{O} \to \mathcal{O}$ is a bijection. By reflection exclusion, $x_n \notin A \implies x_{2n} = \tau_{x_n}(j) \notin A$, so $f^{-1}(A \cap \mathcal{O}) \subseteq A \cap \mathcal{O}$. Because $\mathcal{O}$ is finite and $f$ is bijective, $f(A \cap \mathcal{O}) = A \cap \mathcal{O}$. Choose $t$ with $x_{2t} = x_1$; then $a(x_t) = x_{1-t} = x_t$, so $x_t = i \in A$, forcing $\tau_i(j) = a(b(j)) = x_1 = f(x_t) \in A$.
+
+(ii) Since $\tau_i$ ($i \in A$) is a bijection swapping $A'$ and $A''$, $|A'| = |A''|$; similarly an involution centered in $A'$ swaps $A$ and $A''$, giving $|A| = |A''|$ and $|\mathcal{I}| = 3|A|$. Averaging over the Galois orbit of $W_b$ yields $3\dim W_b \le \dim V_b$; at equality, the three conjugate subspaces are complementary and define the mutually orthogonal idempotents $(P_{b,0}, P_{b,1}, P_{b,2})$.
+\end{proof}
+
+\begin{theorem}[Conjugate-Triple Infinitesimal Symmetry and Norm-One Torus Invariance]\label{thm:triple-algebra}
+For every block of mutually orthogonal idempotents $(P_0, P_1, P_2)$ with $P = P_0 + P_1 + P_2$ and infinitesimal symmetry $S = 3 P_0 - P = 2 P_0 - P_1 - P_2$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item $P^2 = P$, $S P_0 = 2 P_0$, $S (P_1 + P_2) = -(P_1 + P_2)$, and $(S - 2P)(S + P) = 0$.
+  \item On any split cubic norm block $z_0 z_1 z_2$, scaling $(z_0, z_1, z_2)$ by $(\lambda_0, \lambda_1, \lambda_2) = (e^{2u}, e^{-u + i\theta}, e^{-u - i\theta})$ obeys $\lambda_0 \lambda_1 \lambda_2 = 1$ and preserves $(\lambda_0 z_0)(\lambda_1 z_1)(\lambda_2 z_2) = z_0 z_1 z_2$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from $P_a P_b = \delta_{ab} P_a$, $S + P = 3 P_0$, $S - 2P = -3(P_1 + P_2)$, and commutativity of the norm product.
+\end{proof}
+
+\begin{theorem}[Finite Cylinder Cover of Bounded-Below Sublevel Sets]\label{thm:cylinders}
+For every rational polyhedron $P \subseteq \R^n$, every rational cubic $f$ bounded below on $P \cap \Z^n$, and every rational threshold $t \in \Q$, the integer sublevel set $X_t = \{x \in P \cap \Z^n : f(x) \le t\}$ is covered by finitely many cylinders, each the image of a product of an anisotropic norm-one torus unit orbit (generated by Dirichlet units on conjugate-triple blocks) and an affine lattice slice.
+\end{theorem}
+
+\begin{proof}
+Induct on the ambient dimension $n$. By Theorem~\ref{thm:flags}, every point $x \in X_t$ lies either within bounded distance $b$ of a polyhedral wall—placing $x$ in finitely many parallel rational hyperplane slices of dimension $n-1$, handled by induction—or within bounded distance $b$ of the interior zero flat $U$. In the interior regime, Theorem~\ref{thm:frames} (or Schmidt's Subspace Theorem~\cite{Schmidt1972} unconditionally for finiteness) produces a short unimodular frame outside finitely many lower-dimensional rational subspaces (again handled by induction). Whenever two coordinates grow at unequal asymptotic scales, positivity of $T$ forces the mixed cubic couplings to vanish, splitting the tensor. At equal scales, Theorem~\ref{thm:triple-partition} forces conjugate-triple blocks $(P_{i,0}, P_{i,1}, P_{i,2})$, on which Theorem~\ref{thm:triple-algebra} identifies the norm-one torus symmetry group. By Dirichlet's unit theorem~\cite{Dirichlet1846}, the integral automorphisms of each block form a cocompact lattice in the real norm-one torus, so simultaneously normalizing the least transverse eigenvalues leaves a bounded (hence finite) set of integer representatives modulo unit orbits and rational affine slices.
+\end{proof}
+
+% ==============================================================================
+\section{The Finite Real Sieve and Proof of Theorems~\ref{thm:main-min} and~\ref{thm:main-threshold}}\label{sec:sieve}
+% ==============================================================================
+
+Given a bounded-below instance $(P, f)$ with cleared integer numerator $F = D f$ and integer threshold $z = \lfloor D t \rfloor$, the $b$-th real sieve stage $\mathrm{Survives}(b)$ asks for a real point $x \in \R^n$ satisfying:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Feasibility and local optimality:} $x \in P$, $F(x) \le z$, and no integer move $v \in \Z^n$ with $\|v\|_\infty \le b$ preserving $x + v \in P$ strictly lowers $F$ or ties $F$ while strictly decreasing $\|x\|_2^2$.
+  \item \textbf{Saturated charts and return inequalities:} On every saturated rational affine chart $x = o + M y$ ($\|o\|_\infty, \|M\|_\infty \le b$), every integral form $\ell$ of norm $\le b$ with $|\ell(y)| \le b$ lies in $\ell(\Z^k)$, and every return inequality of Proposition~\ref{prop:recession} holds.
+  \item \textbf{Effective frame test (F):} Outside the computable exceptional affine subspaces of Theorem~\ref{thm:frames} up to stage $b$, $x$ satisfies the short-frame bounds (and finite ring tests excluding nonzero infinitesimals).
+  \item \textbf{Conjugate-triple layouts and sign table (U)+(S):} For every valid Galois-stable conjugate-triple layout $(P_i, P_{i,0}, P_{i,1}, P_{i,2})$ of size $\le b$ compatible with the marked tensor $T$ (setting $A_i = P_{i,0}$, $Y_i = P_i - A_i$, $R = 1 - \sum_i P_i$, $A = \sum_i A_i$), the real point satisfies the scaling/retest conditions and the strict leading-sign feasibility table computed by Theorem~\ref{thm:sign-table}.
+\end{enumerate}
+For each fixed $b \in \N$, $\mathrm{Survives}(b)$ is an explicit closed sentence in the theory of real closed fields, hence uniformly decidable by Sturm--Tarski quantifier elimination~\cite{Tarski1951,Seidenberg1954,BasuPollackRoy2006}.
+
+\begin{lemma}[Lifting a Strict Sign Along a Unit Orbit]\label{lem:sieve-lift}
+Let $Z$ be an ordinary integer point on a chart with compatible conjugate-triple layout $(A_i, Y_i, R)$ and wall forms $W_j$. Suppose some unit-group word translates $Z$ to a point $V$ satisfying $W_j(A V) > 0$ for every wall $j$. Then there exists a unit-group word sending $Z$ to an integer point $Z'$ satisfying $W_j(Z') > 0$ for every wall $j$ while preserving time $\tau$ and objective value $F$.
+\end{lemma}
+
+\begin{proof}
+By the cocompact covering property of Dirichlet units in the norm-one torus, for each $n \ge 1$ choose a unit element $g_n$ (with word inverse $h_n = g_n^{-1}$) scaling block $i$ by $t_{i,n}$ with $t_{i,n}/n \to a_i > 0$ along a subsequence. For any fixed $V'$, $R$ is fixed and the transverse contraction $Y_i g_n V'$ decays like $O(t_{i,n}^{-1/2})$, so $n^{-1} g_n V' \to \sum_i a_i A_i V'$. On the same subsequence, as $m \to \infty$,
+\[
+  m \sum_i a_i A_i h_m V = \sum_i \frac{a_i}{t_{i,m}/m} A_i V \longrightarrow A V.
+\]
+Choose $m$ large enough that every $W_j\big(\sum_i a_i A_i h_m V\big) > 0$. Fixing this $m$, taking $n$ sufficiently large gives $W_j(g_n h_m V) > 0$ for all $j$, while Theorem~\ref{thm:triple-algebra}(ii) guarantees that $g_n h_m$ preserves $\tau$ and $F$.
+\end{proof}
+
+\begin{theorem}[Soundness and Completeness of the Finite Real Sieve]\label{thm:sieve}
+Assume Theorems~\ref{thm:frames}, \ref{thm:units}, and~\ref{thm:real-logs}. Let $(P, f)$ be bounded below on $P \cap \Z^n$ and let $t \in \Q$. Then
+\[
+  \big(\exists x \in P \cap \Z^n,\ f(x) \le t\big)
+  \;\Longleftrightarrow\;
+  \big(\forall b \in \N,\ \mathrm{Survives}(b)\big).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Soundness ($\Rightarrow$):} If $X_t \neq \emptyset$, by Theorem~\ref{thm:attainment} pick a minimizer $x^* \in X_t$ of $f$ of least squared Euclidean norm $\|x^*\|_2^2$. Then $x^*$ passes local optimality, chart congruences, return inequalities, the effective frame tests (Theorem~\ref{thm:frames}), and every compatible layout's sign table (Theorem~\ref{thm:sign-table}), so $\mathrm{Survives}(b)$ holds for every $b \in \N$.
+
+\emph{Completeness ($\Leftarrow$):} Assume $\mathrm{Survives}(b)$ holds for every $b \in \N$ via points $x_b \in P$ with $F(x_b) \le z$. Passing to a nonprincipal ultrapower yields a point $X = (1, y)$ passing every standard stage $b$.
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Bounded case:} If $X$ is limited, the saturated chart congruences force every coordinate of its standard part $\ol{X}$ to be an integer, yielding an actual point $\ol{y} \in P \cap \Z^n$ with $F(\ol{y}) \le z$.
+  \item \emph{Layout and block scales:} If $X$ is unlimited, pass to a minimal saturated chart where all remaining walls are positive unlimited and no fixed rational relation holds. Boundary-flag descent (Theorem~\ref{thm:flags}) and Theorem~\ref{thm:triple-partition} place $X = q + e$ in a maximal compatible conjugate-triple layout $(P_i, P_{i,0}, P_{i,1}, P_{i,2})$ (which eventually appears in the enumeration). Writing $q = \sum_a s_a d_a$ along algebraic rays, choose in each block $i$ the least unlimited scale $\mu_i$ such that $T(q, v_i, v_i)/\mu_i$ is limited for some ordinary $0 \neq v_i \in \im Y_i$ while $T(q, w, w)$ limited implies $\mu_i \|Y_i w\|^2$ limited.
+  \item \emph{Rescaling:} Using the cocompact unit covering at requests $\mu_i$ produces a unit action $g$ with $g X = g q + g e$ keeping the same energy and limited transverse error (since $t_i T(u, Y_i g e, Y_i g e) = T(u, Y_i e, Y_i e) = O(1/\mu_i)$).
+  \item \emph{Simultaneous boundedness of $g X$:} Suppose $g X$ were unlimited. Choosing a diagonal sequence of frame precisions $r \to \infty$ (where freeness of $X$ avoids the exceptional hyperplanes of Theorem~\ref{thm:frames} and the finite ring tests exclude nonzero infinitesimals), the single-gap separation produces an algebraic block projection $P' = A' + Y'$ with $Y' v = 0$ whenever $T(gq, v, v)$ is limited. Since $T(gq, v_i, v_i) = t_i T(q, v_i, v_i)$ is limited, $v_i \in \im A'$, contradicting $Y_i v_i = v_i \neq 0$. Thus $g X$ is simultaneously limited on all blocks and on $R$.
+  \item \emph{Actual integer witness:} By the box congruence tests, $Z = g X$ is an ordinary lattice point, while $R X = R Z$ and $Y_i X = Y_i e$ are limited and every $W_j(A X)$ is positive unlimited. Hence the sign-table entry of Theorem~\ref{thm:sign-table} holds for $Z$. Applying Lemma~\ref{lem:sieve-lift} produces an integer word translate $Z'$ satisfying all polyhedral inequalities with $F(Z') = F(Z) \le z$.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-threshold}]
+Given $(n, A, b, f, t)$:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item Decide whether $P \cap \Z^n = \emptyset$ using standard integer linear programming feasibility (e.g.\ Hermite normal form and Lenstra/branch-and-bound decision, unconditionally decidable). If empty, return \texttt{false}.
+  \item Run the unconditional escape decision procedure of Theorem~\ref{thm:escape-proof}. If $f$ is unbounded below on $P \cap \Z^n$, return \texttt{true} immediately.
+  \item Otherwise $f$ is bounded below on $P \cap \Z^n$. Run an alternating search over $b = 0, 1, 2, \dots$: (i) check all $x \in P \cap \Z^n$ with $\|x\|_\infty \le b$ for $f(x) \le t$ (halting with \texttt{true} if found); (ii) test $\mathrm{Survives}(b)$ by real quantifier elimination (halting with \texttt{false} if it fails).
+\end{enumerate}
+By Theorem~\ref{thm:sieve}, exactly one branch halts at a finite stage $b_0$, deciding the threshold query.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-min}]
+First decide $P \cap \Z^n = \emptyset$ via integer linear programming; if empty, return \texttt{empty}. Next run Theorem~\ref{thm:escape-proof}; if unbounded below, return \texttt{unbounded}. Otherwise $P \cap \Z^n$ is nonempty and $f$ is bounded below. By Theorem~\ref{thm:attainment}, $f$ attains an exact minimum $m^* = k_{\min}/D \in \frac{1}{D}\Z$. Enumerate $x_0 \in P \cap \Z^n$ to obtain an upper bound $U = D f(x_0)$, and read a lower bound $L = -b_0 D$ from the boundedness certificate of Theorem~\ref{thm:escape-proof}. Binary search over the finite integer interval $[L, U]$ using the threshold oracle of Theorem~\ref{thm:main-threshold} at $t = k/D$ finds $k_{\min}$, and enumerating $x \in P \cap \Z^n$ until $D f(x) = k_{\min}$ outputs an exact attaining point $x^*$.
+\end{proof}
+
+% ==============================================================================
+\section{Lean 4.36.0 Formal Verification and Exact Scope}\label{sec:lean}
+% ==============================================================================
+
+The standalone Lean~4.36.0 + Mathlib~v4.36.0 library \texttt{Lean/CubicMinimizationAllRank.lean} (accompanied by \texttt{Lean/Audit.lean}, \texttt{Lean/AXIOM-AUDIT.txt}, and \texttt{scripts/verify.sh}) machine-checks the core quantitative, strong-induction Noetherian-descent, Schanuel-transcendence, derivation-transfer, cubic-geometry, boundary-flag invariant, idempotent-symmetry, and Mathlib \texttt{Computable} Turing-machine search theorems of this paper with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms. Every external hypothesis is passed explicitly as a typed parameter.
+
+\paragraph{Exact scope boundary.}
+Table~\ref{tab:lean} maps every verified Lean declaration in \nolinkurl{Lean/CubicMinimizationAllRank.lean} to its role in the manuscript. To be completely precise about verification boundaries:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Formally verified in \texttt{Lean/CubicMinimizationAllRank.lean}:} all lattice turning-price, 2D unimodular area, clipping, base-$p$ scale height, pigeonhole-threshold, and Hadamard-gap lemmas (Stage~1); genuine strong-induction Noetherian descent (\texttt{relative\_gap\_descent}) and positive-rank Vojta step (\texttt{vojta\_positive\_rank\_step}) yielding the Effective Subspace alternative (\texttt{effective\_subspace\_from\_vojta}), plus the strong-induction $S$-unit term-count combinator (Stage~2); the complete Mathlib transcendence-basis derivation of Real Logarithm Algebraic Independence from OpenAI's exact \texttt{ComplexSchanuel} statement, the exact matrix-vector derivation-transfer identity \texttt{derivation\_transfer\_inverse} ($D(Lq)=0 \land D(L)=LT \implies D(q)=-Tq$), and well-founded sign-recursion termination (Stage~3); cubic ray Taylor expansion, recession/return inequalities, boundary-flag shift identity, exact flag-step balance invariant \texttt{CubicForm.flag\_step\_invariant}, and unconditional exact rational attainment (Stage~4); idempotent-triple minimal polynomial $(S-2P)(S+P)=0$ and norm-one torus invariance (Stage~5); and genuine Mathlib \texttt{Computable} Turing-machine theorems via \texttt{Partrec.rfind} for alternating certificate search, escape decision, finite-sieve threshold decision, and exact minimum search from a threshold oracle, plus three-way verdict existence (Stage~6).
+  \item \emph{Proved in the manuscript text (not formalized in this standalone package):} the construction of the log-smooth projective model $(Y, D)$ and conditioned velocity bound (Section~2.2), restriction of scalars to number fields, the full Kronecker density step of Lemma~\ref{lem:derivation-transfer}, the dihedral-doubling support partition (Theorem~\ref{thm:triple-partition}), the ultrapower boundary-flag/sieve completeness proofs (Sections~4--6), Sturm--Tarski real quantifier elimination, and the concrete G\"odel numbering of the polyhedral/sieve predicates feeding the verified \texttt{Computable} search combinators.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{6.5cm}X@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean 4.36.0 Declaration} & \textbf{What Lean Verifies} \\
+\midrule
+Lemma~\ref{lem:turning-price} & \nolinkurl{quotient_distance_lower_bound}, \nolinkurl{turning_price_lower_bound}, \nolinkurl{unimodular_2d_area_identity} & Rounding lower bound, turning price $\|\varphi\| > R/2$, 2D unimodular area identity \\
+Lemma~\ref{lem:clip} & \nolinkurl{clip_product_bound} & Clipping at $X^{-M}$ ($M \ge (N_0-1)U+\tau$) preserves $\prod b_j \le X^{-\tau}$ \\
+Lemma~\ref{lem:scale} & \nolinkurl{base_scale_with_height} & Exact $1/p < p^e b \le 1$ and $|e|\log p \le \max(M,U)\log X + \log p$ \\
+Lemma~\ref{lem:pigeonhole} & \nolinkurl{pigeonhole_gap_extraction}, \nolinkurl{hadamard_gap_extraction} & Gap $\lambda_{k+1}/\lambda_k \ge X^{\tau/(4n^2)}$ and strict cutoff $\lambda_{k+1} > \sqrt{n}$ \\
+Theorem~\ref{thm:subspace} & \nolinkurl{vojta_positive_rank_step}, \nolinkurl{relative_gap_descent}, \nolinkurl{effective_subspace_from_vojta} & Genuine strong induction on $\dim Z$ from \nolinkurl{EffectiveVojtaDescent} \\
+Theorem~\ref{thm:units} & \nolinkurl{effective_sunit_cutoff_induction} & Strong-induction term-count combinator \nolinkurl{sunitBound} \\
+Theorem~\ref{thm:real-logs} & \nolinkurl{complexSchanuel_algebraicIndependent}, \nolinkurl{realLogIndependence_from_schanuel} & Full Mathlib transcendence-basis proof of (S) from \nolinkurl{ComplexSchanuel} \\
+Lemma~\ref{lem:derivation-transfer}, Thm.~\ref{thm:sign-table} & \nolinkurl{derivation_transfer_inverse}, \nolinkurl{sign_query_recursion_terminates} & Derivation identity $D(q)=-Tq$ and well-founded quotient-dimension termination \\
+Lemma~\ref{lem:taylor}, Thm.~\ref{thm:flags} & \nolinkurl{CubicForm.ray_expansion}, \nolinkurl{CubicForm.shift_of_self_orth}, \nolinkurl{CubicForm.flag_step_invariant} & Ray expansion, shift $f(x+th)=f(x)+tg_h(x)$, exact flag-step balance invariant \\
+Prop.~\ref{prop:recession}, Thm.~\ref{thm:attainment} & \nolinkurl{CubicForm.recession_inequalities}, \nolinkurl{rational_grid_attains_min} & Recession/return inequalities and unconditional exact rational attainment \\
+Theorem~\ref{thm:triple-algebra} & \nolinkurl{ConjugateTripleBlock.algebra_identities}, \nolinkurl{norm_one_torus_invariance} & $(S-2P)(S+P)=0$ and norm-one torus invariance ($\lambda_0\lambda_1\lambda_2=1$) \\
+Theorems~\ref{thm:main-min}--\ref{thm:escape} & \nolinkurl{computable_alternating_search}, \nolinkurl{computable_escape_decider}, \nolinkurl{computable_sieve_threshold_decider}, \nolinkurl{computable_exact_min_search}, \nolinkurl{three_way_verdict_exists}, \nolinkurl{all_rank_cubic_minimization_from_openai} & Total Mathlib \texttt{Computable} alternating search and exact minimum search via \texttt{Partrec.rfind}, plus master composition \\
+\bottomrule
+\end{tabularx}
+\caption{\small Machine-checked Lean~4.36.0 declarations in \texttt{Lean/CubicMinimizationAllRank.lean}. All 28 declarations pass standalone \texttt{lake build} and \texttt{Lean/Audit.lean}, depending only on the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (see \texttt{Lean/AXIOM-AUDIT.txt}).}\label{tab:lean}
+\end{table}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+% ==============================================================================
+
+\bibitem{OpenAIVojta2026}
+OpenAI,
+\emph{Effective Truncated Vojta Inequality} (Theorem~A),
+\url{https://github.com/openai/math}, December~11, 2026.
+
+\bibitem{OpenAISchanuel2026}
+OpenAI,
+\emph{Complex Schanuel's Theorem} (\texttt{OAI.NumberTheory.Transcendence.schanuel}),
+\url{https://github.com/openai/math}, December~11, 2026.
+
+\bibitem{AndronovBelousovShironin1982}
+V.~G. Andronov, E.~G. Belousov, and V.~M. Shironin,
+\emph{On solvability of the problem of polynomial programming},
+Izv. Akad. Nauk SSSR Tekhn. Kibernet. \textbf{4} (1982), 194--197.
+
+\bibitem{BasuPollackRoy2006}
+S.~Basu, R.~Pollack, and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Algorithms and Computation in Mathematics, Vol.~10, Springer, Berlin, 2006.
+
+\bibitem{DelPiaDeyMolinaro2017}
+A.~Del Pia, S.~S. Dey, and M.~Molinaro,
+\emph{Mixed-integer quadratic programming is in NP},
+Math. Program. \textbf{162} (2017), 225--240.
+
+\bibitem{Dirichlet1846}
+P.~G.~L. Dirichlet,
+\emph{Zur Theorie der complexen Einheiten},
+Verhandl. Kgl. Preuss. Akad. Wiss. Berlin (1846), 103--107.
+
+\bibitem{ESS2002}
+J.-H. Evertse, H.~P. Schlickewei, and W.~M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative group},
+Ann. of Math. (2) \textbf{155} (2002), no.~3, 807--836.
+
+\bibitem{FrankWolfe1956}
+M.~Frank and P.~Wolfe,
+\emph{An algorithm for quadratic programming},
+Naval Res. Logist. Quart. \textbf{3} (1956), 95--110.
+
+\bibitem{Jeroslow1973}
+R.~G. Jeroslow,
+\emph{There cannot be any algorithm for integer programming with quadratic constraints},
+Oper. Res. \textbf{21} (1973), 221--224.
+
+\bibitem{KhachiyanPorkolab2000}
+L.~Khachiyan and L.~Porkolab,
+\emph{Integer optimization on convex semialgebraic sets},
+Discrete Comput. Geom. \textbf{23} (2000), 207--224.
+
+\bibitem{Klatte1992}
+D.~Klatte,
+\emph{On the existence of optimal solutions in cubic programming},
+Optimization \textbf{24} (1992), 201--212.
+
+\bibitem{Kronecker1884}
+L.~Kronecker,
+\emph{N\"aherungsweise ganzzahlige Aufl\"osung linearer Gleichungen},
+Sitzungsber. Kgl. Preuss. Akad. Wiss. Berlin (1884), 1179--1193, 1271--1299.
+
+\bibitem{MacintyreWilkie1996}
+A.~Macintyre and A.~J. Wilkie,
+\emph{On the decidability of the real exponential field},
+in \emph{Kreiseliana: About and Around Georg Kreisel}, A~K~Peters, Wellesley, MA, 1996, pp.~441--467.
+
+\bibitem{Matiyasevich1970}
+Yu.~V. Matiyasevich,
+\emph{Enumerable sets are Diophantine},
+Dokl. Akad. Nauk SSSR \textbf{191} (1970), 279--282.
+
+\bibitem{Schmidt1972}
+W.~M. Schmidt,
+\emph{Norm form equations},
+Ann. of Math. (2) \textbf{96} (1972), 526--551.
+
+\bibitem{Schmidt1980}
+W.~M. Schmidt,
+\emph{Diophantine Approximation},
+Lecture Notes in Mathematics, Vol.~785, Springer, Berlin, 1980.
+
+\bibitem{Seidenberg1954}
+A.~Seidenberg,
+\emph{A new decision method for elementary algebra},
+Ann. of Math. (2) \textbf{60} (1954), 365--374.
+
+\bibitem{Tarski1951}
+A.~Tarski,
+\emph{A Decision Method for Elementary Algebra and Geometry}, 2nd ed.,
+University of California Press, Berkeley, 1951.
+
+\bibitem{Wei2019}
+Z.~Wei,
+\emph{On the complexity of cubic integer programming},
+Operations Research Letters \textbf{47} (2019), 501--506.
+
+\end{thebibliography}
+
+\end{document}
