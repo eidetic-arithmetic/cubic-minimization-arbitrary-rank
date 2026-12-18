@@ -895,7 +895,7 @@ To implement a NAND gate on bits $x = z \bmod q_1$, $y = z \bmod q_2$, choose $p
 
 \subsection{Three Conjugate Spaces and Exclusion of Arithmetic Gaps 1 and 3}
 
-On any face $F$ of the recession cone of a rational polyhedron where a copositive leading cubic $C$ has interior zero subspace $W_F$, let $E_F = \operatorname{env}_{\Q}(W_F)$ be the smallest rational subspace containing $W_F$, and define the \emph{arithmetic gap} $q_F := \dim E_F - \dim W_F$. Passing from $q_F \le 1$ (deterministic exponential time) to $q_F \in \{2, 3\}$ ($\mathsf{NEXP}$-complete threshold) exhibits a sharp phase transition governed by the following algebraic rigidity theorem.
+On any face $F$ of the recession cone of a rational polyhedron where a copositive leading cubic $C$ has interior zero subspace $W_F$, let $E_F = \operatorname{env}_{\Q}(W_F)$ be the smallest rational subspace containing $W_F$, and define the \emph{arithmetic gap} $q_F := \dim E_F - \dim W_F$. Passing from the rational-envelope regime $q_F = 0$ to the first irrational threshold $q_F = 2$ (where $\mathsf{NEXP}$-completeness already enters) exhibits a sharp phase transition governed by the following algebraic rigidity theorem, which in particular rules out arithmetic gaps $q_F \in \{1, 3\}$ outright.
 
 \begin{theorem}[Conjugate-space budget and exclusion of gaps $1$ and $3$]\label{thm:gap3}
 \emph{Lean: \texttt{theorem\_6\_1\_dim}, \texttt{\_conjugate\_budget}, \texttt{\_cayley\_nodes}, \texttt{\_cayley\_le4}, \texttt{\_no\_gap\_1\_3}, \texttt{\_node\_line}, \texttt{\_three\_nodes}, \texttt{\_four\_coplanar}, \texttt{\_odd\_orbit}, \texttt{\_uniq\_real}, \texttt{\_cayley\_form}, \texttt{\_gap3\_contra}.}
