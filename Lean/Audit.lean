@@ -15,27 +15,46 @@ import CubicMinimizationAllRank
 #print axioms CubicMinimizationAllRank.effective_subspace_from_vojta
 #print axioms CubicMinimizationAllRank.effective_sunit_cutoff_induction
 
--- Stage 3: Real logarithm independence and derivation transfer from Complex Schanuel
+-- Stage 3: Real logarithm independence, Galois centered projection, derivation transfer, and 1D sign-change witness
 #print axioms CubicMinimizationAllRank.complexSchanuel_algebraicIndependent
 #print axioms CubicMinimizationAllRank.realLogIndependence_from_schanuel
 #print axioms CubicMinimizationAllRank.derivation_transfer_inverse
+#print axioms CubicMinimizationAllRank.cosetCenteredBasis_eq_sub_avg
+#print axioms CubicMinimizationAllRank.cosetCenteredBasis_sum_zero
+#print axioms CubicMinimizationAllRank.cosetCenteredBasis_eval
+#print axioms CubicMinimizationAllRank.galois_tensor_sum_centered
+#print axioms CubicMinimizationAllRank.galois_centered_derivation_eval
+#print axioms CubicMinimizationAllRank.poly_sign_change_has_root
+#print axioms CubicMinimizationAllRank.ratPoly_sign_change_has_real_root
 #print axioms CubicMinimizationAllRank.sign_query_recursion_terminates
 
--- Stage 4: Cubic recession geometry, boundary-flag invariant, and exact attainment
+-- Stage 4: Cubic recession geometry, boundary-flag invariant, concrete RatCubic, and exact attainment
 #print axioms CubicMinimizationAllRank.CubicForm.ray_expansion
 #print axioms CubicMinimizationAllRank.CubicForm.recession_inequalities
 #print axioms CubicMinimizationAllRank.CubicForm.shift_of_self_orth
 #print axioms CubicMinimizationAllRank.CubicForm.flag_step_invariant
 #print axioms CubicMinimizationAllRank.rational_grid_attains_min
+#print axioms CubicMinimizationAllRank.ratCubic_int_multiple
+#print axioms CubicMinimizationAllRank.ratCubic_attains_min
 
--- Stage 5: Conjugate-triple idempotent symmetry and norm-one torus invariance
+-- Stage 5: Transverse Hessian positivity, dihedral-doubling partition, conjugate-triple symmetry, and norm-one torus
+#print axioms CubicMinimizationAllRank.CubicForm.recession_inequalities_nat
+#print axioms CubicMinimizationAllRank.CubicForm.lower_bounded_hessian_psd
+#print axioms CubicMinimizationAllRank.dihedral_doubling_support_invariance
+#print axioms CubicMinimizationAllRank.three_support_equal_card
 #print axioms CubicMinimizationAllRank.ConjugateTripleBlock.algebra_identities
 #print axioms CubicMinimizationAllRank.norm_one_torus_invariance
 
--- Stage 6: Mathlib.Computability Turing-machine theorems and master composition
+-- Stage 6: Concrete escape/cover/sieve soundness, positive witness semi-decidability, and Mathlib.Computability search
+#print axioms CubicMinimizationAllRank.IntCubic.ray_expansion
+#print axioms CubicMinimizationAllRank.intCubic_escape_certificate_sound
+#print axioms CubicMinimizationAllRank.intBoxRefutesCheck_sound
+#print axioms CubicMinimizationAllRank.intCubic_finite_cover_sound
+#print axioms CubicMinimizationAllRank.intCubic_real_sieve_sound
+#print axioms CubicMinimizationAllRank.intCubic_eval_primrec
+#print axioms CubicMinimizationAllRank.intPolyhedron_mem_primrec
+#print axioms CubicMinimizationAllRank.intCubic_witness_semidecidable
 #print axioms CubicMinimizationAllRank.computable_alternating_search
-#print axioms CubicMinimizationAllRank.computable_escape_decider
-#print axioms CubicMinimizationAllRank.computable_sieve_threshold_decider
+#print axioms CubicMinimizationAllRank.intCubic_threshold_decider_from_sieve_cert
 #print axioms CubicMinimizationAllRank.computable_exact_min_search
-#print axioms CubicMinimizationAllRank.three_way_verdict_exists
-#print axioms CubicMinimizationAllRank.all_rank_cubic_minimization_from_openai
+#print axioms CubicMinimizationAllRank.ratCubic_three_way_verdict_exists

@@ -14,19 +14,44 @@
  Quot.sound]
 'CubicMinimizationAllRank.realLogIndependence_from_schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicMinimizationAllRank.derivation_transfer_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.cosetCenteredBasis_eq_sub_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.cosetCenteredBasis_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.cosetCenteredBasis_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.galois_tensor_sum_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.galois_centered_derivation_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.poly_sign_change_has_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.ratPoly_sign_change_has_real_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicMinimizationAllRank.sign_query_recursion_terminates' depends on axioms: [propext, Quot.sound]
 'CubicMinimizationAllRank.CubicForm.ray_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicMinimizationAllRank.CubicForm.recession_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicMinimizationAllRank.CubicForm.shift_of_self_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicMinimizationAllRank.CubicForm.flag_step_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicMinimizationAllRank.rational_grid_attains_min' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CubicMinimizationAllRank.ConjugateTripleBlock.algebra_identities' depends on axioms: [propext]
-'CubicMinimizationAllRank.norm_one_torus_invariance' depends on axioms: [propext]
-'CubicMinimizationAllRank.computable_alternating_search' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CubicMinimizationAllRank.computable_escape_decider' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CubicMinimizationAllRank.computable_sieve_threshold_decider' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CubicMinimizationAllRank.computable_exact_min_search' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CubicMinimizationAllRank.three_way_verdict_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CubicMinimizationAllRank.all_rank_cubic_minimization_from_openai' depends on axioms: [propext,
+'CubicMinimizationAllRank.ratCubic_int_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.ratCubic_attains_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.CubicForm.recession_inequalities_nat' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CubicMinimizationAllRank.CubicForm.lower_bounded_hessian_psd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.dihedral_doubling_support_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.three_support_equal_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.ConjugateTripleBlock.algebra_identities' depends on axioms: [propext]
+'CubicMinimizationAllRank.norm_one_torus_invariance' depends on axioms: [propext]
+'CubicMinimizationAllRank.IntCubic.ray_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intCubic_escape_certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intBoxRefutesCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intCubic_finite_cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intCubic_real_sieve_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intCubic_eval_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intPolyhedron_mem_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intCubic_witness_semidecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.computable_alternating_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intCubic_threshold_decider_from_sieve_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.computable_exact_min_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.ratCubic_three_way_verdict_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

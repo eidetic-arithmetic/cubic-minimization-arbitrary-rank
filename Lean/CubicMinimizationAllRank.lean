@@ -3,6 +3,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.GroupTheory.Coset.Basic
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Computability.RE
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Int.GCD
@@ -38,39 +42,60 @@ Integer Minimization in Arbitrary Rank*:
      to prove the Effective Multi-Place Subspace alternative (`log X ≤ C(1+H) ∨ h(E) ≤ C'(1+H)`);
    - `effective_sunit_cutoff_induction`: strong induction on term count `m` for effective `S`-unit cutoffs.
 
-3. **Stage 3 — Real Logarithm Independence (S) & Derivation Transfer from Complex Schanuel:**
+3. **Stage 3 — Real Logarithm Independence (S), Galois-Module Centered Projection, & 1D Sign-Change Witness:**
    - `complexSchanuel_algebraicIndependent` and `realLogIndependence_from_schanuel`: full Mathlib
      transcendence-basis proof directly from OpenAI's exact `ComplexSchanuel` statement;
    - `derivation_transfer_inverse`: exact matrix-vector derivation identity `D(L q) = 0 ∧ D(L) = L T → D(q) = -T q`
      underlying logarithmic envelope transfer `[L⁻¹ v] = [L v]`;
-   - `sign_query_recursion_terminates`: well-founded termination on quotient dimension `d`.
+   - `cosetCenteredBasis_sum_zero`, `cosetCenteredBasis_eval`, `galois_tensor_sum_centered`, and
+     `galois_centered_derivation_eval`: Lemma 3.2(ii) Galois-module centered projection $e^0_{hJ} \in P^0$
+     and evaluation identity $A_{b_{gJ}}(A_{b_0}^{-1} v) = (g v + \iota g v)/2$ in `N ⊗[K] ((G ⧸ J) → K)`;
+   - `sign_query_recursion_terminates`: well-founded termination on quotient dimension `d`;
+   - `poly_sign_change_has_root` and `ratPoly_sign_change_has_real_root`: 1D real/rational polynomial
+     sign-change root existence via `intermediate_value_Icc` (supporting Sturm–Tarski real QE).
 
-4. **Stage 4 — Cubic Recession Geometry, Boundary-Flag Invariant, and Exact Attainment:**
+4. **Stage 4 — Cubic Recession Geometry, Boundary-Flag Invariant, Concrete `RatCubic`, and Attainment:**
    - `CubicForm.ray_expansion`, `CubicForm.recession_inequalities`;
    - `CubicForm.shift_of_self_orth` (`f(x + t h) = f(x) + t g_h(x)` for `h ⊥_f h`) and
      `CubicForm.flag_step_invariant` (exact balance identity `f(z - r•h) + r g_{d+e}(z - r•h) = f(z) + r(1+b)g_d(z)`);
-   - `rational_grid_attains_min`: unconditional exact rational attainment on `ℤ^n`.
+   - `rational_grid_attains_min`, `ratCubic_int_multiple`, and `ratCubic_attains_min`: concrete
+     common-denominator clearing and unconditional exact rational attainment on `ℤ^n`.
 
-5. **Stage 5 — Conjugate-Triple Idempotent Algebra & Norm-One Torus Invariance:**
+5. **Stage 5 — Transverse Hessian Positivity, Dihedral-Doubling Partition, Conjugate-Triple Algebra, and Torus:**
+   - `CubicForm.lower_bounded_hessian_psd`: unconditional lower-boundedness on `x₀ + ℕ•d + ℤ•v` (with
+     `C(d) = 0`) implies `H_d(v) = 6 B(d, v, v) ≥ 0` and `B(d, d, v) = 0` (Theorem 5.3 Step 1);
+   - `dihedral_doubling_support_invariance` (`∀ i ∈ A, ∀ j ∈ A, τ i j ∈ A` from reflection exclusion)
+     and `three_support_equal_card` (`|A| = |A'| = |A''|` and `|ι| = 3 |A|`);
    - `ConjugateTripleBlock.algebra_identities` (`P² = P`, `S P₀ = 2 P₀`, `S(P₁+P₂) = -(P₁+P₂)`, `(S-2P)(S+P)=0`);
    - `norm_one_torus_invariance` (`λ₀ λ₁ λ₂ = 1 → (λ₀ z₀)(λ₁ z₁)(λ₂ z₂) = z₀ z₁ z₂`).
 
-6. **Stage 6 — Genuine `Mathlib.Computability` Turing-Machine Theorems (`Computable`):**
+6. **Stage 6 — Concrete Escape/Cover Soundness, Positive Witness Semi-Decidability, & `Computable` Search:**
+   - `IntCubic.ray_expansion` and `intCubic_escape_certificate_sound`: unconditional concrete escape-ray
+     soundness for `IntPolyhedron`/`IntCubic` (Theorems 4.4 / 4.6);
+   - `intBoxRefutesCheck_sound`, `intCubic_finite_cover_sound`, and `intCubic_real_sieve_sound`:
+     unconditional finite-cover / box / modular / real-sieve refutation soundness for `IntCubic` (Theorem 6.2);
+   - `intCubic_eval_primrec`, `intPolyhedron_mem_primrec`, and `intCubic_witness_semidecidable`:
+     unconditional `Primrec`/`Computable` positive witness semi-decidability for concrete
+     `IntPolyhedron`/`IntCubic` (with zero semi-decidability hypothesis);
    - `computable_alternating_search`: constructs a total `Computable` Boolean function via
      `Partrec.rfind` from computable positive and negative certificate enumerators;
-   - `computable_escape_decider`: uniform `Computable` boundedness/escape decider;
-   - `computable_sieve_threshold_decider`: uniform `Computable` rational threshold decider;
+   - `intCubic_threshold_decider_from_sieve_cert`: concrete cubic threshold decision given a
+     computable negative sieve refutation predicate;
    - `computable_exact_min_search`: uniform `Computable` exact minimum search over `[L, U]` given
      a computable threshold oracle;
-   - `three_way_verdict_exists` and `all_rank_cubic_minimization_from_openai`: master theorem
-     combining Stages 1–6 cleanly with zero `sorry`, zero `native_decide`, and zero custom axioms.
+   - `ratCubic_three_way_verdict_exists`: exact three-way verdict existence for concrete `RatCubic`,
+     with zero `sorry`, zero `native_decide`, and zero custom axioms.
 
 **Scope transparency:** The geometric model construction (`Y`, `K_Y + D`, bounded velocity),
-restriction of scalars, Minkowski transference, Kronecker density, Galois-descent norm-type
-classification, and ultrapower completeness of the finite real sieve are proved on paper in
-Sections 2–6 of the companion manuscript; this Lean module verifies the quantitative bounds,
-Noetherian descent engine, Schanuel transcendence bridge, cubic recession/flag/idempotent algebra,
-exact attainment, and `Computable` alternating-search / optimization assembly.
+number-field Bombieri–Vaaler lattice descent, Kronecker density from the Galois-module derivation,
+retraction-basis dimension bound, unequal-scale degeneration and finite cylinder cover, ultrapower
+negative-sieve completeness, and full Sturm–Tarski real quantifier elimination are proved on paper
+in Sections 2–6 of the companion manuscript; this Lean module verifies the quantitative bounds,
+strong-induction Noetherian descent, Schanuel transcendence bridge, Galois-module centered
+projection and derivation identities, 1D polynomial sign-change root existence, cubic recession/flag/
+Hessian-positivity/idempotent algebra, dihedral-doubling support partition, concrete denominator
+clearing and attainment, concrete escape-certificate and finite-cover/sieve soundness, unconditional
+positive witness semi-decidability, and `Computable` alternating-search / exact-min-search combinators.
 -/
 
 noncomputable section
@@ -854,6 +879,219 @@ theorem derivation_transfer_inverse {R : Type*} [CommRing R] {m : ℕ}
   rw [hsecond] at hleft
   exact eq_neg_of_add_eq_zero_left hleft
 
+section GaloisCenteredProjection
+
+open scoped TensorProduct
+
+/-- Standard basis element `e_{hJ}` in the permutation module `K[G/J] = (G ⧸ J) → K`. -/
+def cosetStdBasis {G : Type*} [Group G] {J : Subgroup G} {K : Type*} [Zero K] [One K]
+    [DecidableEq (G ⧸ J)] (hJ : G ⧸ J) : (G ⧸ J) → K :=
+  fun c => if c = hJ then 1 else 0
+
+/-- Centered augmentation-kernel basis element `e^0_{hJ} = e_{hJ} - |G/J|⁻¹ ∑_{kJ} e_{kJ} ∈ P^0`. -/
+def cosetCenteredBasis {G : Type*} [Group G] {J : Subgroup G} {K : Type*} [Field K]
+    [Fintype (G ⧸ J)] [DecidableEq (G ⧸ J)] (hJ : G ⧸ J) : (G ⧸ J) → K :=
+  fun c => cosetStdBasis hJ c - (Fintype.card (G ⧸ J) : K)⁻¹
+
+/-- Explicit formula `e^0_{hJ} = e_{hJ} - |G/J|⁻¹ • ∑_{kJ} e_{kJ}` in `K[G/J]`. -/
+theorem cosetCenteredBasis_eq_sub_avg {G : Type*} [Group G] {J : Subgroup G}
+    {K : Type*} [Field K] [Fintype (G ⧸ J)] [DecidableEq (G ⧸ J)] (hJ : G ⧸ J) :
+    cosetCenteredBasis (K := K) hJ =
+      cosetStdBasis (K := K) hJ -
+        ((Fintype.card (G ⧸ J) : K)⁻¹) • ∑ kJ : G ⧸ J, cosetStdBasis (K := K) kJ := by
+  funext c
+  simp only [cosetCenteredBasis, cosetStdBasis, Pi.sub_apply, Pi.smul_apply,
+    Finset.sum_apply, smul_eq_mul]
+  have hsum : (∑ kJ : G ⧸ J, (if c = kJ then (1 : K) else 0)) = 1 := by
+    simp
+  rw [hsum, mul_one]
+
+/-- **Lemma 3.2(ii)(a) (Augmentation-Kernel Membership `e^0_{hJ} ∈ P^0`).**
+Every centered basis element `e^0_{hJ}` has coordinate sum zero. -/
+theorem cosetCenteredBasis_sum_zero {G : Type*} [Group G] {J : Subgroup G}
+    {K : Type*} [Field K] [CharZero K] [Fintype (G ⧸ J)] [DecidableEq (G ⧸ J)]
+    (hJ : G ⧸ J) :
+    ∑ c : G ⧸ J, cosetCenteredBasis (K := K) hJ c = 0 := by
+  have hpos : 0 < Fintype.card (G ⧸ J) := Fintype.card_pos_iff.2 ⟨(1 : G)⟩
+  have hne : (Fintype.card (G ⧸ J) : K) ≠ 0 := Nat.cast_ne_zero.2 (Nat.ne_of_gt hpos)
+  simp only [cosetCenteredBasis, cosetStdBasis, Finset.sum_sub_distrib,
+    Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul]
+  rw [mul_inv_cancel₀ hne, sub_self]
+
+/-- **Lemma 3.2(ii)(b) (Centered Evaluation Identity).**
+Evaluating `e^0_{hJ}` at `gJ` gives `ev_{gJ}(e^0_{hJ}) = δ_{hJ, gJ} - |G/J|⁻¹`. -/
+theorem cosetCenteredBasis_eval {G : Type*} [Group G] {J : Subgroup G}
+    {K : Type*} [Field K] [Fintype (G ⧸ J)] [DecidableEq (G ⧸ J)]
+    (gJ hJ : G ⧸ J) :
+    cosetCenteredBasis (K := K) hJ gJ =
+      (if hJ = gJ then (1 : K) else 0) - (Fintype.card (G ⧸ J) : K)⁻¹ := by
+  simp only [cosetCenteredBasis, cosetStdBasis]
+  by_cases h : gJ = hJ
+  · subst h; simp
+  · have h' : hJ ≠ gJ := Ne.symm h
+    simp [h, h']
+
+/-- **Lemma 3.2(ii)(c) (Centered Tensor-Sum Equality).**
+Whenever `∑_{hJ} w(hJ) = 0` in a `K`-module `N`, the tensor sum `∑_{hJ} w(hJ) ⊗ e_{hJ}`
+equals `∑_{hJ} w(hJ) ⊗ e^0_{hJ}` in `N ⊗[K] K[G/J]`. -/
+theorem galois_tensor_sum_centered {G : Type*} [Group G] {J : Subgroup G}
+    {K N : Type*} [Field K] [AddCommGroup N] [Module K N]
+    [Fintype (G ⧸ J)] [DecidableEq (G ⧸ J)]
+    (w : (G ⧸ J) → N) (hsum : ∑ hJ : G ⧸ J, w hJ = 0) :
+    (∑ hJ : G ⧸ J, w hJ ⊗ₜ[K] cosetStdBasis (K := K) hJ) =
+      ∑ hJ : G ⧸ J, w hJ ⊗ₜ[K] cosetCenteredBasis (K := K) hJ := by
+  let avg : (G ⧸ J) → K :=
+    ((Fintype.card (G ⧸ J) : K)⁻¹) • ∑ kJ : G ⧸ J, cosetStdBasis (K := K) kJ
+  have hcent : ∀ hJ : G ⧸ J,
+      w hJ ⊗ₜ[K] cosetCenteredBasis (K := K) hJ =
+        w hJ ⊗ₜ[K] cosetStdBasis (K := K) hJ - w hJ ⊗ₜ[K] avg := by
+    intro hJ
+    rw [cosetCenteredBasis_eq_sub_avg, TensorProduct.tmul_sub]
+  simp_rw [hcent, Finset.sum_sub_distrib, ← TensorProduct.sum_tmul, hsum, TensorProduct.zero_tmul,
+    sub_zero]
+
+/-- Well-defined left `G`-action on a `J`-invariant vector `v ∈ N^J` descending to `G ⧸ J`. -/
+def cosetOrbitAction {G N : Type*} [Group G] {J : Subgroup G} [MulAction G N]
+    (v : N) (hvJ : ∀ τ ∈ J, τ • v = v) (q : G ⧸ J) : N :=
+  Quotient.liftOn' q (fun g : G => g • v) fun g₁ g₂ hrel => by
+    have hmem : g₁⁻¹ * g₂ ∈ J := QuotientGroup.leftRel_apply.1 hrel
+    have hτ := hvJ (g₁⁻¹ * g₂) hmem
+    calc
+      g₁ • v = g₁ • ((g₁⁻¹ * g₂) • v) := by rw [hτ]
+      _ = (g₁ * (g₁⁻¹ * g₂)) • v := (mul_smul _ _ _).symm
+      _ = g₂ • v := by simp
+
+@[simp]
+lemma cosetOrbitAction_mk {G N : Type*} [Group G] {J : Subgroup G} [MulAction G N]
+    (v : N) (hvJ : ∀ τ ∈ J, τ • v = v) (g : G) :
+    cosetOrbitAction (J := J) v hvJ (g : G ⧸ J) = g • v :=
+  rfl
+
+/-- Contraction operator `A_b = 1 ⊗ b : N ⊗[K] K[G/J] →ₗ[K] N` associated to a linear functional `b`. -/
+def tensorEvalOp {G : Type*} [Group G] {J : Subgroup G} {K N : Type*}
+    [Field K] [AddCommGroup N] [Module K N]
+    (b : ((G ⧸ J) → K) →ₗ[K] K) :
+    (N ⊗[K] ((G ⧸ J) → K)) →ₗ[K] N :=
+  TensorProduct.lift (LinearMap.mk₂ K (fun (x : N) (p : (G ⧸ J) → K) => b p • x)
+    (fun _ _ _ => smul_add _ _ _)
+    (fun _ _ _ => by rw [smul_comm])
+    (fun _ _ _ => by rw [map_add, add_smul])
+    (fun _ _ _ => by rw [map_smul, smul_eq_mul, mul_smul]))
+
+/-- Coordinate evaluation functional `ev_{gJ} : K[G/J] →ₗ[K] K`. -/
+def cosetEvalFunctional {G : Type*} [Group G] {J : Subgroup G} {K : Type*} [Field K]
+    (gJ : G ⧸ J) : ((G ⧸ J) → K) →ₗ[K] K where
+  toFun p := p gJ
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- **Lemma 3.2(ii)(d) (Galois-Module Centered Inverse and Averaged Derivation Evaluation).**
+For a finite group `G`, subgroup `J ≤ G`, `K`-module `N` (`CharZero K`) with a `G`-action, and
+`J`-invariant vector `v ∈ N^J` with `∑_{hJ ∈ G/J} h • v = 0`, let
+`x₀ = ∑_{hJ} (h • v) ⊗ e^0_{hJ} ∈ N ⊗[K] K[G/J]`. Then:
+1. `A_{ev_J}(x₀) = v` (identifying `x₀ = A_{b₀}⁻¹ v`), and
+2. for every `g, ι ∈ G`, the averaged functional `b_{gJ} = (1/2)(ev_{gJ} + ev_{ιgJ})` satisfies
+   `A_{b_{gJ}}(x₀) = (1/2) • (g • v + (ι * g) • v)`. -/
+theorem galois_centered_derivation_eval {G : Type*} [Group G] {J : Subgroup G}
+    {K N : Type*} [Field K] [CharZero K] [AddCommGroup N] [Module K N]
+    [MulAction G N] [Fintype (G ⧸ J)] [DecidableEq (G ⧸ J)]
+    (v : N) (hvJ : ∀ τ ∈ J, τ • v = v)
+    (hsum : ∑ hJ : G ⧸ J, cosetOrbitAction (J := J) v hvJ hJ = 0) :
+    let x₀ : N ⊗[K] ((G ⧸ J) → K) :=
+      ∑ hJ : G ⧸ J, cosetOrbitAction (J := J) v hvJ hJ ⊗ₜ[K] cosetCenteredBasis (K := K) hJ
+    tensorEvalOp (cosetEvalFunctional (J := J) (K := K) (1 : G)) x₀ = v ∧
+    ∀ (g ι : G),
+      let b_gJ : ((G ⧸ J) → K) →ₗ[K] K :=
+        ((2 : K)⁻¹) • (cosetEvalFunctional (J := J) (K := K) (g : G ⧸ J) +
+                       cosetEvalFunctional (J := J) (K := K) ((ι * g : G) : G ⧸ J))
+      tensorEvalOp b_gJ x₀ = ((2 : K)⁻¹) • (g • v + (ι * g) • v) := by
+  intro x₀
+  have hsingle : ∀ c : G ⧸ J,
+      tensorEvalOp (cosetEvalFunctional (J := J) (K := K) c) x₀ =
+        cosetOrbitAction (J := J) v hvJ c := by
+    intro c
+    dsimp only [x₀]
+    rw [map_sum]
+    have hterm : ∀ hJ : G ⧸ J,
+        tensorEvalOp (cosetEvalFunctional (J := J) (K := K) c)
+          (cosetOrbitAction (J := J) v hvJ hJ ⊗ₜ[K] cosetCenteredBasis (K := K) hJ) =
+        (if hJ = c then (1 : K) else 0) • cosetOrbitAction (J := J) v hvJ hJ -
+          ((Fintype.card (G ⧸ J) : K)⁻¹) • cosetOrbitAction (J := J) v hvJ hJ := by
+      intro hJ
+      change cosetCenteredBasis (K := K) hJ c • cosetOrbitAction (J := J) v hvJ hJ = _
+      rw [cosetCenteredBasis_eval, sub_smul]
+    simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.smul_sum, hsum, smul_zero, sub_zero]
+    have hite : ∀ hJ : G ⧸ J,
+        (if hJ = c then (1 : K) else 0) • cosetOrbitAction (J := J) v hvJ hJ =
+        if hJ = c then cosetOrbitAction (J := J) v hvJ hJ else 0 := by
+      intro hJ
+      by_cases h : hJ = c <;> simp [h]
+    simp_rw [hite]
+    simp
+  refine ⟨?_, ?_⟩
+  · simpa [cosetOrbitAction] using hsingle (1 : G)
+  · intro g ι b_gJ
+    have hadd : ∀ t : N ⊗[K] ((G ⧸ J) → K),
+        tensorEvalOp b_gJ t =
+          ((2 : K)⁻¹) • (tensorEvalOp (cosetEvalFunctional (J := J) (K := K) (g : G ⧸ J)) t +
+                         tensorEvalOp (cosetEvalFunctional (J := J) (K := K) ((ι * g : G) : G ⧸ J)) t) := by
+      intro t
+      induction t using TensorProduct.inductionOn with
+      | tmul x p =>
+          change b_gJ p • x = ((2 : K)⁻¹) • (p (g : G ⧸ J) • x + p ((ι * g : G) : G ⧸ J) • x)
+          dsimp only [b_gJ, cosetEvalFunctional]
+          simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearMap.coe_mk, AddHom.coe_mk,
+            smul_eq_mul, mul_smul, add_smul]
+      | add t₁ t₂ ih₁ ih₂ =>
+          rw [map_add, map_add, map_add, ih₁, ih₂, ← smul_add]
+          congr 1; abel
+    rw [hadd x₀, hsingle (g : G ⧸ J), hsingle ((ι * g : G) : G ⧸ J),
+      cosetOrbitAction_mk, cosetOrbitAction_mk]
+
+end GaloisCenteredProjection
+
+/-- **Lemma 3.5a (1D Real Polynomial Sign-Change / Sturm Root Witness).**
+If a real polynomial `p : Polynomial ℝ` changes sign across `[a, b]` (`a < b` and
+`p.eval a * p.eval b < 0`), then `p` has a real root strictly inside `(a, b)`. -/
+theorem poly_sign_change_has_root (p : Polynomial ℝ) {a b : ℝ} (hab : a < b)
+    (hsign : p.eval a * p.eval b < 0) :
+    ∃ r : ℝ, a < r ∧ r < b ∧ p.eval r = 0 := by
+  have hcont : ContinuousOn (fun x => p.eval x) (Set.Icc a b) := p.continuous.continuousOn
+  have ha_ne : p.eval a ≠ 0 := by
+    intro h0; rw [h0, zero_mul] at hsign; exact lt_irrefl _ hsign
+  have hb_ne : p.eval b ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hsign; exact lt_irrefl _ hsign
+  have hmem : (0 : ℝ) ∈ (fun x => p.eval x) '' Set.Icc a b := by
+    rcases mul_neg_iff.1 hsign with ⟨ha_pos, hb_neg⟩ | ⟨ha_neg, hb_pos⟩
+    · exact intermediate_value_Icc' (le_of_lt hab) hcont ⟨le_of_lt hb_neg, le_of_lt ha_pos⟩
+    · exact intermediate_value_Icc (le_of_lt hab) hcont ⟨le_of_lt ha_neg, le_of_lt hb_pos⟩
+  rcases hmem with ⟨r, ⟨har, hrb⟩, hr0⟩
+  have hra : a ≠ r := by
+    intro h; subst h; exact ha_ne hr0
+  have hrb' : r ≠ b := by
+    intro h; subst h; exact hb_ne hr0
+  exact ⟨r, lt_of_le_of_ne har hra, lt_of_le_of_ne hrb hrb', hr0⟩
+
+/-- **Lemma 3.5b (1D Rational Polynomial Sign-Change / Sturm Root Witness).**
+If a rational polynomial `p : Polynomial ℚ` changes sign across rational endpoints `a < b`,
+then `p` has a real root `r ∈ ((a : ℝ), (b : ℝ))`. -/
+theorem ratPoly_sign_change_has_real_root (p : Polynomial ℚ) {a b : ℚ} (hab : a < b)
+    (hsign : p.eval a * p.eval b < 0) :
+    ∃ r : ℝ, (a : ℝ) < r ∧ r < (b : ℝ) ∧ Polynomial.aeval r p = 0 := by
+  let pR : Polynomial ℝ := p.map (algebraMap ℚ ℝ)
+  have habR : (a : ℝ) < (b : ℝ) := by exact_mod_cast hab
+  have heval : ∀ q : ℚ, pR.eval (q : ℝ) = ((p.eval q : ℚ) : ℝ) := by
+    intro q
+    simpa [pR] using Polynomial.eval_map_apply (algebraMap ℚ ℝ) q
+  have hsignR : pR.eval (a : ℝ) * pR.eval (b : ℝ) < 0 := by
+    rw [heval a, heval b, ← Rat.cast_mul]
+    exact_mod_cast hsign
+  rcases poly_sign_change_has_root pR habR hsignR with ⟨r, har, hrb, hr0⟩
+  refine ⟨r, har, hrb, ?_⟩
+  rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
+  exact hr0
+
 /-- **Theorem 3.4 (Termination of Quotient-Dimension Sign-Table Recursion).** -/
 def sign_query_recursion_terminates {Q : Type*} (dim : Q → ℕ) (P : Q → Prop)
     (hbase : ∀ q, dim q = 0 → Decidable (P q))
@@ -1088,10 +1326,431 @@ theorem rational_grid_attains_min {n : ℕ} (S : Set (Fin n → ℤ)) (hS : S.No
 end Stage4
 
 /-! ============================================================================
-    STAGE 5: CONJUGATE-TRIPLE IDEMPOTENT ALGEBRA & NORM-ONE TORUS INVARIANCE
+    STAGE 5: DIHEDRAL-DOUBLING PARTITION, CONJUGATE-TRIPLE ALGEBRA, AND TORUS
     ============================================================================ -/
 
 section Stage5
+
+/-- Discrete-ray (`t : ℕ`) recession and return inequalities for a polarized cubic form. -/
+theorem CubicForm.recession_inequalities_nat {n : ℕ} (f : CubicForm n) (x d : Fin n → ℝ)
+    {M : ℝ} (hbdd : ∀ t : ℕ, M ≤ f.eval (x + (t : ℝ) • d)) :
+    0 ≤ f.B d d d ∧
+    (f.B d d d = 0 → 0 ≤ 3 * f.B d d x + f.Q d d) ∧
+    (f.B d d d = 0 → 3 * f.B d d x + f.Q d d = 0 → 0 ≤ f.returnQuad d x) := by
+  set a3 := f.B d d d
+  set a2 := 3 * f.B d d x + f.Q d d
+  set a1 := f.returnQuad d x
+  set a0 := f.eval x
+  have hpoly : ∀ k : ℕ, M ≤ (k : ℝ) ^ 3 * a3 + (k : ℝ) ^ 2 * a2 + (k : ℝ) * a1 + a0 := by
+    intro k
+    have h := hbdd k
+    rw [f.ray_expansion x d (k : ℝ)] at h
+    exact h
+  refine ⟨?_, ?_, ?_⟩
+  · by_contra hneg
+    push Not at hneg
+    have hneg' : 0 < -a3 := by linarith
+    obtain ⟨k, hk⟩ := exists_nat_gt (max 1 ((|a2| + |a1| + |a0 - M| + 1) / (-a3)))
+    have hk1 : (1 : ℝ) ≤ (k : ℝ) := le_of_lt (lt_of_le_of_lt (le_max_left _ _) hk)
+    have hk0 : (0 : ℝ) ≤ (k : ℝ) := by linarith
+    have hk_ge : (|a2| + |a1| + |a0 - M| + 1) / (-a3) ≤ (k : ℝ) :=
+      le_of_lt (lt_of_le_of_lt (le_max_right _ _) hk)
+    have hmul : |a2| + |a1| + |a0 - M| + 1 ≤ (k : ℝ) * (-a3) := (div_le_iff₀ hneg').1 hk_ge
+    have hk2 : (k : ℝ) ≤ (k : ℝ) ^ 2 := by nlinarith
+    have hbound := hpoly k
+    have hle1 : (k : ℝ) ^ 2 * a2 ≤ (k : ℝ) ^ 2 * |a2| :=
+      mul_le_mul_of_nonneg_left (le_abs_self a2) (sq_nonneg _)
+    have hle2 : (k : ℝ) * a1 ≤ (k : ℝ) ^ 2 * |a1| := by
+      have h1 : (k : ℝ) * a1 ≤ (k : ℝ) * |a1| := mul_le_mul_of_nonneg_left (le_abs_self a1) hk0
+      have h2 : (k : ℝ) * |a1| ≤ (k : ℝ) ^ 2 * |a1| := mul_le_mul_of_nonneg_right hk2 (abs_nonneg a1)
+      linarith
+    have hle3 : a0 - M ≤ (k : ℝ) ^ 2 * |a0 - M| := by
+      have : (1 : ℝ) ≤ (k : ℝ) ^ 2 := by nlinarith
+      nlinarith [le_abs_self (a0 - M), abs_nonneg (a0 - M)]
+    have hdom : (k : ℝ) ^ 2 * (|a2| + |a1| + |a0 - M| + 1) ≤ (k : ℝ) ^ 3 * (-a3) := by
+      have := mul_le_mul_of_nonneg_left hmul (sq_nonneg (k : ℝ))
+      nlinarith
+    nlinarith
+  · intro ha3
+    by_contra hneg
+    push Not at hneg
+    have hneg' : 0 < -a2 := by linarith
+    obtain ⟨k, hk⟩ := exists_nat_gt (max 1 ((|a1| + |a0 - M| + 1) / (-a2)))
+    have hk1 : (1 : ℝ) ≤ (k : ℝ) := le_of_lt (lt_of_le_of_lt (le_max_left _ _) hk)
+    have hk0 : (0 : ℝ) ≤ (k : ℝ) := by linarith
+    have hk_ge : (|a1| + |a0 - M| + 1) / (-a2) ≤ (k : ℝ) :=
+      le_of_lt (lt_of_le_of_lt (le_max_right _ _) hk)
+    have hmul : |a1| + |a0 - M| + 1 ≤ (k : ℝ) * (-a2) := (div_le_iff₀ hneg').1 hk_ge
+    have hbound := hpoly k
+    rw [ha3, mul_zero, zero_add] at hbound
+    have hle1 : (k : ℝ) * a1 ≤ (k : ℝ) * |a1| := mul_le_mul_of_nonneg_left (le_abs_self a1) hk0
+    have hle2 : a0 - M ≤ (k : ℝ) * |a0 - M| := by nlinarith [le_abs_self (a0 - M), abs_nonneg (a0 - M)]
+    have hdom : (k : ℝ) * (|a1| + |a0 - M| + 1) ≤ (k : ℝ) ^ 2 * (-a2) := by
+      have := mul_le_mul_of_nonneg_left hmul hk0
+      nlinarith
+    nlinarith
+  · intro ha3 ha2
+    by_contra hneg
+    push Not at hneg
+    have hneg' : 0 < -a1 := by linarith
+    obtain ⟨k, hk⟩ := exists_nat_gt ((|a0 - M| + 1) / (-a1))
+    have hmul : |a0 - M| + 1 ≤ (k : ℝ) * (-a1) := (div_le_iff₀ hneg').1 (le_of_lt hk)
+    have hbound := hpoly k
+    rw [ha3, ha2, mul_zero, mul_zero, zero_add, zero_add] at hbound
+    linarith [le_abs_self (a0 - M)]
+
+/-- Hessian quadratic form `H_d(v) = 6 B(d, v, v)` of the cubic part along direction `d`. -/
+def CubicForm.hessianQuad {n : ℕ} (f : CubicForm n) (d v : Fin n → ℝ) : ℝ :=
+  6 * f.B d v v
+
+/-- **Theorem 5.0 (Lower-Boundedness Implies Transverse Hessian Positivity `H_d ⪰ 0`, Theorem 5.3).**
+If a cubic polynomial `f` satisfies `C(d) = B(d, d, d) = 0` and is bounded below on the discrete
+half-strip `{x₀ + t•d + s•v : t ∈ ℕ, s ∈ ℤ}`, then unconditionally:
+1. `H_d(v) = 6 B(d, v, v) ≥ 0` (equivalently `3 B(d, v, v) ≥ 0`);
+2. `B(d, d, v) = 0`;
+3. `C(v) = B(v, v, v) = 0`. -/
+theorem CubicForm.lower_bounded_hessian_psd {n : ℕ} (f : CubicForm n)
+    (x₀ d v : Fin n → ℝ) {M₀ : ℝ}
+    (hCd : f.B d d d = 0)
+    (hbdd : ∀ (t : ℕ) (s : ℤ), M₀ ≤ f.eval (x₀ + (t : ℝ) • d + (s : ℝ) • v)) :
+    0 ≤ f.hessianQuad d v ∧ f.B d d v = 0 ∧ f.B v v v = 0 := by
+  have B_add_mid : ∀ u w y z, f.B u (w + y) z = f.B u w z + f.B u y z := by
+    intro u w y z; rw [f.B_symm_12, f.B_add_left, f.B_symm_12, f.B_symm_12 y u z]
+  have B_add_right : ∀ u w y z, f.B u w (y + z) = f.B u w y + f.B u w z := by
+    intro u w y z; rw [f.B_symm_23, B_add_mid, f.B_symm_23, f.B_symm_23 u z w]
+  have B_smul_mid : ∀ (r : ℝ) u w y, f.B u (r • w) y = r * f.B u w y := by
+    intro r u w y; rw [f.B_symm_12, f.B_smul_left, f.B_symm_12]
+  have B_smul_right : ∀ (r : ℝ) u w y, f.B u w (r • y) = r * f.B u w y := by
+    intro r u w y; rw [f.B_symm_23, B_smul_mid, f.B_symm_23]
+  -- Step 1: t = 0, s = ±k forces B(v, v, v) = 0
+  have hBvvv_ge : 0 ≤ f.B v v v := by
+    refine (f.recession_inequalities_nat x₀ v (M := M₀) fun k => ?_).1
+    have h := hbdd 0 (k : ℤ)
+    simpa using h
+  have hBvvv_le : f.B v v v ≤ 0 := by
+    have hneg : 0 ≤ f.B (-v) (-v) (-v) := by
+      refine (f.recession_inequalities_nat x₀ (-v) (M := M₀) fun k => ?_).1
+      have h := hbdd 0 (-(k : ℤ))
+      have heq : x₀ + (0 : ℕ) • d + ((-(k : ℤ) : ℤ) : ℝ) • v = x₀ + (k : ℝ) • (-v) := by
+        simp [smul_neg, neg_smul]
+      simpa [heq] using h
+    have hBneg : f.B (-v) (-v) (-v) = -f.B v v v := by
+      have hvneg : -v = (-1 : ℝ) • v := by simp
+      rw [hvneg, f.B_smul_left, B_smul_mid, B_smul_right]
+      ring
+    linarith
+  have hBvvv : f.B v v v = 0 := le_antisymm hBvvv_le hBvvv_ge
+  -- Step 2: Fixed s ∈ ℤ, t → ∞ forces 3 B(d,d,x₀) + Q(d,d) + 3 s B(d,d,v) ≥ 0, hence B(d,d,v) = 0
+  have hlin_ge : ∀ s : ℤ, 0 ≤ 3 * f.B d d x₀ + f.Q d d + 3 * (s : ℝ) * f.B d d v := by
+    intro s
+    have hray := (f.recession_inequalities_nat (x₀ + (s : ℝ) • v) d (M := M₀) fun k => by
+      have h := hbdd k s
+      have heq : x₀ + (s : ℝ) • v + (k : ℝ) • d = x₀ + (k : ℝ) • d + (s : ℝ) • v := by abel
+      rw [heq]; exact h).2.1 hCd
+    rw [B_add_right, B_smul_right] at hray
+    linarith
+  have hBddv : f.B d d v = 0 := by
+    by_contra hne
+    set c0 := 3 * f.B d d x₀ + f.Q d d
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have hpos : 0 < -(3 * f.B d d v) := by linarith
+      obtain ⟨k, hk⟩ := exists_nat_gt ((|c0| + 1) / (-(3 * f.B d d v)))
+      have hmul : |c0| + 1 < (k : ℝ) * (-(3 * f.B d d v)) := (div_lt_iff₀ hpos).1 hk
+      have hge := hlin_ge (k : ℤ)
+      have hcast : ((k : ℤ) : ℝ) = (k : ℝ) := by norm_cast
+      rw [hcast] at hge
+      linarith [le_abs_self c0]
+    · have hpos : 0 < 3 * f.B d d v := by linarith
+      obtain ⟨k, hk⟩ := exists_nat_gt ((|c0| + 1) / (3 * f.B d d v))
+      have hmul : |c0| + 1 < (k : ℝ) * (3 * f.B d d v) := (div_lt_iff₀ hpos).1 hk
+      have hge := hlin_ge (-(k : ℤ))
+      have hcast : ((-(k : ℤ) : ℤ) : ℝ) = -(k : ℝ) := by push_cast; ring
+      rw [hcast] at hge
+      linarith [le_abs_self c0]
+  -- Step 3: Diagonal ray t = k, s = k gives B(d + v, d + v, d + v) = 3 B(d, v, v) ≥ 0
+  have hBsum_ge : 0 ≤ f.B (d + v) (d + v) (d + v) := by
+    refine (f.recession_inequalities_nat x₀ (d + v) (M := M₀) fun k => ?_).1
+    have h := hbdd k (k : ℤ)
+    have heq : x₀ + (k : ℝ) • (d + v) = x₀ + (k : ℝ) • d + ((k : ℤ) : ℝ) • v := by
+      simp [smul_add, add_assoc]
+    rw [heq]; exact h
+  have hBexpand : f.B (d + v) (d + v) (d + v) =
+      f.B d d d + 3 * f.B d d v + 3 * f.B d v v + f.B v v v := by
+    have h1 : f.B d v d = f.B d d v := f.B_symm_23 d v d
+    have h2 : f.B v d d = f.B d d v := by rw [f.B_symm_12, h1]
+    have h3 : f.B v d v = f.B d v v := f.B_symm_12 v d v
+    have h4 : f.B v v d = f.B d v v := by rw [f.B_symm_23, h3]
+    rw [f.B_add_left, B_add_mid, B_add_mid, B_add_right, B_add_right, B_add_right, B_add_right]
+    rw [h1, h2, h3, h4]
+    ring
+  rw [hBexpand, hCd, hBddv, hBvvv] at hBsum_ge
+  refine ⟨?_, hBddv, hBvvv⟩
+  unfold CubicForm.hessianQuad
+  linarith
+
+/-- **Theorem 5.0a (Centered-Involution Support Invariance by Dihedral Doubling).**
+On any finite index type `ι` with involutions `τ : ι → Equiv.Perm ι` such that each `τ c` fixes
+only `c` and the family is closed under conjugation (`τ (τ c d) = τ c * τ d * τ c`), reflection
+exclusion (`c ∉ A → ∀ j ∈ A, τ c j ∉ A`) implies that every involution centered in `A`
+preserves `A`: `∀ i ∈ A, ∀ j ∈ A, τ i j ∈ A`. -/
+theorem dihedral_doubling_support_invariance {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (τ : ι → Equiv.Perm ι)
+    (hinv : ∀ c, τ c * τ c = 1)
+    (hfix : ∀ c x, τ c x = x ↔ x = c)
+    (hconj : ∀ c d, τ (τ c d) = τ c * τ d * τ c)
+    (A : Finset ι)
+    (hexcl : ∀ c, c ∉ A → ∀ j ∈ A, τ c j ∉ A)
+    {i j : ι} (hi : i ∈ A) (hj : j ∈ A) :
+    τ i j ∈ A := by
+  let a : Equiv.Perm ι := τ i
+  let b : Equiv.Perm ι := τ j
+  let r : Equiv.Perm ι := a * b
+  have ha_inv : a⁻¹ = a := inv_eq_of_mul_eq_one_right (hinv i)
+  have hb_inv : b⁻¹ = b := inv_eq_of_mul_eq_one_right (hinv j)
+  have hr_inv : r⁻¹ = b * a := by
+    change (a * b)⁻¹ = b * a
+    rw [mul_inv_rev, ha_inv, hb_inv]
+  let x : ℤ → ι := fun n => (r ^ n) j
+  have hbr : b * r * b = r⁻¹ := by
+    calc
+      b * r * b = b * a * (b * b) := by simp [r, mul_assoc]
+      _ = b * a := by rw [hinv j, mul_one]
+      _ = r⁻¹ := hr_inv.symm
+  have hbr_zpow : ∀ n : ℤ, b * r ^ n * b = r ^ (-n) := by
+    intro n
+    have h1 : (MulAut.conj b) (r ^ n) = ((MulAut.conj b) r) ^ n := map_zpow (MulAut.conj b) r n
+    simp only [MulAut.conj_apply, hb_inv] at h1
+    rw [hbr, inv_zpow] at h1
+    rw [zpow_neg]
+    exact h1
+  have hbx : ∀ n : ℤ, b (x n) = x (-n) := by
+    intro n
+    change (b * r ^ n) j = (r ^ (-n)) j
+    have hbj : b j = j := (hfix j j).2 rfl
+    calc
+      (b * r ^ n) j = (b * r ^ n) (b j) := by rw [hbj]
+      _ = (b * r ^ n * b) j := rfl
+      _ = (r ^ (-n)) j := by rw [hbr_zpow n]
+  have hax : ∀ n : ℤ, a (x n) = x (1 - n) := by
+    intro n
+    have h1 : (r * r ^ (-n)) j = x (1 - n) := by
+      change (r * r ^ (-n)) j = (r ^ (1 - n)) j
+      rw [← zpow_one_add, sub_eq_add_neg]
+    calc
+      a (x n) = (a * b * b) (x n) := by rw [mul_assoc, hinv j, mul_one]
+      _ = r (b (x n)) := rfl
+      _ = r (x (-n)) := by rw [hbx n]
+      _ = (r * r ^ (-n)) j := rfl
+      _ = x (1 - n) := h1
+  have hconj_r : ∀ y : ι, τ (r y) = r * τ y * r⁻¹ := by
+    intro y
+    calc
+      τ (r y) = τ (a (b y)) := rfl
+      _ = a * τ (b y) * a := hconj i (b y)
+      _ = a * (b * τ y * b) * a := by rw [hconj j y]
+      _ = (a * b) * τ y * (b * a) := by simp [mul_assoc]
+      _ = r * τ y * r⁻¹ := by rw [hr_inv]
+  have hconj_rinv : ∀ y : ι, τ (r⁻¹ y) = r⁻¹ * τ y * r := by
+    intro y
+    have h := hconj_r (r⁻¹ y)
+    have hcancel : r (r⁻¹ y) = y := by
+      change (r * r⁻¹) y = y
+      simp
+    rw [hcancel] at h
+    calc
+      τ (r⁻¹ y) = r⁻¹ * (r * τ (r⁻¹ y) * r⁻¹) * r := by group
+      _ = r⁻¹ * τ y * r := by rw [← h]
+  have hτx : ∀ n : ℤ, τ (x n) = r ^ n * b * r ^ (-n) := by
+    intro n
+    induction n using Int.induction_on with
+    | zero =>
+        change τ ((r ^ (0 : ℤ)) j) = r ^ (0 : ℤ) * b * r ^ (-(0 : ℤ))
+        simp [b]
+    | succ k ih =>
+        have hxstep : x (↑k + 1) = r (x ↑k) := by
+          change (r ^ ((k : ℤ) + 1)) j = r ((r ^ (k : ℤ)) j)
+          rw [add_comm, zpow_one_add]
+          rfl
+        rw [hxstep, hconj_r, ih]
+        have h1 : r * r ^ (k : ℤ) = r ^ ((k : ℤ) + 1) := by rw [add_comm, zpow_one_add]
+        have h2 : r ^ (-(k : ℤ)) * r⁻¹ = r ^ (-((k : ℤ) + 1)) := by
+          rw [neg_add, zpow_add, zpow_neg_one]
+        calc
+          r * (r ^ (k : ℤ) * b * r ^ (-(k : ℤ))) * r⁻¹
+              = (r * r ^ (k : ℤ)) * b * (r ^ (-(k : ℤ)) * r⁻¹) := by simp [mul_assoc]
+          _ = r ^ ((k : ℤ) + 1) * b * r ^ (-((k : ℤ) + 1)) := by rw [h1, h2]
+    | pred k ih =>
+        have hxstep : x (-(k : ℤ) - 1) = r⁻¹ (x (-(k : ℤ))) := by
+          change (r ^ (-(k : ℤ) - 1)) j = r⁻¹ ((r ^ (-(k : ℤ))) j)
+          rw [sub_eq_neg_add, zpow_add, zpow_neg_one]
+          rfl
+        rw [hxstep, hconj_rinv, ih]
+        have h1 : r⁻¹ * r ^ (-(k : ℤ)) = r ^ (-(k : ℤ) - 1) := by
+          rw [sub_eq_neg_add, zpow_add, zpow_neg_one]
+        have h2 : r ^ (-(-(k : ℤ))) * r = r ^ (-(-(k : ℤ) - 1)) := by
+          have hexp : -(-(k : ℤ) - 1) = -(-(k : ℤ)) + 1 := by ring
+          rw [hexp, zpow_add_one]
+        calc
+          r⁻¹ * (r ^ (-(k : ℤ)) * b * r ^ (-(-(k : ℤ)))) * r
+              = (r⁻¹ * r ^ (-(k : ℤ))) * b * (r ^ (-(-(k : ℤ))) * r) := by simp [mul_assoc]
+          _ = r ^ (-(k : ℤ) - 1) * b * r ^ (-(-(k : ℤ) - 1)) := by rw [h1, h2]
+  -- Doubling map f y := τ y j satisfies f (x n) = x (2 * n)
+  let f : ι → ι := fun y => τ y j
+  have hfx : ∀ n : ℤ, f (x n) = x (2 * n) := by
+    intro n
+    change (τ (x n)) j = (r ^ (2 * n)) j
+    rw [hτx n]
+    calc
+      (r ^ n * b * r ^ (-n)) j = (r ^ n) (b (x (-n))) := rfl
+      _ = (r ^ n) (x n) := by rw [hbx (-n), neg_neg]
+      _ = (r ^ n * r ^ n) j := rfl
+      _ = (r ^ (2 * n)) j := by rw [← zpow_add, two_mul]
+  -- Finite orbit O = {x n : n ∈ ℤ} realized via Fin (orderOf r)
+  have hord_pos : 0 < orderOf r := orderOf_pos r
+  let O : Finset ι := Finset.univ.image (fun k : Fin (orderOf r) => x (k : ℤ))
+  have hx_mem_O : ∀ n : ℤ, x n ∈ O := by
+    intro n
+    let N : ℕ := orderOf r
+    have hNpos : (0 : ℤ) < (N : ℤ) := by exact_mod_cast hord_pos
+    let rem : ℤ := n % (N : ℤ)
+    have hrem_nn : 0 ≤ rem := Int.emod_nonneg n (ne_of_gt hNpos)
+    have hrem_lt : rem < (N : ℤ) := Int.emod_lt_of_pos n hNpos
+    let k : Fin N := ⟨rem.toNat, by omega⟩
+    have hk_eq : (k : ℤ) = rem := by
+      change (rem.toNat : ℤ) = rem
+      exact Int.toNat_of_nonneg hrem_nn
+    have hdiv : n = (N : ℤ) * (n / (N : ℤ)) + rem := by
+      have := Int.emod_add_mul_ediv n (N : ℤ)
+      dsimp only [rem]
+      linarith
+    have hpowN : r ^ (N : ℤ) = 1 := by
+      rw [zpow_natCast]
+      exact pow_orderOf_eq_one r
+    have hxeq : x n = x (k : ℤ) := by
+      change (r ^ n) j = (r ^ (k : ℤ)) j
+      rw [hdiv, zpow_add, zpow_mul, hpowN, one_zpow, one_mul, hk_eq]
+    rw [hxeq]
+    exact Finset.mem_image_of_mem _ (Finset.mem_univ k)
+  -- f maps O into O
+  have hf_maps : ∀ y ∈ O, f y ∈ O := by
+    intro y hy
+    rcases Finset.mem_image.1 hy with ⟨k, _, rfl⟩
+    rw [hfx (k : ℤ)]
+    exact hx_mem_O _
+  -- f is injective on O
+  have hf_inj : Set.InjOn f (O : Set ι) := by
+    intro y1 hy1 y2 hy2 hfeq
+    rcases Finset.mem_image.1 hy1 with ⟨k1, _, rfl⟩
+    rcases Finset.mem_image.1 hy2 with ⟨k2, _, rfl⟩
+    rw [hfx, hfx] at hfeq
+    -- Apply r ^ (-(k1 + k2)) to x (2*k1) = x (2*k2) to get x (k1 - k2) = x (k2 - k1) = b (x (k1 - k2))
+    have hshift : x ((k1 : ℤ) - (k2 : ℤ)) = x ((k2 : ℤ) - (k1 : ℤ)) := by
+      have h1 : (r ^ (-((k1 : ℤ) + (k2 : ℤ)))) (x (2 * (k1 : ℤ))) =
+          (r ^ (-((k1 : ℤ) + (k2 : ℤ)))) (x (2 * (k2 : ℤ))) := congrArg _ hfeq
+      change (r ^ (-((k1 : ℤ) + (k2 : ℤ))) * r ^ (2 * (k1 : ℤ))) j =
+          (r ^ (-((k1 : ℤ) + (k2 : ℤ))) * r ^ (2 * (k2 : ℤ))) j at h1
+      rw [← zpow_add, ← zpow_add] at h1
+      have e1 : -((k1 : ℤ) + (k2 : ℤ)) + 2 * (k1 : ℤ) = (k1 : ℤ) - (k2 : ℤ) := by ring
+      have e2 : -((k1 : ℤ) + (k2 : ℤ)) + 2 * (k2 : ℤ) = (k2 : ℤ) - (k1 : ℤ) := by ring
+      rw [e1, e2] at h1
+      exact h1
+    have hfix_b : b (x ((k1 : ℤ) - (k2 : ℤ))) = x ((k1 : ℤ) - (k2 : ℤ)) := by
+      rw [hbx]
+      have : -((k1 : ℤ) - (k2 : ℤ)) = (k2 : ℤ) - (k1 : ℤ) := by ring
+      rw [this, ← hshift]
+    have hdiff_j : x ((k1 : ℤ) - (k2 : ℤ)) = j := (hfix j _).1 hfix_b
+    change (r ^ (k1 : ℤ)) j = (r ^ (k2 : ℤ)) j
+    calc
+      (r ^ (k1 : ℤ)) j = (r ^ (k2 : ℤ) * r ^ ((k1 : ℤ) - (k2 : ℤ))) j := by
+        rw [← zpow_add, add_sub_cancel]
+      _ = (r ^ (k2 : ℤ)) (x ((k1 : ℤ) - (k2 : ℤ))) := rfl
+      _ = (r ^ (k2 : ℤ)) j := by rw [hdiff_j]
+  -- Bijectivity of f on O and on O \ A
+  have hf_img_O : O.image f = O := by
+    refine Finset.eq_of_subset_of_card_le ?_ ?_
+    · intro z hz
+      rcases Finset.mem_image.1 hz with ⟨y, hy, rfl⟩
+      exact hf_maps y hy
+    · rw [Finset.card_image_of_injOn hf_inj]
+  let S : Finset ι := A ∩ O
+  let T : Finset ι := O \ S
+  have hf_maps_T : ∀ y ∈ T, f y ∈ T := by
+    intro y hy
+    have hyO : y ∈ O := (Finset.mem_sdiff.1 hy).1
+    have hyA : y ∉ A := by
+      intro hmem
+      exact (Finset.mem_sdiff.1 hy).2 (Finset.mem_inter.2 ⟨hmem, hyO⟩)
+    refine Finset.mem_sdiff.2 ⟨hf_maps y hyO, ?_⟩
+    intro hfyS
+    exact hexcl y hyA j hj (Finset.mem_inter.1 hfyS).1
+  have hf_inj_T : Set.InjOn f (T : Set ι) :=
+    hf_inj.mono (by intro y hy; exact (Finset.mem_sdiff.1 hy).1)
+  have hf_img_T : T.image f = T := by
+    refine Finset.eq_of_subset_of_card_le ?_ ?_
+    · intro z hz
+      rcases Finset.mem_image.1 hz with ⟨y, hy, rfl⟩
+      exact hf_maps_T y hy
+    · rw [Finset.card_image_of_injOn hf_inj_T]
+  -- Therefore f maps S into S
+  have hf_maps_S : ∀ y ∈ S, f y ∈ S := by
+    intro y hy
+    have hyO : y ∈ O := (Finset.mem_inter.1 hy).2
+    by_contra hnotS
+    have hfyT : f y ∈ T := Finset.mem_sdiff.2 ⟨hf_maps y hyO, hnotS⟩
+    rw [← hf_img_T] at hfyT
+    rcases Finset.mem_image.1 hfyT with ⟨y', hy'T, hfeq⟩
+    have hy'O : y' ∈ O := (Finset.mem_sdiff.1 hy'T).1
+    have hy_eq : y' = y := hf_inj hy'O hyO hfeq
+    rw [hy_eq] at hy'T
+    exact (Finset.mem_sdiff.1 hy'T).2 hy
+  -- Find x t ∈ O with f (x t) = x 1; then a (x t) = x t so x t = i ∈ S, hence f i = τ i j ∈ A
+  have hx1_mem : x 1 ∈ O.image f := by
+    rw [hf_img_O]
+    exact hx_mem_O 1
+  rcases Finset.mem_image.1 hx1_mem with ⟨y, hyO, hfy⟩
+  rcases Finset.mem_image.1 hyO with ⟨k, _, rfl⟩
+  rw [hfx (k : ℤ)] at hfy
+  have hfix_a : a (x (k : ℤ)) = x (k : ℤ) := by
+    rw [hax (k : ℤ)]
+    have h1 : (r ^ (-(k : ℤ))) (x (2 * (k : ℤ))) = (r ^ (-(k : ℤ))) (x 1) := congrArg _ hfy
+    change (r ^ (-(k : ℤ)) * r ^ (2 * (k : ℤ))) j = (r ^ (-(k : ℤ)) * r ^ (1 : ℤ)) j at h1
+    rw [← zpow_add, ← zpow_add] at h1
+    have e1 : -(k : ℤ) + 2 * (k : ℤ) = (k : ℤ) := by ring
+    have e2 : -(k : ℤ) + 1 = 1 - (k : ℤ) := by ring
+    rw [e1, e2] at h1
+    exact h1.symm
+  have hxk_eq_i : x (k : ℤ) = i := (hfix i _).1 hfix_a
+  have hi_mem_S : i ∈ S := Finset.mem_inter.2 ⟨hi, hxk_eq_i ▸ hyO⟩
+  exact (Finset.mem_inter.1 (hf_maps_S i hi_mem_S)).1
+
+/-- **Theorem 5.0b (Equal-Size Three-Support Partition).**
+If a finite index type `ι` is partitioned into three nonempty subsets `A, A', A'' : Finset ι`
+such that involutions centered in `A` swap `A'` to `A''` and involutions centered in `A'` swap
+`A` to `A''`, then `|A| = |A'| = |A''|` and `|ι| = 3 |A|`. -/
+theorem three_support_equal_card {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (τ : ι → Equiv.Perm ι)
+    (A A' A'' : Finset ι)
+    (hA : A.Nonempty) (hA' : A'.Nonempty)
+    (hdisj1 : Disjoint A A') (hdisj2 : Disjoint A A'') (hdisj3 : Disjoint A' A'')
+    (hcov : A ∪ A' ∪ A'' = Finset.univ)
+    (hswapA : ∀ i ∈ A, A'.image (τ i) = A'')
+    (hswapA' : ∀ i ∈ A', A.image (τ i) = A'') :
+    A.card = A'.card ∧ A'.card = A''.card ∧ Fintype.card ι = 3 * A.card := by
+  rcases hA with ⟨i, hi⟩
+  rcases hA' with ⟨i', hi'⟩
+  have h1 : A'.card = A''.card := by
+    rw [← hswapA i hi, Finset.card_image_of_injective _ (τ i).injective]
+  have h2 : A.card = A''.card := by
+    rw [← hswapA' i' hi', Finset.card_image_of_injective _ (τ i').injective]
+  have hdisj12 : Disjoint (A ∪ A') A'' := Finset.disjoint_union_left.2 ⟨hdisj2, hdisj3⟩
+  have hcard : Fintype.card ι = A.card + A'.card + A''.card := by
+    calc
+      Fintype.card ι = (Finset.univ : Finset ι).card := rfl
+      _ = (A ∪ A' ∪ A'').card := by rw [hcov]
+      _ = (A ∪ A').card + A''.card := Finset.card_union_of_disjoint hdisj12
+      _ = A.card + A'.card + A''.card := by rw [Finset.card_union_of_disjoint hdisj1]
+  refine ⟨h2.trans h1.symm, h1, ?_⟩
+  omega
 
 structure ConjugateTripleBlock (R : Type*) [Ring R] where
   P0 : R
@@ -1168,10 +1827,767 @@ theorem norm_one_torus_invariance {K : Type*} [CommRing K]
 end Stage5
 
 /-! ============================================================================
-    STAGE 6: GENUINE `Mathlib.Computability` TURING-MACHINE THEOREMS
+    STAGE 6: CONCRETE RATIONAL/INTEGER CUBICS, POSITIVE SEMI-DECIDABILITY,
+    AND `Mathlib.Computability` ALTERNATING SEARCH & MINIMIZER EXTRACTION
     ============================================================================ -/
 
 section Stage6
+
+/-- A concrete rational cubic polynomial `f : (Fin n → ℤ) → ℚ` given by explicit rational
+cubic, quadratic, linear, and constant coefficients. -/
+structure RatCubic (n : ℕ) where
+  c3 : Fin n → Fin n → Fin n → ℚ
+  c2 : Fin n → Fin n → ℚ
+  c1 : Fin n → ℚ
+  c0 : ℚ
+
+/-- Exact rational evaluation of a `RatCubic` at an integer point `x : Fin n → ℤ`. -/
+def RatCubic.eval {n : ℕ} (f : RatCubic n) (x : Fin n → ℤ) : ℚ :=
+  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+      f.c3 i j k * (x i : ℚ) * (x j : ℚ) * (x k : ℚ)) +
+  (∑ i : Fin n, ∑ j : Fin n, f.c2 i j * (x i : ℚ) * (x j : ℚ)) +
+  (∑ i : Fin n, f.c1 i * (x i : ℚ)) +
+  f.c0
+
+/-- Explicit positive common denominator of all rational coefficients of `f`. -/
+def RatCubic.commonDenom {n : ℕ} (f : RatCubic n) : ℕ :=
+  (∏ i : Fin n, ∏ j : Fin n, ∏ k : Fin n, (f.c3 i j k).den) *
+  (∏ i : Fin n, ∏ j : Fin n, (f.c2 i j).den) *
+  (∏ i : Fin n, (f.c1 i).den) *
+  f.c0.den
+
+lemma RatCubic.commonDenom_pos {n : ℕ} (f : RatCubic n) : 0 < f.commonDenom := by
+  unfold RatCubic.commonDenom
+  have h3 : 0 < ∏ i : Fin n, ∏ j : Fin n, ∏ k : Fin n, (f.c3 i j k).den :=
+    Finset.prod_pos fun i _ => Finset.prod_pos fun j _ => Finset.prod_pos fun k _ => (f.c3 i j k).den_pos
+  have h2 : 0 < ∏ i : Fin n, ∏ j : Fin n, (f.c2 i j).den :=
+    Finset.prod_pos fun i _ => Finset.prod_pos fun j _ => (f.c2 i j).den_pos
+  have h1 : 0 < ∏ i : Fin n, (f.c1 i).den :=
+    Finset.prod_pos fun i _ => (f.c1 i).den_pos
+  exact mul_pos (mul_pos (mul_pos h3 h2) h1) f.c0.den_pos
+
+private lemma rat_mul_denom_dvd_int (q : ℚ) {D : ℕ} (hdvd : q.den ∣ D) :
+    ∃ k : ℤ, (D : ℚ) * q = (k : ℚ) := by
+  rcases hdvd with ⟨m, rfl⟩
+  refine ⟨(m : ℤ) * q.num, ?_⟩
+  have hden : (q.den : ℚ) ≠ 0 := Nat.cast_ne_zero.2 q.den_nz
+  rw [Nat.cast_mul, Int.cast_mul, Int.cast_natCast]
+  calc
+    ((q.den : ℚ) * (m : ℚ)) * q = (m : ℚ) * (q * (q.den : ℚ)) := by ring
+    _ = (m : ℚ) * (q.num : ℚ) := by rw [Rat.mul_den_eq_num]
+
+private lemma rat_sum_int_multiple {ι : Type*} (s : Finset ι) (g : ι → ℚ) (D : ℕ)
+    (hg : ∀ i ∈ s, ∃ k : ℤ, (D : ℚ) * g i = (k : ℚ)) :
+    ∃ k : ℤ, (D : ℚ) * ∑ i ∈ s, g i = (k : ℚ) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨0, by simp⟩
+  | @insert a t ha ih =>
+    rcases hg a (Finset.mem_insert_self a t) with ⟨ka, hka⟩
+    rcases ih (fun i hi => hg i (Finset.mem_insert_of_mem hi)) with ⟨kt, hkt⟩
+    refine ⟨ka + kt, ?_⟩
+    rw [Finset.sum_insert ha, mul_add, hka, hkt, Int.cast_add]
+
+/-- **Theorem 6.0a (Exact Integer Grid for Concrete Rational Cubics).**
+Every concrete `RatCubic n` takes values in `(1 / f.commonDenom) * ℤ` on all of `ℤ^n`. -/
+theorem ratCubic_int_multiple {n : ℕ} (f : RatCubic n) (x : Fin n → ℤ) :
+    ∃ k : ℤ, (f.commonDenom : ℚ) * f.eval x = (k : ℚ) := by
+  have hd3 : ∀ i j k : Fin n, (f.c3 i j k).den ∣ f.commonDenom := by
+    intro i j k
+    unfold RatCubic.commonDenom
+    refine dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left ?_ _) _) _
+    have h1 : (f.c3 i j k).den ∣ ∏ k' : Fin n, (f.c3 i j k').den :=
+      Finset.dvd_prod_of_mem _ (Finset.mem_univ k)
+    have h2 : (∏ k' : Fin n, (f.c3 i j k').den) ∣ ∏ j' : Fin n, ∏ k' : Fin n, (f.c3 i j' k').den :=
+      Finset.dvd_prod_of_mem _ (Finset.mem_univ j)
+    have h3 : (∏ j' : Fin n, ∏ k' : Fin n, (f.c3 i j' k').den) ∣
+        ∏ i' : Fin n, ∏ j' : Fin n, ∏ k' : Fin n, (f.c3 i' j' k').den :=
+      Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
+    exact dvd_trans h1 (dvd_trans h2 h3)
+  have hd2 : ∀ i j : Fin n, (f.c2 i j).den ∣ f.commonDenom := by
+    intro i j
+    unfold RatCubic.commonDenom
+    refine dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right ?_ _) _) _
+    have h1 : (f.c2 i j).den ∣ ∏ j' : Fin n, (f.c2 i j').den :=
+      Finset.dvd_prod_of_mem _ (Finset.mem_univ j)
+    have h2 : (∏ j' : Fin n, (f.c2 i j').den) ∣ ∏ i' : Fin n, ∏ j' : Fin n, (f.c2 i' j').den :=
+      Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
+    exact dvd_trans h1 h2
+  have hd1 : ∀ i : Fin n, (f.c1 i).den ∣ f.commonDenom := by
+    intro i
+    unfold RatCubic.commonDenom
+    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem _ (Finset.mem_univ i)) _) _
+  have hd0 : f.c0.den ∣ f.commonDenom := by
+    unfold RatCubic.commonDenom
+    exact dvd_mul_left _ _
+  have h3 : ∃ k : ℤ, (f.commonDenom : ℚ) *
+      (∑ i : Fin n, ∑ j : Fin n, ∑ l : Fin n, f.c3 i j l * (x i : ℚ) * (x j : ℚ) * (x l : ℚ)) = (k : ℚ) := by
+    refine rat_sum_int_multiple _ _ _ fun i _ =>
+      rat_sum_int_multiple _ _ _ fun j _ =>
+        rat_sum_int_multiple _ _ _ fun l _ => ?_
+    rcases rat_mul_denom_dvd_int (f.c3 i j l) (hd3 i j l) with ⟨m, hm⟩
+    refine ⟨m * x i * x j * x l, ?_⟩
+    push_cast
+    calc
+      (f.commonDenom : ℚ) * (f.c3 i j l * (x i : ℚ) * (x j : ℚ) * (x l : ℚ))
+          = ((f.commonDenom : ℚ) * f.c3 i j l) * (x i : ℚ) * (x j : ℚ) * (x l : ℚ) := by ring
+      _ = (m : ℚ) * (x i : ℚ) * (x j : ℚ) * (x l : ℚ) := by rw [hm]
+  have h2 : ∃ k : ℤ, (f.commonDenom : ℚ) *
+      (∑ i : Fin n, ∑ j : Fin n, f.c2 i j * (x i : ℚ) * (x j : ℚ)) = (k : ℚ) := by
+    refine rat_sum_int_multiple _ _ _ fun i _ =>
+      rat_sum_int_multiple _ _ _ fun j _ => ?_
+    rcases rat_mul_denom_dvd_int (f.c2 i j) (hd2 i j) with ⟨m, hm⟩
+    refine ⟨m * x i * x j, ?_⟩
+    push_cast
+    calc
+      (f.commonDenom : ℚ) * (f.c2 i j * (x i : ℚ) * (x j : ℚ))
+          = ((f.commonDenom : ℚ) * f.c2 i j) * (x i : ℚ) * (x j : ℚ) := by ring
+      _ = (m : ℚ) * (x i : ℚ) * (x j : ℚ) := by rw [hm]
+  have h1 : ∃ k : ℤ, (f.commonDenom : ℚ) * (∑ i : Fin n, f.c1 i * (x i : ℚ)) = (k : ℚ) := by
+    refine rat_sum_int_multiple _ _ _ fun i _ => ?_
+    rcases rat_mul_denom_dvd_int (f.c1 i) (hd1 i) with ⟨m, hm⟩
+    refine ⟨m * x i, ?_⟩
+    push_cast
+    calc
+      (f.commonDenom : ℚ) * (f.c1 i * (x i : ℚ))
+          = ((f.commonDenom : ℚ) * f.c1 i) * (x i : ℚ) := by ring
+      _ = (m : ℚ) * (x i : ℚ) := by rw [hm]
+  rcases h3 with ⟨k3, hk3⟩
+  rcases h2 with ⟨k2, hk2⟩
+  rcases h1 with ⟨k1, hk1⟩
+  rcases rat_mul_denom_dvd_int f.c0 hd0 with ⟨k0, hk0⟩
+  refine ⟨k3 + k2 + k1 + k0, ?_⟩
+  unfold RatCubic.eval
+  push_cast
+  linarith
+
+/-- **Theorem 6.0b (Unconditional Exact Rational Attainment for Concrete `RatCubic`).** -/
+theorem ratCubic_attains_min {n : ℕ} (S : Set (Fin n → ℤ)) (hS : S.Nonempty)
+    (f : RatCubic n) (hbdd : ∃ M : ℚ, ∀ x ∈ S, M ≤ f.eval x) :
+    ∃ xstar ∈ S, ∀ x ∈ S, f.eval xstar ≤ f.eval x :=
+  rational_grid_attains_min S hS f.eval f.commonDenom f.commonDenom_pos
+    (ratCubic_int_multiple f) hbdd
+
+/-- Cleared-denominator integer polyhedron `{x ∈ ℤ^n : A x ≤ b}` (equivalent to any rational
+polyhedron after multiplying each inequality by the positive LCM of its denominators). -/
+structure IntPolyhedron (n m : ℕ) where
+  A : Fin m → Fin n → ℤ
+  b : Fin m → ℤ
+
+def IntPolyhedron.mem {n m : ℕ} (P : IntPolyhedron n m) (x : Fin n → ℤ) : Prop :=
+  ∀ i : Fin m, (∑ j : Fin n, P.A i j * x j) ≤ P.b i
+
+instance {n m : ℕ} (P : IntPolyhedron n m) (x : Fin n → ℤ) : Decidable (P.mem x) :=
+  inferInstanceAs (Decidable (∀ i : Fin m, (∑ j : Fin n, P.A i j * x j) ≤ P.b i))
+
+/-- Cleared-denominator integer cubic `F : (Fin n → ℤ) → ℤ` (equivalent to `D * f(x)` for a
+rational cubic `f`). -/
+structure IntCubic (n : ℕ) where
+  c3 : Fin n → Fin n → Fin n → ℤ
+  c2 : Fin n → Fin n → ℤ
+  c1 : Fin n → ℤ
+  c0 : ℤ
+
+def IntCubic.eval {n : ℕ} (F : IntCubic n) (x : Fin n → ℤ) : ℤ :=
+  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, F.c3 i j k * x i * x j * x k) +
+  (∑ i : Fin n, ∑ j : Fin n, F.c2 i j * x i * x j) +
+  (∑ i : Fin n, F.c1 i * x i) +
+  F.c0
+
+/-- Concrete integer threshold feasibility predicate for `(P, F, z)`. -/
+def ReachesIntThreshold {n m : ℕ} (P : IntPolyhedron n m) (F : IntCubic n) (z : ℤ) : Prop :=
+  ∃ x : Fin n → ℤ, P.mem x ∧ F.eval x ≤ z
+
+/-- Recession cone of the cleared-denominator polyhedron `P = {x : A x ≤ b}`:
+`d` lies in the recession cone iff `A d ≤ 0` coordinatewise. -/
+def IntPolyhedron.inRecessionCone {n m : ℕ} (P : IntPolyhedron n m) (d : Fin n → ℤ) : Prop :=
+  ∀ i : Fin m, (∑ j : Fin n, P.A i j * d j) ≤ 0
+
+lemma IntPolyhedron.mem_add_nat_smul {n m : ℕ} (P : IntPolyhedron n m)
+    {x₀ d : Fin n → ℤ} (hx₀ : P.mem x₀) (hd : P.inRecessionCone d) (t : ℕ) :
+    P.mem (fun j => x₀ j + (t : ℤ) * d j) := by
+  intro i
+  have hsum : ∑ j : Fin n, P.A i j * (x₀ j + (t : ℤ) * d j) =
+      (∑ j : Fin n, P.A i j * x₀ j) + (t : ℤ) * ∑ j : Fin n, P.A i j * d j := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => by ring
+  rw [hsum]
+  have htd : (t : ℤ) * ∑ j : Fin n, P.A i j * d j ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg t) (hd i)
+  linarith [hx₀ i]
+
+/-- Homogeneous cubic part `C(d)` of a concrete `IntCubic`. -/
+def IntCubic.cubicPart {n : ℕ} (F : IntCubic n) (d : Fin n → ℤ) : ℤ :=
+  ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, F.c3 i j k * d i * d j * d k
+
+/-- Homogeneous quadratic part `Q(d)` of a concrete `IntCubic`. -/
+def IntCubic.quadPart {n : ℕ} (F : IntCubic n) (d : Fin n → ℤ) : ℤ :=
+  ∑ i : Fin n, ∑ j : Fin n, F.c2 i j * d i * d j
+
+/-- Exact `t²` ray coefficient `Q(d) + 3 B(x₀, d, d)` of `F(x₀ + t d)` (without assuming symmetry
+of `F.c3` or `F.c2`). -/
+def IntCubic.rayQuadCoeff {n : ℕ} (F : IntCubic n) (x₀ d : Fin n → ℤ) : ℤ :=
+  F.quadPart d +
+    ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+      F.c3 i j k * (x₀ i * d j * d k + d i * x₀ j * d k + d i * d j * x₀ k)
+
+/-- Exact `t¹` return-quadratic coefficient `g_d(x₀)` of `F(x₀ + t d)`. -/
+def IntCubic.returnQuad {n : ℕ} (F : IntCubic n) (d x₀ : Fin n → ℤ) : ℤ :=
+  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+      F.c3 i j k * (d i * x₀ j * x₀ k + x₀ i * d j * x₀ k + x₀ i * x₀ j * d k)) +
+  (∑ i : Fin n, ∑ j : Fin n, F.c2 i j * (d i * x₀ j + x₀ i * d j)) +
+  (∑ i : Fin n, F.c1 i * d i)
+
+/-- Exact integer ray Taylor expansion for any concrete `IntCubic n`. -/
+theorem IntCubic.ray_expansion {n : ℕ} (F : IntCubic n) (x₀ d : Fin n → ℤ) (t : ℤ) :
+    F.eval (fun j => x₀ j + t * d j) =
+      t ^ 3 * F.cubicPart d + t ^ 2 * F.rayQuadCoeff x₀ d + t * F.returnQuad d x₀ + F.eval x₀ := by
+  have h3 : (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+      F.c3 i j k * (x₀ i + t * d i) * (x₀ j + t * d j) * (x₀ k + t * d k)) =
+      t ^ 3 * F.cubicPart d +
+      t ^ 2 * (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+        F.c3 i j k * (x₀ i * d j * d k + d i * x₀ j * d k + d i * d j * x₀ k)) +
+      t * (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+        F.c3 i j k * (d i * x₀ j * x₀ k + x₀ i * d j * x₀ k + x₀ i * x₀ j * d k)) +
+      (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, F.c3 i j k * x₀ i * x₀ j * x₀ k) := by
+    unfold IntCubic.cubicPart
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ =>
+      Finset.sum_congr rfl fun j _ =>
+        Finset.sum_congr rfl fun k _ => by ring
+  have h2 : (∑ i : Fin n, ∑ j : Fin n,
+      F.c2 i j * (x₀ i + t * d i) * (x₀ j + t * d j)) =
+      t ^ 2 * F.quadPart d +
+      t * (∑ i : Fin n, ∑ j : Fin n, F.c2 i j * (d i * x₀ j + x₀ i * d j)) +
+      (∑ i : Fin n, ∑ j : Fin n, F.c2 i j * x₀ i * x₀ j) := by
+    unfold IntCubic.quadPart
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ =>
+      Finset.sum_congr rfl fun j _ => by ring
+  have h1 : (∑ i : Fin n, F.c1 i * (x₀ i + t * d i)) =
+      t * (∑ i : Fin n, F.c1 i * d i) + (∑ i : Fin n, F.c1 i * x₀ i) := by
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => by ring
+  unfold IntCubic.eval IntCubic.rayQuadCoeff IntCubic.returnQuad
+  rw [h3, h2, h1]
+  ring
+
+/-- **Theorem 4.6 (Concrete Escape-Certificate Soundness for `IntPolyhedron` / `IntCubic`).**
+If `x₀ ∈ P ∩ ℤ^n` and `d ∈ ℤ^n` lies in the recession cone of `P` with either `C(d) < 0`,
+or (`C(d) = 0` and `Q(d) + 3 B(x₀, d, d) < 0`), or (`C(d) = 0`, `Q(d) + 3 B(x₀, d, d) = 0`, and
+`g_d(x₀) < 0`), then for every integer bound `M : ℤ` there exists `t : ℕ` with
+`x₀ + t•d ∈ P ∩ ℤ^n` and `F(x₀ + t•d) < M`. -/
+theorem intCubic_escape_certificate_sound {n m : ℕ}
+    (P : IntPolyhedron n m) (F : IntCubic n)
+    (x₀ d : Fin n → ℤ)
+    (hx₀ : P.mem x₀) (hd : P.inRecessionCone d)
+    (hesc : F.cubicPart d < 0 ∨
+            (F.cubicPart d = 0 ∧ F.rayQuadCoeff x₀ d < 0) ∨
+            (F.cubicPart d = 0 ∧ F.rayQuadCoeff x₀ d = 0 ∧ F.returnQuad d x₀ < 0)) :
+    ∀ M : ℤ, ∃ t : ℕ, P.mem (fun j => x₀ j + (t : ℤ) * d j) ∧
+      F.eval (fun j => x₀ j + (t : ℤ) * d j) < M := by
+  intro M
+  set a3 := F.cubicPart d
+  set a2 := F.rayQuadCoeff x₀ d
+  set a1 := F.returnQuad d x₀
+  set a0 := F.eval x₀
+  rcases hesc with ha3 | ⟨ha3, ha2⟩ | ⟨ha3, ha2, ha1⟩
+  · let t : ℕ := a2.natAbs + a1.natAbs + (a0 - M).natAbs + 2
+    refine ⟨t, P.mem_add_nat_smul hx₀ hd t, ?_⟩
+    rw [F.ray_expansion x₀ d (t : ℤ)]
+    have ht_ge : (2 : ℤ) ≤ (t : ℤ) := by omega
+    have ha3_le : a3 ≤ -1 := by omega
+    have h2 : a2 ≤ (a2.natAbs : ℤ) := Int.le_natAbs
+    have h1 : a1 ≤ (a1.natAbs : ℤ) := Int.le_natAbs
+    have h0 : a0 - M ≤ ((a0 - M).natAbs : ℤ) := Int.le_natAbs
+    have hsum_lt : (a2.natAbs : ℤ) + (a1.natAbs : ℤ) + ((a0 - M).natAbs : ℤ) < (t : ℤ) := by
+      dsimp only [t]; push_cast; omega
+    have ht_sq : (1 : ℤ) ≤ (t : ℤ) ^ 2 := by nlinarith
+    have ht_le_sq : (t : ℤ) ≤ (t : ℤ) ^ 2 := by nlinarith
+    have hbound2 : (t : ℤ) ^ 2 * a2 ≤ (t : ℤ) ^ 2 * (a2.natAbs : ℤ) := by nlinarith
+    have hbound1 : (t : ℤ) * a1 ≤ (t : ℤ) ^ 2 * (a1.natAbs : ℤ) := by nlinarith
+    have hbound0 : a0 - M ≤ (t : ℤ) ^ 2 * ((a0 - M).natAbs : ℤ) := by nlinarith
+    have ht3_nn : (0 : ℤ) ≤ (t : ℤ) ^ 3 := by positivity
+    have hcub : (t : ℤ) ^ 3 * a3 ≤ -((t : ℤ) ^ 3) := by
+      have := mul_le_mul_of_nonneg_left ha3_le ht3_nn
+      linarith
+    have hdom : (t : ℤ) ^ 2 * ((a2.natAbs : ℤ) + (a1.natAbs : ℤ) + ((a0 - M).natAbs : ℤ)) <
+        (t : ℤ) ^ 3 := by nlinarith
+    change (t : ℤ) ^ 3 * a3 + (t : ℤ) ^ 2 * a2 + (t : ℤ) * a1 + a0 < M
+    linarith
+  · let t : ℕ := a1.natAbs + (a0 - M).natAbs + 2
+    refine ⟨t, P.mem_add_nat_smul hx₀ hd t, ?_⟩
+    rw [F.ray_expansion x₀ d (t : ℤ)]
+    change (t : ℤ) ^ 3 * a3 + (t : ℤ) ^ 2 * a2 + (t : ℤ) * a1 + a0 < M
+    rw [ha3, mul_zero, zero_add]
+    have ht_ge : (2 : ℤ) ≤ (t : ℤ) := by omega
+    have ha2_le : a2 ≤ -1 := by omega
+    have h1 : a1 ≤ (a1.natAbs : ℤ) := Int.le_natAbs
+    have h0 : a0 - M ≤ ((a0 - M).natAbs : ℤ) := Int.le_natAbs
+    have hsum_lt : (a1.natAbs : ℤ) + ((a0 - M).natAbs : ℤ) < (t : ℤ) := by
+      dsimp only [t]; push_cast; omega
+    have hbound1 : (t : ℤ) * a1 ≤ (t : ℤ) * (a1.natAbs : ℤ) := by nlinarith
+    have hbound0 : a0 - M ≤ (t : ℤ) * ((a0 - M).natAbs : ℤ) := by nlinarith
+    have hquad : (t : ℤ) ^ 2 * a2 ≤ -((t : ℤ) ^ 2) := by nlinarith
+    have hdom : (t : ℤ) * ((a1.natAbs : ℤ) + ((a0 - M).natAbs : ℤ)) < (t : ℤ) ^ 2 := by nlinarith
+    linarith
+  · let t : ℕ := (a0 - M).natAbs + 1
+    refine ⟨t, P.mem_add_nat_smul hx₀ hd t, ?_⟩
+    rw [F.ray_expansion x₀ d (t : ℤ)]
+    change (t : ℤ) ^ 3 * a3 + (t : ℤ) ^ 2 * a2 + (t : ℤ) * a1 + a0 < M
+    rw [ha3, ha2, mul_zero, mul_zero, zero_add, zero_add]
+    have ha1_le : a1 ≤ -1 := by omega
+    have h0 : a0 - M ≤ ((a0 - M).natAbs : ℤ) := Int.le_natAbs
+    have hlt : ((a0 - M).natAbs : ℤ) < (t : ℤ) := by dsimp only [t]; push_cast; omega
+    have hlin : (t : ℤ) * a1 ≤ -(t : ℤ) := by nlinarith
+    linarith
+
+/-- Concrete refutation certificate for a single piece `U ⊆ ℤ^n` of a finite cover of `P ∩ ℤ^n`:
+either a direct value lower bound `F(x) > τ` on `U ∩ P`, a modular linear-form obstruction
+separating `U` from `P ∩ ℤ^n`, or a finite bounding box `[lo, hi]` on which every feasible
+point obeys `F(x) > τ`. -/
+inductive IntCubicPieceRefutation {n m : ℕ} (P : IntPolyhedron n m) (F : IntCubic n)
+    (τ : ℤ) (U : Set (Fin n → ℤ)) : Prop where
+  | lowerBound (h : ∀ x ∈ U, P.mem x → τ < F.eval x)
+  | modularObstruction (c : Fin n → ℤ) (q : ℕ) (r : ℤ) (hq : 0 < q)
+      (hU : ∀ x ∈ U, (∑ j : Fin n, c j * x j) % (q : ℤ) = r)
+      (hP : ∀ x : Fin n → ℤ, P.mem x → (∑ j : Fin n, c j * x j) % (q : ℤ) ≠ r)
+  | boxBound (lo hi : Fin n → ℤ)
+      (hsub : ∀ x ∈ U, ∀ j : Fin n, lo j ≤ x j ∧ x j ≤ hi j)
+      (hcheck : ∀ x : Fin n → ℤ, (∀ j : Fin n, lo j ≤ x j ∧ x j ≤ hi j) →
+        P.mem x → τ < F.eval x)
+
+/-- Concrete decidable finite-box refutation checker for `IntPolyhedron` / `IntCubic`:
+tests every integer vector `x` in the box `∏ j, [lo j, hi j]`. -/
+def intBoxRefutesCheck {n m : ℕ} (P : IntPolyhedron n m) (F : IntCubic n) (τ : ℤ)
+    (lo hi : Fin n → ℤ) : Bool :=
+  decide (∀ x ∈ Fintype.piFinset (fun j : Fin n => Finset.Icc (lo j) (hi j)),
+    P.mem x → τ < F.eval x)
+
+/-- Soundness of the executable finite-box refutation checker `intBoxRefutesCheck`. -/
+theorem intBoxRefutesCheck_sound {n m : ℕ} (P : IntPolyhedron n m) (F : IntCubic n) (τ : ℤ)
+    (lo hi : Fin n → ℤ)
+    (hok : intBoxRefutesCheck P F τ lo hi = true) :
+    ∀ x : Fin n → ℤ, (∀ j : Fin n, lo j ≤ x j ∧ x j ≤ hi j) → P.mem x → τ < F.eval x := by
+  intro x hbox hmem
+  have hall := of_decide_eq_true hok
+  have hx_in : x ∈ Fintype.piFinset (fun j : Fin n => Finset.Icc (lo j) (hi j)) := by
+    rw [Fintype.mem_piFinset]
+    intro j
+    exact Finset.mem_Icc.2 (hbox j)
+  exact hall x hx_in hmem
+
+/-- **Theorem 6.2a (Concrete Finite-Cover / Cylinder-Cover Refutation Soundness).**
+If `P ∩ ℤ^n` is covered by finitely many sets `U₁, ..., U_k` (such as boxes or norm-one torus
+cylinders) each carrying a concrete `IntCubicPieceRefutation` (lower bound `F > τ`, modular
+obstruction, or refuted bounding box), then `¬ ∃ x ∈ P ∩ ℤ^n, F(x) ≤ τ`. -/
+theorem intCubic_finite_cover_sound {n m k : ℕ}
+    (P : IntPolyhedron n m) (F : IntCubic n) (τ : ℤ)
+    (U : Fin k → Set (Fin n → ℤ))
+    (hcov : ∀ x : Fin n → ℤ, P.mem x → ∃ i : Fin k, x ∈ U i)
+    (href : ∀ i : Fin k, IntCubicPieceRefutation P F τ (U i)) :
+    ¬ ReachesIntThreshold P F τ := by
+  rintro ⟨x, hmem, hle⟩
+  rcases hcov x hmem with ⟨i, hxi⟩
+  cases href i with
+  | lowerBound hlb =>
+      exact not_lt_of_ge hle (hlb x hxi hmem)
+  | modularObstruction c q r _ hU hP =>
+      exact hP x hmem (hU x hxi)
+  | boxBound lo hi hsub hcheck =>
+      exact not_lt_of_ge hle (hcheck x (hsub x hxi) hmem)
+
+/-- **Theorem 6.2b (Concrete Real-Sieve Soundness for `IntPolyhedron` / `IntCubic`).**
+If a real-closed-field sieve relaxation `R ⊆ ℝ^n` contains the real image of every integer
+solution `(x ∈ P ∩ ℤ^n, F(x) ≤ τ)` and is certified empty (`R = ∅`), then
+`¬ ReachesIntThreshold P F τ`. -/
+theorem intCubic_real_sieve_sound {n m : ℕ}
+    (P : IntPolyhedron n m) (F : IntCubic n) (τ : ℤ)
+    (R : Set (Fin n → ℝ))
+    (hrelax : ∀ x : Fin n → ℤ, P.mem x → F.eval x ≤ τ → (fun j => (x j : ℝ)) ∈ R)
+    (hempty : R = ∅) :
+    ¬ ReachesIntThreshold P F τ := by
+  rintro ⟨x, hmem, hle⟩
+  have hin : (fun j => (x j : ℝ)) ∈ R := hrelax x hmem hle
+  rw [hempty] at hin
+  exact hin
+
+/-- Surjective primitive-recursive decoding of a natural number `code` to an integer vector
+`Fin n → ℤ` via Mathlib's `Encodable (List ℤ)`. -/
+def decodeIntVec (n : ℕ) (code : ℕ) : Fin n → ℤ :=
+  fun i => ((Encodable.decode (α := List ℤ) code).getD []).getD i.1 0
+
+lemma decodeIntVec_surjective (n : ℕ) (x : Fin n → ℤ) :
+    ∃ code : ℕ, decodeIntVec n code = x := by
+  refine ⟨Encodable.encode (List.ofFn x), ?_⟩
+  funext i
+  unfold decodeIntVec
+  rw [Encodable.encodek]
+  simp [List.getD_eq_getElem?_getD]
+
+private lemma encode_int_ofNat (k : ℕ) : Encodable.encode (k : ℤ) = 2 * k := by
+  change Equiv.intEquivNat (Int.ofNat k) = 2 * k
+  simp [-Int.ofNat_eq_natCast, Equiv.intEquivNat, Equiv.intEquivNatSumNat,
+    Equiv.natSumNatEquivNat, Nat.bit]
+
+private lemma encode_int_negSucc (k : ℕ) : Encodable.encode (Int.negSucc k) = 2 * k + 1 := by
+  change Equiv.intEquivNat (Int.negSucc k) = 2 * k + 1
+  simp [Equiv.intEquivNat, Equiv.intEquivNatSumNat, Equiv.natSumNatEquivNat, Nat.bit]
+
+private lemma primrec_int_ofNat : Primrec (fun k : ℕ => (k : ℤ)) := by
+  rw [← Primrec.encode_iff]
+  have h : (fun k : ℕ => Encodable.encode (k : ℤ)) = fun k => 2 * k := by
+    funext k; exact encode_int_ofNat k
+  rw [h]
+  exact Primrec.nat_mul.comp (Primrec.const 2) Primrec.id
+
+private lemma primrec_int_negSucc : Primrec Int.negSucc := by
+  rw [← Primrec.encode_iff]
+  have h : (fun k : ℕ => Encodable.encode (Int.negSucc k)) = fun k => 2 * k + 1 := by
+    funext k; exact encode_int_negSucc k
+  rw [h]
+  exact Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id) (Primrec.const 1)
+
+private lemma primrec_int_subNatNat : Primrec₂ Int.subNatNat := by
+  have hEq : (fun p : ℕ × ℕ => Int.subNatNat p.1 p.2) =
+      fun p => if p.2 ≤ p.1 then ((p.1 - p.2 : ℕ) : ℤ) else Int.negSucc (p.2 - p.1 - 1) := by
+    funext ⟨m, n⟩
+    by_cases h : n ≤ m
+    · simp only [h, ↓reduceIte, Int.subNatNat_eq_coe]
+      omega
+    · simp only [h, ↓reduceIte, Int.subNatNat_eq_coe]
+      omega
+  change Primrec (fun p : ℕ × ℕ => Int.subNatNat p.1 p.2)
+  rw [hEq]
+  exact Primrec.ite (Primrec.nat_le.comp Primrec.snd Primrec.fst)
+    (primrec_int_ofNat.comp (Primrec.nat_sub.comp Primrec.fst Primrec.snd))
+    (primrec_int_negSucc.comp
+      (Primrec.nat_sub.comp (Primrec.nat_sub.comp Primrec.snd Primrec.fst) (Primrec.const 1)))
+
+private lemma primrec_int_isNeg : Primrec (fun z : ℤ => decide (z < 0)) := by
+  have hEq : (fun z : ℤ => decide (z < 0)) = fun z => decide (Encodable.encode z % 2 = 1) := by
+    funext z
+    cases z with
+    | ofNat k =>
+      change decide ((k : ℤ) < 0) = decide (Encodable.encode (k : ℤ) % 2 = 1)
+      rw [encode_int_ofNat]; simp
+    | negSucc k =>
+      rw [encode_int_negSucc]; simp
+  rw [hEq]
+  exact PrimrecPred.decide
+    (PrimrecRel.comp Primrec.eq
+      (Primrec.nat_mod.comp Primrec.encode (Primrec.const 2)) (Primrec.const 1))
+
+private lemma primrec_int_halfCode : Primrec (fun z : ℤ => Encodable.encode z / 2) :=
+  Primrec.nat_div.comp Primrec.encode (Primrec.const 2)
+
+private lemma primrec_int_add : Primrec₂ ((· + ·) : ℤ → ℤ → ℤ) := by
+  let e : ℤ × ℤ → ℤ := fun p =>
+    let nx := decide (p.1 < 0)
+    let ny := decide (p.2 < 0)
+    let ax := Encodable.encode p.1 / 2
+    let ay := Encodable.encode p.2 / 2
+    if nx = false then
+      if ny = false then ((ax + ay : ℕ) : ℤ)
+      else Int.subNatNat ax (ay + 1)
+    else
+      if ny = false then Int.subNatNat ay (ax + 1)
+      else Int.negSucc (ax + ay + 1)
+  have hEq : (fun p : ℤ × ℤ => p.1 + p.2) = e := by
+    funext ⟨x, y⟩
+    cases x with
+    | ofNat a =>
+      cases y with
+      | ofNat b =>
+        change (a : ℤ) + (b : ℤ) = e ((a : ℤ), (b : ℤ))
+        simp [e, encode_int_ofNat]
+      | negSucc b =>
+        change (a : ℤ) + Int.negSucc b = e ((a : ℤ), Int.negSucc b)
+        simp [e, encode_int_ofNat, encode_int_negSucc, Int.subNatNat_eq_coe]
+        omega
+    | negSucc a =>
+      cases y with
+      | ofNat b =>
+        change Int.negSucc a + (b : ℤ) = e (Int.negSucc a, (b : ℤ))
+        simp [e, encode_int_ofNat, encode_int_negSucc, Int.subNatNat_eq_coe]
+        omega
+      | negSucc b =>
+        change Int.negSucc a + Int.negSucc b = e (Int.negSucc a, Int.negSucc b)
+        simp [e, encode_int_negSucc]
+        omega
+  change Primrec (fun p : ℤ × ℤ => p.1 + p.2)
+  rw [hEq]
+  have hnx : Primrec (fun p : ℤ × ℤ => decide (p.1 < 0)) := primrec_int_isNeg.comp Primrec.fst
+  have hny : Primrec (fun p : ℤ × ℤ => decide (p.2 < 0)) := primrec_int_isNeg.comp Primrec.snd
+  have hax : Primrec (fun p : ℤ × ℤ => Encodable.encode p.1 / 2) := primrec_int_halfCode.comp Primrec.fst
+  have hay : Primrec (fun p : ℤ × ℤ => Encodable.encode p.2 / 2) := primrec_int_halfCode.comp Primrec.snd
+  exact Primrec.ite (PrimrecRel.comp Primrec.eq hnx (Primrec.const false))
+    (Primrec.ite (PrimrecRel.comp Primrec.eq hny (Primrec.const false))
+      (primrec_int_ofNat.comp (Primrec.nat_add.comp hax hay))
+      (primrec_int_subNatNat.comp hax (Primrec.nat_add.comp hay (Primrec.const 1))))
+    (Primrec.ite (PrimrecRel.comp Primrec.eq hny (Primrec.const false))
+      (primrec_int_subNatNat.comp hay (Primrec.nat_add.comp hax (Primrec.const 1)))
+      (primrec_int_negSucc.comp
+        (Primrec.nat_add.comp (Primrec.nat_add.comp hax hay) (Primrec.const 1))))
+
+private lemma primrec_int_mul : Primrec₂ ((· * ·) : ℤ → ℤ → ℤ) := by
+  let e : ℤ × ℤ → ℤ := fun p =>
+    let nx := decide (p.1 < 0)
+    let ny := decide (p.2 < 0)
+    let ax := Encodable.encode p.1 / 2
+    let ay := Encodable.encode p.2 / 2
+    if nx = false then
+      if ny = false then ((ax * ay : ℕ) : ℤ)
+      else Int.subNatNat 0 (ax * (ay + 1))
+    else
+      if ny = false then Int.subNatNat 0 ((ax + 1) * ay)
+      else (((ax + 1) * (ay + 1) : ℕ) : ℤ)
+  have hEq : (fun p : ℤ × ℤ => p.1 * p.2) = e := by
+    funext ⟨x, y⟩
+    cases x with
+    | ofNat a =>
+      cases y with
+      | ofNat b =>
+        change (a : ℤ) * (b : ℤ) = e ((a : ℤ), (b : ℤ))
+        simp [e, encode_int_ofNat]
+      | negSucc b =>
+        change (a : ℤ) * Int.negSucc b = e ((a : ℤ), Int.negSucc b)
+        simp only [e, encode_int_ofNat, encode_int_negSucc]
+        have ha : 2 * a / 2 = a := by omega
+        have hb : (2 * b + 1) / 2 = b := by omega
+        rw [ha, hb]
+        simp [Int.subNatNat_eq_coe]
+        rw [Int.negSucc_eq]; ring
+    | negSucc a =>
+      cases y with
+      | ofNat b =>
+        change Int.negSucc a * (b : ℤ) = e (Int.negSucc a, (b : ℤ))
+        simp only [e, encode_int_ofNat, encode_int_negSucc]
+        have ha : (2 * a + 1) / 2 = a := by omega
+        have hb : 2 * b / 2 = b := by omega
+        rw [ha, hb]
+        simp [Int.subNatNat_eq_coe]
+        rw [Int.negSucc_eq]; ring
+      | negSucc b =>
+        change Int.negSucc a * Int.negSucc b = e (Int.negSucc a, Int.negSucc b)
+        simp only [e, encode_int_negSucc]
+        have ha : (2 * a + 1) / 2 = a := by omega
+        have hb : (2 * b + 1) / 2 = b := by omega
+        rw [ha, hb]
+        simp
+        rw [Int.negSucc_eq, Int.negSucc_eq]; ring
+  change Primrec (fun p : ℤ × ℤ => p.1 * p.2)
+  rw [hEq]
+  have hnx : Primrec (fun p : ℤ × ℤ => decide (p.1 < 0)) := primrec_int_isNeg.comp Primrec.fst
+  have hny : Primrec (fun p : ℤ × ℤ => decide (p.2 < 0)) := primrec_int_isNeg.comp Primrec.snd
+  have hax : Primrec (fun p : ℤ × ℤ => Encodable.encode p.1 / 2) := primrec_int_halfCode.comp Primrec.fst
+  have hay : Primrec (fun p : ℤ × ℤ => Encodable.encode p.2 / 2) := primrec_int_halfCode.comp Primrec.snd
+  have hax1 : Primrec (fun p : ℤ × ℤ => Encodable.encode p.1 / 2 + 1) :=
+    Primrec.nat_add.comp hax (Primrec.const 1)
+  have hay1 : Primrec (fun p : ℤ × ℤ => Encodable.encode p.2 / 2 + 1) :=
+    Primrec.nat_add.comp hay (Primrec.const 1)
+  exact Primrec.ite (PrimrecRel.comp Primrec.eq hnx (Primrec.const false))
+    (Primrec.ite (PrimrecRel.comp Primrec.eq hny (Primrec.const false))
+      (primrec_int_ofNat.comp (Primrec.nat_mul.comp hax hay))
+      (primrec_int_subNatNat.comp (Primrec.const 0) (Primrec.nat_mul.comp hax hay1)))
+    (Primrec.ite (PrimrecRel.comp Primrec.eq hny (Primrec.const false))
+      (primrec_int_subNatNat.comp (Primrec.const 0) (Primrec.nat_mul.comp hax1 hay))
+      (primrec_int_ofNat.comp (Primrec.nat_mul.comp hax1 hay1)))
+
+private lemma primrec_int_le_bool : Primrec (fun p : ℤ × ℤ => decide (p.1 ≤ p.2)) := by
+  let e : ℤ × ℤ → Bool := fun p =>
+    let nx := decide (p.1 < 0)
+    let ny := decide (p.2 < 0)
+    let ax := Encodable.encode p.1 / 2
+    let ay := Encodable.encode p.2 / 2
+    if nx = false then
+      if ny = false then decide (ax ≤ ay) else false
+    else
+      if ny = false then true else decide (ay ≤ ax)
+  have hEq : (fun p : ℤ × ℤ => decide (p.1 ≤ p.2)) = e := by
+    funext ⟨x, y⟩
+    cases x with
+    | ofNat a =>
+      cases y with
+      | ofNat b =>
+        change decide ((a : ℤ) ≤ (b : ℤ)) = e ((a : ℤ), (b : ℤ))
+        simp [e, encode_int_ofNat]
+      | negSucc b =>
+        change decide ((a : ℤ) ≤ Int.negSucc b) = e ((a : ℤ), Int.negSucc b)
+        simp [e, encode_int_ofNat, encode_int_negSucc]
+        omega
+    | negSucc a =>
+      cases y with
+      | ofNat b =>
+        change decide (Int.negSucc a ≤ (b : ℤ)) = e (Int.negSucc a, (b : ℤ))
+        simp [e, encode_int_ofNat, encode_int_negSucc]
+        omega
+      | negSucc b =>
+        change decide (Int.negSucc a ≤ Int.negSucc b) = e (Int.negSucc a, Int.negSucc b)
+        simp [e, encode_int_negSucc]
+        omega
+  rw [hEq]
+  have hnx : Primrec (fun p : ℤ × ℤ => decide (p.1 < 0)) := primrec_int_isNeg.comp Primrec.fst
+  have hny : Primrec (fun p : ℤ × ℤ => decide (p.2 < 0)) := primrec_int_isNeg.comp Primrec.snd
+  have hax : Primrec (fun p : ℤ × ℤ => Encodable.encode p.1 / 2) := primrec_int_halfCode.comp Primrec.fst
+  have hay : Primrec (fun p : ℤ × ℤ => Encodable.encode p.2 / 2) := primrec_int_halfCode.comp Primrec.snd
+  exact Primrec.ite (PrimrecRel.comp Primrec.eq hnx (Primrec.const false))
+    (Primrec.ite (PrimrecRel.comp Primrec.eq hny (Primrec.const false))
+      (PrimrecPred.decide (PrimrecRel.comp Primrec.nat_le hax hay))
+      (Primrec.const false))
+    (Primrec.ite (PrimrecRel.comp Primrec.eq hny (Primrec.const false))
+      (Primrec.const true)
+      (PrimrecPred.decide (PrimrecRel.comp Primrec.nat_le hay hax)))
+
+/-- Concrete Boolean witness checker on `ℕ` decoding candidate lattice points `x : Fin n → ℤ`
+via `decodeIntVec n` and testing `P.mem x ∧ F.eval x ≤ z`. -/
+def intCubicWitnessCheck {n m : ℕ} (P : IntPolyhedron n m) (F : IntCubic n) (z : ℤ)
+    (code : ℕ) : Bool :=
+  let x := decodeIntVec n code
+  decide (P.mem x ∧ F.eval x ≤ z)
+
+private lemma primrec_decodeIntVec_coord (n : ℕ) (i : Fin n) :
+    Primrec (fun code : ℕ => decodeIntVec n code i) := by
+  have hlist : Primrec (fun code : ℕ => (Encodable.decode (α := List ℤ) code).getD []) := by
+    have hEq : (fun code : ℕ => (Encodable.decode (α := List ℤ) code).getD []) =
+        fun code => Option.casesOn (Encodable.decode (α := List ℤ) code) ([] : List ℤ) id := by
+      funext code; cases Encodable.decode (α := List ℤ) code <;> rfl
+    rw [hEq]
+    exact Primrec.option_casesOn Primrec.decode (Primrec.const []) Primrec.snd
+  have hget : Primrec (fun l : List ℤ => l[i.1]?) :=
+    Primrec.list_getElem?.comp Primrec.id (Primrec.const i.1)
+  have hgetD : Primrec (fun l : List ℤ => l.getD i.1 0) := by
+    have hEq : (fun l : List ℤ => l.getD i.1 0) =
+        fun l => Option.casesOn l[i.1]? (0 : ℤ) id := by
+      funext l
+      rw [List.getD_eq_getElem?_getD]
+      cases l[i.1]? <;> rfl
+    rw [hEq]
+    exact Primrec.option_casesOn hget (Primrec.const (0 : ℤ)) Primrec.snd
+  exact hgetD.comp hlist
+
+private lemma primrec_fin_sum_int {α : Type*} [Primcodable α] {n : ℕ}
+    (g : Fin n → α → ℤ) (hg : ∀ i, Primrec (g i)) :
+    Primrec (fun a => ∑ i : Fin n, g i a) := by
+  induction n with
+  | zero =>
+    simpa using (Primrec.const (0 : ℤ))
+  | succ k ih =>
+    have hEq : (fun a => ∑ i : Fin (k + 1), g i a) =
+        fun a => (∑ i : Fin k, g i.castSucc a) + g (Fin.last k) a := by
+      funext a
+      exact Fin.sum_univ_castSucc (fun i => g i a)
+    rw [hEq]
+    exact primrec_int_add.comp (ih (fun i => g i.castSucc) (fun i => hg i.castSucc))
+      (hg (Fin.last k))
+
+private lemma primrec_fin_all_bool {α : Type*} [Primcodable α] {m : ℕ}
+    (p : Fin m → α → Bool) (hp : ∀ i, Primrec (p i)) :
+    Primrec (fun a => decide (∀ i : Fin m, p i a = true)) := by
+  induction m with
+  | zero =>
+    have hEq : (fun a : α => decide (∀ i : Fin 0, p i a = true)) = fun _ => true := by
+      funext a; simp
+    rw [hEq]
+    exact Primrec.const true
+  | succ k ih =>
+    have hEq : (fun a => decide (∀ i : Fin (k + 1), p i a = true)) =
+        fun a => (decide (∀ i : Fin k, p i.castSucc a = true)) && p (Fin.last k) a := by
+      funext a
+      by_cases h1 : ∀ i : Fin k, p i.castSucc a = true
+      · by_cases h2 : p (Fin.last k) a = true
+        · have hall : ∀ i : Fin (k + 1), p i a = true := Fin.forall_fin_succ'.2 ⟨h1, h2⟩
+          simp [h1, h2, hall]
+        · have hnot : ¬ ∀ i : Fin (k + 1), p i a = true := fun h => h2 (h (Fin.last k))
+          have hf : p (Fin.last k) a = false := Bool.eq_false_iff.2 h2
+          simp [h1, hf, hnot]
+      · have hnot : ¬ ∀ i : Fin (k + 1), p i a = true := fun h => h1 (fun i => h i.castSucc)
+        simp [h1, hnot]
+    rw [hEq]
+    exact Primrec.and.comp (ih (fun i => p i.castSucc) (fun i => hp i.castSucc))
+      (hp (Fin.last k))
+
+/-- Primitive recursiveness of evaluating any concrete `IntCubic n` on `decodeIntVec n code`. -/
+lemma intCubic_eval_primrec {n : ℕ} (F : IntCubic n) :
+    Primrec (fun code : ℕ => F.eval (decodeIntVec n code)) := by
+  have hcoord : ∀ i : Fin n, Primrec (fun code : ℕ => decodeIntVec n code i) :=
+    primrec_decodeIntVec_coord n
+  have h3 : Primrec (fun code : ℕ =>
+      ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+        F.c3 i j k * decodeIntVec n code i * decodeIntVec n code j * decodeIntVec n code k) :=
+    primrec_fin_sum_int _ fun i =>
+      primrec_fin_sum_int _ fun j =>
+        primrec_fin_sum_int _ fun k =>
+          primrec_int_mul.comp
+            (primrec_int_mul.comp
+              (primrec_int_mul.comp (Primrec.const (F.c3 i j k)) (hcoord i))
+              (hcoord j))
+            (hcoord k)
+  have h2 : Primrec (fun code : ℕ =>
+      ∑ i : Fin n, ∑ j : Fin n, F.c2 i j * decodeIntVec n code i * decodeIntVec n code j) :=
+    primrec_fin_sum_int _ fun i =>
+      primrec_fin_sum_int _ fun j =>
+        primrec_int_mul.comp
+          (primrec_int_mul.comp (Primrec.const (F.c2 i j)) (hcoord i))
+          (hcoord j)
+  have h1 : Primrec (fun code : ℕ => ∑ i : Fin n, F.c1 i * decodeIntVec n code i) :=
+    primrec_fin_sum_int _ fun i =>
+      primrec_int_mul.comp (Primrec.const (F.c1 i)) (hcoord i)
+  unfold IntCubic.eval
+  exact primrec_int_add.comp
+    (primrec_int_add.comp (primrec_int_add.comp h3 h2) h1)
+    (Primrec.const F.c0)
+
+/-- Primitive recursiveness of checking membership in any concrete `IntPolyhedron n m` on `decodeIntVec n code`. -/
+lemma intPolyhedron_mem_primrec {n m : ℕ} (P : IntPolyhedron n m) :
+    Primrec (fun code : ℕ => decide (P.mem (decodeIntVec n code))) := by
+  have hcoord : ∀ j : Fin n, Primrec (fun code : ℕ => decodeIntVec n code j) :=
+    primrec_decodeIntVec_coord n
+  have hrow : ∀ i : Fin m, Primrec (fun code : ℕ =>
+      decide ((∑ j : Fin n, P.A i j * decodeIntVec n code j) ≤ P.b i)) := by
+    intro i
+    have hsum : Primrec (fun code : ℕ => ∑ j : Fin n, P.A i j * decodeIntVec n code j) :=
+      primrec_fin_sum_int _ fun j => primrec_int_mul.comp (Primrec.const (P.A i j)) (hcoord j)
+    exact primrec_int_le_bool.comp (Primrec.pair hsum (Primrec.const (P.b i)))
+  have hEq : (fun code : ℕ => decide (P.mem (decodeIntVec n code))) =
+      fun code => decide (∀ i : Fin m,
+        decide ((∑ j : Fin n, P.A i j * decodeIntVec n code j) ≤ P.b i) = true) := by
+    funext code
+    by_cases h : P.mem (decodeIntVec n code)
+    · have h' : ∀ i : Fin m, decide ((∑ j : Fin n, P.A i j * decodeIntVec n code j) ≤ P.b i) = true :=
+        fun i => decide_eq_true (h i)
+      rw [decide_eq_true h, decide_eq_true h']
+    · have h' : ¬ ∀ i : Fin m, decide ((∑ j : Fin n, P.A i j * decodeIntVec n code j) ≤ P.b i) = true :=
+        fun hall => h (fun i => of_decide_eq_true (hall i))
+      rw [decide_eq_false h, decide_eq_false h']
+  rw [hEq]
+  exact primrec_fin_all_bool _ hrow
+
+/-- **Theorem 6.0c (Unconditional Positive Semi-Decidability of Cubic Integer Threshold Queries).**
+For every concrete integer polyhedron `P`, integer cubic `F`, and integer threshold `z`, the
+witness checker `intCubicWitnessCheck P F z : ℕ → Bool` is **genuinely `Computable`** (in fact
+`Primrec`) and is sound and complete for `ReachesIntThreshold P F z` — with **no**
+semi-decidability hypothesis! -/
+theorem intCubic_witness_semidecidable {n m : ℕ} (P : IntPolyhedron n m) (F : IntCubic n) (z : ℤ) :
+    Computable (intCubicWitnessCheck P F z) ∧
+    (ReachesIntThreshold P F z ↔ ∃ code : ℕ, intCubicWitnessCheck P F z code = true) := by
+  have hcomp : Computable (intCubicWitnessCheck P F z) := by
+    have hle : Primrec (fun code : ℕ => decide (F.eval (decodeIntVec n code) ≤ z)) :=
+      primrec_int_le_bool.comp (Primrec.pair (intCubic_eval_primrec F) (Primrec.const z))
+    have hEq : intCubicWitnessCheck P F z =
+        fun code => decide (P.mem (decodeIntVec n code)) && decide (F.eval (decodeIntVec n code) ≤ z) := by
+      funext code; unfold intCubicWitnessCheck; simp
+    rw [hEq]
+    exact (Primrec.and.comp (intPolyhedron_mem_primrec P) hle).to_comp
+  refine ⟨hcomp, ?_⟩
+  constructor
+  · rintro ⟨x, hmem, hle⟩
+    rcases decodeIntVec_surjective n x with ⟨code, hcode⟩
+    refine ⟨code, ?_⟩
+    simp [intCubicWitnessCheck, hcode, hmem, hle]
+  · rintro ⟨code, htrue⟩
+    simp only [intCubicWitnessCheck, decide_eq_true_eq] at htrue
+    exact ⟨decodeIntVec n code, htrue.1, htrue.2⟩
 
 /-- **Theorem 6.1 (Total Turing-Computable Alternating Certificate Decision Procedure).**
 Given computable positive and negative certificate predicates `certPos, certNeg : ℕ → ℕ → Bool`
@@ -1225,27 +2641,53 @@ theorem computable_alternating_search (P : ℕ → Prop)
     rw [hposF, Bool.false_or] at hspec
     exact ((hNeg a).2 ⟨firstStage a, hspec⟩) hPa
 
-/-- **Theorem 6.2 (Uniform `Computable` Escape Decider).** -/
-theorem computable_escape_decider (IsBounded : ℕ → Prop)
-    (certBounded certEscape : ℕ → ℕ → Bool)
-    (hBddComp : Computable₂ certBounded)
-    (hEscComp : Computable₂ certEscape)
-    (hBdd : ∀ a, IsBounded a ↔ ∃ b, certBounded a b = true)
-    (hEsc : ∀ a, ¬ IsBounded a ↔ ∃ b, certEscape a b = true) :
-    ∃ f : ℕ → Bool, Computable f ∧ ∀ a, f a = true ↔ IsBounded a :=
-  computable_alternating_search IsBounded certBounded certEscape hBddComp hEscComp hBdd hEsc
-
-/-- **Theorem 6.3 (Uniform `Computable` Finite-Sieve Threshold Decider).** -/
-theorem computable_sieve_threshold_decider (ReachesThreshold : ℕ → Prop)
-    (witnessAt sieveFails : ℕ → ℕ → Bool)
-    (hWitComp : Computable₂ witnessAt)
+/-- **Theorem 6.2 (Concrete Cubic Threshold Decision from Negative Sieve Certificate).**
+For any concrete integer polyhedron `P` and integer cubic `F`, positive witness enumeration
+`intCubicWitnessCheck P F` is proved `Computable` unconditionally (Theorem 6.0c). Combining it
+with a computable negative sieve refutation predicate `sieveFails : ℤ → ℕ → Bool` (whose
+soundness and completeness for bounded-below instances are proved on paper in Theorem 6.2)
+yields a total `Computable` threshold decider `decideLe : ℤ → Bool` for `ReachesIntThreshold P F`. -/
+theorem intCubic_threshold_decider_from_sieve_cert {n m : ℕ}
+    (P : IntPolyhedron n m) (F : IntCubic n)
+    (sieveFails : ℤ → ℕ → Bool)
     (hFailComp : Computable₂ sieveFails)
-    (hWit : ∀ a, ReachesThreshold a ↔ ∃ b, witnessAt a b = true)
-    (hFail : ∀ a, ¬ ReachesThreshold a ↔ ∃ b, sieveFails a b = true) :
-    ∃ f : ℕ → Bool, Computable f ∧ ∀ a, f a = true ↔ ReachesThreshold a :=
-  computable_alternating_search ReachesThreshold witnessAt sieveFails hWitComp hFailComp hWit hFail
+    (hFail : ∀ z : ℤ, ¬ ReachesIntThreshold P F z ↔ ∃ b : ℕ, sieveFails z b = true) :
+    ∃ decideLe : ℤ → Bool, Computable decideLe ∧ ∀ z : ℤ, decideLe z = true ↔ ReachesIntThreshold P F z := by
+  -- Show `(z, code) ↦ intCubicWitnessCheck P F z code` is Computable₂.
+  have hPosComp : Computable₂ (fun (z : ℤ) (code : ℕ) => intCubicWitnessCheck P F z code) := by
+    have hmem : Primrec (fun p : ℤ × ℕ => decide (P.mem (decodeIntVec n p.2))) :=
+      (intPolyhedron_mem_primrec P).comp Primrec.snd
+    have hle : Primrec (fun p : ℤ × ℕ => decide (F.eval (decodeIntVec n p.2) ≤ p.1)) :=
+      primrec_int_le_bool.comp (Primrec.pair ((intCubic_eval_primrec F).comp Primrec.snd) Primrec.fst)
+    have hEq : (fun p : ℤ × ℕ => intCubicWitnessCheck P F p.1 p.2) =
+        fun p => decide (P.mem (decodeIntVec n p.2)) && decide (F.eval (decodeIntVec n p.2) ≤ p.1) := by
+      funext p; unfold intCubicWitnessCheck; simp
+    change Computable (fun p : ℤ × ℕ => intCubicWitnessCheck P F p.1 p.2)
+    rw [hEq]
+    exact (Primrec.and.comp hmem hle).to_comp
+  -- Transfer via `Denumerable.ofNat ℤ` (surjective inverse of `Encodable.encode`) to `computable_alternating_search`.
+  let Q : ℕ → Prop := fun a => ReachesIntThreshold P F (Denumerable.ofNat ℤ a)
+  let cPos : ℕ → ℕ → Bool := fun a b => intCubicWitnessCheck P F (Denumerable.ofNat ℤ a) b
+  let cNeg : ℕ → ℕ → Bool := fun a b => sieveFails (Denumerable.ofNat ℤ a) b
+  have hofNat : Computable (Denumerable.ofNat ℤ) := (Primrec.ofNat ℤ).to_comp
+  have hcPos : Computable₂ cPos :=
+    Computable.to₂ (hPosComp.comp (hofNat.comp Computable.fst) Computable.snd)
+  have hcNeg : Computable₂ cNeg :=
+    Computable.to₂ (hFailComp.comp (hofNat.comp Computable.fst) Computable.snd)
+  have hQPos : ∀ a, Q a ↔ ∃ b, cPos a b = true :=
+    fun a => (intCubic_witness_semidecidable P F (Denumerable.ofNat ℤ a)).2
+  have hQNeg : ∀ a, ¬ Q a ↔ ∃ b, cNeg a b = true :=
+    fun a => hFail (Denumerable.ofNat ℤ a)
+  obtain ⟨fNat, hfNatComp, hfNatSpec⟩ :=
+    computable_alternating_search Q cPos cNeg hcPos hcNeg hQPos hQNeg
+  refine ⟨fun z => fNat (Encodable.encode z), hfNatComp.comp Primrec.encode.to_comp, ?_⟩
+  intro z
+  have hspec := hfNatSpec (Encodable.encode z)
+  have hinv : Denumerable.ofNat ℤ (Encodable.encode z) = z := Denumerable.ofNat_encode z
+  dsimp only [Q] at hspec
+  rwa [hinv] at hspec
 
-/-- **Theorem 6.4 (Uniform `Computable` Exact Minimum Search from Threshold Oracle).**
+/-- **Theorem 6.3 (Uniform `Computable` Exact Minimum Search from Threshold Oracle).**
 Given a computable threshold oracle `oracle a k = true ↔ minVal a ≤ k` (in shifted nonnegative
 integer coordinates), `Nat.rfind` computes the exact minimum value `minVal` uniformly. -/
 theorem computable_exact_min_search (minVal : ℕ → ℕ)
@@ -1285,15 +2727,13 @@ def Verdict.Correct {n : ℕ} (S : Set (Fin n → ℤ)) (f : (Fin n → ℤ) →
   | .unbounded => S.Nonempty ∧ ∀ M : ℚ, ∃ x ∈ S, f x < M
   | .minimum val pt => pt ∈ S ∧ f pt = val ∧ ∀ x ∈ S, val ≤ f x
 
-/-- **Theorem 6.5 (Exact Three-Way Verdict Existence and Uniqueness of Minimum Value).** -/
-theorem three_way_verdict_exists {n : ℕ} (S : Set (Fin n → ℤ))
-    (f : (Fin n → ℤ) → ℚ) (D : ℕ) (hD : 0 < D)
-    (hgrid : ∀ x, ∃ k : ℤ, (D : ℚ) * f x = (k : ℚ)) :
-    ∃ v : Verdict n, v.Correct S f := by
+/-- **Theorem 6.4 (Exact Three-Way Verdict Existence for Concrete `RatCubic`).** -/
+theorem ratCubic_three_way_verdict_exists {n : ℕ} (S : Set (Fin n → ℤ)) (f : RatCubic n) :
+    ∃ v : Verdict n, v.Correct S f.eval := by
   by_cases hS : S.Nonempty
-  · by_cases hbdd : ∃ M : ℚ, ∀ x ∈ S, M ≤ f x
-    · rcases rational_grid_attains_min S hS f D hD hgrid hbdd with ⟨xstar, hxstar, hmin⟩
-      exact ⟨.minimum (f xstar) xstar, hxstar, rfl, hmin⟩
+  · by_cases hbdd : ∃ M : ℚ, ∀ x ∈ S, M ≤ f.eval x
+    · rcases ratCubic_attains_min S hS f hbdd with ⟨xstar, hxstar, hmin⟩
+      exact ⟨.minimum (f.eval xstar) xstar, hxstar, rfl, hmin⟩
     · refine ⟨.unbounded, hS, ?_⟩
       intro M
       by_contra hall
@@ -1301,45 +2741,6 @@ theorem three_way_verdict_exists {n : ℕ} (S : Set (Fin n → ℤ))
       exact hbdd ⟨M, hall⟩
   · rw [Set.not_nonempty_iff_eq_empty] at hS
     exact ⟨.empty, hS⟩
-
-/-- **Theorem 6.6 (Master Formalized Assembly from OpenAI's Vojta & Complex Schanuel).**
-Packages the verified components:
-1. Effective Multi-Place Subspace alternative from `EffectiveVojtaDescent` (genuine Noetherian induction);
-2. Real Logarithm Algebraic Independence (S) from `ComplexSchanuel` (complete Mathlib proof);
-3. Total `Computable` escape decider and `Computable` finite-sieve threshold decider via `Partrec.rfind`;
-4. Unconditional exact three-way verdict existence via rational-grid attainment. -/
-theorem all_rank_cubic_minimization_from_openai
-    {Locus Pt : Type*} (hVojta : EffectiveVojtaDescent Locus Pt) (Z0 : Locus)
-    {dimN : ℕ} (hdimN : 2 ≤ dimN) {τ C1 : ℝ} (hτ : 0 < τ) (hC1 : 0 < C1) (logX : Pt → ℝ)
-    (hSchanuel : ComplexSchanuel)
-    (IsBounded ReachesThreshold : ℕ → Prop)
-    (certBounded certEscape witnessAt sieveFails : ℕ → ℕ → Bool)
-    (hBddComp : Computable₂ certBounded) (hEscComp : Computable₂ certEscape)
-    (hWitComp : Computable₂ witnessAt) (hFailComp : Computable₂ sieveFails)
-    (hBdd : ∀ a, IsBounded a ↔ ∃ b, certBounded a b = true)
-    (hEsc : ∀ a, ¬ IsBounded a ↔ ∃ b, certEscape a b = true)
-    (hWit : ∀ a, ReachesThreshold a ↔ ∃ b, witnessAt a b = true)
-    (hFail : ∀ a, ¬ ReachesThreshold a ↔ ∃ b, sieveFails a b = true)
-    {n : ℕ} (S : Set (Fin n → ℤ)) (f : (Fin n → ℤ) → ℚ) (D : ℕ) (hD : 0 < D)
-    (hgrid : ∀ x, ∃ k : ℤ, (D : ℚ) * f x = (k : ℚ)) :
-    (∃ Ctot C' : ℝ, 0 ≤ Ctot ∧ 0 ≤ C' ∧
-      ∀ x, hVojta.onLocus Z0 x → hVojta.truncN x = 0 →
-        0 ≤ hVojta.clockL x → 0 ≤ hVojta.coeffH x →
-        hVojta.clockL x ≤ C1 * logX x →
-        (τ / (4 * (dimN : ℝ) ^ 2)) * logX x ≤ hVojta.logR x →
-        logX x ≤ Ctot * (1 + hVojta.coeffH x) ∨
-        hVojta.planeHeight x ≤ C' * (1 + hVojta.coeffH x)) ∧
-    (∀ {m : ℕ} (α : Fin m → ℝ), (∀ i, 0 < α i) → (∀ i, IsAlgebraic ℚ (α i)) →
-      LinearIndependent ℚ (fun i => Real.log (α i)) →
-      AlgebraicIndependent ℚ (fun i => Real.log (α i))) ∧
-    (∃ fEsc : ℕ → Bool, Computable fEsc ∧ ∀ a, fEsc a = true ↔ IsBounded a) ∧
-    (∃ fThr : ℕ → Bool, Computable fThr ∧ ∀ a, fThr a = true ↔ ReachesThreshold a) ∧
-    (∃ v : Verdict n, v.Correct S f) :=
-  ⟨effective_subspace_from_vojta hVojta Z0 hdimN hτ hC1 logX,
-   fun α hp ha hl => realLogIndependence_from_schanuel hSchanuel α hp ha hl,
-   computable_escape_decider IsBounded certBounded certEscape hBddComp hEscComp hBdd hEsc,
-   computable_sieve_threshold_decider ReachesThreshold witnessAt sieveFails hWitComp hFailComp hWit hFail,
-   three_way_verdict_exists S f D hD hgrid⟩
 
 end Stage6
 
