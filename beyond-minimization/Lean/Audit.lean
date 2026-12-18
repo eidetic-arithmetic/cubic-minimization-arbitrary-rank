@@ -4,7 +4,7 @@ import CubicArithmeticBeyondMinimization
 # Kernel Axiom Audit for `CubicArithmeticBeyondMinimization`
 
 Verifies that every exported theorem and lemma in `CubicBeyondMinimization.Paper`
-(223 declarations across Parts I, II, and III) depends only on the standard Lean axioms
+(238 declarations across Parts I, II, and III) depends only on the standard Lean axioms
 (`propext`, `Classical.choice`, and `Quot.sound`), with zero `sorryAx`,
 zero `native_decide`, and zero custom axioms.
 -/
@@ -29,6 +29,10 @@ zero `native_decide`, and zero custom axioms.
 #print axioms CubicBeyondMinimization.Paper.theorem_1_5_trace_nondeg
 #print axioms CubicBeyondMinimization.Paper.theorem_1_5_real_aut
 #print axioms CubicBeyondMinimization.Paper.theorem_1_5_pure_3block
+#print axioms CubicBeyondMinimization.Paper.theorem_1_5_norm_exp
+#print axioms CubicBeyondMinimization.Paper.theorem_1_5_exists_3block
+#print axioms CubicBeyondMinimization.Paper.theorem_1_5_cyclic_gen
+#print axioms CubicBeyondMinimization.Paper.theorem_1_5_nonGalois_gen
 #print axioms CubicBeyondMinimization.Paper.theorem_1_6_fwd
 #print axioms CubicBeyondMinimization.Paper.theorem_1_6_bijection
 #print axioms CubicBeyondMinimization.Paper.theorem_1_6_sharp
@@ -86,6 +90,7 @@ zero `native_decide`, and zero custom axioms.
 #print axioms CubicBeyondMinimization.Paper.theorem_2_4_pell
 #print axioms CubicBeyondMinimization.Paper.theorem_2_4_aniso
 #print axioms CubicBeyondMinimization.Paper.theorem_2_4_schur_empty
+#print axioms CubicBeyondMinimization.Paper.theorem_2_4_ceiling
 #print axioms CubicBeyondMinimization.Paper.theorem_3_1_cocycle
 #print axioms CubicBeyondMinimization.Paper.theorem_3_1_per_iff
 #print axioms CubicBeyondMinimization.Paper.theorem_3_1_B_x
@@ -119,6 +124,10 @@ zero `native_decide`, and zero custom axioms.
 #print axioms CubicBeyondMinimization.Paper.theorem_5_3_vandermonde
 #print axioms CubicBeyondMinimization.Paper.theorem_5_3_circuit_equiv
 #print axioms CubicBeyondMinimization.Paper.theorem_5_3_circuit_sat
+#print axioms CubicBeyondMinimization.Paper.theorem_5_3_fund_unit
+#print axioms CubicBeyondMinimization.Paper.theorem_5_3_coset_equiv
+#print axioms CubicBeyondMinimization.Paper.theorem_5_3_low_pow
+#print axioms CubicBeyondMinimization.Paper.theorem_5_3_nand_table
 #print axioms CubicBeyondMinimization.Paper.theorem_6_1_dim
 #print axioms CubicBeyondMinimization.Paper.theorem_6_1_conjugate_budget
 #print axioms CubicBeyondMinimization.Paper.theorem_6_1_cayley_nodes
@@ -127,6 +136,10 @@ zero `native_decide`, and zero custom axioms.
 #print axioms CubicBeyondMinimization.Paper.theorem_6_1_node_line
 #print axioms CubicBeyondMinimization.Paper.theorem_6_1_three_nodes
 #print axioms CubicBeyondMinimization.Paper.theorem_6_1_four_coplanar
+#print axioms CubicBeyondMinimization.Paper.theorem_6_1_odd_orbit
+#print axioms CubicBeyondMinimization.Paper.theorem_6_1_uniq_real
+#print axioms CubicBeyondMinimization.Paper.theorem_6_1_cayley_form
+#print axioms CubicBeyondMinimization.Paper.theorem_6_1_gap3_contra
 #print axioms CubicBeyondMinimization.Paper.theorem_6_2_sphere
 #print axioms CubicBeyondMinimization.Paper.theorem_6_2_penalty
 #print axioms CubicBeyondMinimization.Paper.theorem_6_2_nonneg
@@ -141,6 +154,8 @@ zero `native_decide`, and zero custom axioms.
 #print axioms CubicBeyondMinimization.Paper.theorem_6_3_quintic_irred
 #print axioms CubicBeyondMinimization.Paper.theorem_6_3_weierstrass_pos
 #print axioms CubicBeyondMinimization.Paper.theorem_6_3_set_eq
+#print axioms CubicBeyondMinimization.Paper.theorem_6_3_box_2adic
+#print axioms CubicBeyondMinimization.Paper.theorem_6_3_elim_irred
 #print axioms CubicBeyondMinimization.Paper.theorem_7_1_infty
 #print axioms CubicBeyondMinimization.Paper.theorem_7_1_affine_scale
 #print axioms CubicBeyondMinimization.Paper.theorem_7_1_affine_g_ne0

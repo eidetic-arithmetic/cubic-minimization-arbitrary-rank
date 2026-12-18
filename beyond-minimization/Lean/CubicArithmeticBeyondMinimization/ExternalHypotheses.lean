@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
-# External Hypotheses Module for Paper 26
+# External Hypotheses Module for Cubic Arithmetic Beyond Minimization
 
 This module records every external theorem (classical or Alpöge–Anonymous–Claude Lean-verified)
 that is cited as an explicit `Prop` hypothesis by conditional theorems in Part III.

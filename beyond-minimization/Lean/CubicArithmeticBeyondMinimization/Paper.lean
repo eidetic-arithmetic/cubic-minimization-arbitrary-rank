@@ -69,6 +69,10 @@ abbrev theorem_1_5_nonGalois := @Part1.JetsAndFields.triple_product_nonGalois_ob
 abbrev theorem_1_5_trace_nondeg := @Part1.Bridges.pure_cubic_trace_form_nondegenerate
 abbrev theorem_1_5_real_aut := @Part1.Bridges.nonGalois_real_pure_cubic_aut_trivial
 abbrev theorem_1_5_pure_3block := @Part1.Bridges.general_pure_cubic_three_norm_blocks
+abbrev theorem_1_5_norm_exp := @Part1.Bridges.cubic_field_norm_expansion
+abbrev theorem_1_5_exists_3block := @Part1.Bridges.cubic_field_exists_three_block_identity
+abbrev theorem_1_5_cyclic_gen := @Part1.Bridges.cubic_field_cyclic_two_block_general
+abbrev theorem_1_5_nonGalois_gen := @Part1.Bridges.cubic_field_nonGalois_two_block_impossible
 abbrev theorem_1_6_fwd := @Part1.JetsAndFields.lawCubic_normalized_separately_additive
 abbrev theorem_1_6_bijection := @Part1.JetsAndFields.positive_cubic_observation_bijection
 abbrev theorem_1_6_sharp := @Part1.JetsAndFields.positive_cubic_degree_three_sharp
@@ -128,6 +132,7 @@ abbrev theorem_2_4_ellipsoid := @QuarticGraphDefinabilityExtensions.real_empty_e
 abbrev theorem_2_4_pell := @QuarticGraphDefinabilityMathlib.pell_hyperbola_infinite_solutions
 abbrev theorem_2_4_aniso := @QuarticGraphDefinabilityMathlib.h10_3_never_anisotropic
 abbrev theorem_2_4_schur_empty := @Part1.Bridges.schur_complement_real_empty_ellipsoid
+abbrev theorem_2_4_ceiling := @Part1.Bridges.real_empty_ellipsoid_power_graph_ceiling
 
 -- Section 3: Full-Phase Cubic Operators & Three-Stage Period Tower (Theorems 3.1 & 3.2)
 abbrev theorem_3_1_cocycle := @FullPhaseCubic.cocycle
@@ -169,6 +174,10 @@ abbrev theorem_5_3_gather := @Part2.ComplexityAndBridges.unitnand_cubic_gather_d
 abbrev theorem_5_3_vandermonde := @Part2.ComplexityAndBridges.unitnand_trinomial_vandermonde
 abbrev theorem_5_3_circuit_equiv := @Part2.Bridges.nand_circuit_parsimonious_bijection
 abbrev theorem_5_3_circuit_sat := @Part2.Bridges.nand_circuit_sat_iff_compiled
+abbrev theorem_5_3_fund_unit := @Part2.Bridges.unitregister_fundamental_unit_bound
+noncomputable abbrev theorem_5_3_coset_equiv := @Part2.Bridges.unitregister_coset_bijection
+abbrev theorem_5_3_low_pow := @Part2.Bridges.unitregister_low_powers_excluded
+abbrev theorem_5_3_nand_table := @Part2.Bridges.unitnand_full_gate_truth_table
 
 -- Section 6: Theorem 6.1 (Conjugate Spaces & Gap-3), Theorem 6.2 (Cubic Drift), Theorem 6.3 (Elliptic Minima)
 abbrev theorem_6_1_dim := @CubicSupports.Configuration.dimension
@@ -179,6 +188,10 @@ abbrev theorem_6_1_no_gap_1_3 := @Part2.GapAndDrift.gap_one_and_gap_three_imposs
 abbrev theorem_6_1_node_line := @Part2.Bridges.SymTrilinear.cubic_line_through_two_singular_points
 abbrev theorem_6_1_three_nodes := @Part2.Bridges.SymTrilinear.cubic_plane_through_three_nodes_splits
 abbrev theorem_6_1_four_coplanar := @Part2.Bridges.SymTrilinear.cubic_four_coplanar_nodes_vanishes
+abbrev theorem_6_1_odd_orbit := @Part2.Bridges.involution_unique_fixed_point_odd_card
+abbrev theorem_6_1_uniq_real := @Part2.Bridges.unique_real_singular_line
+abbrev theorem_6_1_cayley_form := @Part2.Bridges.four_independent_nodes_cayley_form
+abbrev theorem_6_1_gap3_contra := @Part2.Bridges.gap_three_cayley_orbit_contradiction
 abbrev theorem_6_2_sphere := @Part2.GapAndDrift.cubic_drift_sphere_norm_identity
 abbrev theorem_6_2_penalty := @Part2.GapAndDrift.cubic_drift_sphere_step_penalty
 abbrev theorem_6_2_nonneg := @Part2.GapAndDrift.cubic_drift_nonneg_of_Q_nonneg
@@ -193,10 +206,12 @@ abbrev theorem_6_3_quintic_uniq := @Part2.Bridges.quintic_signature_one_two_uniq
 abbrev theorem_6_3_quintic_irred := @Part2.Bridges.quintic_eisenstein_irreducible
 abbrev theorem_6_3_weierstrass_pos := @Part2.Bridges.quintic_positive_weierstrass_root
 abbrev theorem_6_3_set_eq := @Part2.Bridges.elliptic_rank_five_minimum_set_eq
+abbrev theorem_6_3_box_2adic := @Part2.Bridges.rational_box_dyadic_2adic_witness
+abbrev theorem_6_3_elim_irred := @Part2.Bridges.weierstrass_elim_quintic_irred_rat
 
 /-! ## Part III: Exact Boundary of Ternary Signed Cubics, Obstructions & Undecidability (Sections 7–9) -/
 
--- Section 7: Theorem 7.1 (A41 Non-ADE Decision) & Theorem 7.2 (A40 Sha[3] Embedding)
+-- Section 7: Theorem 7.1 (Non-ADE & Non-Normal Decision) & Theorem 7.2 (Sha[3] Embedding)
 abbrev theorem_7_1_infty := @Part3.TernaryBoundary.double_line_infty_periodic_mod_R
 abbrev theorem_7_1_affine_scale := @Part3.TernaryBoundary.affine_double_line_scaling
 abbrev theorem_7_1_affine_g_ne0 := @Part3.TernaryBoundary.affine_double_line_g_ne_zero
@@ -242,7 +257,7 @@ abbrev theorem_8_3_s2_global := @Part3.Bridges.s2_cubic_reciprocity_no_int_point
 abbrev theorem_8_4_vieta := @Part3.DiophantineObstructions.vieta_involutions_preserve_cubic
 abbrev theorem_8_4_lattice := @Part3.DiophantineObstructions.vieta_rectangular_lattice_invariance
 
--- Section 9: Theorems 9.1 (Adjacent Minima), 9.2 (A39 Büchi), 9.3 (A38 Uniform Poles), 9.4 (Shifted Tubes)
+-- Section 9: Theorems 9.1 (Adjacent Minima), 9.2 (Büchi Compression), 9.3 (Uniform Poles), 9.4 (Shifted Tubes)
 abbrev theorem_9_1_slab := @Adjacent.slab
 abbrev theorem_9_1_chain := @Adjacent.chain_gap
 abbrev theorem_9_1_compare := @Part3.BuchiAndSelector.adjacent_selector_compare

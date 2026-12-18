@@ -1,7 +1,16 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.RingTheory.Norm.Basic
+import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import CubicArithmeticBeyondMinimization.Part1_NonnegAndNoSquaring
+import CubicArithmeticBeyondMinimization.Part1_JetsAndFields
 
 /-!
 # Part I Bridges: Algebraic, Analytic, Polyhedral, and Ellipsoid Completions
@@ -76,6 +85,923 @@ theorem general_pure_cubic_three_norm_blocks (d x y z : ℚ) :
   ring
 
 end Theorem1_5
+
+/-! ## Section 1B: Complete General Cubic-Field Closure for Theorem 1.5 -/
+
+section Theorem1_5_General
+
+open Polynomial
+
+private lemma det_fin3_add_smul (M : Matrix (Fin 3) (Fin 3) ℚ) (x : ℚ) :
+    (x • (1 : Matrix (Fin 3) (Fin 3) ℚ) + M).det =
+    x ^ 3 + M.trace * x ^ 2 + ((M.trace ^ 2 - (M ^ 2).trace) / 2) * x + M.det := by
+  simp only [Matrix.det_fin_three, Matrix.trace_fin_three, Matrix.add_apply, Matrix.smul_apply,
+    Matrix.one_apply, smul_eq_mul, sq, Matrix.mul_apply, Fin.sum_univ_three]
+  norm_num
+  ring
+
+/-- Exact cubic norm expansion in any degree-3 field extension `K/ℚ`:
+`N_{K/ℚ}(x + v) = x^3 + Tr(v) x^2 + q(v) x + N(v)` with `q(v) = (Tr(v)^2 - Tr(v^2)) / 2`. -/
+theorem cubic_field_norm_expansion {K : Type*} [Field K] [Algebra ℚ K] [FiniteDimensional ℚ K]
+    (hdim : Module.finrank ℚ K = 3) (x : ℚ) (v : K) :
+    Algebra.norm ℚ (algebraMap ℚ K x + v) =
+    x ^ 3 + Algebra.trace ℚ K v * x ^ 2 +
+      ((Algebra.trace ℚ K v ^ 2 - Algebra.trace ℚ K (v ^ 2)) / 2) * x +
+      Algebra.norm ℚ v := by
+  let b : Module.Basis (Fin 3) ℚ K := (Module.finBasis ℚ K).reindex (finCongr hdim)
+  rw [Algebra.norm_eq_matrix_det b, Algebra.norm_eq_matrix_det b,
+    Algebra.trace_eq_matrix_trace b, Algebra.trace_eq_matrix_trace b]
+  have hM : Algebra.leftMulMatrix b (algebraMap ℚ K x + v) =
+      x • (1 : Matrix (Fin 3) (Fin 3) ℚ) + Algebra.leftMulMatrix b v := by
+    rw [map_add, Algebra.algebraMap_eq_smul_one, map_smul, map_one]
+  have hM2 : Algebra.leftMulMatrix b (v ^ 2) = Algebra.leftMulMatrix b v ^ 2 := by
+    rw [map_pow]
+  rw [hM, hM2]
+  exact det_fin3_add_smul (Algebra.leftMulMatrix b v) x
+
+private lemma cubic_field_q_eq_norm_mul_trace_inv {K : Type*} [Field K] [Algebra ℚ K]
+    [FiniteDimensional ℚ K] (hdim : Module.finrank ℚ K = 3) {v : K} (hv : v ≠ 0) :
+    (Algebra.trace ℚ K v ^ 2 - Algebra.trace ℚ K (v ^ 2)) / 2 =
+    Algebra.norm ℚ v * Algebra.trace ℚ K v⁻¹ := by
+  have h1 := cubic_field_norm_expansion hdim 1 v
+  have hm1 := cubic_field_norm_expansion hdim (-1) v
+  have hv1 : algebraMap ℚ K 1 + v = v * (algebraMap ℚ K 1 + v⁻¹) := by
+    rw [mul_add, mul_inv_cancel₀ hv, map_one, mul_one, add_comm]
+  have hvm1 : algebraMap ℚ K (-1) + v = v * (algebraMap ℚ K 1 + (-v⁻¹)) := by
+    rw [mul_add, mul_neg, mul_inv_cancel₀ hv, map_neg, map_one, mul_one]; ring
+  have hN1 : Algebra.norm ℚ (algebraMap ℚ K 1 + v) =
+      Algebra.norm ℚ v * (1 + Algebra.trace ℚ K v⁻¹ +
+        (Algebra.trace ℚ K v⁻¹ ^ 2 - Algebra.trace ℚ K (v⁻¹ ^ 2)) / 2 + Algebra.norm ℚ v⁻¹) := by
+    rw [hv1, map_mul, cubic_field_norm_expansion hdim 1 v⁻¹]; ring
+  have hNm1 : Algebra.norm ℚ (algebraMap ℚ K (-1) + v) =
+      Algebra.norm ℚ v * (1 - Algebra.trace ℚ K v⁻¹ +
+        (Algebra.trace ℚ K v⁻¹ ^ 2 - Algebra.trace ℚ K (v⁻¹ ^ 2)) / 2 - Algebra.norm ℚ v⁻¹) := by
+    rw [hvm1, map_mul, cubic_field_norm_expansion hdim 1 (-v⁻¹)]
+    have htr_neg : Algebra.trace ℚ K (-v⁻¹) = -Algebra.trace ℚ K v⁻¹ := map_neg _ _
+    have hsq_neg : (-v⁻¹) ^ 2 = v⁻¹ ^ 2 := by ring
+    have hN_neg : Algebra.norm ℚ (-v⁻¹) = -Algebra.norm ℚ v⁻¹ := by
+      have : -v⁻¹ = algebraMap ℚ K (-1) * v⁻¹ := by simp
+      rw [this, map_mul, Algebra.norm_algebraMap, hdim]; ring
+    rw [htr_neg, hsq_neg, hN_neg]; ring
+  have hNv_inv : Algebra.norm ℚ v * Algebra.norm ℚ v⁻¹ = 1 := by
+    rw [← map_mul, mul_inv_cancel₀ hv, map_one]
+  linarith
+
+/-- **Theorem 1.5(ii) General Cubic-Field Existence:**
+Over **every** cubic number field `K/ℚ`, there exist `a, b ∈ K` and `c ∈ ℚ` with `c ≠ 0` such that
+`N(x + a y + b z) - N(-x + a y + b z) - 2 N(x) = c x y z` identically for all `x, y, z ∈ ℚ`. -/
+theorem cubic_field_exists_three_block_identity
+    {K : Type*} [Field K] [Algebra ℚ K] [FiniteDimensional ℚ K]
+    (hdim : Module.finrank ℚ K = 3) :
+    ∃ (a b : K) (c : ℚ), c ≠ 0 ∧ ∀ x y z : ℚ,
+      Algebra.norm ℚ (algebraMap ℚ K x + y • a + z • b) -
+      Algebra.norm ℚ (algebraMap ℚ K (-x) + y • a + z • b) -
+      2 * Algebra.norm ℚ (algebraMap ℚ K x) = c * x * y * z := by
+  let tr : K →ₗ[ℚ] ℚ := Algebra.trace ℚ K
+  have htr1 : tr 1 = 3 := by
+    change Algebra.trace ℚ K 1 = 3
+    rw [show (1 : K) = algebraMap ℚ K 1 from (map_one _).symm, Algebra.trace_algebraMap, hdim]
+    norm_num
+  have hrange : LinearMap.range tr = ⊤ := by
+    rw [eq_top_iff]
+    intro r _
+    refine ⟨(r / 3) • (1 : K), ?_⟩
+    rw [map_smul, htr1, smul_eq_mul]; ring
+  have hker_dim : Module.finrank ℚ (LinearMap.ker tr) = 2 := by
+    have h := LinearMap.finrank_range_add_finrank_ker tr
+    rw [hrange, finrank_top, Module.finrank_self, hdim] at h
+    omega
+  let e : Module.Basis (Fin 2) ℚ (LinearMap.ker tr) :=
+    (Module.finBasis ℚ (LinearMap.ker tr)).reindex (finCongr hker_dim)
+  set s : K := (e 0).1
+  set t : K := (e 1).1
+  have hst_indep : ∀ c₁ c₂ : ℚ, c₁ • s + c₂ • t = 0 → c₁ = 0 ∧ c₂ = 0 := by
+    intro c₁ c₂ h0
+    have hsub : c₁ • e 0 + c₂ • e 1 = 0 := Subtype.ext h0
+    have hlin := Fintype.linearIndependent_iff.mp e.linearIndependent ![c₁, c₂]
+    have hsum : ∑ i : Fin 2, (![c₁, c₂] i) • e i = 0 := by
+      rw [Fin.sum_univ_two]; exact hsub
+    exact ⟨hlin hsum 0, hlin hsum 1⟩
+  have hs0 : s ≠ 0 := by
+    intro h0; have := (hst_indep 1 0 (by simp [h0])).1; norm_num at this
+  have ht0 : t ≠ 0 := by
+    intro h0; have := (hst_indep 0 1 (by simp [h0])).2; norm_num at this
+  set a : K := s⁻¹
+  set b : K := t⁻¹
+  have hab_indep : ∀ c₁ c₂ : ℚ, c₁ • a + c₂ • b = 0 → c₁ = 0 ∧ c₂ = 0 := by
+    intro c₁ c₂ h0
+    have hmul : s * t * (c₁ • a + c₂ • b) = 0 := by rw [h0, mul_zero]
+    have hsimp : c₁ • t + c₂ • s = 0 := by
+      have : s * t * (c₁ • a + c₂ • b) = c₁ • t + c₂ • s := by
+        rw [mul_add, Algebra.mul_smul_comm, Algebra.mul_smul_comm]
+        have h1 : s * t * a = t := by dsimp [a]; field_simp [hs0]
+        have h2 : s * t * b = s := by dsimp [b]; field_simp [ht0]
+        rw [h1, h2]
+      rwa [← this]
+    have h := hst_indep c₂ c₁ (by rw [add_comm]; exact hsimp)
+    exact ⟨h.2, h.1⟩
+  have hqa : (tr a ^ 2 - tr (a ^ 2)) / 2 = 0 := by
+    rw [cubic_field_q_eq_norm_mul_trace_inv hdim (inv_ne_zero hs0), inv_inv]
+    have hts : tr s = 0 := (e 0).2
+    change Algebra.norm ℚ a * tr s = 0
+    rw [hts, mul_zero]
+  have hqb : (tr b ^ 2 - tr (b ^ 2)) / 2 = 0 := by
+    rw [cubic_field_q_eq_norm_mul_trace_inv hdim (inv_ne_zero ht0), inv_inv]
+    have htt : tr t = 0 := (e 1).2
+    change Algebra.norm ℚ b * tr t = 0
+    rw [htt, mul_zero]
+  let Bform : K → K → ℚ := fun u v => tr u * tr v - tr (u * v)
+  have hB_add_right : ∀ u v₁ v₂, Bform u (v₁ + v₂) = Bform u v₁ + Bform u v₂ := by
+    intro u v₁ v₂; dsimp [Bform]; rw [mul_add, map_add, map_add]; ring
+  have hB_smul_right : ∀ u (r : ℚ) v, Bform u (r • v) = r * Bform u v := by
+    intro u r v; dsimp [Bform]; rw [Algebra.mul_smul_comm, map_smul, map_smul, smul_eq_mul, smul_eq_mul]; ring
+  have hB_symm : ∀ u v, Bform u v = Bform v u := by
+    intro u v; dsimp [Bform]; rw [mul_comm u v]; ring
+  have hBab_ne : Bform a b ≠ 0 := by
+    intro hBab0
+    have hBaa0 : Bform a a = 0 := by
+      dsimp [Bform]; rw [← sq, ← sq]; linarith [hqa]
+    have hBbb0 : Bform b b = 0 := by
+      dsimp [Bform]; rw [← sq, ← sq]; linarith [hqb]
+    let L : K →ₗ[ℚ] (Fin 2 → ℚ) :=
+      { toFun := fun w => ![Bform a w, Bform b w]
+        map_add' := fun w₁ w₂ => by ext i; fin_cases i <;> simp [hB_add_right]
+        map_smul' := fun r w => by ext i; fin_cases i <;> simp [hB_smul_right] }
+    have ha_ker : a ∈ LinearMap.ker L := by
+      rw [LinearMap.mem_ker]; ext i; fin_cases i
+      · exact hBaa0
+      · change Bform b a = 0; rw [hB_symm]; exact hBab0
+    have hb_ker : b ∈ LinearMap.ker L := by
+      rw [LinearMap.mem_ker]; ext i; fin_cases i
+      · exact hBab0
+      · exact hBbb0
+    have hker_ge2 : 2 ≤ Module.finrank ℚ (LinearMap.ker L) := by
+      let W : Submodule ℚ (LinearMap.ker L) :=
+        Submodule.span ℚ {⟨a, ha_ker⟩, ⟨b, hb_ker⟩}
+      have hli : LinearIndependent ℚ (![(⟨a, ha_ker⟩ : LinearMap.ker L), ⟨b, hb_ker⟩]) := by
+        rw [Fintype.linearIndependent_iff]
+        intro g hg
+        have h0 : g 0 • a + g 1 • b = 0 := by
+          have := congr_arg Subtype.val hg
+          simpa [Fin.sum_univ_two] using this
+        have ⟨h0', h1'⟩ := hab_indep (g 0) (g 1) h0
+        intro i; fin_cases i <;> assumption
+      have hle := hli.fintype_card_le_finrank
+      simpa using hle
+    have hrange_lt2 : Module.finrank ℚ (LinearMap.range L) < 2 := by
+      have h := LinearMap.finrank_range_add_finrank_ker L
+      rw [hdim] at h; omega
+    -- A subspace of `Fin 2 → ℚ` of dimension `< 2` has a nonzero orthogonal vector `(λ, μ)`
+    have hex_orth : ∃ lam mu : ℚ, (lam ≠ 0 ∨ mu ≠ 0) ∧ ∀ w : K, lam * Bform a w + mu * Bform b w = 0 := by
+      by_cases h0 : ∀ w : K, Bform a w = 0
+      · exact ⟨1, 0, Or.inl one_ne_zero, fun w => by simp [h0 w]⟩
+      · push Not at h0
+        obtain ⟨w₀, hw₀⟩ := h0
+        refine ⟨-Bform b w₀, Bform a w₀, Or.inr hw₀, fun w => ?_⟩
+        -- Since `range L` has dim `< 2` and `L w₀ ≠ 0`, `L w` is a scalar multiple of `L w₀`
+        have hdim1 : Module.finrank ℚ (LinearMap.range L) = 1 := by
+          have hpos : 0 < Module.finrank ℚ (LinearMap.range L) := by
+            apply Module.finrank_pos_iff_exists_ne_zero.mpr
+            refine ⟨⟨L w₀, ⟨w₀, rfl⟩⟩, ?_⟩
+            intro hzero
+            have hval : L w₀ = 0 := congr_arg Subtype.val hzero
+            exact hw₀ (congr_fun hval 0)
+          omega
+        have hdep : ¬ LinearIndependent ℚ ![⟨L w₀, ⟨w₀, rfl⟩⟩, (⟨L w, ⟨w, rfl⟩⟩ : LinearMap.range L)] := by
+          intro hli
+          have hle := hli.fintype_card_le_finrank
+          simp only [Fintype.card_fin, hdim1] at hle
+          omega
+        rw [Fintype.not_linearIndependent_iff] at hdep
+        obtain ⟨g, hsum, i, hgi⟩ := hdep
+        have h0' : g 0 * Bform a w₀ + g 1 * Bform a w = 0 := by
+          have := congr_fun (congr_arg Subtype.val hsum) 0
+          simpa [Fin.sum_univ_two, L] using this
+        have h1' : g 0 * Bform b w₀ + g 1 * Bform b w = 0 := by
+          have := congr_fun (congr_arg Subtype.val hsum) 1
+          simpa [Fin.sum_univ_two, L] using this
+        have hg1 : g 1 ≠ 0 := by
+          intro hg10
+          rw [hg10, zero_mul, add_zero] at h0'
+          have hg0 : g 0 = 0 := (mul_eq_zero.mp h0').resolve_right hw₀
+          fin_cases i
+          · exact hgi hg0
+          · exact hgi hg10
+        have hcomb : g 1 * (-Bform b w₀ * Bform a w + Bform a w₀ * Bform b w) = 0 := by
+          linear_combination -Bform b w₀ * h0' + Bform a w₀ * h1'
+        exact (mul_eq_zero.mp hcomb).resolve_left hg1
+    obtain ⟨lam, mu, hne, horth⟩ := hex_orth
+    set u : K := lam • a + mu • b
+    have hu0 : u ≠ 0 := by
+      intro h0
+      have ⟨hl, hm⟩ := hab_indep lam mu h0
+      rcases hne with h | h <;> contradiction
+    have hBu : ∀ w : K, Bform u w = 0 := by
+      intro w
+      calc Bform u w = Bform w u := hB_symm u w
+        _ = lam * Bform w a + mu * Bform w b := by
+            dsimp [u]; rw [hB_add_right, hB_smul_right, hB_smul_right]
+        _ = lam * Bform a w + mu * Bform b w := by rw [hB_symm w a, hB_symm w b]
+        _ = 0 := horth w
+    have htru : tr u = 0 := by
+      have h1 := hBu 1
+      dsimp [Bform] at h1
+      rw [htr1, mul_one] at h1
+      linarith
+    have hinv := hBu u⁻¹
+    dsimp [Bform] at hinv
+    rw [htru, zero_mul, zero_sub, mul_inv_cancel₀ hu0, htr1] at hinv
+    norm_num at hinv
+  refine ⟨a, b, 2 * Bform a b, by exact mul_ne_zero two_ne_zero hBab_ne, ?_⟩
+  intro x y z
+  have h1 := cubic_field_norm_expansion hdim x (y • a + z • b)
+  have h2 := cubic_field_norm_expansion hdim (-x) (y • a + z • b)
+  have h3 : Algebra.norm ℚ (algebraMap ℚ K x) = x ^ 3 := by
+    rw [Algebra.norm_algebraMap, hdim]
+  have hqv : (tr (y • a + z • b) ^ 2 - tr ((y • a + z • b) ^ 2)) / 2 = Bform a b * y * z := by
+    have htr_lin : tr (y • a + z • b) = y * tr a + z * tr b := by
+      rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
+    have hsq_exp : (y • a + z • b) ^ 2 = (y ^ 2) • (a ^ 2) + (2 * y * z) • (a * b) + (z ^ 2) • (b ^ 2) := by
+      have hba : b * a = a * b := mul_comm b a
+      simp only [sq, add_mul, mul_add, smul_mul_smul_comm, hba]
+      have hmid : (y * z) • (a * b) + (z * y) • (a * b) = (2 * y * z) • (a * b) := by
+        rw [← add_smul]; congr 1; ring
+      rw [← hmid]; abel
+    have htr_sq : tr ((y • a + z • b) ^ 2) =
+        y ^ 2 * tr (a ^ 2) + (2 * y * z) * tr (a * b) + z ^ 2 * tr (b ^ 2) := by
+      rw [hsq_exp, map_add, map_add, map_smul, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul]
+    rw [htr_lin, htr_sq]
+    dsimp [Bform]
+    linear_combination y ^ 2 * hqa + z ^ 2 * hqb
+  rw [add_assoc (algebraMap ℚ K x), add_assoc (algebraMap ℚ K (-x)), h1, h2, h3]
+  change (x ^ 3 + tr (y • a + z • b) * x ^ 2 +
+      ((tr (y • a + z • b) ^ 2 - tr ((y • a + z • b) ^ 2)) / 2) * x + Algebra.norm ℚ (y • a + z • b)) -
+    ((-x) ^ 3 + tr (y • a + z • b) * (-x) ^ 2 +
+      ((tr (y • a + z • b) ^ 2 - tr ((y • a + z • b) ^ 2)) / 2) * (-x) + Algebra.norm ℚ (y • a + z • b)) -
+    2 * x ^ 3 = 2 * Bform a b * x * y * z
+  rw [hqv]
+  ring
+
+private lemma cayley_hamilton_fin3 (M : Matrix (Fin 3) (Fin 3) ℚ) :
+    M ^ 3 - M.trace • M ^ 2 + ((M.trace ^ 2 - (M ^ 2).trace) / 2) • M - M.det • 1 = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply,
+      Matrix.zero_apply, Matrix.det_fin_three, Matrix.trace_fin_three,
+      pow_succ, pow_zero, Matrix.mul_apply, Matrix.one_mul, Fin.sum_univ_three, smul_eq_mul] <;>
+    (norm_num; ring)
+
+private lemma cubic_field_elem_cubic_poly {K : Type*} [Field K] [Algebra ℚ K]
+    [FiniteDimensional ℚ K] (hdim : Module.finrank ℚ K = 3) (u : K) :
+    u ^ 3 - (Algebra.trace ℚ K u) • u ^ 2 +
+      ((Algebra.trace ℚ K u ^ 2 - Algebra.trace ℚ K (u ^ 2)) / 2) • u -
+      algebraMap ℚ K (Algebra.norm ℚ u) = 0 := by
+  let b : Module.Basis (Fin 3) ℚ K := (Module.finBasis ℚ K).reindex (finCongr hdim)
+  set w : K := u ^ 3 - (Algebra.trace ℚ K u) • u ^ 2 +
+      ((Algebra.trace ℚ K u ^ 2 - Algebra.trace ℚ K (u ^ 2)) / 2) • u -
+      algebraMap ℚ K (Algebra.norm ℚ u)
+  have hMw : Algebra.leftMulMatrix b w = 0 := by
+    dsimp only [w]
+    rw [map_sub, map_add, map_sub, map_pow, map_smul, map_pow, map_smul,
+      Algebra.algebraMap_eq_smul_one, map_smul, map_one,
+      Algebra.trace_eq_matrix_trace b, Algebra.trace_eq_matrix_trace b,
+      Algebra.norm_eq_matrix_det b, map_pow]
+    exact cayley_hamilton_fin3 (Algebra.leftMulMatrix b u)
+  -- `leftMulMatrix b w = 0` forces `w = 0` by injectivity of `leftMulMatrix`!
+  exact Algebra.leftMulMatrix_injective b (by rw [hMw, map_zero])
+
+private lemma cubic_poly_natDegree_three (a b c : ℚ) :
+    (X ^ 3 - C a * X ^ 2 + C b * X - C c : ℚ[X]).natDegree = 3 := by
+  have hlt : (-C a * X ^ 2 + C b * X - C c : ℚ[X]).natDegree < (X ^ 3 : ℚ[X]).natDegree := by
+    rw [natDegree_X_pow]
+    have d1 : (-C a * X ^ 2 : ℚ[X]).natDegree ≤ 2 :=
+      le_trans natDegree_mul_le (by rw [natDegree_neg, natDegree_C, natDegree_X_pow])
+    have d2 : (C b * X : ℚ[X]).natDegree ≤ 1 :=
+      le_trans natDegree_mul_le (by rw [natDegree_C, natDegree_X])
+    have d3 : (C c : ℚ[X]).natDegree ≤ 0 := by rw [natDegree_C]
+    have d12 := le_trans (natDegree_add_le _ _) (max_le d1 (le_trans d2 (by norm_num)))
+    have d123 := le_trans (natDegree_sub_le _ _) (max_le d12 (le_trans d3 (by norm_num)))
+    omega
+  have heq : (X ^ 3 - C a * X ^ 2 + C b * X - C c : ℚ[X]) =
+      X ^ 3 + (-C a * X ^ 2 + C b * X - C c) := by ring
+  rw [heq, natDegree_add_eq_left_of_natDegree_lt hlt, natDegree_X_pow]
+
+private lemma cubic_poly_monic (a b c : ℚ) :
+    (X ^ 3 - C a * X ^ 2 + C b * X - C c : ℚ[X]).Monic := by
+  have hlt : (-C a * X ^ 2 + C b * X - C c : ℚ[X]).natDegree < (X ^ 3 : ℚ[X]).natDegree := by
+    rw [natDegree_X_pow]
+    have d1 : (-C a * X ^ 2 : ℚ[X]).natDegree ≤ 2 :=
+      le_trans natDegree_mul_le (by rw [natDegree_neg, natDegree_C, natDegree_X_pow])
+    have d2 : (C b * X : ℚ[X]).natDegree ≤ 1 :=
+      le_trans natDegree_mul_le (by rw [natDegree_C, natDegree_X])
+    have d3 : (C c : ℚ[X]).natDegree ≤ 0 := by rw [natDegree_C]
+    have d12 := le_trans (natDegree_add_le _ _) (max_le d1 (le_trans d2 (by norm_num)))
+    have d123 := le_trans (natDegree_sub_le _ _) (max_le d12 (le_trans d3 (by norm_num)))
+    omega
+  have heq : (X ^ 3 - C a * X ^ 2 + C b * X - C c : ℚ[X]) =
+      X ^ 3 + (-C a * X ^ 2 + C b * X - C c) := by ring
+  rw [heq]
+  exact (monic_X_pow 3).add_of_left (Polynomial.degree_lt_degree hlt)
+
+private lemma cubic_field_nonrat_minpoly {K : Type*} [Field K] [Algebra ℚ K]
+    [FiniteDimensional ℚ K] (hdim : Module.finrank ℚ K = 3) (u : K)
+    (hnonrat : ∀ r : ℚ, u ≠ algebraMap ℚ K r) :
+    minpoly ℚ u =
+      X ^ 3 - C (Algebra.trace ℚ K u) * X ^ 2 +
+      C ((Algebra.trace ℚ K u ^ 2 - Algebra.trace ℚ K (u ^ 2)) / 2) * X -
+      C (Algebra.norm ℚ u) := by
+  let p : ℚ[X] := X ^ 3 - C (Algebra.trace ℚ K u) * X ^ 2 +
+    C ((Algebra.trace ℚ K u ^ 2 - Algebra.trace ℚ K (u ^ 2)) / 2) * X - C (Algebra.norm ℚ u)
+  have hp_monic : p.Monic := cubic_poly_monic _ _ _
+  have hp_deg : p.natDegree = 3 := cubic_poly_natDegree_three _ _ _
+  have hp_eval : aeval u p = 0 := by
+    simp only [p, map_sub, map_add, map_mul, map_pow, aeval_X, aeval_C]
+    have h0 := cubic_field_elem_cubic_poly hdim u
+    simpa [Algebra.smul_def] using h0
+  have hdvd : minpoly ℚ u ∣ p := minpoly.dvd ℚ u hp_eval
+  have hdeg_dvd : (minpoly ℚ u).natDegree ∣ 3 := by
+    have h1 := IntermediateField.adjoin.finrank (Algebra.IsIntegral.isIntegral u : IsIntegral ℚ u)
+    have h2 := Module.finrank_mul_finrank ℚ (IntermediateField.adjoin ℚ ({u} : Set K)) K
+    rw [hdim, h1] at h2
+    exact ⟨Module.finrank (IntermediateField.adjoin ℚ ({u} : Set K)) K, h2.symm⟩
+  have hdeg_ne1 : (minpoly ℚ u).natDegree ≠ 1 := by
+    intro h1
+    have hmon := minpoly.monic (Algebra.IsIntegral.isIntegral u : IsIntegral ℚ u)
+    have hlin : minpoly ℚ u = X + C ((minpoly ℚ u).coeff 0) := by
+      ext n
+      rw [coeff_add, coeff_X, coeff_C]
+      rcases n with _ | (_ | n)
+      · simp
+      · rw [ite_eq_left_iff.mpr (fun h => absurd rfl h),
+            ite_eq_right_iff.mpr (fun h => by omega), add_zero]
+        have := hmon.coeff_natDegree; rwa [h1] at this
+      · rw [ite_eq_right_iff.mpr (fun h => by omega),
+            ite_eq_right_iff.mpr (fun h => by omega), add_zero]
+        exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+    have h0 := minpoly.aeval ℚ u
+    rw [hlin, map_add, aeval_X, aeval_C] at h0
+    exact hnonrat (-((minpoly ℚ u).coeff 0)) (by
+      rw [map_neg]; exact eq_neg_of_add_eq_zero_left h0)
+  have hdeg_pos : 0 < (minpoly ℚ u).natDegree :=
+    minpoly.natDegree_pos (Algebra.IsIntegral.isIntegral u)
+  have hdeg3 : (minpoly ℚ u).natDegree = 3 := by
+    have hle : (minpoly ℚ u).natDegree ≤ 3 :=
+      le_trans (Polynomial.natDegree_le_of_dvd hdvd hp_monic.ne_zero) (le_of_eq hp_deg)
+    rcases hdeg_dvd with ⟨k, hk⟩
+    have hk_pos : 1 ≤ k := by nlinarith
+    have hk_le : k ≤ 3 := by nlinarith
+    interval_cases k <;> omega
+  exact (Polynomial.eq_of_monic_of_dvd_of_natDegree_le
+    (minpoly.monic (Algebra.IsIntegral.isIntegral u)) hp_monic hdvd (by rw [hp_deg, hdeg3])).symm
+
+private lemma fixed_by_nontriv_aut_eq_rat {K : Type*} [Field K] [Algebra ℚ K]
+    [FiniteDimensional ℚ K] (hdim : Module.finrank ℚ K = 3)
+    (σ : K ≃ₐ[ℚ] K) {u : K} (hu : σ u ≠ u) :
+    ∀ x : K, σ x = x → ∃ r : ℚ, x = algebraMap ℚ K r := by
+  let Fix : IntermediateField ℚ K :=
+    { carrier := {x : K | σ x = x}
+      add_mem' := fun {a b} ha hb => by change σ (a + b) = a + b; rw [map_add, ha, hb]
+      mul_mem' := fun {a b} ha hb => by change σ (a * b) = a * b; rw [map_mul, ha, hb]
+      zero_mem' := map_zero σ
+      one_mem' := map_one σ
+      inv_mem' := fun {a} ha => by change σ a⁻¹ = a⁻¹; rw [map_inv₀, ha]
+      algebraMap_mem' := fun r => AlgEquiv.commutes σ r }
+  have hFix_ne_top : Fix.toSubmodule ≠ ⊤ := by
+    intro htop
+    have : u ∈ Fix.toSubmodule := htop ▸ Submodule.mem_top
+    exact hu this
+  have hFix_dim : Module.finrank ℚ Fix = 1 := by
+    have hdvd : Module.finrank ℚ Fix ∣ 3 := by
+      have h := Module.finrank_mul_finrank ℚ Fix K
+      rw [hdim] at h; exact ⟨Module.finrank Fix K, h.symm⟩
+    have hpos : 0 < Module.finrank ℚ Fix := Module.finrank_pos
+    have hlt : Module.finrank ℚ Fix < 3 := by
+      by_contra hge
+      have hle : Module.finrank ℚ Fix.toSubmodule ≤ Module.finrank ℚ K := Submodule.finrank_le _
+      change Module.finrank ℚ Fix ≤ Module.finrank ℚ K at hle
+      have heq3 : Module.finrank ℚ Fix.toSubmodule = Module.finrank ℚ K := by
+        change Module.finrank ℚ Fix = Module.finrank ℚ K; omega
+      exact hFix_ne_top (Submodule.eq_top_of_finrank_eq heq3)
+    rcases hdvd with ⟨k, hk⟩
+    have hk_pos : 1 ≤ k := by nlinarith
+    have hk_le : k ≤ 3 := by nlinarith
+    interval_cases k <;> omega
+  intro x hx
+  have hsub : (⊥ : IntermediateField ℚ K).toSubmodule = Fix.toSubmodule := by
+    apply Submodule.eq_of_le_of_finrank_eq
+    · intro y hy
+      rcases IntermediateField.mem_bot.mp hy with ⟨r, rfl⟩
+      exact AlgEquiv.commutes σ r
+    · change Module.finrank ℚ (⊥ : IntermediateField ℚ K) = Module.finrank ℚ Fix
+      rw [IntermediateField.finrank_bot, hFix_dim]
+  have hx_bot : x ∈ (⊥ : IntermediateField ℚ K) := by
+    change x ∈ (⊥ : IntermediateField ℚ K).toSubmodule
+    rw [hsub]; exact hx
+  rcases IntermediateField.mem_bot.mp hx_bot with ⟨r, rfl⟩
+  exact ⟨r, rfl⟩
+
+/-- **Theorem 1.5(i) General Cyclic Cubic-Field Two-Block Identity:**
+Over **every** cyclic cubic field `K/ℚ` (carrying a nontrivial `σ : K ≃ₐ[ℚ] K`), there exist
+`u, w ∈ K` and `c ∈ ℚ` with `c ≠ 0` such that
+`N_K(x + u y + w z) - N_K(x + σ(u) y + w z) = c x y z` identically for all `x, y, z ∈ ℚ`. -/
+theorem cubic_field_cyclic_two_block_general
+    {K : Type*} [Field K] [Algebra ℚ K] [FiniteDimensional ℚ K]
+    (hdim : Module.finrank ℚ K = 3) (σ : K ≃ₐ[ℚ] K) (hσ : σ ≠ AlgEquiv.refl) :
+    ∃ (u w : K) (c : ℚ), c ≠ 0 ∧ ∀ x y z : ℚ,
+      Algebra.norm ℚ (algebraMap ℚ K x + y • u + z • w) -
+      Algebra.norm ℚ (algebraMap ℚ K x + y • σ u + z • w) = c * x * y * z := by
+  have hex : ∃ u : K, σ u ≠ u := by
+    by_contra hall; push Not at hall
+    apply hσ; ext x; exact hall x
+  obtain ⟨u, hu⟩ := hex
+  have hnonrat : ∀ r : ℚ, u ≠ algebraMap ℚ K r := by
+    intro r hr; apply hu; rw [hr, AlgEquiv.commutes]
+  have hFix_rat := fixed_by_nontriv_aut_eq_rat hdim σ hu
+  have hσ2_ne : σ (σ u) ≠ u := by
+    intro h2
+    obtain ⟨s₁, hs₁⟩ := hFix_rat (u + σ u) (by rw [map_add, h2, add_comm])
+    obtain ⟨s₂, hs₂⟩ := hFix_rat (u * σ u) (by rw [map_mul, h2, mul_comm])
+    have hq_eval : aeval u (X ^ 2 - C s₁ * X + C s₂) = 0 := by
+      simp only [map_add, map_sub, map_mul, map_pow, aeval_X, aeval_C]
+      rw [← hs₁, ← hs₂]; ring
+    have hdvd := minpoly.dvd ℚ u hq_eval
+    have hmin_deg : (minpoly ℚ u).natDegree = 3 := by
+      rw [cubic_field_nonrat_minpoly hdim u hnonrat]; exact cubic_poly_natDegree_three _ _ _
+    have hq_ne : (X ^ 2 - C s₁ * X + C s₂ : ℚ[X]) ≠ 0 := by
+      intro h0
+      have := congr_arg (fun f => f.coeff 2) h0
+      simp [coeff_X_pow, coeff_C_mul_X, coeff_C] at this
+    have hq_deg : (X ^ 2 - C s₁ * X + C s₂ : ℚ[X]).natDegree ≤ 2 := by
+      have d1 : (X ^ 2 : ℚ[X]).natDegree ≤ 2 := by rw [natDegree_X_pow]
+      have d2 : (C s₁ * X : ℚ[X]).natDegree ≤ 1 :=
+        le_trans natDegree_mul_le (by rw [natDegree_C, natDegree_X])
+      have d3 : (C s₂ : ℚ[X]).natDegree ≤ 0 := by rw [natDegree_C]
+      exact le_trans (natDegree_add_le _ _) (max_le (le_trans (natDegree_sub_le _ _) (max_le d1 (by omega))) (by omega))
+    have hle := Polynomial.natDegree_le_of_dvd hdvd hq_ne
+    omega
+  have hσ2_ne_σ : σ (σ u) ≠ σ u := fun h => hu (σ.injective h)
+  have hσ3_u : σ (σ (σ u)) = u := by
+    let pK : K[X] := (minpoly ℚ u).map (algebraMap ℚ K)
+    have hpK_deg : pK.natDegree = 3 := by
+      rw [Polynomial.natDegree_map_eq_of_injective (algebraMap ℚ K).injective,
+        cubic_field_nonrat_minpoly hdim u hnonrat]
+      exact cubic_poly_natDegree_three _ _ _
+    have hpK_ne : pK ≠ 0 := by intro h0; rw [h0, natDegree_zero] at hpK_deg; omega
+    have hroot : ∀ k : ℕ, pK.eval ((σ ^ k) u) = 0 := by
+      intro k
+      have h1 : Polynomial.aeval ((σ ^ k) u) (minpoly ℚ u) = 0 := by
+        have := congr_arg ((σ ^ k : K ≃ₐ[ℚ] K) : K →ₐ[ℚ] K) (minpoly.aeval ℚ u)
+        rw [map_zero, ← Polynomial.aeval_algHom_apply] at this
+        exact this
+      rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map] at h1
+      exact h1
+    have hmem : ∀ k : ℕ, (σ ^ k) u ∈ pK.roots := fun k =>
+      (Polynomial.mem_roots hpK_ne).mpr (hroot k)
+    have hcard_le : pK.roots.card ≤ 3 := le_trans (Polynomial.card_roots' pK) (le_of_eq hpK_deg)
+    classical
+    by_contra h3
+    have h3_1 : σ (σ (σ u)) ≠ σ u := fun h => hσ2_ne (σ.injective h)
+    have h3_2 : σ (σ (σ u)) ≠ σ (σ u) := fun h => hσ2_ne_σ (σ.injective h)
+    let S : Finset K := {u, σ u, σ (σ u), σ (σ (σ u))}
+    have hS_card : S.card = 4 := by
+      rw [Finset.card_insert_of_notMem (by simp [hu.symm, hσ2_ne.symm, Ne.symm h3]),
+        Finset.card_insert_of_notMem (by simp [hσ2_ne_σ.symm, Ne.symm h3_1]),
+        Finset.card_insert_of_notMem (by simp [Ne.symm h3_2]),
+        Finset.card_singleton]
+    have hS_sub : S.val ⊆ pK.roots := by
+      intro x hx
+      have hx' : x ∈ S := hx
+      simp only [S, Finset.mem_insert, Finset.mem_singleton] at hx'
+      rcases hx' with rfl | rfl | rfl | rfl
+      · exact hmem 0
+      · exact hmem 1
+      · exact hmem 2
+      · exact hmem 3
+    have hle4 : 4 ≤ pK.roots.card := by
+      calc 4 = S.val.card := hS_card.symm
+        _ ≤ pK.roots.card := Multiset.card_le_card (Finset.val_le_iff_val_subset.mpr hS_sub)
+    omega
+  have hσ3_all : ∀ α : K, σ (σ (σ α)) = α := by
+    let F3 : IntermediateField ℚ K :=
+      { carrier := {x : K | σ (σ (σ x)) = x}
+        add_mem' := fun {a b} ha hb => by change σ (σ (σ (a + b))) = a + b; rw [map_add, map_add, map_add, ha, hb]
+        mul_mem' := fun {a b} ha hb => by change σ (σ (σ (a * b))) = a * b; rw [map_mul, map_mul, map_mul, ha, hb]
+        zero_mem' := by simp
+        one_mem' := by simp
+        inv_mem' := fun {a} ha => by change σ (σ (σ a⁻¹)) = a⁻¹; rw [map_inv₀, map_inv₀, map_inv₀, ha]
+        algebraMap_mem' := fun r => by simp }
+    have hu_in : u ∈ F3 := hσ3_u
+    have hF3_top : F3.toSubmodule = ⊤ := by
+      have hdvd : Module.finrank ℚ F3 ∣ 3 := by
+        have h := Module.finrank_mul_finrank ℚ F3 K
+        rw [hdim] at h; exact ⟨Module.finrank F3 K, h.symm⟩
+      have hgt1 : 1 < Module.finrank ℚ F3 := by
+        by_contra hle1
+        have hdim1 : Module.finrank ℚ F3 = 1 := by
+          have := Module.finrank_pos (R := ℚ) (M := F3); omega
+        have hbot : (⊥ : IntermediateField ℚ K).toSubmodule = F3.toSubmodule :=
+          Submodule.eq_of_le_of_finrank_eq
+            (fun y hy => by
+              rcases IntermediateField.mem_bot.mp hy with ⟨r, rfl⟩; simp [F3])
+            (by change Module.finrank ℚ (⊥ : IntermediateField ℚ K) = Module.finrank ℚ F3
+                rw [IntermediateField.finrank_bot, hdim1])
+        have : u ∈ (⊥ : IntermediateField ℚ K) := by
+          change u ∈ (⊥ : IntermediateField ℚ K).toSubmodule; rw [hbot]; exact hu_in
+        rcases IntermediateField.mem_bot.mp this with ⟨r, hr⟩
+        exact hnonrat r hr.symm
+      have hdim3 : Module.finrank ℚ F3.toSubmodule = Module.finrank ℚ K := by
+        have hle : Module.finrank ℚ F3.toSubmodule ≤ Module.finrank ℚ K := Submodule.finrank_le _
+        change Module.finrank ℚ F3 ≤ Module.finrank ℚ K at hle
+        change Module.finrank ℚ F3 = Module.finrank ℚ K
+        rcases hdvd with ⟨k, hk⟩
+        have hk_pos : 1 ≤ k := by nlinarith
+        have hk_le : k ≤ 3 := by nlinarith
+        interval_cases k <;> omega
+      exact Submodule.eq_top_of_finrank_eq hdim3
+    intro α
+    have : α ∈ F3.toSubmodule := hF3_top ▸ Submodule.mem_top
+    exact this
+  have hnorm_prod : ∀ α : K, algebraMap ℚ K (Algebra.norm ℚ α) = α * σ α * σ (σ α) := by
+    intro α
+    by_cases hrat : ∃ r : ℚ, α = algebraMap ℚ K r
+    · rcases hrat with ⟨r, rfl⟩
+      rw [Algebra.norm_algebraMap, hdim, map_pow, AlgEquiv.commutes, AlgEquiv.commutes]; ring
+    · push Not at hrat
+      have hσα_ne : σ α ≠ α := fun hfix => by
+        obtain ⟨r, hr⟩ := hFix_rat α hfix; exact hrat r hr
+      have hσ2α_ne : σ (σ α) ≠ α := fun h => by
+        have h1 := congr_arg σ h
+        rw [hσ3_all α] at h1
+        exact hσα_ne h1.symm
+      have hσ2α_ne_σα : σ (σ α) ≠ σ α := fun h => hσα_ne (σ.injective h)
+      let pK : K[X] := (minpoly ℚ α).map (algebraMap ℚ K)
+      let qK : K[X] := (X - C α) * (X - C (σ α)) * (X - C (σ (σ α)))
+      have hpK_mon : pK.Monic := (minpoly.monic (Algebra.IsIntegral.isIntegral α)).map _
+      have hqK_mon : qK.Monic := ((monic_X_sub_C α).mul (monic_X_sub_C (σ α))).mul (monic_X_sub_C (σ (σ α)))
+      have hroot : ∀ k : ℕ, pK.eval ((σ ^ k) α) = 0 := by
+        intro k
+        have h1 : Polynomial.aeval ((σ ^ k) α) (minpoly ℚ α) = 0 := by
+          have := congr_arg ((σ ^ k : K ≃ₐ[ℚ] K) : K →ₐ[ℚ] K) (minpoly.aeval ℚ α)
+          rw [map_zero, ← Polynomial.aeval_algHom_apply] at this
+          exact this
+        rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map] at h1
+        exact h1
+      have hd1 : (X - C α) ∣ pK := Polynomial.dvd_iff_isRoot.mpr (hroot 0)
+      have hd2 : (X - C (σ α)) ∣ pK := Polynomial.dvd_iff_isRoot.mpr (hroot 1)
+      have hd3 : (X - C (σ (σ α))) ∣ pK := Polynomial.dvd_iff_isRoot.mpr (hroot 2)
+      have hcop12 : IsCoprime (X - C α) (X - C (σ α)) :=
+        Polynomial.isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hσα_ne.symm).isUnit
+      have hcop13 : IsCoprime (X - C α) (X - C (σ (σ α))) :=
+        Polynomial.isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hσ2α_ne.symm).isUnit
+      have hcop23 : IsCoprime (X - C (σ α)) (X - C (σ (σ α))) :=
+        Polynomial.isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hσ2α_ne_σα.symm).isUnit
+      have hqdvd : qK ∣ pK := (hcop13.mul_left hcop23).mul_dvd (hcop12.mul_dvd hd1 hd2) hd3
+      have hpK_deg : pK.natDegree = 3 := by
+        rw [Polynomial.natDegree_map_eq_of_injective (algebraMap ℚ K).injective,
+          cubic_field_nonrat_minpoly hdim α hrat]
+        exact cubic_poly_natDegree_three _ _ _
+      have hqK_deg : qK.natDegree = 3 := by
+        dsimp [qK]
+        rw [natDegree_mul ((monic_X_sub_C α).mul (monic_X_sub_C (σ α))).ne_zero (monic_X_sub_C _).ne_zero,
+          natDegree_mul (monic_X_sub_C α).ne_zero (monic_X_sub_C (σ α)).ne_zero,
+          natDegree_X_sub_C, natDegree_X_sub_C, natDegree_X_sub_C]
+      have hpeq : qK = pK :=
+        (Polynomial.eq_of_monic_of_dvd_of_natDegree_le hqK_mon hpK_mon hqdvd (by rw [hpK_deg, hqK_deg])).symm
+      have h0 := congr_arg (fun f => f.eval 0) hpeq
+      simp only [qK, pK, cubic_field_nonrat_minpoly hdim α hrat, Polynomial.map_sub,
+        Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_X,
+        Polynomial.map_C, eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_C] at h0
+      simp only [zero_sub, zero_pow (by norm_num : 3 ≠ 0), zero_pow (by norm_num : 2 ≠ 0),
+        mul_zero, sub_zero, add_zero, zero_add] at h0
+      linear_combination h0
+  set w : K := u * σ u
+  set V : K := (u - σ u) * (σ u - σ (σ u)) * (σ (σ u) - u)
+  have hV_ne : V ≠ 0 := by
+    dsimp [V]
+    exact mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr hu.symm)
+      (sub_ne_zero.mpr hσ2_ne_σ.symm)) (sub_ne_zero.mpr hσ2_ne)
+  have hV_fix : σ V = V := by
+    dsimp [V]; simp only [map_mul, map_sub, hσ3_u]; ring
+  obtain ⟨c, hc⟩ := hFix_rat V hV_fix
+  have hc_ne : c ≠ 0 := fun h0 => hV_ne (by rw [hc, h0, map_zero])
+  refine ⟨u, w, c, hc_ne, fun x y z => ?_⟩
+  apply (algebraMap ℚ K).injective
+  rw [map_sub, hnorm_prod, hnorm_prod]
+  simp only [map_add, map_mul, map_smul, AlgEquiv.commutes, hσ3_u, w, Algebra.smul_def]
+  rw [← hc]
+  dsimp [V]
+  ring
+
+private lemma aeval_surj_of_finrank_three {L : Type*} [Field L] [Algebra ℚ L]
+    [FiniteDimensional ℚ L] (hdimL : Module.finrank ℚ L = 3) (α : L)
+    (hdegα : (minpoly ℚ α).natDegree = 3) :
+    ∀ x : L, ∃ p : ℚ[X], Polynomial.aeval α p = x := by
+  let S : Submodule ℚ L := (Polynomial.aeval (R := ℚ) α).toLinearMap.range
+  have hli : LinearIndependent ℚ (![1, α, α ^ 2] : Fin 3 → L) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg
+    let p : ℚ[X] := C (g 0) + C (g 1) * X + C (g 2) * X ^ 2
+    have hp0 : Polynomial.aeval α p = 0 := by
+      simp only [p, map_add, map_mul, map_pow, aeval_C, aeval_X]
+      rw [Fin.sum_univ_three] at hg
+      simpa [Algebra.smul_def] using hg
+    have hp_zero : p = 0 := by
+      by_contra hpne
+      have hdvd : minpoly ℚ α ∣ p := minpoly.dvd ℚ α hp0
+      have hle : (minpoly ℚ α).natDegree ≤ p.natDegree := Polynomial.natDegree_le_of_dvd hdvd hpne
+      have hp_le : p.natDegree ≤ 2 := by
+        have d0 : (C (g 0) : ℚ[X]).natDegree ≤ 0 := by rw [natDegree_C]
+        have d1 : (C (g 1) * X : ℚ[X]).natDegree ≤ 1 :=
+          le_trans natDegree_mul_le (by rw [natDegree_C, natDegree_X])
+        have d2 : (C (g 2) * X ^ 2 : ℚ[X]).natDegree ≤ 2 :=
+          le_trans natDegree_mul_le (by rw [natDegree_C, natDegree_X_pow])
+        exact le_trans (natDegree_add_le _ _)
+          (max_le (le_trans (natDegree_add_le _ _) (max_le (by omega) (by omega))) d2)
+      omega
+    intro i
+    have hci := congr_arg (fun q : ℚ[X] => q.coeff i.1) hp_zero
+    fin_cases i
+    · simpa [p, coeff_add, coeff_C_mul, coeff_C, coeff_X, coeff_X_pow] using hci
+    · simpa [p, coeff_add, coeff_C_mul, coeff_C, coeff_X, coeff_X_pow] using hci
+    · simpa [p, coeff_add, coeff_C_mul, coeff_C, coeff_X, coeff_X_pow] using hci
+  have hmem_S : ∀ i : Fin 3, (![1, α, α ^ 2] : Fin 3 → L) i ∈ S := by
+    intro i; fin_cases i
+    · exact ⟨1, by simp⟩
+    · exact ⟨X, by simp⟩
+    · exact ⟨X ^ 2, by simp⟩
+  have hliS : LinearIndependent ℚ (fun i : Fin 3 => (⟨![1, α, α ^ 2] i, hmem_S i⟩ : S)) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg
+    exact Fintype.linearIndependent_iff.mp hli g (by
+      have := congr_arg Subtype.val hg
+      simpa [Fin.sum_univ_three] using this)
+  have hge3 : 3 ≤ Module.finrank ℚ S := by
+    have := hliS.fintype_card_le_finrank
+    simpa using this
+  have hle3 : Module.finrank ℚ S ≤ 3 := by
+    rw [← hdimL]; exact Submodule.finrank_le S
+  have hStop : S = ⊤ := Submodule.eq_top_of_finrank_eq (by omega)
+  intro x
+  have hx : x ∈ S := hStop ▸ Submodule.mem_top
+  exact hx
+
+/-- **Theorem 1.5(iii) Complete General Non-Galois Two-Block Obstruction:**
+Over any two cubic number fields `K, H / ℚ` with `K` non-Galois (`∀ σ : K ≃ₐ[ℚ] K, σ = refl`),
+if two scaled norm blocks `c N_K(x u₁ + y u₂ + z u₃)` and `d N_H(x v₁ + y v₂ + z v₃)` agree on
+all three coordinate planes `x = 0`, `y = 0`, `z = 0`, then they agree identically on all of `ℚ³`. -/
+theorem cubic_field_nonGalois_two_block_impossible
+    {K H : Type*} [Field K] [Field H] [Algebra ℚ K] [Algebra ℚ H]
+    [FiniteDimensional ℚ K] [FiniteDimensional ℚ H]
+    (hdimK : Module.finrank ℚ K = 3) (hdimH : Module.finrank ℚ H = 3)
+    (hNonGalois : ∀ σ : K ≃ₐ[ℚ] K, σ = AlgEquiv.refl)
+    (c d : ℚ) (u₁ u₂ u₃ : K) (v₁ v₂ v₃ : H)
+    (hx0 : ∀ y z : ℚ, c * Algebra.norm ℚ (y • u₂ + z • u₃) = d * Algebra.norm ℚ (y • v₂ + z • v₃))
+    (hy0 : ∀ x z : ℚ, c * Algebra.norm ℚ (x • u₁ + z • u₃) = d * Algebra.norm ℚ (x • v₁ + z • v₃))
+    (hz0 : ∀ x y : ℚ, c * Algebra.norm ℚ (x • u₁ + y • u₂) = d * Algebra.norm ℚ (x • v₁ + y • v₂)) :
+    ∀ x y z : ℚ,
+      c * Algebra.norm ℚ (x • u₁ + y • u₂ + z • u₃) =
+      d * Algebra.norm ℚ (x • v₁ + y • v₂ + z • v₃) := by
+  by_cases hc : c = 0
+  · subst hc
+    have hd_or : d = 0 ∨ (v₁ = 0 ∧ v₂ = 0 ∧ v₃ = 0) := by
+      by_cases hd : d = 0
+      · exact Or.inl hd
+      · right
+        have hv1 : v₁ = 0 := by
+          have h := hy0 1 0; simp only [zero_mul, one_smul, zero_smul, add_zero] at h
+          exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h.symm).resolve_left hd)
+        have hv2 : v₂ = 0 := by
+          have h := hx0 1 0; simp only [zero_mul, one_smul, zero_smul, add_zero] at h
+          exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h.symm).resolve_left hd)
+        have hv3 : v₃ = 0 := by
+          have h := hx0 0 1; simp only [zero_mul, one_smul, zero_smul, zero_add] at h
+          exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h.symm).resolve_left hd)
+        exact ⟨hv1, hv2, hv3⟩
+    intro x y z
+    rcases hd_or with rfl | ⟨rfl, rfl, rfl⟩
+    · simp only [zero_mul]
+    · simp only [zero_mul, Algebra.smul_def, mul_zero, add_zero, Algebra.norm_zero]
+  by_cases hd : d = 0
+  · subst hd
+    have hu1 : u₁ = 0 := by
+      have h := hy0 1 0; simp only [zero_mul, one_smul, zero_smul, add_zero] at h
+      exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h).resolve_left hc)
+    have hu2 : u₂ = 0 := by
+      have h := hx0 1 0; simp only [zero_mul, one_smul, zero_smul, add_zero] at h
+      exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h).resolve_left hc)
+    have hu3 : u₃ = 0 := by
+      have h := hx0 0 1; simp only [zero_mul, one_smul, zero_smul, zero_add] at h
+      exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h).resolve_left hc)
+    intro x y z; rw [hu1, hu2, hu3]; simp only [zero_mul, Algebra.smul_def, mul_zero, add_zero, Algebra.norm_zero]
+  by_cases hu1 : u₁ = 0
+  · have hv1 : v₁ = 0 := by
+      have h := hy0 1 0; simp only [hu1, one_smul, zero_smul, add_zero, Algebra.norm_zero, mul_zero] at h
+      exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h.symm).resolve_left hd)
+    intro x y z; rw [hu1, hv1]
+    rw [show x • (0 : K) + y • u₂ + z • u₃ = y • u₂ + z • u₃ by simp [Algebra.smul_def],
+        show x • (0 : H) + y • v₂ + z • v₃ = y • v₂ + z • v₃ by simp [Algebra.smul_def]]
+    exact hx0 y z
+  by_cases hu2 : u₂ = 0
+  · have hv2 : v₂ = 0 := by
+      have h := hx0 1 0; simp only [hu2, one_smul, zero_smul, add_zero, Algebra.norm_zero, mul_zero] at h
+      exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h.symm).resolve_left hd)
+    intro x y z; rw [hu2, hv2]
+    rw [show x • u₁ + y • (0 : K) + z • u₃ = x • u₁ + z • u₃ by simp [Algebra.smul_def],
+        show x • v₁ + y • (0 : H) + z • v₃ = x • v₁ + z • v₃ by simp [Algebra.smul_def]]
+    exact hy0 x z
+  by_cases hu3 : u₃ = 0
+  · have hv3 : v₃ = 0 := by
+      have h := hx0 0 1; simp only [hu3, one_smul, zero_smul, zero_add, Algebra.norm_zero, mul_zero] at h
+      exact (Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h.symm).resolve_left hd)
+    intro x y z; rw [hu3, hv3]
+    rw [show x • u₁ + y • u₂ + z • (0 : K) = x • u₁ + y • u₂ by simp [Algebra.smul_def],
+        show x • v₁ + y • v₂ + z • (0 : H) = x • v₁ + y • v₂ by simp [Algebra.smul_def]]
+    exact hz0 x y
+  -- All `u_i ≠ 0`, hence `v_1 ≠ 0`
+  have hv1 : v₁ ≠ 0 := by
+    intro h0
+    have h := hy0 1 0; simp only [h0, one_smul, zero_smul, add_zero, Algebra.norm_zero, mul_zero] at h
+    exact hu1 ((Algebra.norm_eq_zero_iff (R := ℚ)).mp ((mul_eq_zero.mp h).resolve_left hc))
+  have hscale : c * Algebra.norm ℚ u₁ = d * Algebra.norm ℚ v₁ := by
+    have h := hy0 1 0; simpa only [one_smul, zero_smul, add_zero] using h
+  have hscale_ne : c * Algebra.norm ℚ u₁ ≠ 0 :=
+    mul_ne_zero hc (fun h0 => hu1 ((Algebra.norm_eq_zero_iff (R := ℚ)).mp h0))
+  set u : K := u₂ * u₁⁻¹
+  set v : K := u₃ * u₁⁻¹
+  set u' : H := v₂ * v₁⁻¹
+  set v' : H := v₃ * v₁⁻¹
+  have hfactorK : ∀ x y z : ℚ,
+      x • u₁ + y • u₂ + z • u₃ = u₁ * (algebraMap ℚ K x + y • u + z • v) := by
+    intro x y z
+    rw [mul_add, mul_add, Algebra.mul_smul_comm, Algebra.mul_smul_comm]
+    have h1 : u₁ * algebraMap ℚ K x = x • u₁ := by rw [Algebra.smul_def, mul_comm]
+    have h2 : u₁ * u = u₂ := by dsimp [u]; field_simp [hu1]
+    have h3 : u₁ * v = u₃ := by dsimp [v]; field_simp [hu1]
+    rw [h1, h2, h3]
+  have hfactorH : ∀ x y z : ℚ,
+      x • v₁ + y • v₂ + z • v₃ = v₁ * (algebraMap ℚ H x + y • u' + z • v') := by
+    intro x y z
+    rw [mul_add, mul_add, Algebra.mul_smul_comm, Algebra.mul_smul_comm]
+    have h1 : v₁ * algebraMap ℚ H x = x • v₁ := by rw [Algebra.smul_def, mul_comm]
+    have h2 : v₁ * u' = v₂ := by dsimp [u']; field_simp [hv1]
+    have h3 : v₁ * v' = v₃ := by dsimp [v']; field_simp [hv1]
+    rw [h1, h2, h3]
+  have hmatch_pair : ∀ (a : K) (a' : H),
+      (∀ x : ℚ, Algebra.norm ℚ (algebraMap ℚ K x + a) = Algebra.norm ℚ (algebraMap ℚ H x + a')) →
+      (∃ r : ℚ, a = algebraMap ℚ K r ∧ a' = algebraMap ℚ H r) ∨
+      (∃ φ : K ≃ₐ[ℚ] H, φ a = a') := by
+    intro a a' hNx
+    have h0 := hNx 0; have h1 := hNx 1; have hm1 := hNx (-1); have h2 := hNx 2
+    rw [cubic_field_norm_expansion hdimK, cubic_field_norm_expansion hdimH] at h0 h1 hm1 h2
+    have hN : Algebra.norm ℚ a = Algebra.norm ℚ a' := by linarith
+    have htr : Algebra.trace ℚ K a = Algebra.trace ℚ H a' := by linarith
+    have hq : (Algebra.trace ℚ K a ^ 2 - Algebra.trace ℚ K (a ^ 2)) / 2 =
+        (Algebra.trace ℚ H a' ^ 2 - Algebra.trace ℚ H (a' ^ 2)) / 2 := by linarith
+    by_cases hrat : ∃ r : ℚ, a = algebraMap ℚ K r
+    · left
+      rcases hrat with ⟨r, rfl⟩
+      refine ⟨r, rfl, ?_⟩
+      have htr_r : Algebra.trace ℚ K (algebraMap ℚ K r) = 3 * r := by
+        rw [Algebra.trace_algebraMap, hdimK]; ring
+      have htr2_r : Algebra.trace ℚ K (algebraMap ℚ K r ^ 2) = 3 * r ^ 2 := by
+        rw [← map_pow, Algebra.trace_algebraMap, hdimK]; ring
+      have hN_r : Algebra.norm ℚ (algebraMap ℚ K r) = r ^ 3 := by
+        rw [Algebra.norm_algebraMap, hdimK]
+      have hcube : (a' - algebraMap ℚ H r) ^ 3 = 0 := by
+        have hch := cubic_field_elem_cubic_poly hdimH a'
+        rw [← hq, ← htr, ← hN, htr_r, htr2_r, hN_r] at hch
+        have hcoef : ((3 * r) ^ 2 - 3 * r ^ 2) / 2 = 3 * r ^ 2 := by ring
+        rw [hcoef] at hch
+        have hsub : (a' - algebraMap ℚ H r) ^ 3 =
+            a' ^ 3 - (3 * r) • a' ^ 2 + (3 * r ^ 2) • a' - algebraMap ℚ H (r ^ 3) := by
+          simp only [Algebra.smul_def, map_mul, map_pow, map_ofNat]
+          ring
+        rw [hsub]; exact hch
+      exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero hcube)
+    · right
+      push Not at hrat
+      have hrat' : ∀ r : ℚ, a' ≠ algebraMap ℚ H r := by
+        intro r hr
+        have htr_r : Algebra.trace ℚ H (algebraMap ℚ H r) = 3 * r := by
+          rw [Algebra.trace_algebraMap, hdimH]; ring
+        have htr2_r : Algebra.trace ℚ H (algebraMap ℚ H r ^ 2) = 3 * r ^ 2 := by
+          rw [← map_pow, Algebra.trace_algebraMap, hdimH]; ring
+        have hN_r : Algebra.norm ℚ (algebraMap ℚ H r) = r ^ 3 := by
+          rw [Algebra.norm_algebraMap, hdimH]
+        have hcube : (a - algebraMap ℚ K r) ^ 3 = 0 := by
+          have hch := cubic_field_elem_cubic_poly hdimK a
+          rw [hq, htr, hN, hr, htr_r, htr2_r, hN_r] at hch
+          have hcoef : ((3 * r) ^ 2 - 3 * r ^ 2) / 2 = 3 * r ^ 2 := by ring
+          rw [hcoef] at hch
+          have hsub : (a - algebraMap ℚ K r) ^ 3 =
+              a ^ 3 - (3 * r) • a ^ 2 + (3 * r ^ 2) • a - algebraMap ℚ K (r ^ 3) := by
+            simp only [Algebra.smul_def, map_mul, map_pow, map_ofNat]
+            ring
+          rw [hsub]; exact hch
+        exact hrat r (sub_eq_zero.mp (eq_zero_of_pow_eq_zero hcube))
+      have hmin_eq : minpoly ℚ a = minpoly ℚ a' := by
+        rw [cubic_field_nonrat_minpoly hdimK a hrat, cubic_field_nonrat_minpoly hdimH a' hrat',
+          hq, htr, hN]
+      have hdeg_a : (minpoly ℚ a).natDegree = 3 := by
+        rw [cubic_field_nonrat_minpoly hdimK a hrat]
+        exact cubic_poly_natDegree_three _ _ _
+      have hdeg_a' : (minpoly ℚ a').natDegree = 3 := by rw [← hmin_eq, hdeg_a]
+      have ha_surj : ∀ x : K, ∃ p : ℚ[X], Polynomial.aeval a p = x :=
+        aeval_surj_of_finrank_three hdimK a hdeg_a
+      have ha'_surj : ∀ y : H, ∃ p : ℚ[X], Polynomial.aeval a' p = y :=
+        aeval_surj_of_finrank_three hdimH a' hdeg_a'
+      have hker : ∀ p : ℚ[X], Polynomial.aeval a p = 0 ↔ Polynomial.aeval a' p = 0 := by
+        intro p
+        rw [← minpoly.dvd_iff (A := ℚ) (x := a), ← minpoly.dvd_iff (A := ℚ) (x := a'), hmin_eq]
+      have hwd : ∀ p q : ℚ[X], Polynomial.aeval a p = Polynomial.aeval a q →
+          Polynomial.aeval a' p = Polynomial.aeval a' q := by
+        intro p q hpq
+        have h0 : Polynomial.aeval a (p - q) = 0 := by rw [map_sub, hpq, sub_self]
+        exact sub_eq_zero.mp (by rw [← map_sub]; exact (hker (p - q)).mp h0)
+      have hwd' : ∀ p q : ℚ[X], Polynomial.aeval a' p = Polynomial.aeval a' q →
+          Polynomial.aeval a p = Polynomial.aeval a q := by
+        intro p q hpq
+        have h0 : Polynomial.aeval a' (p - q) = 0 := by rw [map_sub, hpq, sub_self]
+        exact sub_eq_zero.mp (by rw [← map_sub]; exact (hker (p - q)).mpr h0)
+      let f : K → H := fun x => Polynomial.aeval a' (ha_surj x).choose
+      let g : H → K := fun y => Polynomial.aeval a (ha'_surj y).choose
+      have hf_eval : ∀ p : ℚ[X], f (Polynomial.aeval a p) = Polynomial.aeval a' p := fun p =>
+        hwd _ p (ha_surj (Polynomial.aeval a p)).choose_spec
+      have hg_eval : ∀ p : ℚ[X], g (Polynomial.aeval a' p) = Polynomial.aeval a p := fun p =>
+        hwd' _ p (ha'_surj (Polynomial.aeval a' p)).choose_spec
+      let φ : K ≃ₐ[ℚ] H :=
+        { toFun := f
+          invFun := g
+          left_inv := fun x => by
+            obtain ⟨p, rfl⟩ := ha_surj x; rw [hf_eval, hg_eval]
+          right_inv := fun y => by
+            obtain ⟨p, rfl⟩ := ha'_surj y; rw [hg_eval, hf_eval]
+          map_mul' := fun x₁ x₂ => by
+            obtain ⟨p₁, rfl⟩ := ha_surj x₁
+            obtain ⟨p₂, rfl⟩ := ha_surj x₂
+            rw [← map_mul, hf_eval, hf_eval, hf_eval, map_mul]
+          map_add' := fun x₁ x₂ => by
+            obtain ⟨p₁, rfl⟩ := ha_surj x₁
+            obtain ⟨p₂, rfl⟩ := ha_surj x₂
+            rw [← map_add, hf_eval, hf_eval, hf_eval, map_add]
+          commutes' := fun r => by
+            have := hf_eval (C r); simpa using this }
+      refine ⟨φ, ?_⟩
+      have := hf_eval X; simpa [φ] using this
+  have hNu : ∀ x : ℚ, Algebra.norm ℚ (algebraMap ℚ K x + u) = Algebra.norm ℚ (algebraMap ℚ H x + u') := by
+    intro x
+    have hz := hz0 x 1
+    have hK := hfactorK x 1 0
+    have hH := hfactorH x 1 0
+    simp only [one_smul, zero_smul, add_zero] at hz hK hH
+    rw [hK, hH, map_mul, map_mul, ← mul_assoc, ← mul_assoc, hscale] at hz
+    have hd_ne : d * Algebra.norm ℚ v₁ ≠ 0 := by rw [← hscale]; exact hscale_ne
+    exact mul_left_cancel₀ hd_ne hz
+  have hNv : ∀ x : ℚ, Algebra.norm ℚ (algebraMap ℚ K x + v) = Algebra.norm ℚ (algebraMap ℚ H x + v') := by
+    intro x
+    have hy := hy0 x 1
+    have hK := hfactorK x 0 1
+    have hH := hfactorH x 0 1
+    simp only [one_smul, zero_smul, add_zero] at hy hK hH
+    rw [hK, hH, map_mul, map_mul, ← mul_assoc, ← mul_assoc, hscale] at hy
+    have hd_ne : d * Algebra.norm ℚ v₁ ≠ 0 := by rw [← hscale]; exact hscale_ne
+    exact mul_left_cancel₀ hd_ne hy
+  have hnorm_eq : ∀ x y z : ℚ,
+      Algebra.norm ℚ (algebraMap ℚ K x + y • u + z • v) =
+      Algebra.norm ℚ (algebraMap ℚ H x + y • u' + z • v') := by
+    rcases hmatch_pair u u' hNu with ⟨ru, hu_eq, hu'_eq⟩ | ⟨φ, hφ⟩
+    · rcases hmatch_pair v v' hNv with ⟨rv, hv_eq, hv'_eq⟩ | ⟨ψ, hψ⟩
+      · intro x y z
+        rw [hu_eq, hu'_eq, hv_eq, hv'_eq]
+        have hK' : algebraMap ℚ K x + y • algebraMap ℚ K ru + z • algebraMap ℚ K rv =
+            algebraMap ℚ K (x + y * ru + z * rv) := by
+          simp [Algebra.smul_def, map_add, map_mul]
+        have hH' : algebraMap ℚ H x + y • algebraMap ℚ H ru + z • algebraMap ℚ H rv =
+            algebraMap ℚ H (x + y * ru + z * rv) := by
+          simp [Algebra.smul_def, map_add, map_mul]
+        rw [hK', hH', Algebra.norm_algebraMap, Algebra.norm_algebraMap, hdimK, hdimH]
+      · intro x y z
+        rw [hu_eq, hu'_eq]
+        have hmap : ψ (algebraMap ℚ K x + y • algebraMap ℚ K ru + z • v) =
+            algebraMap ℚ H x + y • algebraMap ℚ H ru + z • v' := by
+          simp [map_add, map_smul, AlgEquiv.commutes, hψ]
+        rw [← hmap]
+        exact (Algebra.norm_eq_of_algEquiv ψ _).symm
+    · rcases hmatch_pair v v' hNv with ⟨rv, hv_eq, hv'_eq⟩ | ⟨ψ, hψ⟩
+      · intro x y z
+        rw [hv_eq, hv'_eq]
+        have hmap : φ (algebraMap ℚ K x + y • u + z • algebraMap ℚ K rv) =
+            algebraMap ℚ H x + y • u' + z • algebraMap ℚ H rv := by
+          simp [map_add, map_smul, AlgEquiv.commutes, hφ]
+        rw [← hmap]
+        exact (Algebra.norm_eq_of_algEquiv φ _).symm
+      · exact CubicBeyondMinimization.Part1.JetsAndFields.triple_product_nonGalois_obstruction
+          (fun φ₁ φ₂ => CubicBeyondMinimization.Part1.JetsAndFields.nonGalois_algEquiv_unique hNonGalois φ₁ φ₂)
+          u v u' v' ⟨φ, hφ⟩ ⟨ψ, hψ⟩
+  intro x y z
+  rw [hfactorK, hfactorH, map_mul, map_mul, ← mul_assoc, ← mul_assoc, hscale, hnorm_eq x y z]
+
+end Theorem1_5_General
 
 /-! ## Section 2: Theorem 2.1 Bridges (Affine-Hull Vanishing, Complex Norm Cutoffs, Concave Projection) -/
 
@@ -774,5 +1700,350 @@ theorem schur_complement_real_empty_ellipsoid {r : ℕ}
   linarith
 
 end Theorem2_4
+
+/-! ## Section 4B: Theorem 2.4(iii) Complete Asymptotic Real-Empty Ellipsoid Ceiling `2D ≤ r + 3` -/
+
+section Theorem2_4_Ceiling
+
+open Polynomial Filter Topology
+
+private lemma tendsto_finset_sum_real {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (f : ι → ℕ → ℝ) (L : ι → ℝ) (h : ∀ i ∈ s, Tendsto (f i) atTop (𝓝 (L i))) :
+    Tendsto (fun u => ∑ i ∈ s, f i u) atTop (𝓝 (∑ i ∈ s, L i)) := by
+  induction s using Finset.induction_on with
+  | empty => simpa using tendsto_const_nhds
+  | insert a s ha ih =>
+    have h1 := h a (Finset.mem_insert_self a s)
+    have h2 := ih (fun i hi => h i (Finset.mem_insert_of_mem hi))
+    simpa [Finset.sum_insert ha] using h1.add h2
+
+/-- **Theorem 2.4(iii) Complete Asymptotic Power-Graph Degree Ceiling:**
+Let `P(u, z) = ∑_k c_k(u) z^k ∈ ℝ[u][z]` be any nonzero bivariate polynomial of total degree
+`deg_u(c_k) + k ≤ r + 3` (such as `det M(u, z)` by `ellipsoid_det_totalDegree_le`).
+If for all sufficiently large integers `u`, `P_u(u^D - 1) > 0`, `P_u(u^D) ≤ 0`, and
+`P_u(u^D + 1) > 0` (the real-emptiness sign pattern isolating `z = u^D`), then
+`2 * D ≤ r + 3` (equivalently `D ≤ ⌊(r + 3) / 2⌋`). -/
+theorem real_empty_ellipsoid_power_graph_ceiling (r D : ℕ) (P : Polynomial (Polynomial ℝ))
+    (hdeg : ∀ k : ℕ, P.coeff k ≠ 0 → (P.coeff k).natDegree + k ≤ r + 3)
+    (U₀ : ℕ)
+    (hsign : ∀ u : ℕ, U₀ ≤ u →
+      let Pu : Polynomial ℝ := P.map (Polynomial.evalRingHom (u : ℝ))
+      0 < Pu.eval ((u : ℝ) ^ D - 1) ∧ Pu.eval ((u : ℝ) ^ D) ≤ 0 ∧ 0 < Pu.eval ((u : ℝ) ^ D + 1)) :
+    2 * D ≤ r + 3 := by
+  by_cases hD0 : D = 0
+  · omega
+  have hDpos : 1 ≤ D := Nat.pos_of_ne_zero hD0
+  -- First, `P` must have at least one nonzero coefficient (else `P_u = 0`, contradicting `0 < Pu.eval ...`)
+  have hPne : P ≠ 0 := by
+    intro h0
+    have h := (hsign U₀ le_rfl).1
+    rw [h0, Polynomial.map_zero, Polynomial.eval_zero] at h
+    exact lt_irrefl 0 h
+  have hS_ne : P.support.Nonempty := Polynomial.support_nonempty.mpr hPne
+  -- Define weighted exponent `e(k) = deg(c_k) + k * D` on `P.support`, and let `E` be its maximum
+  let e : ℕ → ℕ := fun k => (P.coeff k).natDegree + k * D
+  obtain ⟨kmax, hkmax_mem, hkmax_le⟩ := Finset.exists_max_image P.support e hS_ne
+  set E : ℕ := e kmax
+  -- Define the top-weight subset `S_top = {k ∈ P.support | e k = E}`
+  let S_top : Finset ℕ := P.support.filter (fun k => e k = E)
+  have hStop_ne : S_top.Nonempty := ⟨kmax, Finset.mem_filter.mpr ⟨hkmax_mem, rfl⟩⟩
+  -- For every `u ≥ max U₀ 2`, IVT + MVT give `ξ₀ ∈ [u^D - 1, u^D]` with `P_u(ξ₀) = 0`
+  -- and `ξ₁ ∈ (u^D - 1, u^D + 1)` with `P_u'(ξ₁) = 0`.
+  have hroots : ∀ u : ℕ, max U₀ 2 ≤ u →
+      let Pu : Polynomial ℝ := P.map (Polynomial.evalRingHom (u : ℝ))
+      (∃ ξ₀ ∈ Set.Icc ((u : ℝ) ^ D - 1) ((u : ℝ) ^ D), Pu.eval ξ₀ = 0) ∧
+      (∃ ξ₁ ∈ Set.Icc ((u : ℝ) ^ D - 1) ((u : ℝ) ^ D + 1), Pu.derivative.eval ξ₁ = 0) := by
+    intro u hu
+    have huU : U₀ ≤ u := le_trans (le_max_left _ _) hu
+    obtain ⟨hL, hM, hR⟩ := hsign u huU
+    set Pu : Polynomial ℝ := P.map (Polynomial.evalRingHom (u : ℝ))
+    have hcont : Continuous (fun z : ℝ => Pu.eval z) := Pu.continuous
+    have hcont' : Continuous (fun z : ℝ => Pu.derivative.eval z) := Pu.derivative.continuous
+    constructor
+    · have h0_in : (0 : ℝ) ∈ Set.Icc (Pu.eval ((u : ℝ) ^ D)) (Pu.eval ((u : ℝ) ^ D - 1)) :=
+        ⟨hM, le_of_lt hL⟩
+      have hivt := intermediate_value_Icc' (by linarith : (u : ℝ) ^ D - 1 ≤ (u : ℝ) ^ D)
+        hcont.continuousOn h0_in
+      obtain ⟨ξ₀, hξ₀_mem, hξ₀_eq⟩ := hivt
+      exact ⟨ξ₀, hξ₀_mem, hξ₀_eq⟩
+    · have hdiff1 : ∀ z ∈ Set.Ioo ((u : ℝ) ^ D - 1) ((u : ℝ) ^ D),
+          HasDerivAt (fun t => Pu.eval t) (Pu.derivative.eval z) z :=
+        fun z _ => Pu.hasDerivAt z
+      have hdiff2 : ∀ z ∈ Set.Ioo ((u : ℝ) ^ D) ((u : ℝ) ^ D + 1),
+          HasDerivAt (fun t => Pu.eval t) (Pu.derivative.eval z) z :=
+        fun z _ => Pu.hasDerivAt z
+      obtain ⟨η₁, hη₁_mem, hη₁_eq⟩ := exists_hasDerivAt_eq_slope (fun t => Pu.eval t)
+        (fun t => Pu.derivative.eval t) (by linarith : (u : ℝ) ^ D - 1 < (u : ℝ) ^ D)
+        hcont.continuousOn hdiff1
+      obtain ⟨η₂, hη₂_mem, hη₂_eq⟩ := exists_hasDerivAt_eq_slope (fun t => Pu.eval t)
+        (fun t => Pu.derivative.eval t) (by linarith : (u : ℝ) ^ D < (u : ℝ) ^ D + 1)
+        hcont.continuousOn hdiff2
+      have hη₁_neg : Pu.derivative.eval η₁ < 0 := by
+        rw [hη₁_eq, show (u : ℝ) ^ D - ((u : ℝ) ^ D - 1) = 1 by ring, div_one]; linarith
+      have hη₂_pos : 0 < Pu.derivative.eval η₂ := by
+        rw [hη₂_eq, show (u : ℝ) ^ D + 1 - (u : ℝ) ^ D = 1 by ring, div_one]; linarith
+      have hη_lt : η₁ ≤ η₂ := le_of_lt (lt_trans hη₁_mem.2 hη₂_mem.1)
+      have h0_in : (0 : ℝ) ∈ Set.Icc (Pu.derivative.eval η₁) (Pu.derivative.eval η₂) :=
+        ⟨le_of_lt hη₁_neg, le_of_lt hη₂_pos⟩
+      obtain ⟨ξ₁, hξ₁_mem, hξ₁_eq⟩ := intermediate_value_Icc hη_lt hcont'.continuousOn h0_in
+      refine ⟨ξ₁, ⟨le_trans (le_of_lt hη₁_mem.1) hξ₁_mem.1, le_trans hξ₁_mem.2 (le_of_lt hη₂_mem.2)⟩, hξ₁_eq⟩
+  -- Pick sequences `ξ₀ u` and `ξ₁ u` for `u : ℕ`
+  have hseq0 : ∃ ξ₀ : ℕ → ℝ, ∀ u : ℕ, max U₀ 2 ≤ u →
+      ξ₀ u ∈ Set.Icc ((u : ℝ) ^ D - 1) ((u : ℝ) ^ D) ∧
+      (P.map (Polynomial.evalRingHom (u : ℝ))).eval (ξ₀ u) = 0 := by
+    refine ⟨fun u => if h : max U₀ 2 ≤ u then (hroots u h).1.choose else 0, fun u hu => ?_⟩
+    simp only [hu, ↓reduceDIte]
+    exact (hroots u hu).1.choose_spec
+  have hseq1 : ∃ ξ₁ : ℕ → ℝ, ∀ u : ℕ, max U₀ 2 ≤ u →
+      ξ₁ u ∈ Set.Icc ((u : ℝ) ^ D - 1) ((u : ℝ) ^ D + 1) ∧
+      (P.map (Polynomial.evalRingHom (u : ℝ))).derivative.eval (ξ₁ u) = 0 := by
+    refine ⟨fun u => if h : max U₀ 2 ≤ u then (hroots u h).2.choose else 0, fun u hu => ?_⟩
+    simp only [hu, ↓reduceDIte]
+    exact (hroots u hu).2.choose_spec
+  obtain ⟨ξ₀, hξ₀⟩ := hseq0
+  obtain ⟨ξ₁, hξ₁⟩ := hseq1
+  -- Key limit lemma: for any sequence `ξ u` with `|ξ u - u^D| ≤ 1` eventually and any `k ∈ P.support`,
+  -- `(c_k(u) * (ξ u)^k) / u^E → if e k = E then (c_k).leadingCoeff else 0`.
+  have hterm_lim : ∀ (ξ : ℕ → ℝ),
+      (∀ u : ℕ, max U₀ 2 ≤ u → |(ξ u) - (u : ℝ) ^ D| ≤ 1) →
+      ∀ (k j : ℕ), k ∈ P.support → j ≤ k →
+        Tendsto (fun u : ℕ => ((P.coeff k).eval (u : ℝ) * (ξ u) ^ (k - j)) / (u : ℝ) ^ (E - j * D))
+          atTop (𝓝 (if e k = E then (P.coeff k).leadingCoeff else 0)) := by
+    intro ξ hξ k j hk hjk
+    have hck_ne : P.coeff k ≠ 0 := Polynomial.mem_support_iff.mp hk
+    set d : ℕ := (P.coeff k).natDegree
+    have hrat_lim : Tendsto (fun u : ℕ => ξ u / (u : ℝ) ^ D) atTop (𝓝 1) := by
+      have hsub : Tendsto (fun u : ℕ => (ξ u - (u : ℝ) ^ D) / (u : ℝ) ^ D) atTop (𝓝 0) := by
+        refine squeeze_zero_norm' (a := fun u : ℕ => (1 : ℝ) / (u : ℝ) ^ D) ?_ ?_
+        · filter_upwards [Filter.eventually_ge_atTop (max U₀ 2)] with u hu
+          have hu_pos : (0 : ℝ) < (u : ℝ) ^ D := by
+            have : (2 : ℝ) ≤ (u : ℝ) := by exact_mod_cast le_trans (le_max_right _ _) hu
+            positivity
+          rw [Real.norm_eq_abs, abs_div, abs_of_pos hu_pos]
+          exact div_le_div_of_nonneg_right (hξ u hu) (le_of_lt hu_pos)
+        · have ht : Tendsto (fun u : ℕ => ((u : ℝ) ^ D)⁻¹) atTop (𝓝 0) :=
+            tendsto_inv_atTop_zero.comp ((tendsto_pow_atTop (by omega : D ≠ 0)).comp tendsto_natCast_atTop_atTop)
+          simpa [one_div] using ht
+      have h1 : Tendsto (fun u : ℕ => (ξ u - (u : ℝ) ^ D) / (u : ℝ) ^ D + 1) atTop (𝓝 (0 + 1)) :=
+        hsub.add tendsto_const_nhds
+      rw [zero_add] at h1
+      refine h1.congr' ?_
+      filter_upwards [Filter.eventually_ge_atTop (max U₀ 2)] with u hu
+      have hu_ne : (u : ℝ) ^ D ≠ 0 := by
+        have : (2 : ℝ) ≤ (u : ℝ) := by exact_mod_cast le_trans (le_max_right _ _) hu
+        positivity
+      field_simp [hu_ne]; ring
+    have hpoly_lim : Tendsto (fun u : ℕ => (P.coeff k).eval (u : ℝ) / (u : ℝ) ^ d) atTop
+        (𝓝 (P.coeff k).leadingCoeff) := by
+      have hexp : ∀ u : ℕ, 1 ≤ u →
+          (P.coeff k).eval (u : ℝ) / (u : ℝ) ^ d =
+          ∑ i ∈ Finset.range (d + 1), (P.coeff k).coeff i * ((u : ℝ) ^ (d - i))⁻¹ := by
+        intro u hu
+        have hu_ne : (u : ℝ) ≠ 0 := by exact_mod_cast (by omega : u ≠ 0)
+        rw [Polynomial.eval_eq_sum_range' (by omega : (P.coeff k).natDegree < d + 1), Finset.sum_div]
+        apply Finset.sum_congr rfl
+        intro i hi
+        have hid : i ≤ d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
+        rw [div_eq_mul_inv, mul_assoc]
+        congr 1
+        have hpow : (u : ℝ) ^ d = (u : ℝ) ^ i * (u : ℝ) ^ (d - i) := by
+          rw [← pow_add, Nat.add_sub_of_le hid]
+        rw [hpow]
+        field_simp [hu_ne]
+      have hsum_lim : Tendsto (fun u : ℕ => ∑ i ∈ Finset.range (d + 1),
+          (P.coeff k).coeff i * ((u : ℝ) ^ (d - i))⁻¹) atTop
+          (𝓝 (∑ i ∈ Finset.range (d + 1), if i = d then (P.coeff k).coeff i else 0)) := by
+        refine tendsto_finset_sum_real _ _ _ (fun i hi => ?_)
+        have hid : i ≤ d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
+        by_cases hEq : i = d
+        · subst hEq; simp
+        · rw [ite_eq_right_iff.mpr (fun h => absurd h hEq)]
+          have hpos : d - i ≠ 0 := by omega
+          have h0 : Tendsto (fun u : ℕ => ((u : ℝ) ^ (d - i))⁻¹) atTop (𝓝 0) :=
+            tendsto_inv_atTop_zero.comp ((tendsto_pow_atTop hpos).comp tendsto_natCast_atTop_atTop)
+          simpa using h0.const_mul ((P.coeff k).coeff i)
+      have hsum_val : (∑ i ∈ Finset.range (d + 1), if i = d then (P.coeff k).coeff i else 0) =
+          (P.coeff k).leadingCoeff := by
+        rw [Finset.sum_ite_eq' _ d]
+        simp only [Finset.mem_range, lt_add_iff_pos_right, zero_lt_one, ↓reduceIte]
+        rfl
+      rw [hsum_val] at hsum_lim
+      exact hsum_lim.congr' (by filter_upwards [Filter.eventually_ge_atTop 1] with u hu; exact (hexp u hu).symm)
+    have he_le : e k ≤ E := hkmax_le k hk
+    have hjD_le : j * D ≤ E := by
+      have : j * D ≤ k * D := Nat.mul_le_mul_right D hjk
+      have : k * D ≤ e k := Nat.le_add_left _ _
+      omega
+    have hpow_lim : Tendsto (fun u : ℕ => ((ξ u / (u : ℝ) ^ D) ^ (k - j))) atTop (𝓝 1) := by
+      simpa using hrat_lim.pow (k - j)
+    have hprod_lim : Tendsto (fun u : ℕ =>
+        ((P.coeff k).eval (u : ℝ) / (u : ℝ) ^ d) * ((ξ u / (u : ℝ) ^ D) ^ (k - j)))
+        atTop (𝓝 ((P.coeff k).leadingCoeff)) := by
+      simpa using hpoly_lim.mul hpow_lim
+    by_cases heq : e k = E
+    · rw [ite_eq_left_iff.mpr (fun h => absurd heq h)]
+      refine hprod_lim.congr' ?_
+      filter_upwards [Filter.eventually_ge_atTop 1] with u hu
+      have hu_ne : (u : ℝ) ≠ 0 := by exact_mod_cast (by omega : u ≠ 0)
+      have hexp_eq : d + D * (k - j) = E - j * D := by
+        have h1 : d + k * D = E := heq
+        have h2 : D * (k - j) + j * D = k * D := by
+          rw [mul_comm D (k - j), ← Nat.add_mul, Nat.sub_add_cancel hjk]
+        omega
+      rw [div_pow, ← pow_mul, div_mul_div_comm, ← pow_add, hexp_eq]
+    · rw [ite_eq_right_iff.mpr (fun h => absurd h heq)]
+      have hgap : 0 < E - e k := by omega
+      have hinv : Tendsto (fun u : ℕ => ((u : ℝ) ^ (E - e k))⁻¹) atTop (𝓝 0) :=
+        tendsto_inv_atTop_zero.comp ((tendsto_pow_atTop (by omega)).comp tendsto_natCast_atTop_atTop)
+      have hzero : Tendsto (fun u : ℕ =>
+          (((P.coeff k).eval (u : ℝ) / (u : ℝ) ^ d) * ((ξ u / (u : ℝ) ^ D) ^ (k - j))) *
+            ((u : ℝ) ^ (E - e k))⁻¹) atTop (𝓝 0) := by
+        simpa using hprod_lim.mul hinv
+      refine hzero.congr' ?_
+      filter_upwards [Filter.eventually_ge_atTop 1] with u hu
+      have hu_ne : (u : ℝ) ≠ 0 := by exact_mod_cast (by omega : u ≠ 0)
+      have hexp_eq : d + D * (k - j) + (E - e k) = E - j * D := by
+        have h1 : d + k * D = e k := rfl
+        have h2 : D * (k - j) + j * D = k * D := by
+          rw [mul_comm D (k - j), ← Nat.add_mul, Nat.sub_add_cancel hjk]
+        omega
+      rw [div_pow, ← pow_mul, div_mul_div_comm, ← pow_add, ← div_eq_mul_inv, div_div, ← pow_add, hexp_eq]
+  -- Deduce `∑_{k ∈ S_top} leadingCoeff(c_k) = 0` from `P_u(ξ₀ u) = 0`
+  have hR1 : ∑ k ∈ S_top, (P.coeff k).leadingCoeff = 0 := by
+    have hξ0_abs : ∀ u : ℕ, max U₀ 2 ≤ u → |ξ₀ u - (u : ℝ) ^ D| ≤ 1 := fun u hu => by
+      have ⟨h1, h2⟩ := (hξ₀ u hu).1; rw [abs_le]; constructor <;> linarith
+    have hsum_lim : Tendsto (fun u : ℕ =>
+        ∑ k ∈ P.support, ((P.coeff k).eval (u : ℝ) * (ξ₀ u) ^ k) / (u : ℝ) ^ E) atTop
+        (𝓝 (∑ k ∈ P.support, if e k = E then (P.coeff k).leadingCoeff else 0)) := by
+      refine tendsto_finset_sum_real _ _ _ (fun k hk => ?_)
+      simpa using hterm_lim ξ₀ hξ0_abs k 0 hk (Nat.zero_le k)
+    have hev0 : ∀ᶠ u : ℕ in atTop,
+        (∑ k ∈ P.support, ((P.coeff k).eval (u : ℝ) * (ξ₀ u) ^ k) / (u : ℝ) ^ E) = 0 := by
+      filter_upwards [Filter.eventually_ge_atTop (max U₀ 2)] with u hu
+      rw [← Finset.sum_div]
+      have heval : (∑ k ∈ P.support, (P.coeff k).eval (u : ℝ) * (ξ₀ u) ^ k) =
+          (P.map (Polynomial.evalRingHom (u : ℝ))).eval (ξ₀ u) := by
+        rw [Polynomial.eval_map, Polynomial.eval₂_eq_sum]
+        rfl
+      rw [heval, (hξ₀ u hu).2, zero_div]
+    have hlim0 : Tendsto (fun u : ℕ =>
+        ∑ k ∈ P.support, ((P.coeff k).eval (u : ℝ) * (ξ₀ u) ^ k) / (u : ℝ) ^ E) atTop (𝓝 0) :=
+      tendsto_const_nhds.congr' (hev0.mono fun _ h => h.symm)
+    have heq0 := tendsto_nhds_unique hsum_lim hlim0
+    rwa [Finset.sum_filter]
+  -- Deduce `∑_{k ∈ S_top} k * leadingCoeff(c_k) = 0` from `P_u'(ξ₁ u) = 0`
+  have hR'1 : ∑ k ∈ S_top, (k : ℝ) * (P.coeff k).leadingCoeff = 0 := by
+    have hξ1_abs : ∀ u : ℕ, max U₀ 2 ≤ u → |ξ₁ u - (u : ℝ) ^ D| ≤ 1 := fun u hu => by
+      have ⟨h1, h2⟩ := (hξ₁ u hu).1; rw [abs_le]; constructor <;> linarith
+    have hsum_lim : Tendsto (fun u : ℕ =>
+        ∑ k ∈ P.support, (k : ℝ) * (((P.coeff k).eval (u : ℝ) * (ξ₁ u) ^ (k - 1)) / (u : ℝ) ^ (E - D))) atTop
+        (𝓝 (∑ k ∈ P.support, (k : ℝ) * (if e k = E then (P.coeff k).leadingCoeff else 0))) := by
+      refine tendsto_finset_sum_real _ _ _ (fun k hk => ?_)
+      by_cases hk0 : k = 0
+      · subst hk0; simp
+      · simpa only [one_mul] using (hterm_lim ξ₁ hξ1_abs k 1 hk (Nat.pos_of_ne_zero hk0)).const_mul (k : ℝ)
+    have hev0 : ∀ᶠ u : ℕ in atTop,
+        (∑ k ∈ P.support, (k : ℝ) * (((P.coeff k).eval (u : ℝ) * (ξ₁ u) ^ (k - 1)) / (u : ℝ) ^ (E - D))) = 0 := by
+      filter_upwards [Filter.eventually_ge_atTop (max U₀ 2)] with u hu
+      have hfact : (∑ k ∈ P.support, (k : ℝ) * (((P.coeff k).eval (u : ℝ) * (ξ₁ u) ^ (k - 1)) / (u : ℝ) ^ (E - D))) =
+          (∑ k ∈ P.support, (k : ℝ) * (P.coeff k).eval (u : ℝ) * (ξ₁ u) ^ (k - 1)) / (u : ℝ) ^ (E - D) := by
+        rw [Finset.sum_div]; apply Finset.sum_congr rfl; intro k _; ring
+      rw [hfact]
+      have hderiv : (∑ k ∈ P.support, (k : ℝ) * (P.coeff k).eval (u : ℝ) * (ξ₁ u) ^ (k - 1)) =
+          (P.map (Polynomial.evalRingHom (u : ℝ))).derivative.eval (ξ₁ u) := by
+        set Pu : Polynomial ℝ := P.map (Polynomial.evalRingHom (u : ℝ))
+        have h1 : Pu.derivative.eval (ξ₁ u) =
+            ∑ k ∈ Finset.range (P.natDegree + 1), (k : ℝ) * Pu.coeff k * (ξ₁ u) ^ (k - 1) := by
+          have hdeg_le : Pu.derivative.natDegree < P.natDegree + 1 := by
+            have hd1 : Pu.derivative.natDegree ≤ Pu.natDegree - 1 := Polynomial.natDegree_derivative_le Pu
+            have hd2 : Pu.natDegree ≤ P.natDegree := Polynomial.natDegree_map_le
+            omega
+          rw [Polynomial.eval_eq_sum_range' hdeg_le]
+          rw [Finset.sum_range_succ' (fun k => (k : ℝ) * Pu.coeff k * (ξ₁ u) ^ (k - 1)) P.natDegree]
+          simp only [Nat.cast_zero, zero_mul, add_zero, Nat.add_sub_cancel]
+          rw [Finset.sum_range_succ]
+          have hlast : Pu.derivative.coeff P.natDegree = 0 := by
+            rw [Polynomial.coeff_derivative]
+            have hgt : Pu.natDegree < P.natDegree + 1 :=
+              Nat.lt_succ_of_le Polynomial.natDegree_map_le
+            rw [Polynomial.coeff_eq_zero_of_natDegree_lt hgt, zero_mul]
+          rw [hlast, zero_mul, add_zero]
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [Polynomial.coeff_derivative]
+          push_cast; ring
+        rw [h1]
+        rw [← Finset.sum_subset (fun k hk => Finset.mem_range.mpr (Nat.lt_succ_of_le (Polynomial.le_natDegree_of_mem_supp k hk)))]
+        · apply Finset.sum_congr rfl; intro k _; simp [Pu, Polynomial.coeff_map]
+        · intro k _ hnot
+          have hck : P.coeff k = 0 := Polynomial.notMem_support_iff.mp hnot
+          simp [Pu, Polynomial.coeff_map, hck]
+      rw [hderiv, (hξ₁ u hu).2, zero_div]
+    have hlim0 : Tendsto (fun u : ℕ =>
+        ∑ k ∈ P.support, (k : ℝ) * (((P.coeff k).eval (u : ℝ) * (ξ₁ u) ^ (k - 1)) / (u : ℝ) ^ (E - D)))
+        atTop (𝓝 0) :=
+      tendsto_const_nhds.congr' (hev0.mono fun _ h => h.symm)
+    have heq0 := tendsto_nhds_unique hsum_lim hlim0
+    have hrew : (∑ k ∈ P.support, (k : ℝ) * (if e k = E then (P.coeff k).leadingCoeff else 0)) =
+        ∑ k ∈ S_top, (k : ℝ) * (P.coeff k).leadingCoeff := by
+      rw [Finset.sum_filter]; apply Finset.sum_congr rfl; intro k _; split_ifs <;> ring
+    rwa [← hrew]
+  -- Now `S_top` cannot have `max - min ≤ 1`, because `∑ α_k = 0` and `∑ k α_k = 0` with `α_k ≠ 0`!
+  set a : ℕ := S_top.min' hStop_ne
+  set c : ℕ := S_top.max' hStop_ne
+  have ha_mem : a ∈ S_top := Finset.min'_mem S_top hStop_ne
+  have hc_mem : c ∈ S_top := Finset.max'_mem S_top hStop_ne
+  have hca : 2 ≤ c - a := by
+    by_contra hlt
+    have hle1 : c ≤ a + 1 := by
+      have : a ≤ c := Finset.min'_le S_top c hc_mem
+      omega
+    have hsub : S_top ⊆ {a, a + 1} := by
+      intro k hk
+      have h1 : a ≤ k := Finset.min'_le S_top k hk
+      have h2 : k ≤ c := Finset.le_max' S_top k hk
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      omega
+    have hsum1 : ∑ k ∈ S_top, ((k : ℝ) - (a : ℝ)) * (P.coeff k).leadingCoeff = 0 := by
+      have : (∑ k ∈ S_top, ((k : ℝ) - (a : ℝ)) * (P.coeff k).leadingCoeff) =
+          (∑ k ∈ S_top, (k : ℝ) * (P.coeff k).leadingCoeff) - (a : ℝ) * (∑ k ∈ S_top, (P.coeff k).leadingCoeff) := by
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        apply Finset.sum_congr rfl; intro k _; ring
+      rw [this, hR'1, hR1, mul_zero, sub_zero]
+    by_cases ha1 : a + 1 ∈ S_top
+    · have hStop_eq : S_top = {a, a + 1} := by
+        apply Finset.Subset.antisymm hsub
+        intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption
+      rw [hStop_eq, Finset.sum_pair (by omega : a ≠ a + 1)] at hsum1
+      have hlc_ne : (P.coeff (a + 1)).leadingCoeff ≠ 0 :=
+        Polynomial.leadingCoeff_ne_zero.mpr (Polynomial.mem_support_iff.mp (Finset.mem_filter.mp ha1).1)
+      have h0 : (P.coeff (a + 1)).leadingCoeff = 0 := by push_cast at hsum1; linarith
+      exact hlc_ne h0
+    · have hStop_eq : S_top = {a} := by
+        apply Finset.Subset.antisymm
+        · intro k hk
+          have := hsub hk
+          simp only [Finset.mem_insert, Finset.mem_singleton] at this ⊢
+          rcases this with rfl | rfl
+          · rfl
+          · exact absurd hk ha1
+        · exact Finset.singleton_subset_iff.mpr ha_mem
+      rw [hStop_eq, Finset.sum_singleton] at hR1
+      have hlc_ne : (P.coeff a).leadingCoeff ≠ 0 :=
+        Polynomial.leadingCoeff_ne_zero.mpr (Polynomial.mem_support_iff.mp (Finset.mem_filter.mp ha_mem).1)
+      exact hlc_ne hR1
+  -- Finally, `e a = E = e c` and `deg(c_a) + a ≤ r + 3` give `2 * D ≤ (c - a) * D ≤ r + 3`!
+  have hea : (P.coeff a).natDegree + a * D = E := (Finset.mem_filter.mp ha_mem).2
+  have hec : (P.coeff c).natDegree + c * D = E := (Finset.mem_filter.mp hc_mem).2
+  have hdega : (P.coeff a).natDegree + a ≤ r + 3 :=
+    hdeg a (Polynomial.mem_support_iff.mp (Finset.mem_filter.mp ha_mem).1)
+  have h2D : 2 * D ≤ (c - a) * D := Nat.mul_le_mul_right D hca
+  have hac_le : a ≤ c := Finset.min'_le S_top c hc_mem
+  have hmul_sub : (c - a) * D + a * D = c * D := by
+    rw [← Nat.add_mul, Nat.sub_add_cancel hac_le]
+  omega
+
+end Theorem2_4_Ceiling
 
 end CubicBeyondMinimization.Part1.Bridges

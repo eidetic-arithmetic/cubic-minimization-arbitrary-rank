@@ -30,9 +30,9 @@ Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 ## Formalization status
 
-The standalone Lean 4.36.0 + Mathlib v4.36.0 package comprises 99 modules under `Lean/CubicArithmeticBeyondMinimization/` (re-exported through `Lean/CubicArithmeticBeyondMinimization.lean` and `Lean/CubicArithmeticBeyondMinimization/Paper.lean`). All 223 audited declarations in `Lean/Audit.lean` depend only on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`, with zero `sorry`, zero `native_decide`, and zero custom axioms (the six external hypotheses are typed explicitly as `Prop` parameters in `Lean/CubicArithmeticBeyondMinimization/ExternalHypotheses.lean`).
+The standalone Lean 4.36.0 + Mathlib v4.36.0 package comprises 99 modules under `Lean/CubicArithmeticBeyondMinimization/` (re-exported through `Lean/CubicArithmeticBeyondMinimization.lean` and `Lean/CubicArithmeticBeyondMinimization/Paper.lean`). All 238 audited declarations in `Lean/Audit.lean` depend only on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`, with zero `sorry`, zero `native_decide`, and zero custom axioms (the six external hypotheses are typed explicitly as `Prop` parameters in `Lean/CubicArithmeticBeyondMinimization/ExternalHypotheses.lean`).
 
-See [PROOF-AUDIT.md](papers/cubic-arithmetic-beyond-minimization/PROOF-AUDIT.md) for the exact claim-by-claim fidelity breakdown and [AXIOM-AUDIT.txt](Lean/AXIOM-AUDIT.txt) for the recorded axiom receipt across all 223 declarations.
+See [PROOF-AUDIT.md](papers/cubic-arithmetic-beyond-minimization/PROOF-AUDIT.md) for the exact claim-by-claim fidelity breakdown and [AXIOM-AUDIT.txt](Lean/AXIOM-AUDIT.txt) for the recorded axiom receipt across all 238 declarations.
 
 ## Reproduce
 
