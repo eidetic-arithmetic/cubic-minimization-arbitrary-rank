@@ -58,3 +58,16 @@ import CubicMinimizationAllRank
 #print axioms CubicMinimizationAllRank.intCubic_threshold_decider_from_sieve_cert
 #print axioms CubicMinimizationAllRank.computable_exact_min_search
 #print axioms CubicMinimizationAllRank.ratCubic_three_way_verdict_exists
+
+-- Stage 7: Lemma 2.5 conditioned velocity, weight-sum equality, eigenvalue doubling, and Theorem 6.2 sieve soundness/completeness
+#print axioms CubicMinimizationAllRank.lemma25_logCan_lower
+#print axioms CubicMinimizationAllRank.relative_gap_from_velocity
+#print axioms CubicMinimizationAllRank.effective_subspace_from_velocity
+#print axioms CubicMinimizationAllRank.weight_sum_conjugate_triple_equality
+#print axioms CubicMinimizationAllRank.no_nonzero_eigenvalue_of_doubling
+#print axioms CubicMinimizationAllRank.intCubic_min_norm_minimizer_exists
+#print axioms CubicMinimizationAllRank.int_ring_closure_no_unit_interval
+#print axioms CubicMinimizationAllRank.sieve_lift_strict_sign
+#print axioms CubicMinimizationAllRank.realSieve_sound
+#print axioms CubicMinimizationAllRank.realSieve_complete_from_bounded_rescale
+#print axioms CubicMinimizationAllRank.intCubic_threshold_decider_from_real_sieve

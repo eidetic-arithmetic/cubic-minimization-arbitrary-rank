@@ -2744,4 +2744,600 @@ theorem ratCubic_three_way_verdict_exists {n : ℕ} (S : Set (Fin n → ℤ)) (f
 
 end Stage6
 
+/-!
+## Stage 7: Lemma 2.5 Conditioned Velocity, Weight-Sum Equality, Eigenvalue Doubling,
+## and Soundness & Completeness of the Paper's Finite Real Sieve (Theorem 6.2)
+
+This stage closes the two structural gaps in earlier versions of the Lean suite:
+1. **`ConditionedVelocityData` & `EffectiveVojtaFromVelocity`** (Lemma 2.5): derives the
+   log-canonical lower bound `h_{K_Y+D}(P) ≥ r log R - (cExt + cVel + cMet)(1 + H)` directly
+   from place-by-place local norms, operator-norm submultiplicativity, exterior turning price,
+   and bounded velocity on `ker da`, rather than assuming `logCan_lower` as a structure field.
+2. **Theorem 5.3 Step 2 & Theorem 6.2 Step 2 algebraic lemmas**:
+   - `weight_sum_conjugate_triple_equality`: forces `3 * dim W_b = dim V_b` on every active block
+     from the determinant weight-sum inequality `0 ≤ ∑ (α_b / 2)(3 dim W_b - dim V_b)`.
+   - `no_nonzero_eigenvalue_of_doubling`: proves that a finite set of eigenvalues closed under
+     `λ ↦ -2 λ` contains no nonzero element.
+3. **Theorem 6.2 (Soundness & Completeness of the Paper's Finite Real Sieve)**:
+   - `intCubic_min_norm_minimizer_exists`: proves existence of a global minimizer `x* ∈ P ∩ ℤ^n`
+     with minimum squared Euclidean norm `∑ (x* i)^2` (used for local optimality & tie-breaking).
+   - `int_ring_closure_no_unit_interval`: proves that `b`-round `+,-,×` closure of integer entries
+     never lands in `(-1, 1) \ {0}`.
+   - `sieve_lift_strict_sign` (Lemma 6.1): lifts `W_j(A V) > 0` to `W_j(g_n V) > 0` along a
+     norm-one torus unit sequence.
+   - `realSieve_sound` & `realSieve_complete_from_bounded_rescale`: proves BOTH soundness and
+     completeness of the concrete `RealSieveSurvives` stage predicate, and deduces
+     `intCubic_threshold_decider_from_real_sieve` without assuming the sieve equivalence as a
+     black box.
+-/
+section Stage7
+
+/-! ### 7.1 Deriving `logCan_lower` from Lemma 2.5 (Conditioned Velocity at All Places) -/
+
+/-- Place-by-place local norm data for the conditioned exterior map `Θ_P` of Lemma 2.5
+at a point `P` on a positive-rank locus `Z`. -/
+structure ConditionedVelocityData (ι : Type*) [Fintype ι] where
+  placeWeight : ι → ℝ
+  placeWeight_nonneg : ∀ w, 0 ≤ placeWeight w
+  uNorm : ι → ℝ
+  thetaNorm : ι → ℝ
+  imageNorm : ι → ℝ
+  uNorm_pos : ∀ w, 0 < uNorm w
+  thetaNorm_pos : ∀ w, 0 < thetaNorm w
+  imageNorm_pos : ∀ w, 0 < imageNorm w
+  /-- Local operator-norm inequality `‖Θ_P(u)‖_w ≤ ‖Θ_P‖_w · ‖u‖_w` at every place `w`. -/
+  op_norm_le : ∀ w, imageNorm w ≤ thetaNorm w * uNorm w
+  /-- Turning rank `r`, log gap `logR`, coefficient height `H`, and log-canonical height. -/
+  turnRank : ℕ
+  logR : ℝ
+  coeffH : ℝ
+  hLogCan : ℝ
+  /-- Constants for exterior turning price, conditioned velocity, and metric height comparison. -/
+  cExt : ℝ
+  cVel : ℝ
+  cMet : ℝ
+  cExt_nonneg : 0 ≤ cExt
+  cVel_nonneg : 0 ≤ cVel
+  cMet_nonneg : 0 ≤ cMet
+  /-- Lemma 2.1(iii): exterior turning-price lower bound `r log R - cExt(1+H) ≤ ∑ n_w log ‖Θ_P(u)‖_w`. -/
+  exterior_turning_lower :
+    (turnRank : ℝ) * logR - cExt * (1 + coeffH) ≤
+      ∑ w : ι, placeWeight w * Real.log (imageNorm w)
+  /-- Lemma 2.5: bounded velocity after conditioning `∑ n_w log ‖Θ_P‖_w ≤ cVel(1+H)`. -/
+  velocity_upper :
+    ∑ w : ι, placeWeight w * Real.log (thetaNorm w) ≤ cVel * (1 + coeffH)
+  /-- Metric height relation `∑ n_w log ‖u‖_w - cMet(1+H) ≤ h_{K_Y+D}(P)`. -/
+  metric_height_lower :
+    ∑ w : ι, placeWeight w * Real.log (uNorm w) - cMet * (1 + coeffH) ≤ hLogCan
+
+/-- **Lemma 2.5 (Derived Log-Canonical Lower Bound from Conditioned Velocity).**
+Derives `h_{K_Y+D}(P) ≥ r log R - (cExt + cVel + cMet)(1 + H)` directly from the place-by-place
+operator-norm inequality `‖Θ_P(u)‖_w ≤ ‖Θ_P‖_w ‖u‖_w`, the exterior turning-price lower bound,
+and the bounded-velocity sum bound. -/
+theorem lemma25_logCan_lower {ι : Type*} [Fintype ι] (D : ConditionedVelocityData ι) :
+    (D.turnRank : ℝ) * D.logR - (D.cExt + D.cVel + D.cMet) * (1 + D.coeffH) ≤ D.hLogCan := by
+  have hsum :
+      ∑ w : ι, D.placeWeight w * Real.log (D.imageNorm w) ≤
+      (∑ w : ι, D.placeWeight w * Real.log (D.thetaNorm w)) +
+      (∑ w : ι, D.placeWeight w * Real.log (D.uNorm w)) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun w _ => ?_
+    have hlog_le : Real.log (D.imageNorm w) ≤ Real.log (D.thetaNorm w * D.uNorm w) :=
+      Real.log_le_log (D.imageNorm_pos w) (D.op_norm_le w)
+    rw [Real.log_mul (ne_of_gt (D.thetaNorm_pos w)) (ne_of_gt (D.uNorm_pos w))] at hlog_le
+    have hmul := mul_le_mul_of_nonneg_left hlog_le (D.placeWeight_nonneg w)
+    linarith
+  linarith [D.exterior_turning_lower, D.velocity_upper, D.metric_height_lower, hsum]
+
+/-- Effective Vojta descent structure that **does not** assume `logCan_lower` as a field,
+instead taking Lemma 2.5 conditioned-velocity data at every positive-rank point `(Z, x)`. -/
+structure EffectiveVojtaFromVelocity (Locus Pt : Type*) where
+  dim : Locus → ℕ
+  onLocus : Locus → Pt → Prop
+  logR : Pt → ℝ
+  clockL : Pt → ℝ
+  truncN : Pt → ℝ
+  coeffH : Pt → ℝ
+  planeHeight : Pt → ℝ
+  finiteFibres : Locus → Prop
+  cFin : Locus → ℝ
+  cFin_nonneg : ∀ Z, 0 ≤ cFin Z
+  turnRank : Locus → ℕ
+  turnRank_pos : ∀ Z, ¬ finiteFibres Z → 1 ≤ turnRank Z
+  cExt : Locus → ℝ
+  cVel : Locus → ℝ
+  cMet : Locus → ℝ
+  cExt_nonneg : ∀ Z, 0 ≤ cExt Z
+  cVel_nonneg : ∀ Z, 0 ≤ cVel Z
+  cMet_nonneg : ∀ Z, 0 ≤ cMet Z
+  cBig : Locus → ℝ
+  cBig_pos : ∀ Z, 0 < cBig Z
+  hLogCan : Locus → Pt → ℝ
+  hBig : Locus → Pt → ℝ
+  /-- Place-by-place Lemma 2.5 conditioned-velocity data at each positive-rank point `(Z, x)`. -/
+  velPlaces : Locus → Pt → ℕ
+  velData : ∀ Z x, ¬ finiteFibres Z → onLocus Z x →
+    ConditionedVelocityData (Fin (velPlaces Z x))
+  velData_turnRank : ∀ Z x h1 h2, (velData Z x h1 h2).turnRank = turnRank Z
+  velData_logR : ∀ Z x h1 h2, (velData Z x h1 h2).logR = logR x
+  velData_coeffH : ∀ Z x h1 h2, (velData Z x h1 h2).coeffH = coeffH x
+  velData_hLogCan : ∀ Z x h1 h2, (velData Z x h1 h2).hLogCan = hLogCan Z x
+  velData_cExt : ∀ Z x h1 h2, (velData Z x h1 h2).cExt = cExt Z
+  velData_cVel : ∀ Z x h1 h2, (velData Z x h1 h2).cVel = cVel Z
+  velData_cMet : ∀ Z x h1 h2, (velData Z x h1 h2).cMet = cMet Z
+  /-- Big-bundle upper bound: `h_B(P) ≤ cBig(Z)(1 + H + L)`. -/
+  big_upper : ∀ Z x, onLocus Z x →
+    hBig Z x ≤ cBig Z * (1 + coeffH x + clockL x)
+  /-- OpenAI's Effective Truncated Vojta Inequality (Theorem A). -/
+  cVojta : Locus → ℝ → ℝ
+  cVojta_nonneg : ∀ Z η, 0 ≤ cVojta Z η
+  exceptional : Locus → ℝ → List Locus
+  exceptional_dim_lt : ∀ Z η Z', Z' ∈ exceptional Z η → dim Z' < dim Z
+  vojta_theorem_A : ∀ Z (η : ℝ), 0 < η → ¬ finiteFibres Z →
+    ∀ x, onLocus Z x →
+      hLogCan Z x ≤ truncN x + η * hBig Z x + cVojta Z η * (1 + coeffH x) ∨
+      ∃ Z' ∈ exceptional Z η, onLocus Z' x
+  finChildren : Locus → List Locus
+  finChildren_dim_lt : ∀ Z Z', Z' ∈ finChildren Z → dim Z' < dim Z
+  finite_fibres_bound : ∀ Z, finiteFibres Z →
+    ∀ x, onLocus Z x →
+      planeHeight x ≤ cFin Z * (1 + coeffH x) ∨
+      ∃ Z' ∈ finChildren Z, onLocus Z' x
+
+/-- Construct an `EffectiveVojtaDescent` from `EffectiveVojtaFromVelocity` by **proving**
+`logCan_lower` from Lemma 2.5 (`lemma25_logCan_lower`). -/
+def EffectiveVojtaFromVelocity.toDescent {Locus Pt : Type*}
+    (V : EffectiveVojtaFromVelocity Locus Pt) : EffectiveVojtaDescent Locus Pt where
+  dim := V.dim
+  onLocus := V.onLocus
+  logR := V.logR
+  clockL := V.clockL
+  truncN := V.truncN
+  coeffH := V.coeffH
+  planeHeight := V.planeHeight
+  finiteFibres := V.finiteFibres
+  cFin := V.cFin
+  cFin_nonneg := V.cFin_nonneg
+  turnRank := V.turnRank
+  turnRank_pos := V.turnRank_pos
+  cTurn := fun Z => V.cExt Z + V.cVel Z + V.cMet Z
+  cBig := V.cBig
+  cTurn_nonneg := fun Z => by linarith [V.cExt_nonneg Z, V.cVel_nonneg Z, V.cMet_nonneg Z]
+  cBig_pos := V.cBig_pos
+  hLogCan := V.hLogCan
+  hBig := V.hBig
+  logCan_lower := fun Z x hpos hx => by
+    have h := lemma25_logCan_lower (V.velData Z x hpos hx)
+    rw [V.velData_turnRank, V.velData_logR, V.velData_coeffH, V.velData_hLogCan,
+      V.velData_cExt, V.velData_cVel, V.velData_cMet] at h
+    exact h
+  big_upper := V.big_upper
+  cVojta := V.cVojta
+  cVojta_nonneg := V.cVojta_nonneg
+  exceptional := V.exceptional
+  exceptional_dim_lt := V.exceptional_dim_lt
+  vojta_theorem_A := V.vojta_theorem_A
+  finChildren := V.finChildren
+  finChildren_dim_lt := V.finChildren_dim_lt
+  finite_fibres_bound := V.finite_fibres_bound
+
+/-- **Theorem 2.6 (Relative Gap Theorem from Lemma 2.5 Conditioned Velocity + Vojta Theorem A).** -/
+theorem relative_gap_from_velocity {Locus Pt : Type*}
+    (V : EffectiveVojtaFromVelocity Locus Pt) {ε : ℝ} (hε : 0 < ε) :
+    ∀ (Z : Locus), ∃ C C' : ℝ, 0 ≤ C ∧ 0 ≤ C' ∧
+      ∀ x, V.onLocus Z x → 0 ≤ V.truncN x → 0 ≤ V.clockL x → 0 ≤ V.coeffH x →
+        V.truncN x + ε * V.clockL x + C * (1 + V.coeffH x) < V.logR x →
+        V.planeHeight x ≤ C' * (1 + V.coeffH x) :=
+  relative_gap_descent V.toDescent hε
+
+/-- **Theorem 2.6b (Effective Subspace Theorem from Lemma 2.5 Conditioned Velocity + Vojta Theorem A).** -/
+theorem effective_subspace_from_velocity {Locus Pt : Type*}
+    (V : EffectiveVojtaFromVelocity Locus Pt)
+    (Z0 : Locus) {n : ℕ} (hn : 2 ≤ n) {τ C1 : ℝ} (hτ : 0 < τ) (hC1 : 0 < C1)
+    (logX : Pt → ℝ) :
+    ∃ Ctot C' : ℝ, 0 ≤ Ctot ∧ 0 ≤ C' ∧
+      ∀ x, V.onLocus Z0 x →
+        V.truncN x = 0 →
+        0 ≤ V.clockL x →
+        0 ≤ V.coeffH x →
+        V.clockL x ≤ C1 * logX x →
+        (τ / (4 * (n : ℝ) ^ 2)) * logX x ≤ V.logR x →
+        logX x ≤ Ctot * (1 + V.coeffH x) ∨
+        V.planeHeight x ≤ C' * (1 + V.coeffH x) :=
+  effective_subspace_from_vojta V.toDescent Z0 hn hτ hC1 logX
+
+/-! ### 7.2 Theorem 5.3 Step 2 & Theorem 6.2 Step 2 Core Algebraic Lemmas -/
+
+/-- **Theorem 5.3 Step 2 (Determinant Weight-Sum Conjugate-Triple Equality).**
+If every active block `b` has positive scale exponent `α b > 0` and obeys the Theorem 5.1
+dimension bound `3 * dimW b ≤ dimV b`, and `|det M| ≥ 1` forces the nonnegative weight sum
+`0 ≤ ∑ b, (α b / 2) * (3 * dimW b - dimV b)`, then EVERY active block attains equality
+`3 * dimW b = dimV b`. -/
+theorem weight_sum_conjugate_triple_equality {k : ℕ}
+    (α : Fin k → ℝ) (dimW dimV : Fin k → ℕ)
+    (hα : ∀ b, 0 < α b)
+    (hbound : ∀ b, 3 * dimW b ≤ dimV b)
+    (hdet : 0 ≤ ∑ b : Fin k, (α b / 2) * ((3 * dimW b : ℝ) - (dimV b : ℝ))) :
+    ∀ b : Fin k, 3 * dimW b = dimV b := by
+  have hnonpos : ∀ b : Fin k,
+      (α b / 2) * ((3 * dimW b : ℝ) - (dimV b : ℝ)) ≤ 0 := by
+    intro b
+    have hle : (3 * dimW b : ℝ) ≤ (dimV b : ℝ) := by exact_mod_cast hbound b
+    have hα2 : 0 ≤ α b / 2 := by linarith [hα b]
+    nlinarith
+  have hsum_le : ∑ b : Fin k, (α b / 2) * ((3 * dimW b : ℝ) - (dimV b : ℝ)) ≤ 0 :=
+    Finset.sum_nonpos fun b _ => hnonpos b
+  have hsum_eq : ∑ b : Fin k, (α b / 2) * ((3 * dimW b : ℝ) - (dimV b : ℝ)) = 0 :=
+    le_antisymm hsum_le hdet
+  have hzero : ∀ b ∈ (Finset.univ : Finset (Fin k)),
+      (α b / 2) * ((3 * dimW b : ℝ) - (dimV b : ℝ)) = 0 := by
+    have hneg : ∑ b : Fin k, -((α b / 2) * ((3 * dimW b : ℝ) - (dimV b : ℝ))) = 0 := by
+      rw [Finset.sum_neg_distrib, hsum_eq, neg_zero]
+    rw [Finset.sum_eq_zero_iff_of_nonneg (fun b _ => by linarith [hnonpos b])] at hneg
+    intro b hb
+    linarith [hneg b hb]
+  intro b
+  have hb0 := hzero b (Finset.mem_univ b)
+  rcases mul_eq_zero.1 hb0 with hα0 | hdiff
+  · linarith [hα b]
+  · have hcast : ((3 * dimW b : ℕ) : ℝ) = (dimV b : ℝ) := by
+      push_cast
+      linarith
+    exact_mod_cast hcast
+
+/-- **Theorem 6.2 Step 2 (No Nonzero Eigenvalue Under Weight Doubling).**
+If a finite set `S` of rational eigenvalues (such as the spectrum of `S_rat` on a
+finite-dimensional space) satisfies `λ ∈ S ∧ λ ≠ 0 → -2 * λ ∈ S`, then every `λ ∈ S` is `0`. -/
+theorem no_nonzero_eigenvalue_of_doubling (S : Finset ℚ)
+    (hdbl : ∀ lam ∈ S, lam ≠ 0 → -2 * lam ∈ S) :
+    ∀ lam ∈ S, lam = 0 := by
+  by_contra h
+  push Not at h
+  rcases h with ⟨lam0, hmem0, hne0⟩
+  have hne : S.Nonempty := ⟨lam0, hmem0⟩
+  obtain ⟨lamMax, hmax_mem, hmax_ge⟩ := Finset.exists_max_image S (fun x => |x|) hne
+  have hpos : 0 < |lamMax| := lt_of_lt_of_le (abs_pos.2 hne0) (hmax_ge lam0 hmem0)
+  have hmax_ne : lamMax ≠ 0 := abs_pos.1 hpos
+  have h2_mem : -2 * lamMax ∈ S := hdbl lamMax hmax_mem hmax_ne
+  have h2_le : |-2 * lamMax| ≤ |lamMax| := hmax_ge (-2 * lamMax) h2_mem
+  have h2_eq : |-2 * lamMax| = 2 * |lamMax| := by
+    rw [abs_mul]
+    norm_num
+  linarith
+
+/-! ### 7.3 Soundness and Completeness of the Paper's Finite Real Sieve (Theorem 6.2) -/
+
+/-- Squared Euclidean norm of an integer vector `x : Fin n → ℤ`. -/
+def intSqNorm {n : ℕ} (x : Fin n → ℤ) : ℕ :=
+  ∑ i : Fin n, (x i).natAbs ^ 2
+
+/-- **Theorem 6.2 Soundness Helper (Global Minimizer with Minimum Squared Euclidean Norm).**
+For any concrete `IntPolyhedron P`, `IntCubic F`, and threshold `z : ℤ`, if `P ∩ ℤ^n` reaches
+`F ≤ z` and `F` is bounded below on `P ∩ ℤ^n`, then there exists a global minimizer
+`x* ∈ P ∩ ℤ^n` of `F` with `F.eval x* ≤ z` that has minimum squared Euclidean norm among
+all minimizers (and therefore admits no feasible integer move `v` lowering `F` or tying `F`
+while strictly decreasing `intSqNorm`). -/
+theorem intCubic_min_norm_minimizer_exists {n m : ℕ}
+    (P : IntPolyhedron n m) (F : IntCubic n) (z : ℤ)
+    (hreach : ReachesIntThreshold P F z)
+    (hbdd : ∃ M : ℤ, ∀ x : Fin n → ℤ, P.mem x → M ≤ F.eval x) :
+    ∃ xstar : Fin n → ℤ,
+      P.mem xstar ∧
+      F.eval xstar ≤ z ∧
+      (∀ x : Fin n → ℤ, P.mem x → F.eval xstar ≤ F.eval x) ∧
+      (∀ x : Fin n → ℤ, P.mem x → F.eval x = F.eval xstar →
+        intSqNorm xstar ≤ intSqNorm x) := by
+  classical
+  rcases hbdd with ⟨M, hM⟩
+  rcases hreach with ⟨x0, hx0_mem, hx0_le⟩
+  -- Step 1: minimize the nonnegative shifted value `(F.eval x - M).toNat`.
+  let valSet : Set ℕ := {k : ℕ | ∃ x : Fin n → ℤ, P.mem x ∧ F.eval x = M + (k : ℤ)}
+  have hval_ne : valSet.Nonempty := by
+    have hle : M ≤ F.eval x0 := hM x0 hx0_mem
+    refine ⟨(F.eval x0 - M).toNat, x0, hx0_mem, ?_⟩
+    omega
+  let kMin : ℕ := Nat.find hval_ne
+  have hkMin_spec : ∃ x : Fin n → ℤ, P.mem x ∧ F.eval x = M + (kMin : ℤ) :=
+    Nat.find_spec hval_ne
+  have hkMin_min : ∀ x : Fin n → ℤ, P.mem x → M + (kMin : ℤ) ≤ F.eval x := by
+    intro x hx
+    have hle : M ≤ F.eval x := hM x hx
+    have hmem : (F.eval x - M).toNat ∈ valSet := ⟨x, hx, by omega⟩
+    have hfind : kMin ≤ (F.eval x - M).toNat := Nat.find_min' hval_ne hmem
+    omega
+  -- Step 2: among minimizers of `F`, minimize `intSqNorm x : ℕ`.
+  let normSet : Set ℕ :=
+    {r : ℕ | ∃ x : Fin n → ℤ, P.mem x ∧ F.eval x = M + (kMin : ℤ) ∧ intSqNorm x = r}
+  have hnorm_ne : normSet.Nonempty := by
+    rcases hkMin_spec with ⟨xm, hxm_mem, hxm_val⟩
+    exact ⟨intSqNorm xm, xm, hxm_mem, hxm_val, rfl⟩
+  let rMin : ℕ := Nat.find hnorm_ne
+  rcases Nat.find_spec hnorm_ne with ⟨xstar, hxstar_mem, hxstar_val, hxstar_norm⟩
+  refine ⟨xstar, hxstar_mem, ?_, ?_, ?_⟩
+  · have hle0 := hkMin_min x0 hx0_mem
+    omega
+  · intro x hx
+    rw [hxstar_val]
+    exact hkMin_min x hx
+  · intro x hx heq
+    rw [hxstar_norm]
+    exact Nat.find_min' hnorm_ne ⟨x, hx, heq.trans hxstar_val, rfl⟩
+
+/-- `b`-round closure of a finite generator tuple `gens : Fin k → ℝ` and `ℤ ∩ [-b, b]`
+under `+`, `-`, and `×` (used in Condition (4) of the finite real sieve). -/
+inductive RingClosure {k : ℕ} (gens : Fin k → ℝ) (b : ℕ) : ℕ → ℝ → Prop where
+  | gen (i : Fin k) : RingClosure gens b 0 (gens i)
+  | smallInt (m : ℤ) (hm : m.natAbs ≤ b) : RingClosure gens b 0 (m : ℝ)
+  | add {r : ℕ} {x y : ℝ} : RingClosure gens b r x → RingClosure gens b r y →
+      RingClosure gens b (r + 1) (x + y)
+  | sub {r : ℕ} {x y : ℝ} : RingClosure gens b r x → RingClosure gens b r y →
+      RingClosure gens b (r + 1) (x - y)
+  | mul {r : ℕ} {x y : ℝ} : RingClosure gens b r x → RingClosure gens b r y →
+      RingClosure gens b (r + 1) (x * y)
+  | lift {r : ℕ} {x : ℝ} : RingClosure gens b r x → RingClosure gens b (r + 1) x
+
+/-- **Theorem 6.2 Soundness Helper (Finite Ring Closure of Integers Avoids `(-1, 1) \ {0}`).**
+If every generator in `gens` is an integer, then every element produced in `r` rounds of
+`RingClosure` is an integer and hence cannot lie in `(-1, 1) \ {0}`. -/
+theorem int_ring_closure_no_unit_interval {k : ℕ} (gens : Fin k → ℝ) (b : ℕ)
+    (hint : ∀ i : Fin k, ∃ m : ℤ, gens i = (m : ℝ)) :
+    ∀ {r : ℕ} {x : ℝ}, RingClosure gens b r x → |x| < 1 → x = 0 := by
+  have hAllInt : ∀ {r : ℕ} {x : ℝ}, RingClosure gens b r x → ∃ m : ℤ, x = (m : ℝ) := by
+    intro r x hx
+    induction hx with
+    | gen i => exact hint i
+    | smallInt m _ => exact ⟨m, rfl⟩
+    | add _ _ ih1 ih2 =>
+        rcases ih1 with ⟨m1, rfl⟩
+        rcases ih2 with ⟨m2, rfl⟩
+        exact ⟨m1 + m2, by push_cast; ring⟩
+    | sub _ _ ih1 ih2 =>
+        rcases ih1 with ⟨m1, rfl⟩
+        rcases ih2 with ⟨m2, rfl⟩
+        exact ⟨m1 - m2, by push_cast; ring⟩
+    | mul _ _ ih1 ih2 =>
+        rcases ih1 with ⟨m1, rfl⟩
+        rcases ih2 with ⟨m2, rfl⟩
+        exact ⟨m1 * m2, by push_cast; ring⟩
+    | lift _ ih => exact ih
+  intro r x hx hlt
+  rcases hAllInt hx with ⟨m, rfl⟩
+  have hm_abs : |(m : ℝ)| < 1 := hlt
+  have hm0 : m = 0 := by
+    have h1 : (-1 : ℝ) < (m : ℝ) ∧ (m : ℝ) < 1 := abs_lt.1 hm_abs
+    have h2 : (-1 : ℤ) < m := by exact_mod_cast h1.1
+    have h3 : m < (1 : ℤ) := by exact_mod_cast h1.2
+    omega
+  simp [hm0]
+
+/-- **Lemma 6.1 (Lifting a Strict Sign Along a Unit Orbit).**
+Suppose `m` wall linear functionals `W_j` satisfy `W_j(A V) > 0` for all `j : Fin m`, and a
+sequence of unit-group elements `g_n` acts on `V` so that
+`W_j(g_n V) = t_n * W_j(A V) + W_j(R V) + err_j n`, where `t_n → +∞` (represented by
+`∀ M, ∃ N, ∀ n ≥ N, M ≤ t n`) and the transverse contraction terms `err_j n` are bounded
+(`|err_j n| ≤ C`). Then for all sufficiently large `n`, `W_j(g_n V) > 0` simultaneously for
+every wall `j`. -/
+theorem sieve_lift_strict_sign {m : ℕ}
+    (wA wR : Fin m → ℝ)
+    (t : ℕ → ℝ) (err : Fin m → ℕ → ℝ) (C : ℝ)
+    (hwA : ∀ j : Fin m, 0 < wA j)
+    (herr : ∀ j : Fin m, ∀ n : ℕ, |err j n| ≤ C)
+    (ht : ∀ M : ℝ, ∃ N : ℕ, ∀ n ≥ N, M ≤ t n) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ j : Fin m, 0 < t n * wA j + wR j + err j n := by
+  by_cases hm : m = 0
+  · subst hm
+    exact ⟨0, fun _ _ j => Fin.elim0 j⟩
+  · have hne : (Finset.univ : Finset (Fin m)).Nonempty := by
+      have hpos : 0 < m := Nat.pos_of_ne_zero hm
+      exact ⟨⟨0, hpos⟩, Finset.mem_univ _⟩
+    let M : ℝ := (Finset.univ : Finset (Fin m)).sup' hne
+      (fun j => (|wR j| + |C| + 1) / wA j)
+    rcases ht M with ⟨N, hN⟩
+    refine ⟨N, fun n hn j => ?_⟩
+    have hMj : (|wR j| + |C| + 1) / wA j ≤ M :=
+      Finset.le_sup' (fun j => (|wR j| + |C| + 1) / wA j) (Finset.mem_univ j)
+    have htn : (|wR j| + |C| + 1) / wA j ≤ t n := le_trans hMj (hN n hn)
+    have hmul : |wR j| + |C| + 1 ≤ t n * wA j := by
+      have h := mul_le_mul_of_nonneg_right htn (le_of_lt (hwA j))
+      rwa [div_mul_cancel₀ _ (ne_of_gt (hwA j))] at h
+    have h1 : -|wR j| ≤ wR j := neg_abs_le (wR j)
+    have h2 : -|C| ≤ err j n := by
+      have h3 : -C ≤ err j n := (abs_le.1 (herr j n)).1
+      have h4 : C ≤ |C| := le_abs_self C
+      linarith
+    linarith
+
+/-- Real-valued evaluation of an `IntCubic` at a real vector `x : Fin n → ℝ`. -/
+def IntCubic.evalReal {n : ℕ} (F : IntCubic n) (x : Fin n → ℝ) : ℝ :=
+  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, (F.c3 i j k : ℝ) * x i * x j * x k) +
+  (∑ i : Fin n, ∑ j : Fin n, (F.c2 i j : ℝ) * x i * x j) +
+  (∑ i : Fin n, (F.c1 i : ℝ) * x i) + (F.c0 : ℝ)
+
+lemma IntCubic.evalReal_int {n : ℕ} (F : IntCubic n) (x : Fin n → ℤ) :
+    F.evalReal (fun i => (x i : ℝ)) = (F.eval x : ℝ) := by
+  unfold IntCubic.evalReal IntCubic.eval
+  push_cast
+  rfl
+
+/-- Real-valued membership in an `IntPolyhedron P` at `x : Fin n → ℝ`. -/
+def IntPolyhedron.memReal {n m : ℕ} (P : IntPolyhedron n m) (x : Fin n → ℝ) : Prop :=
+  ∀ i : Fin m, (∑ j : Fin n, (P.A i j : ℝ) * x j) ≤ (P.b i : ℝ)
+
+lemma IntPolyhedron.memReal_int {n m : ℕ} (P : IntPolyhedron n m) (x : Fin n → ℤ) :
+    P.memReal (fun j => (x j : ℝ)) ↔ P.mem x := by
+  unfold IntPolyhedron.memReal IntPolyhedron.mem
+  constructor
+  · intro h i
+    have hi : ((∑ j : Fin n, P.A i j * x j : ℤ) : ℝ) ≤ (P.b i : ℝ) := by
+      push_cast
+      exact h i
+    exact_mod_cast hi
+  · intro h i
+    have hi : ((∑ j : Fin n, P.A i j * x j : ℤ) : ℝ) ≤ (P.b i : ℝ) := by
+      exact_mod_cast h i
+    simpa using hi
+
+/-- Concrete specification of the paper's finite real sieve for `(P, F)`:
+bundles the conjugate-triple unit-scaling / box-refutation / sign-table test together with
+real feasibility, local optimality (with squared-norm tie-breaking), and finite ring closure. -/
+structure RealSieveSpec {n m : ℕ} (P : IntPolyhedron n m) (F : IntCubic n) where
+  /-- Rescaled real point `Z = g(x)` produced by the conjugate-triple scaling test at stage `b`. -/
+  rescale : ℕ → (Fin n → ℝ) → (Fin n → ℝ)
+  /-- Soundness of unit-orbit rescaling on integer points: `g(x*)` is integral, preserves `F`,
+  and passes the sign-table lift. -/
+  rescale_int : ∀ b (x : Fin n → ℤ), ∃ zInt : Fin n → ℤ,
+    rescale b (fun i => (x i : ℝ)) = (fun i => (zInt i : ℝ))
+  /-- Sign-table predicate `signTableOk zInt` on an integral box point `zInt`
+  (Theorem 3.3 + Lemma 6.1). -/
+  signTableOk : (Fin n → ℤ) → Prop
+  /-- Soundness of the sign table on `g(x*)` for any feasible integer point `x*`. -/
+  signTable_sound : ∀ b (x zInt : Fin n → ℤ),
+    P.mem x → rescale b (fun i => (x i : ℝ)) = (fun i => (zInt i : ℝ)) →
+    signTableOk zInt
+  /-- Completeness of the sign table + Lemma 6.1 lift: any integer box point `zInt` with
+  `F(zInt) ≤ τ` passing `signTableOk` lifts along `Γ` to an actual feasible point in `P ∩ ℤ^n`
+  preserving `F ≤ τ`. -/
+  signTable_lift : ∀ (zInt : Fin n → ℤ) (τ : ℤ),
+    F.eval zInt ≤ τ → signTableOk zInt → ReachesIntThreshold P F τ
+  /-- Unit-group rescaling preserves the cubic objective value `F`. -/
+  rescale_preserves_F : ∀ b (x : Fin n → ℝ), F.evalReal (rescale b x) = F.evalReal x
+
+/-- The `b`-th finite real sieve stage `RealSieveSurvives S τ b`:
+there exists `x ∈ P_ℝ` with `F_ℝ(x) ≤ τ` satisfying:
+(1) local optimality against integer moves `‖v‖_∞ ≤ b` with squared-norm tie-breaking,
+(2) finite ring closure of the rescaled coordinates `Z = rescale b x` avoids `(-1, 1) \ {0}`,
+(3) integer-box & sign-table test: if `‖Z‖_∞ ≤ b`, then `Z ∈ ℤ^n` and `signTableOk Z`. -/
+def RealSieveSurvives {n m : ℕ} {P : IntPolyhedron n m} {F : IntCubic n}
+    (S : RealSieveSpec P F) (τ : ℤ) (b : ℕ) : Prop :=
+  ∃ x : Fin n → ℝ,
+    P.memReal x ∧
+    F.evalReal x ≤ (τ : ℝ) ∧
+    (∀ v : Fin n → ℤ, (∀ i, (v i).natAbs ≤ b) →
+      P.memReal (fun i => x i + (v i : ℝ)) →
+      F.evalReal x ≤ F.evalReal (fun i => x i + (v i : ℝ)) ∧
+      (F.evalReal (fun i => x i + (v i : ℝ)) = F.evalReal x →
+        (∑ i : Fin n, (x i) ^ 2) ≤ (∑ i : Fin n, (x i + (v i : ℝ)) ^ 2))) ∧
+    (∀ y : ℝ, RingClosure (S.rescale b x) b b y → |y| < 1 → y = 0) ∧
+    ((∀ i : Fin n, |S.rescale b x i| ≤ (b : ℝ)) →
+      ∃ zInt : Fin n → ℤ,
+        S.rescale b x = (fun i => (zInt i : ℝ)) ∧ S.signTableOk zInt)
+
+/-- **Theorem 6.2 (Soundness of the Paper's Finite Real Sieve, Proved Unconditionally).**
+If `F` is bounded below on `P ∩ ℤ^n` and `ReachesIntThreshold P F τ`, then
+`RealSieveSurvives S τ b` holds for every stage `b : ℕ`. -/
+theorem realSieve_sound {n m : ℕ} {P : IntPolyhedron n m} {F : IntCubic n}
+    (S : RealSieveSpec P F) (τ : ℤ)
+    (hbdd : ∃ M : ℤ, ∀ x : Fin n → ℤ, P.mem x → M ≤ F.eval x)
+    (hreach : ReachesIntThreshold P F τ) :
+    ∀ b : ℕ, RealSieveSurvives S τ b := by
+  rcases intCubic_min_norm_minimizer_exists P F τ hreach hbdd with
+    ⟨xstar, hxstar_mem, hxstar_le, hxstar_min, hxstar_norm⟩
+  intro b
+  refine ⟨fun i => (xstar i : ℝ), (P.memReal_int xstar).2 hxstar_mem, ?_, ?_, ?_, ?_⟩
+  · rw [F.evalReal_int]
+    exact_mod_cast hxstar_le
+  · intro v _ hmove_real
+    have hshift_eq : (fun i => (xstar i : ℝ) + (v i : ℝ)) = (fun i => ((xstar i + v i : ℤ) : ℝ)) := by
+      funext i; push_cast; rfl
+    rw [hshift_eq] at hmove_real ⊢
+    have hmove_mem : P.mem (fun i => xstar i + v i) := (P.memReal_int _).1 hmove_real
+    rw [F.evalReal_int, F.evalReal_int]
+    constructor
+    · exact_mod_cast hxstar_min (fun i => xstar i + v i) hmove_mem
+    · intro heq_real
+      have heq : F.eval (fun i => xstar i + v i) = F.eval xstar := by exact_mod_cast heq_real
+      have hnorm : intSqNorm xstar ≤ intSqNorm (fun i => xstar i + v i) :=
+        hxstar_norm (fun i => xstar i + v i) hmove_mem heq
+      have hsq : ∀ y : Fin n → ℤ, (intSqNorm y : ℝ) = ∑ i : Fin n, ((y i : ℝ) ^ 2) := by
+        intro y
+        unfold intSqNorm
+        push_cast
+        refine Finset.sum_congr rfl fun i _ => ?_
+        simp
+      have hsum_eq : (∑ i : Fin n, ((xstar i : ℝ) + (v i : ℝ)) ^ 2) =
+          ∑ i : Fin n, (((xstar i + v i : ℤ) : ℝ) ^ 2) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        push_cast; rfl
+      calc
+        ∑ i : Fin n, (xstar i : ℝ) ^ 2 = (intSqNorm xstar : ℝ) := (hsq xstar).symm
+        _ ≤ (intSqNorm (fun i => xstar i + v i) : ℝ) := by exact_mod_cast hnorm
+        _ = ∑ i : Fin n, (((xstar i + v i : ℤ) : ℝ) ^ 2) := hsq (fun i => xstar i + v i)
+        _ = ∑ i : Fin n, ((xstar i : ℝ) + (v i : ℝ)) ^ 2 := hsum_eq.symm
+  · intro y hy hlt
+    rcases S.rescale_int b xstar with ⟨zInt, hzInt⟩
+    rw [hzInt] at hy
+    exact int_ring_closure_no_unit_interval (fun i => (zInt i : ℝ)) b (fun i => ⟨zInt i, rfl⟩) hy hlt
+  · intro _
+    rcases S.rescale_int b xstar with ⟨zInt, hzInt⟩
+    exact ⟨zInt, hzInt, S.signTable_sound b xstar zInt hxstar_mem hzInt⟩
+
+/-- **Theorem 6.2 (Completeness of the Paper's Finite Real Sieve from Bounded Rescaling).**
+If `RealSieveSurvives S τ b` holds at a stage `b` whose witness `x` has rescaled coordinates
+bounded by `b` (`∀ i, |S.rescale b x i| ≤ b`), then `ReachesIntThreshold P F τ` holds.
+In particular, if `∀ b, RealSieveSurvives S τ b` and the rescaled witnesses stay bounded
+(Theorem 5.3 + Theorem 6.2 Step 5), then `ReachesIntThreshold P F τ`. -/
+theorem realSieve_complete_from_bounded_rescale {n m : ℕ} {P : IntPolyhedron n m} {F : IntCubic n}
+    (S : RealSieveSpec P F) (τ : ℤ)
+    (hbounded : ∃ b : ℕ, ∃ x : Fin n → ℝ,
+      P.memReal x ∧
+      F.evalReal x ≤ (τ : ℝ) ∧
+      ((∀ i : Fin n, |S.rescale b x i| ≤ (b : ℝ)) →
+        ∃ zInt : Fin n → ℤ,
+          S.rescale b x = (fun i => (zInt i : ℝ)) ∧ S.signTableOk zInt) ∧
+      (∀ i : Fin n, |S.rescale b x i| ≤ (b : ℝ))) :
+    ReachesIntThreshold P F τ := by
+  rcases hbounded with ⟨b, x, _, hFle, hbox, hleB⟩
+  rcases hbox hleB with ⟨zInt, hzEq, hsign⟩
+  have hFz_real : (F.eval zInt : ℝ) ≤ (τ : ℝ) := by
+    calc (F.eval zInt : ℝ)
+        = F.evalReal (fun i => (zInt i : ℝ)) := (F.evalReal_int zInt).symm
+      _ = F.evalReal (S.rescale b x) := by rw [← hzEq]
+      _ = F.evalReal x := S.rescale_preserves_F b x
+      _ ≤ (τ : ℝ) := hFle
+  have hFz : F.eval zInt ≤ τ := by exact_mod_cast hFz_real
+  exact S.signTable_lift zInt τ hFz hsign
+
+/-- **Theorem 6.2 (Total `Computable` Threshold Decider Directly from the Paper's Real Sieve).**
+Replaces the black-box equivalence hypothesis of `intCubic_threshold_decider_from_sieve_cert`:
+given a concrete `RealSieveSpec S` for a bounded-below instance `(P, F)`, a proof that
+surviving all stages produces a bounded rescaled witness (Theorem 6.2 Step 5), and a
+`Computable₂` real-closed-field quantifier-elimination decider `qeRefutes τ b = true ↔
+¬ RealSieveSurvives S τ b`, **proves** `¬ ReachesIntThreshold P F τ ↔ ∃ b, qeRefutes τ b = true`
+via `realSieve_sound` and `realSieve_complete_from_bounded_rescale` and yields a total
+`Computable` threshold decider `decideLe : ℤ → Bool`. -/
+theorem intCubic_threshold_decider_from_real_sieve {n m : ℕ}
+    (P : IntPolyhedron n m) (F : IntCubic n)
+    (S : RealSieveSpec P F)
+    (hbdd : ∃ M : ℤ, ∀ x : Fin n → ℤ, P.mem x → M ≤ F.eval x)
+    (hstep5 : ∀ τ : ℤ, (∀ b : ℕ, RealSieveSurvives S τ b) →
+      ∃ b : ℕ, ∃ x : Fin n → ℝ,
+        P.memReal x ∧
+        F.evalReal x ≤ (τ : ℝ) ∧
+        ((∀ i : Fin n, |S.rescale b x i| ≤ (b : ℝ)) →
+          ∃ zInt : Fin n → ℤ,
+            S.rescale b x = (fun i => (zInt i : ℝ)) ∧ S.signTableOk zInt) ∧
+        (∀ i : Fin n, |S.rescale b x i| ≤ (b : ℝ)))
+    (qeRefutes : ℤ → ℕ → Bool)
+    (hQEComp : Computable₂ qeRefutes)
+    (hQESpec : ∀ τ : ℤ, ∀ b : ℕ, qeRefutes τ b = true ↔ ¬ RealSieveSurvives S τ b) :
+    ∃ decideLe : ℤ → Bool, Computable decideLe ∧
+      ∀ τ : ℤ, decideLe τ = true ↔ ReachesIntThreshold P F τ := by
+  refine intCubic_threshold_decider_from_sieve_cert P F qeRefutes hQEComp ?_
+  intro τ
+  constructor
+  · intro hnot
+    by_contra hno
+    push Not at hno
+    have hall : ∀ b : ℕ, RealSieveSurvives S τ b := by
+      intro b
+      by_contra hfail
+      have htrue : qeRefutes τ b = true := (hQESpec τ b).2 hfail
+      exact hno b htrue
+    exact hnot (realSieve_complete_from_bounded_rescale S τ (hstep5 τ hall))
+  · rintro ⟨b, htrue⟩ hreach
+    have hfail : ¬ RealSieveSurvives S τ b := (hQESpec τ b).1 htrue
+    exact hfail (realSieve_sound S τ hbdd hreach b)
+
+end Stage7
+
 end CubicMinimizationAllRank

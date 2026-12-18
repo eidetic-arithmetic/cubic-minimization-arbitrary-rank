@@ -55,3 +55,20 @@
  Quot.sound]
 'CubicMinimizationAllRank.computable_exact_min_search' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicMinimizationAllRank.ratCubic_three_way_verdict_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.lemma25_logCan_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.relative_gap_from_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.effective_subspace_from_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.weight_sum_conjugate_triple_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.no_nonzero_eigenvalue_of_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.intCubic_min_norm_minimizer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.int_ring_closure_no_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.sieve_lift_strict_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.realSieve_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.realSieve_complete_from_bounded_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.intCubic_threshold_decider_from_real_sieve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
