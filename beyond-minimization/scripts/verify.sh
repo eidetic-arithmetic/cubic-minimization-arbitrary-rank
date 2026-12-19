@@ -25,8 +25,9 @@ run_logged() {
 }
 
 run_logged 01-manifest sha256sum --check --strict SHA256SUMS
+run_logged 01b-elliptic-minors python3 scripts/verify_elliptic_minors.py
 if "$checks_only"; then
-  printf 'Manifest passed; Lean was not run.\n'
+  printf 'Manifest and elliptic-minor checks passed; Lean was not run.\n'
   exit 0
 fi
 

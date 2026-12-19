@@ -42,7 +42,7 @@ Install [elan](https://github.com/leanprover/elan). From the repository root, ru
 bash scripts/verify.sh
 ```
 
-This checks `SHA256SUMS`, fetches the Mathlib cache, builds the Lean library, runs `Audit.lean`, and compares the axiom output against `Lean/AXIOM-AUDIT.txt`. Set `VERIFY_LOG_DIR` to choose the log directory, or pass `--checks-only` to check the manifest without running Lean.
+This checks `SHA256SUMS`, runs the zero-dependency exact rational and mod-$1009$ minor verifier `scripts/verify_elliptic_minors.py` for Theorem 6.3 Step 3, fetches the Mathlib cache, builds the Lean library, runs `Audit.lean`, and compares the axiom output against `Lean/AXIOM-AUDIT.txt`. Set `VERIFY_LOG_DIR` to choose the log directory, or pass `--checks-only` to run the manifest and elliptic-minor checks without running Lean.
 
 For the Lean build alone:
 

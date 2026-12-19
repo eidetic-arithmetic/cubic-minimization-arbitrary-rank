@@ -22,6 +22,8 @@ sh verify.sh
 
 The project pins Lean 4.19.0 and Mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The manifest pins the transitive packages. The script builds the shared project, runs the original rank-three checks including the two executable example tests, audits the rank-four statements and the raw rank-three input theorems, then replays the declarations of all 279 local modules in the Lean kernel. The axiom checks allow only `propext`, `Classical.choice`, and `Quot.sound`. The [verification transcript](verification/Transcript.txt) records the results.
 
+Each Lean process holds about 5 GB of memory, almost all of it the Mathlib import. On a machine with less than several GB per core, the default parallel build can stop with a spurious module failure that disappears on retry. Build with `LEAN_NUM_THREADS=1 sh verify.sh` in that case.
+
 To verify file integrity on a system with GNU coreutils, run `sha256sum -c SHA256SUMS` from this directory.
 
 To typeset the manuscripts with pdfLaTeX, run the corresponding command twice from the directory containing the TeX file. The rank-three command selects scalable Latin Modern fonts for microtype.

@@ -1,4 +1,5 @@
 import CubicMinimizationAllRank
+import CubicPaper15Bridge
 
 -- Stage 1: Lattice geometry, clipping, base-p scaling, and Hadamard–pigeonhole gap extraction
 #print axioms CubicMinimizationAllRank.quotient_distance_lower_bound
@@ -71,3 +72,14 @@ import CubicMinimizationAllRank
 #print axioms CubicMinimizationAllRank.realSieve_sound
 #print axioms CubicMinimizationAllRank.realSieve_complete_from_bounded_rescale
 #print axioms CubicMinimizationAllRank.intCubic_threshold_decider_from_real_sieve
+
+-- Stage 8 (End-to-End 424-module ArbitraryRank proof — zero assumed sieve/QE/boundedness steps)
+#print axioms CubicMinimizationAllRank.complexSchanuel_to_cubicMin
+#print axioms CubicMinimizationAllRank.uniform_cubic_minimization_arbitrary_rank
+#print axioms CubicMinimizationAllRank.uniform_cubic_threshold_arbitrary_rank
+#print axioms CubicMinimizationAllRank.unconditional_cubic_escape_decidable
+#print axioms CubicMinimizationAllRank.finite_real_sieve_sound_and_complete
+#print axioms CubicMin.ComplexSchanuel.minimize
+#print axioms CubicMin.ComplexSchanuel.below
+#print axioms CubicMin.Machine.escape_spec
+#print axioms CubicMin.Input.sieve

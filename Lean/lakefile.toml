@@ -1,5 +1,5 @@
 name = "CubicMinimizationAllRank"
-defaultTargets = ["CubicMinimizationAllRank"]
+defaultTargets = ["CubicMinimizationAllRank", "CubicSchanuel", "CubicPaper15Bridge"]
 
 [leanOptions]
 autoImplicit = false
@@ -11,3 +11,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "CubicMinimizationAllRank"
+
+[[lean_lib]]
+name = "CubicSchanuel"
+srcDir = "ArbitraryRank"
+roots = ["CubicSchanuel"]
+
+[[lean_lib]]
+name = "CubicPaper15Bridge"

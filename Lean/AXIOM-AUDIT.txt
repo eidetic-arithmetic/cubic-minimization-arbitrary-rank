@@ -72,3 +72,20 @@
 'CubicMinimizationAllRank.intCubic_threshold_decider_from_real_sieve' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CubicMinimizationAllRank.complexSchanuel_to_cubicMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMinimizationAllRank.uniform_cubic_minimization_arbitrary_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.uniform_cubic_threshold_arbitrary_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.unconditional_cubic_escape_decidable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMinimizationAllRank.finite_real_sieve_sound_and_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMin.ComplexSchanuel.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMin.ComplexSchanuel.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMin.Machine.escape_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMin.Input.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
