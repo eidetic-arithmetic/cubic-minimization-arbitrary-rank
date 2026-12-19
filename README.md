@@ -72,6 +72,8 @@ This repository also holds the three earlier papers of the series, which treat t
 
 The Lean 4.19.0 project for recession rank at most four is in [`rank-at-most-four/`](rank-at-most-four/), with its own README and `verify.sh`. The main workflow builds the arbitrary-rank formalization in `Lean/`.
 
+The independent [rank-five Lean 4.19.0 source package](rank-five/README.md) includes the pinned 706-module workspace and audit driver for the **unconditional** rank-five optimizer. It does not use the arbitrary-rank project's Vojta or Schanuel inputs.
+
 ## Cubic arithmetic beyond minimization
 
 The companion monograph is in [`beyond-minimization/`](beyond-minimization/), with its own README.
