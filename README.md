@@ -91,3 +91,7 @@ It treats why degree three is the exact algebraic and expressive threshold, the 
 The Lean formalization and code are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
+
+## Additional research draft: nonlinear cubic readouts
+
+[Reader guide and stronger Section 20 proof](work-in-progress/paper-9/README.md#stronger-qualitative-obstruction-finite-nonlinear-bands). The archival Paper 9 proves a finite accepted set in fixed-width nonlinear polynomial bands, and a rational-line restriction for curve components, beyond the earlier polylogarithmic estimate. This is the written research draft, not a new formalization.

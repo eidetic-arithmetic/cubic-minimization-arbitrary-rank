@@ -434,7 +434,7 @@ c2a69483b9716fb415a5ffcb6085318952a4eb82162bb8f5c1273db8b188cde3  ./Lean/CubicPa
 f50a492418060087479efff8b41f03cda3ef86b14c34556707d7abc15ea153b6  ./Lean/lake-manifest.json
 7cad44d3ab56520035381cc3901705af5c918092e0b0359fda8a5b57020be394  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-34612d58c6290ee71f31cc04d65b9644f959f24c571f9c4bef20407e50ab697f  ./README.md
+f301bee131d63fb21421a532d95d604cef3399d4ac7941cbc8c9fb4e7f99eb4f  ./README.md
 1a77859bc13469bd106bc9cb0ad0d0ef5e39162344f31ef8ae06ac73ae8f0760  ./papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.pdf
 76b21c35604153cb94200151e468a454ed96454d5eb29439893e9f561f87e32e  ./papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
 d92128df2593cae83497312f801305de59590022cbf24b4b79ff610f1ea8ebfe  ./papers/cubic-minimization-arbitrary-rank/PROOF-AUDIT.md
@@ -489,5 +489,5 @@ e51a10f819605a417be8332df58cb78e7e1a6e3e887b12cac758bb0cf7bdc231  ./work-in-prog
 e69b526141d483fa67a83cf05bceb5ebc12cadf8e1a48949b90ef419f7c36313  ./work-in-progress/paper-9/cubic-drift/preamble.tex
 ee6d6bfe78ccb5105c740d457c210b42a33a17f03966a38f1973a4e9451c05f4  ./work-in-progress/paper-9/cubic-flags/overlap.tex
 ef293a819d5fd54deb1093ab2fe101f69a025ffa2d3bfa3f0a5767e2985ed1bb  ./work-in-progress/paper-9/cubic-flags/rigidity.tex
-f8695b28c8ec232ea6e97b85d268f9cb611ea4262182e7e17ef01657f13805f6  ./work-in-progress/paper-9/README.md
+d55e8dfd29b508acf9afb53a57ac807a97180e8c64440e55aaf439ed447b8b71  ./work-in-progress/paper-9/README.md
 f8ef563c8b47fc677481ecbcd9e117bd428729c15a40ba75230c9037965920db  ./work-in-progress/paper-9/cubic-flags/programs.tex
