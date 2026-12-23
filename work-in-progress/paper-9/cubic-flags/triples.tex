@@ -1,0 +1,561 @@
+\section{Conjugate splittings of an indecomposable cubic}\label{sec:triples}
+
+We work over $\ol{\Q}$ with the given embedding into $\C$. Suppose
+the rational cubic $C$ has zero translation radical, that is,
+$B(v,-,-)=0$ implies $v=0$. In the terminology of forms of higher
+degree, $C$ is nondegenerate. We use the classical decomposition of
+such forms into indecomposable direct summands, due to Harrison
+\cite{harrison}; see \cite{hlyz} for a modern account. The
+\emph{centroid}, Harrison's center, consists of the endomorphisms $P$
+with
+\[
+ B(Pu,v,w)=B(u,Pv,w)=B(u,v,Pw).
+\]
+For a nondegenerate cubic it is a commutative algebra. Its primitive
+idempotents give the unique finest decomposition of $C$ into direct
+summands, and the projection of any direct-sum splitting lies in it.
+We call the finest summands \emph{blocks}. They can be computed by
+solving the centroid equations and the idempotent equations, since a
+finite-dimensional commutative algebra has only finitely many
+idempotents. The Galois group permutes the blocks, as do the linear
+symmetries of $C$. A connected group of symmetries preserves each
+block.
+
+Suppose there is a real algebraic $d$ with $B(d,d,-)=0$,
+$H_d$ positive semidefinite, and
+\[
+ W=\ker H_d,\qquad B(W,W,V)=0,\qquad
+ W\text{ has full rational envelope}.
+\]
+Here full rational envelope means that no proper rational subspace
+contains $W$. We extend real algebraic spaces to $\ol{\Q}$ when
+taking conjugates. Every block is real. Indeed on a nonreal pair
+of conjugate blocks the real quadratic $H_d$ is a real part of
+a complex quadratic, up to a scalar. Multiplication by $\sqrt{-1}$
+in one block and its conjugate in the other changes its sign.
+It must vanish there, which puts the pair in $W$, contrary to
+$B(W,W,V)=0$ and zero radical. Thus $W=\bigoplus_b W_b$ with
+$W_b=W\cap V_b$ for blocks $V_b$. The real singular vectors of each
+block are exactly the real vectors of $W_b$, by positivity on the
+quotient. The space $W_b$ is a component of the singular locus
+over $\ol{\Q}$, since at $d_b$ the tangent space of the gradient
+equations is exactly $W_b$. In particular $W_b$ is proper and
+nonzero for a nonzero block.
+
+\begin{theorem}[Three conjugate spaces]\label{thm:triples}
+Suppose that in one block $V_b$ there is an algebraic splitting
+$W_b\oplus Y$ such that the cubic is linear in $W_b$ and quadratic
+in $Y$, with no other terms. Then $3\dim W_b\le\dim V_b$.
+If equality holds, every block in its Galois orbit is a direct sum
+of three spaces permuted by the stabilizer of that block, and its
+cubic is trilinear in them. The spaces are conjugates of $W_b$.
+One is the intrinsic real singular space of the block and the other
+two are exchanged by complex conjugation.
+\end{theorem}
+
+\begin{proof}
+In a fixed block $V_{b'}$ of the orbit, let $\mathcal I$ index the
+distinct images $W_i$ of $W_b$ under Galois maps taking $b$ to $b'$.
+Work in a sufficiently large finite normal field of definition.
+For each such map $\sigma$, conjugating complex conjugation yields
+an involution $\tau=\sigma\iota\sigma^{-1}$ on the indices with
+center $i$, the image of $W_b$. We allow every such involution.
+For an algebraic vector $v\notin W_i$ we have
+\begin{equation}\label{eq:positive-conj}
+                 B(v,\tau v,\sigma d_b)\ne0 .
+\end{equation}
+Indeed before conjugation the corresponding Hermitian evaluation
+is positive by the hypothesis on $H_d$. When evaluating on
+algebraic vectors we may extend the field and the maps accordingly.
+If another $W_j$ is fixed by $\tau$, taking $v\in W_j$ forces
+$W_j\subseteq W_i$ by \eqref{eq:positive-conj}. Equal dimensions
+give $j=i$. Thus each such involution fixes exactly its center.
+
+Consequently $m=|\mathcal I|$ is odd. Ordinary complex conjugation
+acting on the same indices has a fixed index. That space is real
+and consists of singular vectors, so is contained in $W_{b'}$.
+Since it is itself a component, it equals $W_{b'}$. In particular
+the $W_i$ span $V_{b'}$. Indeed the span of all conjugates of the
+global $W$ is the full space by rational envelope, and projecting
+this assertion onto $V_{b'}$ gives just this span. The intersection
+of all the $W_i$ is then zero by $B(W_i,W_i,V_{b'})=0$ and zero
+radical.
+
+For each $i$ choose the projector $P_i$ onto $W_i$ supplied by
+its conjugate splitting. Scaling $W_i$ by $t^2$ and the complement
+by $t^{-1}$ preserves the cubic. This connected group fixes every
+component of the singular locus, hence $P_i$ preserves every $W_j$.
+The splitting gives the additional identity
+\begin{equation}\label{eq:projectors}
+ B(P_i u,v,w)+B(u,P_i v,w)+B(u,v,P_i w)=B(u,v,w).
+\end{equation}
+
+\subsection*{A finite permutation argument}
+
+The support of a nonzero vector $v$ is $A(v)=\{i:v\in W_i\}$.
+For every support $A$ and every allowed involution $\tau$ with
+center $i$,
+\begin{equation}\label{eq:reflection}
+          i\notin A\ \Longrightarrow\ A\cap\tau A=\varnothing .
+\end{equation}
+Otherwise the first two arguments of \eqref{eq:positive-conj} would
+lie in a common $W_j$. We claim also that
+\begin{equation}\label{eq:reflection2}
+                     i\in A\ \Longrightarrow\ \tau A=A .
+\end{equation}
+
+To see this, take involutions $a,b$ with centers $i,j\in A$
+and put $r=ab$, $x_n=r^nj$ for $n\in\Z$. Then $bx_n=x_{-n}$.
+Doubling $x_n\mapsto x_{2n}$ on this finite orbit is well-defined
+and injective. Indeed $x_{2n}=x_{2m}$ implies $x_{n-m}=x_{m-n}$,
+so $x_{n-m}$ is fixed by $b$ and equals $j$. Consequently
+$x_n=x_m$. Conjugating $b$ by $r^n$ gives an allowed involution
+with center $x_n$ sending $j$ to $x_{2n}$. By
+\eqref{eq:reflection}, $x_{2n}\in A$ implies $x_n\in A$.
+The converse follows by finiteness and bijectivity of doubling.
+Choose $t$ with $x_{2t}=x_1$. As $ax_t=x_{1-t}=x_t$, we have
+$x_t=i\in A$, hence $aj=x_{2t}\in A$. This proves
+\eqref{eq:reflection2}. It also shows that any two centers belong
+to a single product orbit, independently of $A$.
+
+Choose a maximal support $A$ under inclusion. It is nonempty and
+proper by the span and intersection assertions. Take $i\notin A$
+and put $A'=\tau A$ using an involution centered at $i$. The two
+supports are disjoint and maximal. For a vector $v$ of support $A$,
+$P_jv=0$ if $j\notin A$, since the projector preserves all $W_k$
+and a nonzero image would have larger support. The analogous
+statement holds for $\tau v$. Among third arguments $w$ giving $B(v,\tau v,w)\ne0$,
+which exist by \eqref{eq:positive-conj}, take one of maximal
+support. For each $j\notin A\cup A'$ equation
+\eqref{eq:projectors} gives
+$B(v,\tau v,P_jw)=B(v,\tau v,w)$. Since projection preserves
+all existing support indices, maximality forces $j\in A(w)$.
+The support of $w$ meets neither $A$ nor $A'$ by nonvanishing.
+Thus $A''=\mathcal I\setminus(A\cup A')$ is a support containing
+$i$. These three nonempty sets partition $\mathcal I$.
+
+In \emph{any} partition into three nonempty supports, a centered
+involution preserves the part containing its center and swaps the
+others by \eqref{eq:reflection}--\eqref{eq:reflection2}. All three
+sizes are therefore $m/3$. Moreover any two such partitions sharing
+a part coincide, since reflecting their common part at any center
+outside it gives a second common part and hence the third. We have proved that
+every support has size at most $m/3$.
+
+The accompanying Lean file \texttt{CubicSupports.lean} proves
+the finite reflection argument, equal sizes and uniqueness for
+arbitrary finite index types. The theorem
+\texttt{Configuration.partition} in \texttt{CubicGeometry.lean}
+proves extension of maximal supports to triples from the projector,
+transport and trilinear hypotheses. The resulting bound is
+\texttt{Configuration.bound}.
+
+\subsection*{Counting dimensions and using indecomposability}
+
+A simultaneous basis exists although the chosen projectors need
+not commute. Here is a recursive proof. Start with $U=V_{b'}$
+and $Q$ the identity. Maintain a retraction $Q$ onto $U$ preserving
+every $W_j$. If $0\ne U\cap W_i\ne U$, then $T=QP_i$ retracts
+onto $X=U\cap W_i$. Write
+\[
+ U=X\oplus Y,\qquad Y=U\cap\ker T .
+\]
+The new retractions $T$ and $Q-TQ$ preserve every $W_j$.
+In particular $U\cap W_j=(X\cap W_j)\oplus(Y\cap W_j)$.
+Both dimensions strictly decrease. At a terminal $U$ every
+intersection $U\cap W_i$ is either $0$ or $U$, and we may take
+any basis there. Counting the assembled basis by support gives
+\[
+            m\dim W_b=\sum_i\dim W_i
+                    \le \tfrac m3\dim V_{b'}.
+\]
+In equality the vectors with support of size $m/3$ span the
+whole block. We call these nonzero vectors large for this proof.
+On a large vector $v$ the map $P_i$ acts as the identity if
+$i\in A(v)$, and as zero otherwise by maximality. A nonzero tensor
+entry on three large vectors uses disjoint supports, hence a
+partition. There is a unique partition through each occurring
+large support by the permutation argument. Fix one such partition.
+The span of the large vectors belonging to it has no mixed terms
+with the span of the other large vectors. The two spans sum to the
+block and their intersection lies in the radical. Indecomposability
+therefore leaves only the first span. Indices in the same part now
+give identical projectors and hence identical $W_i$, so each part
+is a singleton. The three spaces give a direct sum, and all nonzero
+entries of the form use each space once. This proves the theorem,
+including the stated conjugation action.
+\end{proof}
+
+\begin{remark}[Scope of the Lean proof]\raggedright
+Two further modules, \texttt{CubicDimension.lean} and
+\texttt{CubicEquality.lean},
+complete the linear algebra argument. More precisely,
+\texttt{CubicSupports.Configuration.three} takes as input a family of
+distinct equidimensional subspaces in a finite dimensional vector space
+over a field and a symmetric trilinear form with zero radical admitting
+no nontrivial orthogonal splitting. The configuration requires a
+nonzero vector in some space, trivial common intersection, vanishing
+on two slots in one space, retractions preserving the spaces,
+\eqref{eq:projectors}, and a conjugation-stable family of permutations
+with unique centers transporting supports with the nonvanishing
+property \eqref{eq:positive-conj}. It proves the dimension inequality
+and, in equality, that there are exactly three indices, that the
+projections sum to the identity, and that each kills the other two
+spaces. Constructing this configuration from a rational cubic by
+positivity, algebraic geometry and Galois descent remains a paper
+argument.
+\end{remark}
+
+\subsection{Norm-type cubics}\label{sec:norm-type}
+
+The equality case of Theorem~\ref{thm:triples} identifies the
+arithmetic objects that survive at infinity. Call a rational cubic
+\emph{norm-type} if, over $\ol{\Q}$, each of its blocks is a direct
+sum of three spaces of equal dimension, permuted transitively by the
+stabilizer of the block, one real and two exchanged by complex
+conjugation, and the cubic is trilinear in them. Theorem~\ref{thm:triples}
+says that equality forces this structure. Section~\ref{sec:frames}
+shows that every active block of a separated orbit has it, after a
+rational translation. Scaling the real space by $t^2$ and the other
+two by $t^{-1}$ preserves a norm-type cubic. These weights are
+$(2,-1,-1)$.
+
+The real points of a norm-type block have a simple description. It
+explains the positivity used throughout Sections~\ref{sec:flags}
+to~\ref{sec:frames}.
+
+\begin{proposition}[A linear family of Hermitian forms]\label{prop:hermitian}
+Let a block of a norm-type cubic have real space $W_b$ and complex spaces
+$Y$ and $\ol Y$. Its real points are $x=w+y+\ol y$ with $w\in W_b(\R)$
+and $y\in Y$. Then
+\[
+ C(w+y+\ol y)=h_w(y),\qquad h_w(y)=6B(w,y,\ol y),
+\]
+where $h_w$ is a Hermitian form on $Y$ depending $\R$-linearly on $w$.
+For $d\in W_b(\R)$, $H_d(w'+y+\ol y)=h_d(y)$. Hence $H_d$ is positive
+semidefinite exactly when $h_d$ is, and $\ker H_d=W_b$ exactly when
+$h_d$ is positive definite.
+\end{proposition}
+
+\begin{proof}
+A cubic that is trilinear in the three spaces takes one argument from
+each, so $C(w+y+\ol y)=6B(w,y,\ol y)$. Complex conjugation fixes $W_b$,
+exchanges $Y$ and $\ol Y$, and $B$ is real, so
+$\ol{B(w,y_1,\ol{y_2})}=B(w,\ol{y_1},y_2)=B(w,y_2,\ol{y_1})$. Thus
+$h_w$ is Hermitian. In $H_d(z)=3B(d,z,z)$ with $z=w'+y+\ol y$, every
+term with two arguments in the same space vanishes. The remaining term
+is $3\cdot2B(d,y,\ol y)=h_d(y)$.
+\end{proof}
+
+So at infinity a cubic bounded below on the lattice points looks like
+$x\mapsto h_{x_W}(x_Y)$: a real-linear family of Hermitian forms on a
+complex space, twisted by Galois conjugation. The hypothesis on $H_d$ in
+Theorem~\ref{thm:triples} says that the family is positive definite at
+$d$. For a norm form, $h_w(y)=\lambda_0(w)|\lambda_1(y)|^2$.
+
+\begin{example}[Norm forms of complex cubic fields]\label{ex:norm}
+Let $K$ be a cubic field with one real and two complex embeddings,
+let $\alpha_1,\alpha_2,\alpha_3$ be a basis of $K$ over $\Q$, and put
+\[
+ N(x)=N_{K/\Q}(x_1\alpha_1+x_2\alpha_2+x_3\alpha_3)
+     =\lambda_0(x)\,\lambda_1(x)\,\lambda_2(x),
+\]
+where $\lambda_0$ is the real embedding of $x_1\alpha_1+x_2\alpha_2+x_3\alpha_3$
+and $\lambda_1,\lambda_2=\ol{\lambda_1}$ are the complex ones. The cubic
+$N$ is a single block. Over $\ol{\Q}$ it is trilinear in the three
+lines dual to $\lambda_0,\lambda_1,\lambda_2$. The real line is the
+singular space $W$, and for $d\in W$ with $\lambda_0(d)>0$ one has
+$H_d=\lambda_0(d)\,|\lambda_1|^2\ge0$, the derivative of $N$ along $d$. A unit $\varepsilon$ of norm one
+acts by $x\mapsto\varepsilon x$ in $K$, and $\varepsilon>0$ in the real
+embedding. It multiplies $\lambda_0$ by $\varepsilon$ and $\lambda_1$ by a
+complex number of modulus $\varepsilon^{-1/2}$. Up to a phase on the
+complex lines, this is the scaling with weights $(2,-1,-1)$ at
+$t=\varepsilon^{1/2}$. The family $p(T)=T^3-AT^2-BT-1$ of
+Section~\ref{sec:hardness} gives such fields.
+\end{example}
+
+When the three spaces are lines and the Galois orbit of the block is
+the block itself, the same argument shows that the cubic is a rational
+multiple of such a norm form, for the full module spanned by the
+coefficients of $\lambda_0$. Lines with a larger orbit of blocks give
+traces $\operatorname{Tr}_{F/\Q}$ of relative norm forms $N_{E/F}$
+with $[E:F]=3$. Spaces of dimension greater than one also occur, by
+the following example. In every case the units act on the three spaces
+by the weights above, and that action is all that
+Sections~\ref{sec:decision} and \ref{sec:dense}--\ref{sec:rigidity}
+use.
+
+\begin{example}[Norm-type cubics that are not norm forms]\label{ex:twisted}
+Let $K$ be a cubic field with one real embedding $\sigma_0$ and complex
+embeddings $\sigma_1,\sigma_2=\ol{\sigma_1}$. Let $t$ be a symmetric
+trilinear form over $\Q$ on $\Q^k$, and for $x\in K^k$ put
+\[
+ C(x)=t\bigl(x^{(0)},x^{(1)},x^{(2)}\bigr),\qquad
+ x^{(j)}=(\sigma_jx_1,\ldots,\sigma_jx_k).
+\]
+Permuting the embeddings permutes the arguments of $t$, so $C$ is a
+rational cubic in $3k$ variables. It is trilinear in the three spaces
+$x^{(0)},x^{(1)},x^{(2)}$, each of dimension $k$. The real space is
+$W=\{x^{(1)}=x^{(2)}=0\}$, so $B(W,W,V)=0$. A rational linear form
+vanishing on $W$ vanishes on its Galois conjugates, which are the other
+two spaces, so $W$ has full rational envelope. By
+Proposition~\ref{prop:hermitian}, $h_w(y)=t(w,y,\ol y)$. So $H_d$ is
+positive semidefinite with kernel $W$ whenever the quadratic form
+$t(d^{(0)},-,-)$ is positive definite. For $k=1$ and $t(a,b,c)=abc$,
+$C$ is the norm form of Example~\ref{ex:norm}.
+
+Take $K=\Q(\alpha)$ as in Example~\ref{ex:run-flags}, $k=3$, and let $t$
+polarize the ternary cubic $c(u,v,w)=u^3+uv^2+uw^2+v^2w$. Then $c$ has
+zero radical and its centroid is the scalars. The cubic $C$ in nine
+variables has rational coefficients, $3C$ is integral, and $C(x_1,0,0)$
+is the norm form $N(x_1)$ of Example~\ref{ex:run-flags}. Solving the
+centroid equations exactly shows that $C$ has zero radical and that its
+centroid is the scalars, so $C$ is a single block. At $d^{(0)}=(1,0,0)$
+the polar form is $t(d^{(0)},y,y)=y_1^2+\tfrac13y_2^2+\tfrac13y_3^2$,
+which is positive definite. So $C$ satisfies the hypotheses of
+Theorem~\ref{thm:triples} with equality $3\dim W=9=\dim V$. Its three
+spaces have dimension three, so it is not built from lines. A product of
+linear forms in nine variables would have a radical of dimension at
+least six, so $C$ is not one. The script \texttt{check\_norm\_type.py}
+verifies these statements, the identity
+$C(w+y+\ol y)=t(w,y,\ol y)$ and the spectrum of $H_d$, which has
+exactly three zero eigenvalues. Theorem~\ref{thm:norm-class} below
+shows that every norm-type orbit arises from a construction of this kind,
+with $t$ allowed to have coefficients in a Galois closure.
+\end{example}
+
+Galois descent classifies norm-type cubics. Since the decomposition into
+blocks is unique, Galois permutes the blocks, the sum $V_O$ of one orbit
+of blocks is a rational subspace, and $C$ is the direct sum of its
+restrictions $C_O$ to these subspaces. So it suffices to describe one
+orbit. For a number field $K$ and an embedding $\sigma$ of $K$, write
+$\sigma u$ for $\sigma$ applied to the coordinates of $u\in K^n$.
+
+\begin{theorem}[Classification of norm-type orbits]\label{thm:norm-class}
+Let $C$ be a norm-type rational cubic on $\Q^n$, let $V_O$ be the sum of
+one Galois orbit of $r$ blocks, and fix a block $b$ of it with real space
+$W_b$ of dimension $k$.
+\begin{enumerate}
+\item[(a)] The field $F$ of definition of $b$ is totally real, and
+$[F:\Q]=r$.
+\item[(b)] The field $K$ of definition of $W_b$ is a cubic extension of
+$F$ with exactly one real place above each real place of $F$. The Galois
+closure $L$ of $K/F$ has group $S_3$, acting on the set $\Sigma$ of the
+three $F$-embeddings of $K$.
+\item[(c)] $U=W_b\cap K^n$ is a $K$-space of dimension $k$. The map
+$x\mapsto P_{W_b}x$ is a $\Q$-linear isomorphism from $V_O\cap\Q^n$
+onto $U$, with inverse $u\mapsto\sum_\tau\tau u$ over all embeddings
+$\tau$ of $K$.
+\item[(d)] For $x\in V_O\cap\Q^n$ and $u=P_{W_b}x$,
+\[
+ C_O(x)=\operatorname{Tr}_{F/\Q}c(u),\qquad
+ c(u)=T\bigl((\sigma u)_{\sigma\in\Sigma}\bigr),
+\]
+where $T$ is the trilinear form $6B$ on the three spaces
+$\sigma W_b$, $\sigma\in\Sigma$. In a $K$-basis of $U$ its coefficients
+lie in $L$, and it is \emph{equivariant}:
+$g\bigl(T((x_\sigma)_\sigma)\bigr)=T((y_\sigma)_\sigma)$ with
+$y_{g\sigma}=g(x_\sigma)$, for $g\in\operatorname{Gal}(L/F)$.
+\end{enumerate}
+Conversely, let $F$ and $K$ be as in (a) and (b), let $U$ be a
+$K$-space of dimension $k$, and let $T$ be an equivariant trilinear form
+on the three spaces $U\otimes_{K,\sigma}L$. Then
+$\operatorname{Tr}_{F/\Q}T((\sigma u)_\sigma)$ is a rational cubic on
+$U\cong\Q^{3[F:\Q]k}$, trilinear in the $3[F:\Q]$ conjugates of $U$.
+It is norm-type whenever its blocks are the $[F:\Q]$ groups of three
+conjugates lying over the embeddings of $F$.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be the absolute Galois group, $G_b$ the stabilizer of $b$ and
+$F$ its fixed field, so $[F:\Q]=r$. Complex conjugation stabilizes every
+block $\tau b$, so all its conjugates lie in $G_b$ and every embedding of
+$F$ is real. The group $G_b$ permutes the three spaces of $b$
+transitively, so the stabilizer of $W_b$ has index three in $G_b$. Its
+fixed field $K$ is cubic over $F$, and the spaces of $b$ are $\sigma W_b$
+for $\sigma\in\Sigma$. Complex conjugation fixes $W_b$ and exchanges
+the other two, so exactly one embedding of $K$ above the inclusion of
+$F$ is real. Applying this to every block $\tau b$ gives (b) at every
+real place. A cubic extension with a real and a complex place above the
+same real place is not Galois, so $L/F$ has group $S_3$.
+
+(c) By Galois descent a subspace stable under the absolute Galois group
+of $K$ is spanned by its $K$-points, so $\dim_KU=k$. For $\tau\in G$ the
+projection onto $\tau W_b$ is $\tau(P_{W_b})$, and $P_{W_b}$ has entries
+in $K$. A rational $x\in V_O$ is the sum of its projections onto the
+$3r$ spaces of the orbit, so $x=\sum_\tau\tau(P_{W_b}x)$ with
+$P_{W_b}x\in U$. The map $u\mapsto\sum_\tau\tau u$ is injective since
+the spaces $\tau W_b$ are independent, and both sides have dimension
+$3rk$ over $\Q$.
+
+(d) The blocks are orthogonal for $B$, and $C$ is trilinear in the three
+spaces of each block. So $C_O(x)$ is the sum over the blocks of $6B$ at
+the three components of $x$ there. For the block $b$ this is $c(u)$.
+Elements of $G_b$ permute the three components, and $B$ is symmetric and
+rational, so $c(u)\in F$. The other blocks give its conjugates, whence
+the trace. The coefficients
+$T(\sigma_0e_{i_0},\sigma_1e_{i_1},\sigma_2e_{i_2})$ in a $K$-basis
+$(e_i)$ are fixed by the absolute Galois group of $L$, and equivariance
+is the rationality of $B$.
+
+For the converse, equivariance gives $c(u)\in F$ for $u\in U$, so the
+trace is a rational cubic form in rational coordinates on $U$. Over
+$\ol\Q$ the space $U\otimes_\Q\ol\Q$ is the sum of the $3[F:\Q]$
+spaces $U\otimes_{K,\tau}\ol\Q$, and each term of the trace is trilinear
+in the three of them over one embedding of $F$. If these groups are the
+blocks, the stabilizer of a group fixes the corresponding conjugate of
+$F$ and permutes its three spaces transitively, because
+$\operatorname{Gal}(L/F)$ is transitive on $\Sigma$. The spaces have the
+same dimension $k$, and complex conjugation fixes the space of the real
+embedding and exchanges the other two, by (b).
+\end{proof}
+
+\begin{remark}[The examples]\label{rem:norm-class}
+For $k=1$ an equivariant $T$ is multiplication by an element $a\in F$,
+and $C_O(x)=\operatorname{Tr}_{F/\Q}\bigl(a\,N_{K/F}(u)\bigr)$. With
+$F=\Q$ this is a multiple of the norm form of Example~\ref{ex:norm}.
+Example~\ref{ex:twisted} is the case $F=\Q$ with $T$ rational and
+symmetric in a $K$-basis. Equivariance allows more. For $K$-linear forms
+$\varphi_0,\varphi_1,\varphi_2$ on $U$, the form
+$\operatorname{Tr}_{L/F}\bigl(\varphi_0(u)\,\sigma_1\varphi_1(u)\,
+\sigma_2\varphi_2(u)\bigr)$ is of this kind, and its coefficients in
+$L$ need not be real. With $F$ fixed, equivariant forms on a
+$k$-dimensional $U$ make up an $F$-space of dimension $k^3$, while
+rational symmetric ones in a fixed basis make up a space of dimension
+$\binom{k+2}{3}$. In the language of Ferrand \cite{ferrand}, $T$ is an
+$F$-linear form on the norm $N_{K/F}(U)$ and $c$ is its composition with
+the norm map. 
+
+The hypothesis of the converse is needed. A generic tensor of format
+$2\times2\times2$ has rank two, so for $k=2$ a generic equivariant $T$
+splits into two lines in each slot, and its cubic splits into two
+blocks. Whether these blocks are real depends on the arithmetic.
+
+The script \texttt{check\_norm\_classification.py} checks these
+statements for $K$ as in Example~\ref{ex:run-flags}. For $k=3$ and
+explicit $\varphi_j$ the cubic in nine variables is integral, has zero
+radical, is a single block, is trilinear in the three conjugate slots,
+and its form $T$ is equivariant with a non-real coefficient. For $k=2$
+the space of rational cubics trilinear in the slots has dimension
+$8=k^3$. The $k=2$ instance of the construction has centroid
+$\Q(\sqrt{-22})$. Complex conjugation therefore exchanges its two
+blocks, and this rational cubic, though trilinear in the slots, is not
+norm-type.
+\end{remark}
+
+So the arithmetic at infinity is that of cubic extensions of totally real
+fields with one real place above each real place, and of linear forms on
+norms of vector spaces over them. By Proposition~\ref{prop:hermitian} the
+real points carry the Hermitian family $h_w(y)=T(w,y,\ol y)$.
+
+\begin{example}[The running example, continued]\label{ex:run-triples}
+The cubic $N$ of Example~\ref{ex:run-flags} is Example~\ref{ex:norm}
+for $\Q(\alpha)$ with the basis $1,\alpha,\alpha^2$. Solving the
+centroid equations exactly gives only the scalars, so $N$ is a single
+block. Over $\ol\Q$ it becomes the indecomposable form $xyz$. The real
+singular space is $W=\R d$, and $H_d=\lambda_0(d)|\lambda_1|^2$ is
+positive semidefinite with kernel $W$. The splitting of
+Theorem~\ref{thm:triples} is $W\oplus Y$ with $Y=\{\lambda_0=0\}$, the
+real plane carrying the complex pair: for $w\in W$ and $y\in Y$,
+$N(w+y)=\lambda_0(w)\,|\lambda_1(y)|^2$ is linear in $w$ and quadratic
+in $y$. Equality $3\dim W=3=\dim V$ holds. The three spaces are the
+lines on which two of $\lambda_0,\lambda_1,\lambda_2$ vanish.
+Multiplication by $\alpha$ multiplies $\lambda_0$ by $\alpha$ and
+$\lambda_1$ by $\beta$, where $|\beta|=\alpha^{-1/2}$. These are the
+weights $(2,-1,-1)$ at $t=\alpha^{1/2}$, up to a phase.
+\end{example}
+
+\subsection{The norm-one torus}\label{sec:norm-torus}
+
+The symmetries of a norm-type cubic that respect its three spaces form
+an algebraic torus, and this torus organizes the rest of the paper. Its
+integer points are the units that move lattice points to infinity in
+Sections~\ref{sec:signs} and~\ref{sec:decision}. Its cocharacters are
+the slot module of Section~\ref{sec:one-unit}. Its subtori are the
+torus factors of the Zariski closures in Section~\ref{sec:structure}.
+A \emph{torus over $\Q$} is an algebraic group over $\Q$ that becomes
+isomorphic to a power of $\mathbb G_m$ over $\ol\Q$. It is
+\emph{anisotropic} if it has no nontrivial character defined over $\Q$.
+Its \emph{real rank} is the dimension of a maximal subtorus that is
+split over $\R$. Write $X_*$ for the cocharacter group.
+
+\begin{proposition}[The norm-one torus]\label{prop:norm-torus}
+Let $C$ be a norm-type rational cubic with $m$ blocks, and let $\Omega$
+be the set of the $3m$ spaces of its blocks. Let $\mathbf T_C$ be the
+group of linear maps of $V$ that act on each space $j\in\Omega$ by a
+scalar $s_j$, with $\prod_{j\text{ over }b}s_j=1$ for every block $b$.
+\begin{enumerate}
+\item[(a)] $\mathbf T_C$ is a torus over $\Q$. It consists exactly of the
+symmetries of $C$ that act by a scalar on every space in $\Omega$.
+\item[(b)] $X_*(\mathbf T_C)\otimes\Q$ is the slot module
+\[
+ M=\Bigl\{q\in\Q^\Omega:\ \textstyle\sum_{j\text{ over }b}q_j=0
+       \text{ for every }b\Bigr\},
+\]
+with the absolute Galois group permuting $\Omega$.
+\item[(c)] For an orbit of blocks with data $F,K,U$ as in
+Theorem~\ref{thm:norm-class}, put
+$\mathbf T_O=R_{F/\Q}\bigl(R^1_{K/F}\mathbb G_m\bigr)$, the norm-one
+torus of $K/F$, acting on $U\cong V_O\cap\Q^n$ by $u\mapsto\varepsilon u$.
+Then $\mathbf T_C=\prod_O\mathbf T_O$.
+\item[(d)] $\mathbf T_C$ is anisotropic over $\Q$ and has real rank
+$m$. On a block, in the notation of Proposition~\ref{prop:hermitian},
+a real point acts by $w\mapsto aw$ and $y\mapsto zy$ with $a\in\R^\times$,
+$z\in\C^\times$ and $a|z|^2=1$, and
+$h_{aw}(zy)=a|z|^2h_w(y)$. Its identity component is
+$a=t^2$, $z=t^{-1}e^{i\theta}$ with $t>0$: the scaling with weights
+$(2,-1,-1)$ of Section~\ref{sec:norm-type}, times a compact group of
+phases.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Write $\pi_j$ for the projection onto the space $j$. On the block
+$b$ with spaces $j_0,j_1,j_2$ we have
+$C_b(x)=6B(\pi_{j_0}x,\pi_{j_1}x,\pi_{j_2}x)$, by trilinearity. A map
+with scalars $s_j$ multiplies $C_b$ by $s_{j_0}s_{j_1}s_{j_2}$. The
+$C_b$ are nonzero and involve disjoint sets of coordinates, so the map
+preserves $C$ exactly when every such product is one. The group defined
+by these equations is a torus of dimension $2m$ over $\ol\Q$. An
+automorphism $\tau$ of $\ol\Q$ sends $\pi_j$ to $\pi_{\tau j}$ and
+permutes the blocks, so it preserves the group. A closed subgroup of
+$\mathrm{GL}(V)$ stable under the Galois group is defined over $\Q$.
+
+(b) A cocharacter $t\mapsto(t^{q_j})_j$ lies in $\mathbf T_C$ exactly
+when $\sum_{j\text{ over }b}q_j=0$ for every $b$, and $\tau$ sends it
+to the cocharacter with exponents $q_{\tau^{-1}j}$.
+
+(c) By Theorem~\ref{thm:norm-class}(b,c) the spaces of the orbit are the
+$\tau W_b$ for the embeddings $\tau$ of $K$, and $x=\sum_\tau\tau u$.
+Multiplication by $\varepsilon\in K^\times$ sends this to
+$\sum_\tau\tau(\varepsilon)\tau u$, the scalar $\tau(\varepsilon)$ on
+$\tau W_b$. The spaces over an embedding $\varphi$ of $F$ form one block,
+and the product of these scalars is $\varphi(N_{K/F}\varepsilon)$. Over
+$\ol\Q$ this identifies $R_{K/\Q}\mathbb G_m$, acting by multiplication,
+with the scalar maps on the spaces of the orbit, and $\mathbf T_O$ with
+those of product one over each block. The identification is
+Galois-equivariant, hence defined over $\Q$.
+
+(d) A Galois-fixed vector of $M$ is constant on the three spaces of each
+block, because the stabilizer of a block permutes them transitively. Its
+sum over the block is zero, so it is zero. Hence $\mathbf T_C$ has no
+nontrivial split subtorus over $\Q$, equivalently no nontrivial rational
+character. Complex conjugation fixes the real space of each block and
+exchanges the other two, so the real points satisfy $s_{j_0}\in\R$ and
+$s_{j_2}=\ol{s_{j_1}}$. Its fixed vectors in $M$ are the
+$(q,-q/2,-q/2)$ on each block, which gives real rank $m$. The formula
+for $h$ is Proposition~\ref{prop:hermitian} with $C$ preserved.
+\end{proof}
+
+For the norm form of Example~\ref{ex:norm}, $\mathbf T_C$ is the
+two-dimensional torus $R^1_{K/\Q}\mathbb G_m$ of elements of norm one,
+acting by multiplication. Its real rank is one, and its integral points,
+the units of norm one, form a group of rank one. In the running example
+they are the powers of $\alpha$ (Example~\ref{ex:run-units}). In general
+the units of $K$ of relative norm one over $F$ have rank $[F:\Q]$: the
+unit rank of $K$ is $2[F:\Q]-1$, that of $F$ is $[F:\Q]-1$, and the norm
+has image of finite index. Summed over the orbits this is $m$, the real
+rank of $\mathbf T_C$, as the unit theorem for anisotropic tori predicts
+(Section~\ref{sec:signs}). In these terms the phase in
+Example~\ref{ex:norm} lies in the compact part of $\mathbf T_C(\R)$, and
+the weights $(2,-1,-1)$ describe its split part.

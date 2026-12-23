@@ -1,0 +1,153 @@
+\section{Two independent scales without a common radix}\label{sec:two}
+Theorem~\ref{digits} treats a single radix. Here we allow a
+second scale in the matrix itself.
+It can be an arbitrary integer of sufficiently large magnitude,
+with no relation between its digits and the first radix.
+
+\begin{theorem}\label{twoscale}
+Consider a boxed integer objective
+\[
+        Q[x]+2\ell^t x+c,\qquad Q=T A+B
+\]
+in $n\ge1$ variables, with integral symmetric $A,B$ given by
+polynomials of degree at most $D$ in $S\ge2$, with signed
+coefficients of at most $a$ bits. The integer $T$, the radix
+$S$, the linear and constant terms and all interval endpoints
+are given by bit access. Put
+\begin{align*}
+ C&=2+(D+1)2^a S^D,& L&=n! C^n,& K&=n!(nCL)^n,\\
+ m&=4C+1,& H&=K+mL,& F&=H+4n^2CL^2,\\
+ R&=2n\,n! F^n .
+\end{align*}
+Let $k$ be the least integer with $S^k>2R+2$.
+If $T\ge S^{D+2k+1}$, threshold takes deterministic space
+polynomial in $n+D+a+\log b$, where $b$ bounds the bit
+lengths of the input words, excluding the bit callbacks.
+One may also read a bit of a lexicographically first minimizer.
+The algorithm works for every sign pattern and all ranks.
+\end{theorem}
+
+For example, arbitrary short matrices at the four exponents
+$0,2^r,2^{2r},2^{2r}+2^r$ are covered when the dimension and
+short coefficient lengths are polynomial in $r$ and $r$ is
+large. Take $S=2^{2^r}, T=2^{2^{2r}}$. Even the pair of entries
+$S,T$ cannot both be polynomials of polynomial degree and
+polynomial coefficient bit size in any one integer radix.
+Indeed producing $T$ forces the logarithm of that radix to be
+at least $2^{2r}/\mathrm{poly}(r)$. The leading term of every
+nonconstant short polynomial in it then already dominates $S$.
+This concerns direct presentations and leaves other reductions
+possible.
+
+\subsection{A center whose radius ignores the larger scale}
+\begin{proof}
+Take the first minimizer and enumerate guesses of its exact
+endpoint coordinates. Substitute these, updating $\ell,c$,
+and retain the original entry and dimension bounds. On the
+correct path every remaining coordinate has slack at least one
+on both sides. Write $x_*$ for the remaining vector. If none
+remain just evaluate. Guess the set $I$ of coordinates with
+nearer slack at most $H$ and their nearer endpoints $d_i$.
+Let $J$ be the complement. No offset from an endpoint has
+yet been guessed. Every integral move $w$ feasible on both
+sides satisfies
+\[
+              2|w^t(Qx_*+\ell)|\le Q[w],
+             \qquad Q[w]>0\quad(w\ne0)
+\]
+by firstness. This includes every coordinate vector $e_i$.
+
+Choose an integral spanning list of $\ker A_{JJ}$ of sup
+norm at most $L$ by pivot minors, and extend by zero on $I$.
+For each such $z$ we claim
+\[
+                             Az=0 .
+\]
+Only the rows on $I$ need checking. For $i\in I$ take
+$w=e_i\pm mz$, with the sign giving
+$A[w]=A_{ii}-2m|(Az)_i|$. Both $w$ and $-w$ are feasible
+since $mL\le H$. If the component were nonzero then
+$A[w]\le C-2m<-1$, while
+$|B[w]|\le n^2 C(1+mL)^2<T$. The latter follows from
+$T>R^2$ and the definitions. This contradicts positivity.
+The use of a single step on $I$ is what allows arbitrarily
+small positive slack there.
+
+Write $Z$ for the matrix of the extended columns. The
+restriction $Z^t BZ$ is nonsingular. Otherwise the system
+on $u$ supported on $J$ with
+\[
+               A_{JJ}u_J=0,\qquad Z^t B u=0
+\]
+has a nonzero integer solution of sup norm at most $K$
+by pivot minors. Such a solution belongs to the span of $Z$,
+has $Q[u]=0$ and is feasible on both sides, a contradiction.
+
+Consider the following rows with their right sides:
+\[
+ \begin{array}{rl}
+ e_i^t x=d_i & (i\in I),\\
+ e_j^t(A+B/T)x=-\ell_j/T &(j\in J),\\
+ z^t B x=-z^t\ell &(z\text{ a column of }Z).
+ \end{array}
+\]
+Their errors at $x_*$ are bounded in modulus by $F$, by
+the slack bound, the coordinate moves and $Az=0$ respectively.
+Deleting $B/T$ gives a full column rank integral matrix. Indeed
+a kernel vector must be supported on $J$, belong to the span
+of $Z$ and vanish by nonsingularity of $Z^tBZ$.
+Choose any independent square subsystem in this limit.
+Its determinant has absolute value at least one. Restoring
+$B/T$ changes the determinant by at most $n! n F^n/T<1/2$
+by telescoping products, since all entries before and after
+are bounded by $F$. The exact rational solution $x_0$ of
+the restored subsystem therefore satisfies
+\[
+                         \|x_*-x_0\|_\infty\le R
+\]
+by Cramer's rule on the errors. This proves the localization
+without any relation between the two scales other than size.
+
+\subsection{Reading the remaining digits}
+On each guess construct the center as above, discarding failed
+rank or determinant tests. Intersect the box with
+$\lfloor x_0\rfloor+[-R-1,R+1]^n$ in the free coordinates.
+Translate to lower endpoints zero. All resulting variables
+have at most $k$ digits in base $S$. Pass to digit boxes
+by the first-differing-position rule of Section~\ref{sec:digits}.
+On the digits the weights of the quadratic part belong to
+\[
+      S^j,\quad T S^j,\qquad 0\le j\le D+2k-2 .
+\]
+In increasing order each weight is at least $S$ times
+the preceding one, including at the join. All coefficient
+matrices multiplying those weights have short integer
+entries. The separated-weight algorithm in
+Section~\ref{sec:digits} now applies with digit widths below
+$S$, allowing arbitrary translated linear terms. It suffices
+to compare the feasible candidates on all paths, retaining
+the first on a tie. Put digits in original coordinate order,
+most significant first within each coordinate. The correct
+path includes the original first minimizer and no path can
+introduce an infeasible answer.
+
+Finally $k$ is polynomial in $n+D+a$ by taking logarithms
+to base $S$ in the definitions. The centers and all rank
+tests can use explicit minors and bit division, without
+storing long vectors. The bit lengths of the required words
+are polynomial in $b,n,D,a$ before the separated-weight
+algorithm, and their addresses have polynomial length.
+There is just one digit expansion and one invocation layer
+of that algorithm. This proves the theorem.
+\end{proof}
+
+A third matrix scale can interact with the kernel of the
+largest at an intermediate size. For instance
+$(T x+y)^2+y^2$ has such a cross term at weight $T$
+between weights $T^2$ and one. A bound uniform in $T$ on
+the distance from the real stationary point fails already
+for $(T x+y)^2+y^2-T^2x/2$ on $[-T,T]^2$. The real point
+is $(1/2,-T/4)$ and for $4\mid T$ the integer minima are
+$(0,0)$ and $(1,-T/2)$, at distance at least $T/4$.
+This example explains the need for another argument to
+iterate the localization.

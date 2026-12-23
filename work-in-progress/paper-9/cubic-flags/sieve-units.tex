@@ -1,0 +1,26 @@
+\subsection{One unit for an entire array}\label{sec:sieve-units}
+
+The symmetric generating set $S$ of the sieve is the one of
+Proposition~\ref{prop:one-sieve-unit}: the matrices $\rho_i$ of
+\eqref{eq:one-unit} and their inverses, built from one congruence unit,
+with $e=1$ and the covering constant $C_0$ of part~(c). The slots of an
+array are spatial, so these maps fix time, and they preserve $T$ by the
+slot identities. They fix $R$ pointwise, commute with $R,A_i,Y_i$ and
+act on $A_i$ by the positive scalars of part~(a). Part~(c) is the
+covering property \eqref{eq:sieve-cover}. The Lean proof of that
+property, \texttt{Galois.Assigned.basis}, follows the proof of the
+proposition, and \texttt{CubicPeakedUnit} and \texttt{CubicOrbitLog}
+prove its place and independence assertions. The construction needs no
+effective bound for a linear form in logarithms.
+
+By part~(b) the squared arrays span a full lattice in the slot module,
+so Theorem~\ref{thm:units} applies to them. In particular
+\eqref{eq:sieve-query} is exactly a system of the form
+\[
+       \exists n\in\Z^m\quad
+       \sum_k W_j(A_k Z)\prod_i \big((z^i_{k0})^2\big)^{n_i}>0
+                  \qquad\text{for every }j .
+\]
+The equality of the word and exponent tests for paired generators
+is \texttt{Cover.UnitBasis.hit}. It requires only the commuting
+scalar actions on the leading slots.

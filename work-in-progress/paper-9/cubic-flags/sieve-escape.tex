@@ -1,0 +1,103 @@
+\subsection{Two finite certificates for escape and boundedness}\label{sec:sieve-escape}
+
+Here is an independent way to run the initial escape test. It uses
+the boundary argument and ordinary real decision only. In particular
+one can certify a lower bound by a finite family of linear lattice
+tests, even when one has no bound for the size of a minimizer.
+
+Let $\mathcal L_b$ be the real points which satisfy item 1 of
+Section~\ref{sec:sieve-point} in every chart tested at $b$.
+This is a finite Boolean combination of rational affine inequalities
+and equalities in the original space. Indeed chart membership is
+linear, the pullback coordinates there are rational affine, and the
+allowed values in each bounded interval form a finite list. It
+contains the entire lattice. Denote the original feasible polyhedron
+by $P$. For each tested chart with feasible integral origin write
+$f,K,S,g$ as in Section~\ref{sec:flags}, retaining the convention
+of ignoring constant walls. We allow lineality.
+
+\begin{theorem}[Linear tests for a lower bound]\label{thm:sieve-escape}
+The following assertions are equivalent, without (F), (U) or (S).
+\begin{enumerate}
+\item $F$ is bounded below on $P\cap\Z^n$.
+\item For some $b\in\N$, one has $F\ge-b$ throughout
+$P\cap\mathcal L_b$.
+\item For every $b\in\N$, every chart tested at $b$ with feasible
+origin satisfies
+\[
+  C\ge0\text{ on }K,\qquad Q\ge0\text{ on }K\cap\{C=0\},\quad
+  g_d(m)\ge0
+  \quad(d\in S,\ m\in K\cap\Z^k,\ \|m\|_\infty\le b).
+\]
+\end{enumerate}
+\end{theorem}
+
+The second condition is a certificate of boundedness. Failure of the
+third at one $b$ is a certificate of escape. At fixed $b$ both are
+real sentences. The search for the first certificate of either kind
+is \texttt{RCF.Decision.escape}. We first give the quadratic step
+which makes the second condition possible.
+
+\begin{lemma}\label{lem:sieve-quadratic}
+Let $q$ be any quadratic of degree at most two with ordinary real
+coefficients, nonnegative on $K\cap\Z^k$. Let $y$ be a point in the
+ultrapower with all wall readings positive unlimited and every
+nonzero rational linear form unlimited in absolute value. Then
+$q(y)\ge0$.
+\end{lemma}
+\begin{proof}
+Suppose $q(y)<0$ and write $q(x)=A(x,x)+L(x)+c$. Its leading
+quadratic is nonnegative on $K$. At $v\in K$ with $A(v,v)=0$,
+the return inequality at $0$ gives $L(v)\ge0$, and
+$A(v,x)\ge0$ for $x\in K$ by testing $x+tv$ for $t\ge0$.
+Hence every return inequality holds at $y$.
+
+Use the flag argument of Section~\ref{sec:flags} at sublevel zero
+with zero cubic part. Recall the conclusion before passing to
+a distance bound. It gives a limited $z$, an ordinary interior
+direction $d$ with $A(d,d)=0$, and $w=y-z$ with $A(w,w)=0$.
+Moreover $2A(d,\ol z)+L(d)=0$, where $\ol z$ is the standard
+part. These statements use only the signs, the returns and the
+upper bound at $y$. The argument allows real coefficients and
+lineality, as in \texttt{Model.boundary}.
+
+Since $d$ is interior, $A$ is positive semidefinite on the entire
+space and $Ad=0$ by testing $d\pm tx$ for small $t$. Thus $L(d)=0$.
+For every ordinary $v\in\ker A$ both $v+td$ and $-v+td$ are feasible
+zero directions for large $t$. Hence $L(v)=0$. The polynomial is
+invariant under $\ker A$, which contains $w$. Returning along $d$
+shows $q\ge0$ on all of $\Z^k$. Indeed add to a fixed lattice point
+an integral vector within $o(1)$ of $td$ for $t\to\infty$ and use
+invariance and continuity.
+
+No nonzero rational form annihilates $\ker A$, since it would then
+take a limited value at $y=z+w$. Consequently $\ker A+\Z^k$ is dense
+by Kronecker's theorem. Thus $q\ge0$ everywhere, a contradiction.
+The Lean proof is \texttt{Model.GridPositive.quadratic}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sieve-escape}]
+The second condition implies the first by saturation of each chart.
+The first implies the third by lattice returns, since addition of
+integral cone points to a feasible integral origin preserves
+feasibility.
+
+Assume the third condition and suppose the second fails. Take a real
+$x_b\in P\cap\mathcal L_b$ with $F(x_b)<-b$. As in step 1 of
+Theorem~\ref{thm:sieve}, pass to the ultrapower and choose a fixed
+chart with a feasible integral origin and free deep coordinates $y$.
+Only the linear level tests were used to construct this chart.
+Every fixed chart and lattice point in its cone is tested eventually.
+In particular every ordinary $d\in S$ gives a quadratic $g_d$ which
+is nonnegative on $K\cap\Z^k$. Lemma~\ref{lem:sieve-quadratic}
+gives $g_d(y)\ge0$ for every such $d$.
+
+The remaining signs for the flag argument follow from the third
+condition. In detail, $H_d\ge0$ on $K$ and $2A(d,x)\ge0$ where
+$x\in K$ and $H_d(x)=0$, by applying the leading and return tests
+to the lattice-nonnegative quadratic $g_d$. Thus the flag argument
+applies directly, with no assumed lower bound for $f$. It gives a
+limited residual $z$ with $f(z)\le f(y)$. This contradicts negative
+unlimited $f(y)$. The two formal conclusions are
+\texttt{Input.linear\_lower} and \texttt{Input.finite\_escape}.
+\end{proof}

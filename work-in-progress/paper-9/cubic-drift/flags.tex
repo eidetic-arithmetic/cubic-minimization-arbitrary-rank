@@ -1,0 +1,312 @@
+\section{A constant number of layers for compressed coefficients}\label{sec:linear}
+We fix the distances of a minimizer to the walls of the box and
+increase the weight of the quadratic part in a diagonal metric
+built from them. The linear observations are found as follows. The distinction matters for space. An ordinary polynomial
+space algorithm on a succinct description may use the description
+size to a power greater than one. Applying such a bound once per
+variable to descriptions of the preceding computations would not
+give a polynomial bound.
+
+Use model (3) of Theorem~\ref{thm:equivalent}, including its
+polynomial-space bit predicates with unary space bounds.
+A linear instance means a bounded system of integer linear
+inequalities with the same coefficient access. All dimensions
+and row counts are explicit. Extra variables have explicit binary
+bit-length bounds. Rational arithmetic below can be cleared by
+positive denominators.
+\begin{theorem}\label{thm:linear}
+The following ordinary language upper bounds are equivalent.
+\begin{enumerate}
+\item Succinct linear integer feasibility is in $\mathsf{PSPACE}$.
+\item Succinct boxed quadratic threshold with positive semidefinite
+quadratic part is in $\mathsf{PSPACE}$.
+\end{enumerate}
+The same equivalence holds with sparse signed sums of powers
+of two as coefficients. In this statement both problems are
+already $\mathsf{PSPACE}$-hard. The forward implication uses
+only three successive layers of linear feasibility algorithms,
+independent of dimension.
+\end{theorem}
+
+Here is a related sufficient condition for the unrestricted
+problem. Allow one extra type of test at the first layer:
+given integral symmetric $Q$, positive dyadic integer widths
+$D_i$, $R=\operatorname{diag}(D_i^{-2})$, a nonnegative integer
+$j$ in binary, and a small prime $p$ and residue vector $a$,
+ask whether
+\begin{equation}\label{centered}
+  z\in\Z^n,\quad |z_i|\le D_i,\quad
+  (R+2^{-j}Q)[z]\le\delta^2,\quad z\equiv a\pmod p,
+  \qquad \delta=1/(64n^2)
+\end{equation}
+has a solution. Write $M[z]=z^tMz$.
+The prime has polynomial bit length. The algorithm need only
+be correct when $Q[z]\ge1$ for every nonzero integer $z$
+with $|z_i|\le D_i$. It must halt in polynomial space on all
+inputs. The sign promise concerns lattice points only.
+\begin{theorem}\label{thm:centered}
+If linear feasibility and this promised test have ordinary
+polynomial space algorithms, cubic integer unboundedness is
+$\mathsf{PSPACE}$-complete.
+\end{theorem}
+The second test still has a quadratic constraint. We do not
+know a polynomial space implementation in general.
+
+\subsection{Getting a subspace without selecting long vectors}
+We record the bit reconstruction in detail. Suppose a set $S$
+of integer vectors in dimension $n$ has coordinate bit bound $b$
+with $\log b$ polynomial, and its occurring residues at any
+prime of polynomial bit length can be tested in polynomial
+space. A union of at most exponentially many such sets is
+allowed when the members have short addresses and a uniform
+test. We show that, under the linear feasibility assumption,
+one can read a rational basis of $\operatorname{span} S$ in
+polynomial space.
+
+Put $D=10(n+1)^2(b+1)$, so every minor of at most $n$ vectors
+has absolute value less than $2^D$. Over each of the first
+$5D+10$ primes, find the rank of the residue span by enumerating
+residue vectors and retaining an independent list. The primes
+have $O(\log D)$ bits by the elementary bound on the $i$th
+prime, and can be enumerated by trial division. The largest
+rank is the rational rank, since a fixed nonzero maximal minor
+loses at most $D$ primes. Choose a coordinate projection onto
+that many coordinates giving full rank at one prime. On this
+chart the unique reduced basis has the identity on those
+coordinates. It has numerators and denominators bounded by
+$2^D$ by Cramer's rule. At every prime with full projected rank
+one can compute its reduction by the same row operations in
+the residue field. To justify this even when the chosen vectors
+change, lift any projected basis at this prime to vectors of
+$S$. Their projected determinant is a unit there and the
+rational chart basis is unique.
+
+At most $D$ primes fail the chart test. Combine the good residues
+of one entry to $c$ modulo their product $M>2^{2D+1}$. These
+words have polynomial-space bit predicates by balanced products
+and the Chinese remainder formula, with the inverse of each
+cofactor taken only modulo its small prime. For precision,
+test by linear feasibility
+\[
+         u=cv+Mw,\qquad |u|\le 2^D,\quad 1\le v\le 2^d
+\]
+for increasing $0\le d\le D$, taking $0\le c<M$ and
+$|w|\le 2^{D+2}$. At the first success there is just one
+triple. Cross multiplication shows all feasible ratios coincide
+by the bound on $M$. The reduced fraction itself satisfies
+the congruence since its denominator is prime to $M$, and
+twice its denominator cannot fit at the first success.
+Request a bit of the unique solution by another linear test,
+using quotient and remainder by a power of two. This avoids
+any space assumption for a long extended Euclidean algorithm.
+The zero-dimensional span uses no reconstruction.
+
+\subsection{All directions come from the original coefficients}
+Write the objective as $Q[x]+2\ell^t x+c$, clearing a factor two
+if necessary. Work with a lexicographically first minimizer $x_*$
+in the given integer box. Guess and substitute its endpoint
+coordinates. In the remaining $n$ coordinates guess the nearer
+endpoint $x^0_i$ and a power of two $D_i$ at most the distance
+to the nearer endpoint and greater than half that distance.
+The guesses have polynomial bit length by addressing powers by
+their exponents. Check consistency with the box sizes.
+If no coordinate remains, check the candidate directly.
+
+Use $R$ as above. For every integer $z$ with $|z_i|\le D_i$,
+both $x_*\pm z$ are feasible and
+\begin{equation}\label{twosided}
+        2|(Qx_*+\ell)^t z|\le Q[z].
+\end{equation}
+For nonzero $z$ the right side is at least one, since a tie in
+both directions contradicts the choice of minimizer. This
+supplies the promise on a correct path.
+
+Put $M_j=R+2^{-j}Q$ for $0\le j\le J$. Choose $J$ with
+$2^{-J}|Q[v]|\le R[v]$ for all real $v$ by the entry and
+width bounds. For example if $B$ bounds their bit lengths,
+$4B+2n+10$ suffices. In the indefinite case let $S_j$ be the
+integer points in the inequalities of \eqref{centered}.
+In the positive semidefinite case use a linear box instead.
+By symmetric elimination write $M_j=\sum d_i L_i^t L_i$ with
+positive rational $d_i$ and independent rational rows $L_i$.
+Take dyadic $s_i$ in $[\delta/\sqrt{d_i},2\delta/\sqrt{d_i})$
+by comparing squares, and require $|L_i z|\le s_i$.
+Impose $|z_i|\le D_i$ in either case.
+Thus in both cases $S_j$ contains every lattice point with
+$R[z]\le1$ and $M_j[z]\le\delta^2$, and every member satisfies
+\[
+         R[z]\le M_j[z]\le4n\delta^2 .
+\]
+The residue tests for the linear box use only linear constraints.
+
+Take $V_j$ to be the real span of $S_0\cup\cdots\cup S_j$.
+These spaces are nested by construction. Every generator
+from this union satisfies the last displayed bounds at $j$,
+by \eqref{twosided}. Only the first index of each distinct
+nonzero space is needed. There are at most $n$ such indices.
+The residue method computes them from the ranks, with all
+residue tests referring directly to the original data.
+
+\subsection{Simultaneous linear tests on the minimizer}
+Fix one retained index $i$, write $V=V_i$, $\eta=2^{-i}$ and
+$M=M_i$. Select any independent spanning list $z_1,\ldots,z_d$
+from the generators of $V$ for the proof alone.
+For $v\in V$ with $R[v]\le1/4$, expand $v$ in this list and
+round the coefficients independently up or down with their
+original means. The resulting integer vector $Z$ satisfies
+\[
+ \sqrt{R[Z]}\le 1/2+2n\sqrt n\,\delta\le1,
+ \qquad
+  0\le\eta\mathbb E Q[Z]
+  \le\eta Q[v]+n^2\delta^2 .
+\]
+Indeed every rounding error has variance at most $1/4$, the
+mixed errors average to zero and $\eta Q[z_j]\le4n\delta^2$.
+Taking $R[v]=1/4$ and rescaling proves $M\succeq R/2$ on $V$,
+including for an ambient indefinite matrix.
+
+For $M[v]=1/16$ we have $R[v]\le1/8$, so averaging
+\eqref{twosided} gives
+\[
+       2\eta|(Qx_*+\ell)^t v|
+               \le\eta Q[v]+n^2\delta^2\le1/16+n^2\delta^2 .
+\]
+In particular $\eta|(Qx_*+\ell)^t w|\le\sqrt{M[w]}$ for
+every $w\in V$. Use rational orthogonalization in the metric
+$M$ on the reconstructed basis to obtain an orthogonal basis
+$w_1,\ldots,w_d$. For each $w_j$ impose the linear constraint
+\begin{equation}\label{observations}
+        \eta|(Qx+\ell)^t w_j|\le b_j,\qquad
+        \sqrt{M[w_j]}\le b_j<2\sqrt{M[w_j]},
+\end{equation}
+with $b_j$ dyadic. Do this for all retained indices. Also
+restrict to the original box and $|x_i-x_i^0|\le2D_i$.
+
+\begin{lemma}
+On a correct path the resulting linear system contains $x_*$
+and has at most one integer point per residue vector modulo
+$L=2^{16}(n+1)^5$.
+\end{lemma}
+\begin{proof}
+If $x-y=Lz\ne0$ for two such points then
+$\sqrt{R[z]}\le4\sqrt n/L<\delta/4$.
+Now $M_0[z]\ge1$ by the sign promise and
+$M_J[z]\le2R[z]<\delta^2$. At the first $j$ with
+$M_j[z]\le\delta^2$ we have $M_j[z]>\delta^2/2$.
+In particular $z\in V_j$. Let $i\le j$ be the retained first
+index for this space, and put $a=\sqrt{M_i[z]}$.
+Then $a>\delta/\sqrt2$ and $2^{-i}Q[z]\ge a^2/2$.
+Subtracting \eqref{observations} and using the orthogonal
+basis gives by Cauchy--Schwarz
+\[
+             La^2/2\le L2^{-i}Q[z]\le4\sqrt n\,a .
+\]
+This contradicts the choice of $L$.
+\end{proof}
+
+Guess the residue vector and read each bit of a candidate by
+linear feasibility with this residue and the bit constraint.
+If any restriction of a metric to a retained span is not
+positive definite, discard the path. On every path recompute
+the candidate bits deterministically and verify the original
+box and quadratic threshold directly. Thus inconsistent
+off-promise answers cannot cause false acceptance.
+
+\subsection{Space accounting and converses}
+Symmetric elimination, bases and orthogonalization can be
+expressed by minors, for instance subtract the orthogonal
+projection onto all preceding basis vectors using a Gram
+inverse. Generate bits by recomputation. Products use binary column
+sums with carries, sums are balanced, determinant expansions
+are summed over permutations by a balanced tree with
+polynomial-depth addressing, and signed integer division uses
+the uniform constant-depth threshold circuits of \cite{hab},
+evaluated depth first with counters. This uses polynomial space in
+$n+\log B$ for these explicit formulas. All intermediate bit
+bounds stay exponential in a polynomial of the description
+length. There are only three solver layers: residue occurrence,
+rational reconstruction, and reading a point of the final
+linear system. Repetitions within one layer use fresh workspace.
+In particular a coefficient machine for a later layer may
+contain the algorithm for an earlier layer with a polynomial
+unary space bound. A fixed number of compositions of such
+polynomials stays polynomial. The short guesses can be
+enumerated. This proves both upper bound implications.
+
+For the converse replace linear inequalities by equations
+with bounded nonnegative slacks and minimize the sum of their
+squares at threshold zero. The PSD promise is itself testable
+by principal minors. The sparse version follows by the packing
+argument of Section~\ref{sec:identity}. Multiplication of a
+coefficient word by an input variable uses only linear
+constraints, so linear systems stay linear. Hence the sparse linear
+hypothesis gives the general linear hypothesis. Conversely
+a sparse PSD bound implies a sparse linear bound by the same
+sum of squares with sparse slack coefficients. Hardness already
+holds for linear feasibility: force the one-bit output of any
+polynomial-space computation to be one by Theorem~\ref{thm:packed}
+with multiplier one and use the sparse expansion.
+
+Finally the promised test itself is a single boxed quadratic
+inequality after substituting $z=a+pw$ and clearing the dyadic
+denominators. Thus if cubic unboundedness is in polynomial
+space, both hypotheses of Theorem~\ref{thm:centered} hold,
+even without its promise. This is an equivalence of ordinary
+space upper bounds and leaves open the actual algorithms for
+the linear and centered tests.
+
+\subsection{Removing the oracle convention from the linear question}
+A nonnegative equation $\sum a_i z_i=t$ in $m$ variables is one
+digit of a product. Take positive coefficients and $b$-bit
+nonnegative variables with $t, m\max a_i<2^b$, put $D=2^{2b}$,
+\[
+  A=\sum_{i=0}^{m-1}a_iD^{m-1-i},\qquad Z=\sum_{i=0}^{m-1}z_iD^i ,
+\]
+and ask for $\lfloor AZ/D^{m-1}\rfloor\bmod D=t$. Every
+convolution sum in $AZ$ is less than $m\max a_i\cdot 2^b<D$,
+so there are no carries and this digit is exactly
+$\sum a_i z_i$. Here take ordinary succinct inputs as above.
+\begin{corollary}\label{cor:ordinaryunique}
+The two upper bounds in Theorem~\ref{thm:linear} are also
+equivalent to ordinary polynomial space for reading one bit
+of the solution of this single equation under uniqueness,
+with a total polynomial-space machine off promise.
+\end{corollary}
+\begin{proof}
+The forward bit query uses one more linear constraint with
+quotient and remainder. Conversely, in a bounded linear
+system take the lexicographically first feasible point.
+Include all coordinate bounds among the inequalities. After
+clearing denominators, guess for each nonnegative integral
+slack either zero or its interval $[2^k,2^{k+1}-1]$. The
+exponents have short addresses. The correct intervals isolate
+the point. Indeed if another point is in the same intervals,
+reflect it about the first. Each reflected slack is nonnegative
+since the larger member of an interval is less than twice the
+smaller, with zeros treated separately. The reflection would be
+lexicographically earlier in the original system.
+
+Pack the resulting bounded linear system with unique slacks
+and complements by the following construction. To recall the carry
+check, translate variables to be nonnegative, impose upper bounds
+by complements and replace negative coefficients using those
+complements. Reject negative right sides. Pack all rows in a
+power-of-two base with a top row prescribing the sum of all
+variables by summing the complement equations. In a solution
+nonnegativity bounds this sum by the top target, so a base
+larger than all targets and than this sum bound times the
+largest coefficient prevents carries throughout. All coefficient
+bits and the required padding are accessible in polynomial
+space. Read a candidate on each short guess, verifying the
+original linear system directly. Incorrect answers off promise
+are harmless. Thus a single ordinary solver layer suffices for
+linear feasibility, and only constantly many are needed in
+Theorem~\ref{thm:linear}.
+\end{proof}
+The equivalence here concerns positive semidefinite quadratics,
+not unrestricted ones. In particular it does not presume that
+arbitrary nesting of ordinary succinct solvers preserves space.
+
+Run \texttt{python3 check\_flags.py} for finite tests of slack
+isolation, rational reconstruction including primes of rank loss,
+and the variance calculation on an indefinite example.

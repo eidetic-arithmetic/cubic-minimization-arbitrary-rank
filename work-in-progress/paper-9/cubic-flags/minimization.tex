@@ -1,0 +1,315 @@
+\section{The decision procedure}\label{sec:decision}
+
+\begin{theorem}[Cubic minimization]\label{thm:min}
+Assume (F), (U) and (S).
+Given a rational polyhedron in arbitrary dimension and a rational
+polynomial of degree at most three, there is an algorithm returning
+emptiness on the integer lattice, unboundedness below there, or the
+minimum and an attaining lattice point. In particular threshold and
+strict positivity on those lattice points are decidable.
+\end{theorem}
+
+We use the all-rank unboundedness decision from the earlier cubic
+work \cite{unbounded}. The proof below will only need to cover a
+preferred minimizer, first minimizing the objective, then coordinate
+sum in a monoid chart, then lexicographic order.
+
+\subsection{Charts, walls and the common center}
+
+Work by induction on the number of lattice coordinates. The
+Minkowski--Weyl decomposition and conic Carath\'eodory cover the
+lattice points by finitely many monoids
+$x_0+\sum_{i=1}^r\N v_i$ with independent integral recession vectors
+and feasible integral $x_0$. Here $\N$ includes zero. Indeed use
+a bounded polytope plus a cone with integral generators including
+both signs of lineality generators. Subtract the integer parts of
+the coefficients of an independent representation of the conic
+part. The remaining integral point lies in an effectively bounded
+region. Enumerate all such feasible bases, using all independent
+subsets. This includes dimension zero and decides emptiness as
+well. Reparametrize each monoid by its own orthant. Unboundedness
+in any chart suffices, and otherwise a minimum exists by the fixed
+grid of values. A proper rational affine slice in a chart is solved
+on its entire intersection with the original orthant, in fewer
+lattice coordinates by integer linear algebra. This convention
+applies to all slices below. We need no relaxation of the original
+objective or walls when returning a point.
+
+Consider one nonconstant chart, with $K=\R_{\ge0}^n$, and the
+incumbent $f(0)$. A bound on $m(x)$ gives finitely many slices by
+fixing a coordinate. Apply Theorem~\ref{thm:flags}. We can assume
+that $S$ has an interior direction $d$, chosen real algebraic, and
+that the projection $u$ of $x$ onto $U$ differs from $x$ by a
+bounded vector. If $U$ has proper rational envelope, a nonzero
+integral annihilator takes only boundedly many values at $x$,
+again giving slices. The envelope is computed by expanding algebraic
+coefficients in a rational basis.
+
+For clarity we give the geometry at $d$. Let $W=\ker H_d$.
+Then $H_d$ is positive semidefinite by the two signs of small
+displacements. For $w\in W$, those signs force $C(w)=0$ and
+$d+s w$ is an interior zero for sufficiently small $|s|$.
+Its gradient vanishes, so $B(w,w,-)=0$ and $B(W,W,V)=0$.
+Conversely every real singular vector belongs to $W$ by evaluation
+against $d$. On $W$ the form $Q$ is nonnegative near $d$ and
+zero there at $d$. Thus it is positive semidefinite on $W$ with
+kernel precisely $U$ by the definition in Theorem~\ref{thm:flags}.
+In particular $U\subset W$ and $A(U,W)=0$.
+
+If the cubic has a nonzero radical, take an integral nonzero
+vector $r$ in it. Then $r\in W$ and $A(-,r)$ is rational and
+kills $U$, hence vanishes by full rational envelope. Along $r$
+the objective is affine. Both neighbors $x\pm r$ are feasible
+at sufficiently large depth, excluding preference even if the
+slope vanishes. We have reduced to zero radical and full rational
+envelope of $W$.
+
+Let $D_0=U\cap K$. By increasing the depth bound, $u\in D_0$.
+Moreover for every prescribed $s>0$ we can require
+$u-sd\in D_0$ by another computable depth bound. For all
+$v\in D_0$ we have
+\begin{equation}\label{eq:global-sign}
+                         g_v(y)\ge0\qquad(y\in V).
+\end{equation}
+Indeed $g_v$ is invariant under translation by $U$, and $U$ is
+dense modulo $\Z^n$ since it has full rational envelope.
+Approximate $y$ by lattice points modulo $U$, then add lattice
+returns along $d$ to put each point inside $K$ with arbitrarily
+little additional error modulo $U$. Apply the return inequality
+to these lattice points and take a limit. In particular $H_v$
+is positive semidefinite on the entire space.
+
+The minimum of $g_d$ modulo $W$ is attained at an algebraic
+$a_0$ and is nonnegative. If it is positive, use
+\[
+ f(x)=g_u(x-u)+f(x-u)\ge s\min g_d+f(x-u)
+\]
+at the indicated depth to bound $s$ on our sublevel. The last
+term is bounded since $x-u$ is bounded. Otherwise
+$g_v(a_0)=0$ on $U$, by linearity in $v$ and \eqref{eq:global-sign}
+near $d$ in $U$. Stationarity extends in exactly the same way,
+giving the identity
+\begin{equation}\label{eq:global-center}
+                g_v(a_0+z)=H_v(z)\qquad(v\in U,\ z\in V).
+\end{equation}
+It follows that \eqref{eq:centered} holds, and \eqref{eq:tube}
+holds with $e=x-a_0-u$ and with generators of $D_0$ as the $d_i$.
+Indeed $H_u(e)=f(x)-f(x-u)$ is bounded. On each block $\mu_b(u)$
+can now be required larger than any prescribed constant by a
+computable depth bound, since $u-sd\in D_0$ and $H_{d_b}$ is
+positive definite on the quotient. All bounds used here can be
+obtained by real elimination.
+
+\subsection{Removing separated orbits}
+
+Compute all separated orbits of Section~\ref{sec:frames}. If any
+blocks remain after omitting them, apply the first assertion of
+Theorem~\ref{thm:finite} to the projection onto their rational sum
+with its projected lattice. We justify this use, since a projection
+need not be a chart of the original polyhedron.
+
+The remaining polynomial is the direct remainder after removing
+the translates of the pure cubics. Its cubic has zero radical, its
+$W$ is the projected $W$, and the projections of $d,U$ have the
+required properties, including full rational envelope. All quadratic
+forms $H_v$ split over the blocks. On every removed orbit $P$,
+stationarity of $g_d$ says that $a_{0,P}-p_P\in W_P$, since
+the $P$ contribution to the derivative along $d$ is
+$H_{d_P}(y_P-p_P)$. Thus the removed contribution at $a_{0,P}$
+is zero for every $v\in U$. In \eqref{eq:global-center} put $z$
+entirely in the remaining blocks. This gives the projected center
+identity for every projected $v$. The tube bounds project too,
+by positive semidefiniteness, and zero projected generators may
+be omitted. No new separated orbit is created by removing direct
+summands. The cover in the projection lifts to finitely many
+proper rational slices in the original chart, including the
+finitely many points of the bounded projected box. This completes
+that case.
+
+We are left with
+\[
+               f(x)=c_*+C(x-p),\qquad p\in\Q^n,
+\]
+all blocks in triples, $U=W$ and $a_0-p\in W$. Indeed every block lies
+in a removed orbit, so the remainder is a constant $c_*$ and $p$ is the
+sum of the rational $p_P$. The quadratic part of $f$ is then
+$Q(x)=-3B(p,x,x)$, which vanishes on $W$ because $B(W,W,V)=0$. Since $U$
+is the kernel of $Q$ on $W$, this gives $U=W$. Next,
+$g_d(y)=H_d(y-p)=\sum_bH_{d_b}(y_b-p_b)$, a sum of positive semidefinite
+terms. As $g_d(a_0)=0$, each term vanishes at $a_0$, so
+$a_{0,b}-p_b\in\ker H_{d_b}=W_b$ for every block. Replace $a_0$ by
+$p$ in the tube, increasing the constant if necessary. Fix on
+each block the complement of $W_b$ given by the pair of nonreal
+spaces. We use a Hermitian norm in one of them to measure the real
+quotient. On a block write the coordinates as $(w_b,z_b,\bar z_b)$.
+All the walls remain the original integral inequalities.
+
+\subsection{Units, a bounded representative, and the exceptional slices}
+
+Use a finite normal field $D$ defining all the triples.
+Let $\Omega$ index their individual spaces and put
+\[
+ M=\{(q_j)\in\Q^\Omega:\ \textstyle\sum_{j\text{ over }b}q_j=0
+                                     \text{ for every }b\}.
+\]
+The Galois group acts by permutations, transitively on the three
+indices over each block under its stabilizer. Hence $M^G=0$.
+The blocks with their three spaces form an assigned array in the
+sense of Section~\ref{sec:one-unit}, with slot zero the real space
+$W_b$. Let $\Delta$ clear the denominators of the projectors and let $e$
+be the denominator of $p$. Proposition~\ref{prop:one-sieve-unit} gives
+one unit $u$ of $D$ and commuting rational matrices
+$\rho_1,\ldots,\rho_m$, one per block, each acting on every space by a
+scalar. The scalars have product one over each block, so each $\rho_i$
+preserves $C$ by trilinearity. Let $\Gamma$ be the group they generate.
+By part~(b) of the proposition it is a full lattice in
+$\mathcal A(M)$, so Section~\ref{sec:signs} applies to it. In the
+language of Proposition~\ref{prop:norm-torus}, $C$ is norm-type, $M$ is
+the cocharacter module of its norm-one torus $\mathbf T_C$, and $\Gamma$
+has finite index in the integral points of $\mathbf T_C$. Any other
+subgroup of finite index that preserves the lattice and satisfies the
+congruence of part~(a) would serve equally well below. We use the
+affine action
+\[
+                 \Phi_\gamma x=p+\rho(\gamma)(x-p).
+\]
+It preserves the lattice in both directions. Indeed $\rho(\gamma)-I$
+is $e$ times an integral matrix by part~(a), also for inverses, so
+$(\rho(\gamma)-I)p$ is integral.
+
+On $W_b$ the scalar of $\gamma=\prod_i\rho_i^{n_i}$ is
+$\eta_b=\prod_i(z^i_{b0})^{2n_i}>0$. On each nonreal space of the block
+it has modulus $\eta_b^{-1/2}$, because the three scalars have product
+one and the two nonreal ones are conjugate. This is
+Proposition~\ref{prop:norm-torus}(d): the normalization below uses the
+split part of $\mathbf T_C(\R)$ and ignores the phases. By part~(c), for any
+positive targets $r_b$ there is $\gamma\in\Gamma$ with
+$C_0^{-1}\le r_b\eta_b\le C_0$ for every $b$, with the explicit integer
+$C_0$ of the proposition.
+
+Take $\mu_b(u)\ge1$ at sufficient depth. Choose $\gamma$ so that
+\begin{equation}\label{eq:normalize}
+            c_1\le \eta_b\mu_b(u)\le c_2\quad\text{for every }b
+\end{equation}
+with fixed effective positive constants, for instance $c_1=C_0^{-1}$
+and $c_2=C_0$ with the targets $r_b=\mu_b(u)$. The transformed vector
+$u'_b=\eta_b u_b$ lies in the cone generated by the separate
+block projections of the $d_i$, each now supported in just one
+block. We can use this fixed larger list in the tube since its
+members have positive semidefinite forms and it spans $W$.
+Omit zero projections. The new error $\rho(\gamma)e$ is bounded.
+Indeed each longitudinal component is multiplied by a bounded
+factor, and
+$\|e_{b,\mathrm{trans}}\|^2\le B_0/\mu_b(u)$ absorbs the transverse
+expansion. The value of $H_u(e)$ is unchanged by the simultaneous
+action. Thus $\Phi_\gamma x$ lies in the second case of
+Theorem~\ref{thm:finite}, with a fixed enlarged constant. This
+normalization does not have to preserve feasibility.
+
+We must pull the affine exceptions back without taking infinitely
+many slices. Let $P_0$ be the product of rational affine equations
+of hyperplanes containing the exceptional spaces of that theorem
+for the enlarged generator list. Use $P_0=1$ for an empty list.
+Compute a finite list of $\delta$ such that the polynomials
+$P_0\circ\Phi_\delta$ span all their translates. Start with $P_0$,
+apply the generators and inverses, and enlarge the span until it
+is stable. The degree is bounded, so this terminates. If
+$P_0(x)\ne0$, then for $y=\Phi_\gamma x$ at least one listed
+$\delta$ has $P_0(\Phi_\delta y)\ne0$, since
+$P_0(\Phi_{-\gamma}y)\ne0$. These finitely many extra transformations
+only change the constants in \eqref{eq:normalize} and in the tube.
+The affine list in Theorem~\ref{thm:finite} is independent of these
+constants. Recompute the box for the enlarged constants while
+retaining the same affine list. We obtain the following
+alternative.
+\begin{itemize}
+\item $x$ lies on one of the fixed hyperplanes $P_0=0$, or
+\item $x=\Phi_\beta y_0$ for a lattice point $y_0$ in an effective
+bounded box, and each real multiplier of $\Phi_\beta$ is at least
+$c_3\mu_b(u)$ for an effective $c_3>0$.
+\end{itemize}
+The last assertion follows by inverting \eqref{eq:normalize} with
+the bounded extra transformation. This is the only step in which
+the order of choosing the exceptional list and the box matters.
+
+\subsection{Testing the original walls}
+
+Enumerate the bounded representatives $y_0$. For each, the objective
+is $f(y_0)$ on its entire orbit. To test feasibility write a wall
+as $\ell_j(x)\ge0$. On the orbit its value is an integer and is
+of the form
+\[
+      \ell_j(p)+\sum_b a_{jb}\exp(\ell(\beta)_{b,0})
+                             +E_j,\qquad
+ |E_j|\le C_j\sum_b \exp(-\ell(\beta)_{b,0}/2)
+\]
+with real algebraic data and computable $C_j$ depending on the
+representative. Choose an integer $R$ so large that the error is
+strictly less than $1/2$ for all the walls and representatives
+when all real multipliers exceed $R$. Under this restriction the
+wall is equivalent to the displayed expression without $E_j$
+being greater than $-1/2$. Impose the multiplier bounds and use
+Theorem~\ref{thm:units} to decide the resulting signs. For a positive
+decision, enumerate the lattice of units to recover an actual
+feasible point. Increase the original depth bound once more to
+require $c_3\mu_b(u)>R$ on every block. This is allowed since the
+representative box was obtained already with $\mu_b(u)\ge1$.
+
+Every returned point is tested on the original chart. The depth
+slices, the affine exceptions, the bounded boxes and the orbit
+tests together cover a preferred minimizer. Taking the least
+value and using dimension induction on slices proves
+Theorem~\ref{thm:min}.
+
+\begin{remark}[The role of (S)]\label{rem:min-sound}
+The algorithm already recovers an explicit lattice point after every
+positive decision of Theorem~\ref{thm:units}, and tests it on the
+original chart. Its other outputs, emptiness, a missed threshold and
+the minimality of a returned value, rest on negative answers of
+Theorem~\ref{thm:units} and on the unboundedness decision of
+\cite{unbounded}. By Remark~\ref{rem:units-sound} these are correct
+without~(S). So, assuming (F) and (U), the algorithm never returns a
+wrong answer. Hypothesis~(S) is used only to show that the enumeration
+after a positive decision terminates, through \eqref{eq:dense-fragment}.
+By Corollary~\ref{cor:dense-two} even this is unconditional when there
+are at most two blocks.
+\end{remark}
+
+\begin{example}[The running example, continued]\label{ex:run-units}
+In Example~\ref{ex:run-flags} the cubic is separated from the start:
+$f=C(x-p)$ with $p=0$ and a single block in a triple. So
+Sections~6.1 and~6.2 leave it unchanged. The logarithm $\log\alpha
+\approx1.40134$ equals the regulator of $\Q(\alpha)$, which has class
+number $2$ \cite{lmfdb}. So the units of norm one are exactly the
+powers of $\alpha$. Proposition~\ref{prop:one-sieve-unit} with $u$ a
+power of $\alpha$ would give a power of multiplication by $\alpha$.
+Since any full lattice serves, and multiplication by $\alpha$ is already
+an integral linear map, we take $\Gamma=\langle\alpha\rangle$, with
+$\eta=\alpha^k$ for $\gamma=\alpha^k$. For $x=\alpha^ky_0$ the
+normalization \eqref{eq:normalize} chooses $\gamma=\alpha^{-k}$ and
+returns $x$ to $y_0$.
+
+The representatives can be listed. The inverse is
+$\alpha^{-1}(U,V,W)=(V,\,W-4U,\,U)$, which leaves the orthant exactly
+when $W<4U$. Each division by $\alpha$ divides $\lambda_0$ by $\alpha$,
+and $\lambda_0\ge1$ at nonzero lattice points of the orthant. So every
+such point is $\alpha^ky_0$ with $k\ge0$, $y_0\in\N^3$ and
+$W(y_0)<4U(y_0)$. Writing $y_0$ in the coordinates
+$\lambda_0,\lambda_1$, the conditions $N(y_0)\le5$ and $W(y_0)<4U(y_0)$
+give $\lambda_0(y_0)<1.02\cdot10^4$, hence
+$y_0\in[0,151]\times[0,41]\times[0,602]$. An exhaustive search there
+finds exactly two representatives, $(1,0,0)$ with $N=1$ and $(1,0,3)$
+with $N=4$. Since $\alpha$ preserves $\N^3$, no $\alpha^{-j}y_0$ with
+$j\ge1$ lies in $\N^3$. Hence
+\[
+ \{x\in\N^3:\ N(x)\le5\}
+   =\{0\}\ \cup\ \{\alpha^k:\ k\ge0\}\ \cup\ \{\alpha^k(1+3\alpha^2):\ k\ge0\}.
+\]
+This is the decision of Theorem~\ref{thm:units} made by hand: the orbit
+points in the orthant are those with $k\ge0$. A brute-force search of
+$[0,300]^3$ finds $11$ nonzero such points, all of this form. The values $2$,
+$3$ and $5$ do not occur, consistent with class number $2$. The minimum
+of $f$ on $\N^3$ is $0$, at the origin. Away from the origin it is $1$,
+attained at $(1,0,0)$. None of (F), (U) and (S) is used
+in this example.
+\end{example}

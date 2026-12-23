@@ -1,0 +1,212 @@
+
+\section{Multiplying an unknown by a polynomial-space output}
+\label{sec:packing}
+
+Here the coefficients in a linear system are given by straight-line
+programs with $+,-,\times$ only. In particular, a quotient of two
+circuit values is not a permitted extra circuit operation. All
+integer variables in this section are nonnegative. A relation
+described by a system means the projection of its solutions onto
+the indicated coordinates.
+
+\begin{theorem}[Linear description of multiplication]\label{thm:packed}
+Fix a polynomial-space Boolean predicate $P(w,b,a)$.
+The string $w$ is given, $b$ is a polynomial-length list of
+bit variables and $a$ ranges over $d$ bits, $d$ polynomially
+bounded. Let
+\[
+  A(w,b)=\sum_{a\in\{0,1\}^d}
+             P(w,b,a)\,2^{\sum_{j=0}^{d-1}a_j2^j}.
+\]
+For any positive $B$ given in binary there is a polynomial-time
+construction of a linear integer system with straight-line
+program coefficients describing exactly
+\[
+          b\in\{0,1\}^{|b|},\qquad
+             0\le y<2^B,\qquad z=A(w,b)y .
+\]
+The size is polynomial in the ordinary input lengths including
+the \emph{bit length} of $B$.
+\end{theorem}
+
+In particular a word of exponential bit length computed in
+polynomial space can be used as a multiplier on another unknown
+word of exponential bit length. One may pad shorter outputs with
+zeros and use signed differences. The proof uses the
+base-five alignment of Barros, Cadilhac and P\'erez
+\cite[Lemmas 5.2--5.5]{bcp}. Their arithmetic logic circuit
+computes a table by multiplication and block extraction.
+Our new step is to carry a multiplier through such an extraction
+and to combine repeated calls to a shorter linear description.
+There is no multiplication of two integer unknowns in the
+resulting system.
+
+\subsection{Layers of tables}
+
+Use a polynomial-size quantified Boolean formula for $P$,
+leaving $a,b$ free, with $w$ substituted. This uniform version
+of the polynomial-space reduction is obtained by retaining
+the input bits in the initial configuration of the usual
+recursive reachability formula. Quantify in prenex form,
+renaming bound variables. While $b$ is fixed, regard a Boolean
+function of $m$ other bits as a table with $2^m$ entries.
+Initially the indices comprise $a$ followed by the quantified
+bits in their elimination order, so that the bit to be
+eliminated first is last.
+
+We can organize the computation in polynomially many layers of
+polynomially many tables, starting with literals and constants.
+Each new table is one of the following functions of the preceding
+layer:
+\begin{itemize}
+ \item a pointwise product of two tables, a copy or a complement,
+       without changing the index length,
+ \item the restriction of a table to one specified value of its last
+       index bit, dropping that bit.
+\end{itemize}
+Use copies to level a Boolean circuit in conjunction and negation.
+For a quantifier first make the two restrictions in the same
+layer and then use conjunction or disjunction as appropriate.
+All tables in a given layer have the same index length. Only
+the final table is required in the last layer.
+
+For offsets $\delta=(\delta_0,\ldots,\delta_{m-1})$ put
+\[
+ T_\delta(F)=\sum_a F(a)2^{a\cdot\delta},
+          \qquad W=1+\sum_j\delta_j .
+\]
+We use only offsets with distinct subset sums, so the encoded
+table is less than $2^W$. The last layer uses $\delta_j=2^j$.
+Every earlier layer will use offsets $R5^j$ for an integer
+$R$ chosen below. We construct the parameters \emph{backwards}.
+
+The linear system for a layer is to validate, for each of
+its tables, one pair of nonnegative input and output variables
+$(y,z)$ with
+\[
+             y<2^B,\qquad z=T_\delta(F)y .
+\]
+These pairs may be specified simultaneously, with the
+\emph{same} external bits $b$. We always include their range
+constraints, using $z<2^{W+B}$. We show how to reduce these
+conditions to one such pair per table of the preceding layer
+and polynomially many linear equations and inequalities.
+
+\subsection{Keeping the gap below a block}
+
+Let $m$ now be the index length in the preceding layer,
+and let $\delta,W,B$ refer to the layer being checked.
+Choose
+\[
+              R=B+W+3m+10,\qquad
+              W'=1+R\sum_{j<m}5^j .
+\]
+The preceding tables use offsets $R5^j$ and hence width $W'$.
+Write $T(F)$ for this earlier encoding.
+
+To check a product table $F G$ form the formal expression
+\begin{equation}\label{eq:align}
+      U=y\,T(F)T(G)\prod_{j<m}(2^{2R5^j}+2^{\delta_j}),
+            \qquad h=2R\sum_{j<m}5^j .
+\end{equation}
+Then the $R$ bits of $U$ starting at bit $h$ are
+\emph{exactly} $y T_\delta(FG)$. Indeed each high address
+digit in the expansion is $a_j+a'_j+2e_j$ for two assignments
+$a,a'$ and a choice $e_j\in\{0,1\}$ of the first summand.
+There is no carry in base five. All digits equal two exactly
+when $a=a'$ and $e_j=1-a_j$. The low offset is then
+$a\cdot\delta$. Terms with smaller high address, even together
+and multiplied by $y$, contribute less than
+\[
+                   2^{3m+B+h-R+W}<2^h
+\]
+when such terms exist. Larger addresses give multiples of
+$2^{h+R}$. The desired middle term fits since $B+W<R$.
+This calculation holds for the entire permitted range of $y$.
+A copy uses $F=G$. For a complement subtract the aligned
+copy from $y\prod_j(1+2^{\delta_j})$.
+
+For restriction to last bit $\epsilon$ use
+\[
+   U=y\,T(F)\prod_{j<m-1}(2^{R5^j}+2^{\delta_j}),
+       \qquad
+   h=R\left(\sum_{j<m-1}5^j+\epsilon 5^{m-1}\right).
+\]
+The retained address digits are one on the first $m-1$
+places and $\epsilon$ on the last. The same calculation works
+with fewer terms.
+
+The desired extraction of a block $z'$ is linear in integer
+variables, by
+\[
+   U=u+2^h z'+2^{h+R}v,\qquad
+               0\le u<2^h,\qquad 0\le z'<2^R .
+\]
+All powers of two with binary exponents use repeated squaring.
+The products of explicit alignment factors are straight-line
+programs as well. For \eqref{eq:align} request a multiplication
+$z_1=T(G)y$, then $z_2=T(F)z_1$. Use $z_2$ in the linear
+equation defining $U$. The restriction step needs just one
+request. It remains to avoid duplicating the earlier layers
+when we validate the requests.
+
+\subsection{One call for all uses of an earlier table}
+
+Let $p$ be the number of tables in the layer being checked.
+For any particular preceding table $H$, list the requests
+$z_i=T(H)y_i$ with $0\le i<q$, where $q\le2p$.
+Put
+\[
+    L=B+2W'+1,\qquad B'=(2p+1)L .
+\]
+Impose $y_i<2^{B+W'}$ and $z_i<2^L$. These bounds hold
+for the intended requests, including the second use in
+a product. Require by linear equations that
+\[
+              Y_H=\sum_{i<q}2^{Li}y_i,\qquad
+              Z_H=\sum_{i<q}2^{Li}z_i .
+\]
+Use the single request $Z_H=T(H)Y_H$ with input bound
+$Y_H<2^{B'}$ for this preceding table. Empty lists use
+zeros. Every product $T(H)y_i$ is less than $2^L$, so
+uniqueness of expansion in base $2^L$ proves equivalence to
+\emph{all} the individual requests. In particular one $y_i$
+may itself be the answer to another request in the same list.
+Linearity of multiplication by a fixed integer proves the
+identity for simultaneous unknowns. It does not require any
+guess about the order in which they are assigned.
+
+At the initial layer the table of ones is
+$\prod_{j<m}(1+2^{R5^j})$ for the applicable scale.
+A literal on an index bit uses this product with the
+corresponding factor replaced by the chosen monomial.
+The general offset notation gives the same construction
+if the computation consists of a single layer. For a literal
+on $b$ multiply the input $Y$ first by that bit $b_i$.
+The auxiliary variable $s=b_iY$ is enforced linearly by
+\[
+    0\le s\le 2^B b_i,\qquad
+    0\le Y-s\le 2^B(1-b_i)
+\]
+at the applicable bound $B$. Complementary literals work
+with $1-b_i$. This proves the equivalence by induction
+through the layers.
+
+At each step $\log_2(B'+W'+2)$ exceeds $\log_2(B+W+2)$
+by at most $O(m+\log(p+2))$. All exponents, offsets
+and width bounds therefore have polynomial bit length.
+Each layer is constructed only once. There are polynomially
+many ordinary variables, and each constant has a program
+of polynomial size. This proves Theorem~\ref{thm:packed}.
+\hfill$\square$
+
+\begin{corollary}\label{cor:pspace}
+Feasibility of linear integer systems with straight-line
+program coefficients is $\mathsf{PSPACE}$-hard. So is
+integer unboundedness of a cubic, even in the two-alternative
+family of Corollary~\ref{cor:ilp}.
+\end{corollary}
+\begin{proof}
+Take $d=0$, no external bits, $B=1$, and require $y=z=1$.
+The table is a single bit. Apply Corollary~\ref{cor:ilp}.
+\end{proof}

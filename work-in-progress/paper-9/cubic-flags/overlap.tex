@@ -1,0 +1,110 @@
+\section{Equality without a dimension hypothesis, and a one-gap finite test}\label{sec:bridge}
+
+The parallel note \emph{Useful tools on cubic} \cite{tools} gives
+a second route to the structural conclusions. We record the exact
+connection because the possible nonreal axial pair at dimension
+twelve there might appear to require a different optimization method.
+The same note
+also gives the odd-cycle argument, under the weaker starting
+assumption of no nonzero rational singular vector, and a triangular
+orbit equivalence for the homogeneous cut.
+
+\begin{corollary}[No moved axial support]\label{cor:axial}
+In the setting of \cite[Three slots and the first surviving
+dimensions]{tools}, every axial support is fixed by ordinary complex
+conjugation, in all dimensions. The same holds on a nonrational
+absolute block, using all conjugates of its axial space that lie
+over that block. The conclusion of Theorem~\ref{thm:triples} holds
+without assuming equality of dimensions separately.
+\end{corollary}
+\begin{proof}
+First suppose the balanced support decomposition in equation
+\texttt{sites} of \cite{tools} is given. A support containing the
+real site is fixed by the involution at that site by
+\eqref{eq:reflection2}. Indeed \eqref{eq:reflection} follows by
+transporting positivity to every site, so the proof by doubling on
+the product orbit applies. The rest of the proof of the single-edge
+case in \cite{tools} is now independent of dimension.
+
+For completeness one can get equality for the splitting in
+Theorem~\ref{thm:triples} directly from the trace argument in
+\cite{tools}. Extend $3P_i-I$ by zero on the other blocks and
+sum its Galois conjugates with multiplicities. This gives a rational
+infinitesimal symmetry $D$. On each block receiving $h$ conjugates
+its eigenvalues are integers. Indeed the simultaneous basis for the
+spaces in Section~\ref{sec:triples}, ordered by decreasing support
+size, makes every projector triangular. On a basis vector with
+support missing its index the projector has image in the span of
+basis vectors of strictly larger support size, and on a basis
+vector in its image the projector is the identity. Repeated images
+cause no issue.
+
+If there were a nonzero eigenvalue $\lambda$ of largest modulus,
+a corresponding rational eigenvector $v\ne0$ would have
+$B(v,v,-)=0$. Otherwise that row is a left eigenvector of
+eigenvalue $-2\lambda$. Hence $v\in W$ by positivity. But for
+rational $v\in W$ the rational map $B(v,-,-)$ kills the whole
+of $W$ and hence its rational envelope, contradicting zero radical.
+Thus $\tr D=0$. Dividing by the number of conjugates gives
+$3\dim W_b=\dim V_b$. Theorem~\ref{thm:triples} now applies.
+The passage from the starting block to its conjugates here uses
+only the unique fixed site and the odd number of sites proved
+before \eqref{eq:projectors}.
+\end{proof}
+
+\paragraph{An alternative with one gap.}
+The preceding corollary allows a shorter variant of the finite test.
+We include the argument to clarify how to recover the bound with
+\emph{all} $\mu_b$ small, which is needed even after every summand
+has been translated. Order the retained directions of
+Section~\ref{sec:frames} as $1,\ldots,l$, put $h_i=1+t_i$ on
+these directions and set $h_{l+1}=1$. For large $T$ there is a
+$j$ with $h_j/h_{j+1}\gg T^{1/l}$. Give the first $j$ longitudinal
+coordinates weight $2$, all rows first selected by their forms
+weight $-1$, and all other coordinates weight zero. Retain the
+part of weight zero. Its positive-level summand is the first
+$j$ pencils on the selected rows, with positive definite sum
+on those rows. Its other part is a polynomial on the remaining
+coordinates. The frame error in dropping the terms of negative
+weight is $O(T^{-1/(2l)+o(1)})$. Indeed each discarded term
+from a later pencil $i$ costs at most
+$h_i h_j^{-1/2}h_i^{-1/2}$ apart from $T^{o(1)}$. A discarded
+term of the residual polynomial uses at least one early normal
+row and otherwise bounded coordinates up to the same losses.
+
+Use the affine orbit equations for these finitely many cuts.
+The proof of Section~\ref{sec:frames} now uses only this three-weight
+degeneration, as in the gap and translation arguments of
+\cite{tools}. Triangularity preserves the positive space, giving
+\eqref{eq:active} with the first $j$ directions in place of the
+positive exponents. Corollary~\ref{cor:axial} supplies equality
+on each active block. Since $t_j$ tends to infinity by a fixed
+power of $T$, the upper bound on every $\mu_b$ is again impossible.
+The effective stopping argument works with this finite list as well.
+
+\paragraph{Why a coupled chart still takes work.}
+A single rational block admits a fixed contracting unit. With several
+blocks a coordinate can be the difference of large real contributions,
+so distinct contraction factors can change its sign. In
+Section~\ref{sec:decision} we normalize off the feasible set and
+then solve for a return. The stronger full-unit sign theorem of
+\cite{tools}, which also treats angles, can replace the sign test
+there. The smaller moduli-only version in Section~\ref{sec:signs}
+suffices for our bit bounds.
+
+\paragraph{Two ways to handle the exceptional slices.}
+The all-rank treatment
+in \cite{tools} gives an independent descent after normalizing
+the least normal eigenvalues. It treats the normalized slice by
+induction before restoring the domain. This permits a composition
+of several unit actions and uses the sign decision including angles.
+Here the finite-dimensional span of the translates of $P_0$ in
+Section~\ref{sec:decision} moves any necessary exceptional cut
+back to the original chart. In Section~\ref{sec:small} the
+corresponding device is a bounded grid in an archimedean box.
+The resulting certificate needs just one system of triple products,
+and the real wall tests have a strict rounding margin.
+The sublevel treatment
+in \cite{tools} computes the whole Zariski closure and treats joint
+costs. We take up the size and complexity questions for this
+extension below.

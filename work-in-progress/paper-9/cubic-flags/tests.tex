@@ -1,0 +1,157 @@
+\subsection{Complexity consequences}\label{sec:obs-tests}
+
+The following statements assume (F), (U) and (S), as in
+Theorem~\ref{thm:complexity}. A polynomial reading has rational
+coefficients and is given explicitly. For the parameterized
+bounds assume bounded total degree, or include that degree as
+a parameter.
+
+\begin{theorem}\label{thm:observations}
+For an arbitrary cubic sublevel $X$, each of the following has
+a certificate verifiable in time $g(r)(L+1)^c$, with the same
+convention on bounds as in Theorem~\ref{thm:allpoints}.
+\begin{enumerate}
+\item A given polynomial is nonzero somewhere on $X$.
+\item A polynomial image of $X$ is infinite, or more generally
+the dimension of its closure is at least a given $d$.
+\item There are arbitrarily large lattice simplices of a given
+dimension in $X$.
+\end{enumerate}
+Each question takes $2^{O_n(L)}$ deterministic time in fixed
+dimension and degree. Each point in any finite polynomial image
+has bit length at most $g(r)(L+1)^c$ per coordinate, with
+$O_n(L)$ in fixed dimension and degree. In particular every
+point in a finite sublevel is small, even when an infinite
+sublevel for the same rank can require exponentially many
+coordinate bits for its first point.
+
+For a list of individually bounded-below cubics on a common
+rational polyhedron, simultaneous threshold has the same
+nondeterministic bound with parameter $r$ and the same
+deterministic bound in fixed dimension. It is strongly
+$\mathsf{NP}$-complete for each fixed recession rank in variable
+ambient dimension.
+\end{theorem}
+\begin{proof}
+Use a single certified map in Theorem~\ref{thm:allpoints} or
+Proposition~\ref{prop:escape}. Nonvanishing is a Laurent
+coefficient test. The dimension of the closure of an image of
+an irreducible parameter domain is the generic rank of the
+Jacobian in characteristic zero. Guess a nonzero minor and
+check it formally. Dimension at least zero requires just a
+nonempty map. Infinitude is dimension at least one. For the
+simplex question, test for a certified affine escape space
+of the given dimension or larger, or independent linear
+columns on the free coordinates of a certified map. These
+columns give an affine space in the closure by density, so
+Theorem~\ref{thm:cylinders} proves soundness even for a certificate
+outside the particular covering family. Completeness follows
+from that family. A finite polynomial image is constant on
+each irreducible parameter domain, by density. Evaluate at
+one on all torus coordinates and zero on all free ones.
+
+The substitutions are polynomial in the original length with
+an absolute exponent and factors depending only on the
+parameters. For example a monomial of degree $D$ can be
+expanded by $D$ multiplications on the bounded-format parameter
+space and then added to an accumulator. Even with many readings,
+the number of selected rows of a Jacobian minor is at most the
+number of parameters. In fixed dimension and degree the bit bound
+after all sums stays linear in total input length by clearing
+the input denominators at once.
+
+For the joint test form $f=\sum_i f_i$ and $b=\sum_i b_i$ as
+in \cite[\texttt{closure.tex}]{tools}. On $X$ every $f_i$
+has finite range by the individual lower bounds and the
+common value grid. Guess a map and test all the constant
+values against the budgets. Density gives one point realizing
+all of them. Conversely every successful point belongs to
+a map on which the readings are constant. Hardness already
+holds with one cost on a binary box with unused rays as in
+Theorem~\ref{thm:complexity}.
+\end{proof}
+
+In particular polynomial identity on the whole sublevel is
+$\mathsf{coNP}$-complete for every fixed rank in variable
+dimension, by the constant reading one and the emptiness
+problem. At fixed positive rank the infinitude question is
+$\mathsf{NP}$-complete in variable dimension by the same box
+with free rays. At rank zero every image is finite.
+
+\subsection{An extra signed equation on a thin domain}\label{sec:thin}
+
+Here is a consequence for a different use of a polynomial
+reading. It makes no finite-image assumption.
+
+\begin{theorem}\label{thm:thin}
+Suppose a cubic sublevel $X$ has a bound on the lengths of its
+nonconstant integer arithmetic progressions. One can decide
+whether an arbitrary finite system of polynomial equations
+and disequations has a solution in $X$. This includes prescribed
+signed cubic equations on that domain. The condition on $X$
+is decidable separately. Under the promise, the existential
+problem is in $\mathsf{para\mbox{-}NP}$ with parameters $r$
+and maximum degree, and in deterministic time $2^{O_n(L)}$
+for fixed dimension and degree.
+\end{theorem}
+\begin{proof}
+If the objective is unbounded below, some orthant chart has
+an escape ray $x+td$ from an integer base by \cite{unbounded}.
+If the cubic is negative on that orthant, large translated
+boxes suffice. Otherwise $C(d)=0$ and $C'(d)$ kills the support
+of $d$. Take returns $p=td+h\in\N^n$ on that support with
+$t\to\infty$, $h\to0$. For every fixed $j\ge1$,
+\[
+ f(x+jp)=f(x+jh)+jt\,g_d(x+jh)
+             +j^2t^2\big(Q(d)+C'(d)x\big).
+\]
+The quadratic coefficient is negative or it is zero with
+$g_d(x)<0$. Thus the first $k$ positive multiples work
+simultaneously for each $k$. This contradicts the promise.
+
+Take a solution and its branch in the coverage proof of
+Theorem~\ref{thm:allpoints}. It has no free index by
+Theorem~\ref{thm:cylinders}. All fixed indices have small
+bit length. Consequently the actual point is obtained from
+an ordinary leaf or one unit leaf by small affine maps.
+On that leaf keep the saturated monomial equations of its
+successful sign path from Proposition~\ref{prop:dense}.
+The actual solution satisfies those equations. In particular
+all the constant upper indices used in lifting stay constant
+on that translate.
+
+Substitute the leaf formula and affine maps in the extra
+equations. Each is a sum of terms $a_j\alpha^{m_j}$ with
+small algebraic coefficients and bounded exponents. For a
+vanishing sum partition the nonzero terms into minimal
+vanishing blocks. By Lemma~\ref{lem:uniform-sums}(1) all ratios
+in a block have small height, including for the nonreal slots:
+the finite-place cost is small by integrality and the prescribed
+products. Guess the monomial ratios and impose them exactly,
+including their conjugates. Equivalently fix an anchor per
+block and check the sum divided by its anchor with these
+ratios. For many equations it suffices to retain a basis
+of their coefficient rows on the common list of monomials,
+which has bounded length in the parameters. No condition
+on the phases of a large unknown has to be tested by real
+approximation.
+
+Apply Proposition~\ref{prop:dense} anew with these extra
+monomial equations, following the actual solution.
+The new translate is contained in the old one. All the
+fixed-index tests remain valid. The additional equations
+hold identically, and each disequation is a nonzero Laurent
+polynomial on the new domain since the actual solution is
+on it. Their product does not vanish identically, so density
+gives a common solution. For verification it suffices to
+check the monomial certificate, the lifts, the identities
+and the separate nonvanishings on the final domain. This
+also proves soundness without knowing how a partition was
+chosen. All computations have the asserted size by the
+preceding arguments. For the promise test use
+Theorem~\ref{thm:observations}(3) in dimension one.
+\end{proof}
+
+The restriction on $X$ concerns the search domain before imposing
+the signed equation. Taking $X=\Z^n$ would violate it for every
+positive $n$.

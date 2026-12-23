@@ -1,0 +1,325 @@
+\subsection{Computing both arithmetic tables from one numerical theorem}\label{sec:explicit}
+
+We now remove both algorithmic hypotheses of
+Corollary~\ref{cor:effective-minimum}. In particular, the arithmetic
+input below gives no procedure for listing exceptional subspaces.
+The two tables require different arguments. For one exponential
+sum we recurse on the number of terms. For the frame we search for a
+finite real test that certifies a uniform transference argument.
+
+\paragraph{The numerical hypothesis (A).}
+We use the proposition in \cite{A} verbatim in Lean. We recall its
+normalization. For a number field $K$ of degree $d$ write $m_v$ for
+the local multiplicity at infinity and set $m_v=1$ at finite places.
+At finite places use $|\pi_v|_v=(N\mathfrak p_v)^{-1}$ for a uniformizer.
+For $x\ne0$ write
+\[
+ h_K(x)=\sum_v m_v\log\|x\|_v,\qquad
+ \|x\|_v=\max_j |x_j|_v,\qquad h(x)=h_K(x)/d.
+\]
+Thus $h$ is projective. Write $h_K^+(u)=h_K(1,u)$.
+Let $L$ be a list of $R$ rows of length $r\ge2$ over $K$,
+$h_L=\max_{\ell\in L}h(1,\ell)$, $T$ a finite set of finite places,
+and $\lambda(T)=\sum_{v\in T}\log N\mathfrak p_v$.
+At each place in $T\cup S_\infty$ choose a basis
+$\ell_{v1},\ldots,\ell_{vr}$ from $L$. Put
+\[
+ C(r,R,d,n)=2^{(16(r+R+1))^{3r+70}(d+1)^7(n+1)^6
+ (1+\lfloor\log_2((d+1)(n+1))\rfloor)^7}.
+\]
+For $n\in\N$ and $0\ne x\in K^r$, hypothesis (A) says that
+\begin{align*}
+ \prod_{v\in T\cup S_\infty}\prod_{i=1}^r
+ \left(\frac{|\ell_{vi}(x)|_v}{\|x\|_v}\right)^{m_v}
+   &\le \exp\big(-(r+1/(n+1))h_K(x)\big),\\
+ h(x)&>C(r,R,d,n)(1+h_L+\log|\mathrm{disc}\,K|+\lambda(T))
+\end{align*}
+imply the existence of $0\ne y\in K^r$ with
+\[
+                  yx=0,\qquad h(y)\le 4^r(r+1)^2(1+h_L).
+\]
+We use the two alternatives after testing the product. Either
+$h_K(x)$ is bounded or there is an equation with $h_K(y)$ bounded.
+If an integer $b$ bounds $r,R,d,n,h_L,\log|\mathrm{disc}\,K|$
+and $\lambda(T)$, let $c(b)$ be a computable nondecreasing bound
+for both conclusions, including the factor $d$.
+For instance, in $C(b,b,b,b)$ replace the floor by $(b+1)^2$,
+add $4^b(b+1)^2$ to the resulting number, and multiply by
+$b(1+3b)$. This is \texttt{cut} in \texttt{CubicExplicitBound}.
+
+\paragraph{Computing with heights without constructing the field.}
+The programs can use a normal field that exists only in their proofs.
+For a finite array of real algebraic entries, search for a positive
+integer $D$ and a monic integral polynomial $f$ annihilating
+$D$ times every entry. Clearing denominators and multiplying
+polynomials proves termination. A search parameter $B$ bounds $D$,
+the degree minus one, the sum of the absolute values of the lower coefficients
+and their list code. The real tests are finite. The splitting field
+$K$ of $f$ has degree at most $d_0=(B+2)^{B+1}$ by counting the
+possible images of the roots. Every conjugate of a root has modulus
+at most $1+B$. This bounds $h_K^+$ of the original entries by
+$d_0(1+2B)$, including the denominator.
+
+For clarity, a bound on the discriminant can be obtained from the
+same data. Choose an integral linear combination of the distinct
+roots separating all embeddings, with coefficients between zero and
+$d_0^2$. For each pair of embeddings at most one slice in one
+coordinate of this grid is forbidden for each choice of the other
+coordinates. The union of the forbidden sets misses a point.
+The combination is a primitive integral element and its conjugates
+have modulus at most $J=(B+1)d_0^2(1+B)$. Its power basis has
+discriminant at most $(2J+1)^{2d_0^2}$ in absolute value, and the
+field discriminant divides it. Thus a computable integer $H$
+bounds $d,\log|\mathrm{disc}\,K|$ and every required scalar height.
+We use the same bound for all conjugates.
+
+Conversely, given $d\le H$ and $h_K^+(u)\le a$ for an integer $a$,
+some $1\le D'\le3^a$ makes $D'u$ integral. Indeed the norm of
+the denominator ideal clears it and is at most $\exp(a)$.
+Every conjugate of $D'u$ has modulus at most $3^{2a}$.
+Its minimal polynomial has degree at most $H$ and coefficients
+bounded in absolute value by $2^H3^{2aH}$. This gives a computable
+finite list containing all possible real values of $u$.
+On the numbering of Section~\ref{sec:sieve-machine} one can just
+search for a list and check that every real root of every one of
+the finitely many equations is included, after division by $D'$.
+All these roots are algebraic and each equation is nonzero.
+No field membership test is needed.
+
+\begin{lemma}\label{lem:explicit-sums}
+Under (A), the estimates required in
+Theorem~\ref{thm:checked-negative} are uniformly computable.
+\end{lemma}
+\begin{proof}
+We first bound a single ratio in any zero sum of at most $s$
+nonzero $T$-units $x_i$. Here $T$-unit means a unit outside
+$T\cup S_\infty$. Assume $b$ also bounds $s$, and use the preceding
+field bounds. With two terms the ratio is $-1$. For three or more,
+write one term as minus the sum of the others, whose vector is $X$.
+At every chosen place omit a term of largest modulus, using the
+remaining terms as a basis of forms on $X$ up to signs. There are
+only the coordinate forms and their sum. The product of the
+numerators in (A) is exactly
+$\exp(-h_K((x_i)_i))$ by the product formula, and the product of the
+denominators is $\exp((\dim X)h_K(X))$. Since
+$h_K(X)\le h_K((x_i)_i)$, take $n=0$ in (A).
+Small height of $X$ bounds the height $h_K^+$ of any ratio of two
+of its terms by $c(b)$. Otherwise use the equation on $X$.
+
+In any such equation divide the coefficients by one nonzero
+coefficient and discard their zero entries. Each normalized
+coefficient and every ratio of two of them has height at most
+$c(b)$. The sum of $\log N\mathfrak p_v$ over the finite support of
+a nonzero scalar $u$ is at most $2h_K^+(u)$, by the two heights
+of $u$ and $u^{-1}$. The new zero sum, obtained by multiplying
+the entries of $X$ by these coefficients, therefore has fewer
+terms and uses a set of places of cost at most $b+2bc(b)$.
+Restoring the old ratio costs at most $c(b)$. In particular
+\[
+ R_0(b)=0,\qquad R_{s+1}(b)=R_s(b+2bc(b))+c(b)
+\]
+suffices for a ratio of two distinct terms in any nonempty
+zero sum of at most $s+1$ terms. No minimality of the sum is
+needed.
+
+Next assume there is no nonempty vanishing subsum. Bound every
+$h_K^+(x_i)$ by $M$, fix an infinite place $w$ and a comparison
+term $x_k$. If $b$ bounds the field data, $s+1,n,\lambda(T)$,
+we claim for at most $s$ terms that
+\begin{equation}\label{eq:explicit-separation}
+ \log |x_k|_w\le \log|\textstyle\sum_i x_i|_w+
+                  sM/(n+1)+L_s(b)
+\end{equation}
+with a computable additive loss. One term needs no loss.
+Otherwise replace coordinate $k$ by the sum at $w$ and use
+coordinate forms elsewhere. Its numerator product is
+$(|\sum_i x_i|_w/|x_k|_w)^{m_w}$. If the ratio exceeds
+$\exp(-h_K(x)/(n+1))$, use $h_K(x)\le sM$.
+In the other case (A) applies. Small height gives a short ratio
+as before. A short equation uses at most $s$ entries, so the
+zero-sum argument applied to the weighted terms again bounds
+a ratio, this time by $R_{s+1}(b)$.
+Write it as $x_i/x_j$ with $i\ne k$, interchanging the terms
+if necessary.
+
+Replace $x_j$ by $x_j(1+x_i/x_j)$ and delete $x_i$.
+The absence of vanishing subsums is preserved. Put
+$e=R_{s+1}(b)+2b$. The new factor has height at most $e$.
+Thus $M$ increases by at most $e$, the place cost by at most
+$2e$, and the log of the comparison term changes by at most $e$.
+We can take $L_0=0$ and
+$L_s(b)=L_{s-1}(b+2e)+se$. This proves
+\eqref{eq:explicit-separation} by induction.
+
+Finally use the array of coefficients $a_i$ and the values of
+each character on the $m$ coordinate vectors. For
+$x_i=a_i\exp(l_i Lz)$, $z\in\Z^m$, set $V=1+\|z\|_1$.
+We may take $M=HV$ and $\lambda(T)\le 2s(m+1)H$.
+For a required margin $1/(q+1)$ take $n=2sH(q+1)$ and enlarge
+$b$ accordingly. For a vanishing subsum the character ratio has
+height at most $R_s(b)+2H$, so the list construction applies.
+Otherwise \eqref{eq:explicit-separation} applies to each nonempty
+subsum and every term in it. The slope costs at most $V/(2(q+1))$.
+When
+\[
+ V\ge 2(q+1)(L_s(b)+1+s3^H+H),
+\]
+the remaining half pays for $L_s(b)$, the factor $1+\sum|a_j|$
+and division by $|a_i|$. This is exactly the required lower
+estimate. A box of this radius suffices. All recursions are on
+natural numbers and the promise of positive bases is checked
+before using the character array. This includes empty lists,
+where there are no comparison terms.
+\end{proof}
+
+\begin{lemma}\label{lem:explicit-frames}
+Under (A), the integer frame data of
+Theorem~\ref{thm:uniform-machine} are uniformly computable.
+\end{lemma}
+\begin{proof}
+Write $G(z)=1+\|z\|_1$. Call a real vector $z$ \emph{free to $a$}
+if no nonzero integral row of sup norm at most $a$ annihilates it.
+
+\emph{An integer implication.}
+Fix $m\ge2$, real algebraic matrices $P,Q$ of order $m$ with
+$PQ^t=I$, and a common polynomial certificate for both with
+parameter $B$ as above. Let $H$ be the resulting field bound.
+For any $n\ge0$ put
+\[
+ b=H+m+n+Hm,\qquad J(B,m,n)=H\,3^{(m+1)c(b)}.
+\]
+For integer $z\ne0$ we have
+\begin{equation}\label{eq:explicit-product}
+ z\text{ free to }J(B,m,n)\quad\Longrightarrow\quad
+       \Big|\prod_i(Pz)_i\Big|^{n+1}G(z)>1.
+\end{equation}
+Indeed work in the normal field of the certificate with a chosen
+embedding giving the specified entries of $P$. At each infinite
+place use a conjugate of $P$ whose readings there reproduce the
+specified readings on $z$. Such a conjugate exists by normality
+and $z$ is rational. The list has at most $dm$ rows, independent
+in the selected bases, and $h_L\le mH$. Take $T=\varnothing$.
+The numerator product equals $|\prod_i(Pz)_i|^d$, while
+$h_K(z)\le d\log G(z)$ by integrality. The denominator is at
+least $\exp(mh_K(z))$. Thus a failure of the strict inequality
+gives the product hypothesis of (A).
+
+In the equation alternative divide the row by a nonzero entry.
+In the small height alternative choose $z_j\ne0$ and $i\ne j$
+and take $e_i^t-(z_i/z_j)e_j^t$. Either row annihilates $z$,
+has an entry one, and has all scalar heights at most $c(b)$.
+Clear denominators by a positive integer at most $3^{mc(b)}$
+and take traces. The entry coming from one stays nonzero and
+the resulting integer row has sup norm at most $J(B,m,n)$.
+This proves \eqref{eq:explicit-product}.
+
+\emph{Finite real tests.}
+At stage $N$ require the following of a real vector $x$.
+\begin{enumerate}
+\item For all integral rows $u$ of sup norm at most $N$, if
+$|ux|\le N$ then $ux$ is an integer.
+\item For all $2\le m\le N$ and all integral matrices $U$ with
+$m$ rows and entries bounded in modulus by $N$, impose
+\eqref{eq:explicit-product} on $z=Ux$ whenever $z\ne0$.
+Use every pair $P,Q$ with codes at most $N$, $PQ^t=I$,
+every valid certificate parameter $B\le N$ and every $n\le N$.
+\end{enumerate}
+Denote this conjunction by $S_N(x)$. All integer quantifiers are
+bounded, including those in the definition of free to $J$.
+Every integer vector passes by the preceding implication. It
+is essential that $J$ depends on the fixed test data, with
+no dependence on the running stage $N$.
+
+Consider a limit $x$ in the ultrapower of real points passing
+$S_N$ as $N$ increases. Every bounded value of a fixed integral
+row on $x$ is a standard integer. For each fixed integral $U$
+such that $z=Ux$ is generic, all the fixed product tests hold at
+$z$. Indeed genericity gives freedom to every standard bound,
+and each fixed invertible algebraic $P$ eventually occurs together
+with $P^{-t}$ and a fixed certificate. Thus for any infinite $G$
+such that $G(z)$ is bounded by a fixed power of $G$,
+\[
+                     \Big|\prod_i(Pz)_i\Big|\ge G^{-o(1)}
+\]
+in the sense of Lemma~\ref{lem:sieve-products}. For a single row
+of $U$ use the bounded integer assertion or unboundedness of its
+absolute value. Fixed rational $U$ are allowed by clearing
+denominators. Even without a size bound the product is nonzero.
+Completing any nonzero algebraic row to a basis shows that a
+generic projection has entries linearly independent over the real algebraic numbers.
+
+\emph{The search.}
+In the notation of the frame requirement, append the coordinate
+rows to the first $r+1$ forms. Call the resulting list
+$(l_i)_{i=1}^p$, where $p=r+1+k+1$, and set $a=2r+2$.
+In positive spatial dimension search for $N$ such that for all
+real $x$ free to $N$ satisfying $S_N(x)$, both of the following hold.
+\begin{enumerate}
+\item If $l_i(x)=0$ then $l_i=0$.
+\item For all real $\alpha_i$, writing $y=\sum_i\alpha_i l_i$,
+\[
+ \left(\forall i,\ |\alpha_i l_i(x)|^a G(x)\le(2^p)^a\right)
+            \ \land\ S_N(y^t)\quad\Longrightarrow\quad y=0.
+\]
+\end{enumerate}
+This is a uniformly decidable real sentence. Suppose every $N$
+fails. The limit of a sequence of counterexamples is generic
+by freedom to $N$. Its size $G(x)$ is infinite, since a bounded
+limit would have standard integer entries and dimension at least
+two. The first requirement holds at the limit by the product
+tests. Hence we have a nonzero $y$ as in the second requirement
+with a fixed power saving in every term.
+
+Apply the minimal decomposition argument of
+Lemma~\ref{lem:sieve-products}. Here the entries of $x,y$ need
+not be integral. The two eliminations there only use a rational
+kernel and comparisons of finitely many readings. On the reduced
+quotient the selected entries $Y$ of $y$ are rationally
+independent, hence linearly independent over the real algebraic
+numbers by the tests on $y^t$. This suffices for invertibility
+of the reduced matrix, since a singular algebraic matrix has
+an algebraic kernel vector. The first product, on the rational
+projection of $x$, gives polynomial bounds for the coefficients
+of the minimal decomposition and hence for $Y$. Now the second
+product, on $Y$, applies at the same scale $G(x)$. Their product
+contradicts the fixed power saving. This proves termination.
+
+For the first successful $N$, output all nonzero integral
+normals of sup norm at most $N$ without repetitions and take
+$D_r=(2^{p+1})^a$. For $x=(1,v)$ integral off these hyperplanes
+the scaled lattice argument following Lemma~\ref{lem:sieve-products}
+applies. Its dual obstruction would be an integer row $y$,
+so $S_N(y^t)$ holds. The second requirement excludes it.
+The horizontal columns therefore exist with exactly this
+$D_r$. In dimension zero take $N=0$ as no columns are required.
+The normals can be coded by searching for a finite list with
+distinct nonzero entries covering the specified box minus zero.
+This last search too has a finite real test.
+\end{proof}
+
+\begin{theorem}[Uniform optimizer from two propositions]\label{thm:explicit-minimum}
+Assume (A) and algebraic independence over $\Q$ of every
+rationally linearly independent finite family of real logarithms
+of positive algebraic numbers. There exists a total computable
+function on natural number codes which, for every rational cubic
+integer minimization problem in every dimension, returns emptiness,
+unboundedness below, or an attaining integer point and the exact
+rational minimum, as appropriate. There also exists a total
+computable Boolean function deciding every rational threshold.
+\end{theorem}
+\begin{proof}
+Apply Lemmas~\ref{lem:explicit-sums} and~\ref{lem:explicit-frames}
+to Corollary~\ref{cor:effective-minimum}. In Lean the two
+declarations are \texttt{minimize} and \texttt{below} in the
+namespace \texttt{CubicMin.Explicit}. Both use the hypotheses
+\[
+ \texttt{EffectiveSubspace.Statement}
+ \qquad\text{and}\qquad
+ \texttt{RealLogIndependence}.
+\]
+The first is copied from the statement file of \cite{A}, omitting
+its placeholder proof. Neither input is a Lean axiom. The
+verification covers the implication from these propositions.
+Their proofs and the running time of the searches are separate
+questions.
+\end{proof}

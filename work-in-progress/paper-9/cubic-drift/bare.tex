@@ -1,0 +1,132 @@
+
+\section{An equivalent full-orthant problem}\label{sec:bare}
+
+\begin{theorem}\label{thm:bare}
+Every cubic integer unboundedness test on a rational polyhedron
+reduces in polynomial time to a cubic on a full nonnegative
+integer orthant with the following properties.
+\begin{itemize}
+\item All coefficients are integers bounded in absolute value
+by a universal constant.
+\item The leading form is nonnegative on the real orthant and
+has precisely one nonzero zero ray. The ray is rational.
+\item The only alternatives are $-\infty$ and minimum zero.
+\end{itemize}
+Thus even this restricted problem has the many-one degree
+of Theorem~\ref{thm:equivalent}.
+\end{theorem}
+
+\begin{proof}
+Start with the sparse quadratic problem of
+Section~\ref{sec:identity}. Let $Q$ be integral,
+with signed powers of two as coefficients, allowing repeated
+terms. We ask for $Q(y)<0$ on the integer box
+$0\le y_i\le U=2^B-1$. Use a common bit bound as in
+that section, taking $B\ge1$. Write $Q_h(y,r)$ for the
+homogenization to degree two. Choose a power of two $C$
+at least one and at least the sum of the absolute values
+of all the listed coefficients. On nonnegative real variables
+put
+\[
+       E_0=\sum_{i=1}^n(y_i+w_i-Ur)^2,\qquad
+       Q'=Q_h+G E_0+W(r-1)^2 .
+\]
+Use powers of two $G>4C(nU+n+1)^2$ and
+$W>16G(nU+n+1)^2$ with polynomial-bit exponents.
+Since $\sum y_i\le nUr+\sqrt{n E_0}$,
+\[
+         Q_h\ge-2C(nU+1)^2 r^2-2Cn E_0 .
+\]
+Thus $Q'$ has a nonnegative quadratic part on the real
+orthant. On its lattice, negativity requires $r=1$,
+then $E_0=0$, and is precisely the desired test.
+
+Expand $U=2^B-1$ without collecting terms. Increase $W$ at
+the outset if necessary so that every listed term in the
+quadratic part other than $Wr^2$ has magnitude of coefficient
+at most $W$. List $-2Wr$ twice as $-Wr$. We now have
+\[
+       Q'/W=1+\sum_{j=1}^q s_j 2^{-a_j}m_j,\qquad
+       h=r+\sum_i (y_i+w_i) ,
+\]
+with $s_j=\pm1$, $a_j\ge0$ given in binary, and monomials
+$m_j$ of degrees one and two. On integer points $|m_j|\le h^2$,
+including $h=0$. For the leading form the same holds at
+all real nonnegative points for the degree-two terms.
+
+\paragraph{Comparing many scales.}
+Use a nonnegative variable $t$ and private nonnegative
+copies $t_j$. We give a set of homogeneous linear residuals
+whose squared sum $E$ controls the discrepancies even when
+the rows are violated. No variable will occur in an unbounded
+number of rows. Take a chain $r_0=t$, with residuals
+$r_i-2r_{i-1}$ for $1\le i\le q$. For each $j$ start a separate
+chain of length $j$ at $t_j$ whose last variable is $r_j$,
+with the same form of residuals. Then
+\[
+                |t_j-t|\le 2\sqrt E .
+\]
+Indeed the errors in each normalized chain sum with weights
+$2^{-i}$. Use also a doubling chain from $h$ to a variable
+$b$, of length $l$ with $D=2^l\ge128(q+1)^2$, taking
+the least such $l$. Add the residual $t-b-z$ with $z\ge0$.
+This gives $t\ge D(h-\sqrt E)-\sqrt E$.
+Exact assignments exist for every integer $t\ge Dh$.
+The letter $r_i$ here denotes scale variables separate from $r$.
+
+\paragraph{Reading the dyadic coefficients.}
+Apply the local price of \cite[Section on the full orthant]{cir}
+with output $Y=t_j$ and multiplier $2^{a_j}$.
+Use the final signed coordinate itself as $X_j$.
+For $a_j=0$ take simply $X_j=t_j$. In all cases the
+homogeneous cubic price $P_j$ satisfies
+\[
+             P_j\ge 8 t_j(X_j-2^{-a_j}t_j)^2
+\]
+on the whole orthant, and exact lifts exist when $t_j$ is a
+multiple of $2^{a_j}$. To ensure that the zero ray
+is unique, add the following term.
+For each signed entry $p-q'$ of a scaling vector include
+$S p q'$ in the price, where $S$ is the sum of \emph{all}
+nonnegative variables. This makes the choice of positive
+and negative parts unique at zero cost for $S>0$. The
+exact lifts in that paper already use those parts. Hence
+all coordinates of a zero-cost lift are fixed rational
+multiples of $t_j$, including every slack, also when $t_j=0$.
+
+Use as objective
+\[
+       F=\sum_j P_j+1000 S E+h^3+t+\sum_j s_j X_j m_j .
+\]
+Its coefficients after collection are bounded by an absolute
+constant. For $S E$ use the bounded occurrence property of the
+linear rows, including the one appearance of $h$ in the first
+doubling row. Each mixed monomial uses a private signed coordinate
+or its private scale. The internal price bound on coefficients
+is proved in \cite{cir}. In particular we have
+$\sum |X_j|\le S$.
+
+If $Q'<0$ at a fixed integral input, let $t\ge Dh$ tend to
+infinity through common multiples of the dyadic denominators
+and set all prices and residuals to zero. This gives
+$F=h^3+tQ'/W\to-\infty$. For the converse suppose $Q'\ge0$
+at the given integer input. If $\sqrt E\ge h/4$, the mixed
+terms have magnitude at most $S h^2$, covered by $1000 S E$,
+and the whole cost is at least $h^3$. Otherwise $h>0$,
+$t\ge D h/2$ and $t_j\ge t/2$. Put $A=\sum P_j+1000 S E$.
+Each readout error about $2^{-a_j}t$ is at most
+$3\sqrt{A/t}$. Therefore
+\[
+         F\ge h^3+A-3q h^2\sqrt{A/t}
+               \ge h^3-\frac{9q^2 h^4}{4t}\ge\tfrac12 h^3 .
+\]
+The origin gives zero.
+
+Exactly the same proof after omitting the linear and quadratic
+terms of $F$ uses the nonnegative quadratic part of $Q'$.
+It gives the lower bound $h^3/2$ on the full real orthant.
+At $h=0$ the leading form is just $\sum P_j+1000 S E$.
+Its zeros have all comparison rows exact and all lifts exact.
+Every coordinate is then fixed by $t$, and every $t\ge0$ has
+this real lift. This proves the ray assertion and the theorem.
+\end{proof}

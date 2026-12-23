@@ -1,0 +1,166 @@
+\subsection{Classical proofs of the two finiteness inputs}\label{sec:sieve-schmidt}
+
+The logical form of the hypotheses matters here.
+\texttt{AffineFrame} asserts existence of finitely many exceptions
+and a constant. \texttt{UnitBounds} asserts existence of a finite
+ratio list and cutoffs. Neither proposition requires a program
+producing these data. We give the proofs used in the Lean
+specialization in \texttt{schmidt}. They use the classical
+Subspace Theorem and the $S$-unit equation. In particular they
+use no effective assertion from \cite{vojta,sch}. We include the frame
+argument because it obtains the full system of columns from two
+ordinary products of forms on the same rational quotient.
+
+\begin{lemma}[Two products]\label{lem:sieve-products}
+Let $x$ be a generic integral vector of infinite height
+$H=1+\|x\|_1$ in the ultrapower. Generic means that no nonzero
+standard rational linear form vanishes on $x$. Suppose that a row
+$y$ with integral entries has a decomposition
+\[
+              y=\sum_i a_i l_i,\qquad
+              |a_i l_i(x)|\le H^{-\delta}
+\]
+for some standard $\delta>0$ and finitely many standard real
+algebraic rows $l_i$. The scalars $a_i$ are unrestricted.
+Then $y=0$.
+\end{lemma}
+
+\begin{proof}
+At any generic integral vector $z$ of size at most a fixed power
+of $H$, every invertible standard real algebraic matrix $P$ satisfies
+\[
+                    \prod_i |(Pz)_i|\ge H^{-o(1)} .
+\]
+Here the right side means a lower bound by $H^{-\eta}$ for every
+standard $\eta>0$. A failure gives a negative power of the ordinary
+sup height and hence membership in one of finitely many proper
+rational spaces by Schmidt's theorem \cite{schmidtLNM}. The
+one-dimensional assertion follows from integrality. Fixed rational
+denominators are harmless.
+
+Suppose $y\ne0$ and choose a decomposition as in the statement
+having the fewest terms, allowing any positive saving. The rows
+are independent. Indeed, given $\sum c_i l_i=0$, choose $j$ among
+the nonzero $c_i$ maximizing $|c_i l_i(x)|$. Replace $a_i$ by
+$a_i-a_j c_i/c_j$. This removes term $j$, and the additional
+contribution of each term is at most $|a_j l_j(x)|$.
+
+For any standard rational $v$ with $y(v)=0$, every $l_i(v)$
+vanishes. Otherwise choose $j$ minimizing $|l_j(x)|$ among
+the rows nonzero at $v$ and replace
+\[
+                 l_i\ \longmapsto\
+                 l_i-\frac{l_i(v)}{l_j(v)}l_j .
+\]
+The sum is unchanged and all the new rows are still standard
+algebraic. The comparison loses at most a fixed factor, and
+again we remove term $j$.
+
+Select entries of $y$ forming a rational basis of its entries,
+write the selected column as $Y$, and let $E$ insert the selected
+coordinates. Thus $Y=E^t y^t$. Write $y=Y^t Q$ with $Q$ a
+standard rational matrix and $QE=I$. The previous paragraph gives
+$l_i=l_i E Q$. Put $P=(l_i E)_i$. Its rows are independent.
+Its kernel is zero as well, since $Y^t=a^tP$ and no nonzero
+standard real vector annihilates $Y$. For this last assertion,
+choose a representing sequence of integral vectors. A fixed real
+relation holds on a set in the ultrafilter. Applying a rational
+linear functional to the coefficients, nonzero on one of them,
+would give a nontrivial rational relation there.
+
+Apply the displayed product bound first at $Qx$, which is generic
+by surjectivity of $Q$. All factors $|l_i(x)|$ are polynomially
+bounded, so each reciprocal is polynomially bounded too.
+Consequently the $a_i$ and $Y$ have polynomial size.
+Apply the product bound at $Y$ to $P^{-t}$. Its output is $a$.
+Multiplying the bounds contradicts the assumed saving in every
+term. These are the two applications in
+\texttt{CubicTwoProducts.lean}.
+\end{proof}
+
+\paragraph{From the two products to columns.}
+We recall the elementary transference argument used here. If the
+vectors of a discrete subgroup of $\R^d$ of sup norm at most $2^d$
+fail to span its real span, there is a linear functional nonzero on
+the group, integer-valued there, of one-norm at most $2^d$.
+For a shortest nonzero vector $u$ of length $s$, take a coordinate
+$j$ of maximum modulus. Project along $u$ to $x_j=0$. A lift of
+a projected vector can be reduced modulo $u$ to within $s/2$
+of that vector. This proves discreteness of the image.
+If $s\le 2^d$, a spanning set in the image of length at most
+$2^{d-1}$ would lift, together with $u$, to a spanning set of
+the required size. If $s>2^d$, the image has no nonzero vector
+of length at most $2^{d-1}$. In either case, for nonzero image
+apply induction and pull the functional back. Projection has
+operator norm at most two. For zero image the group is generated
+by $u$, and $x_j/u_j$ works. The case $d=0$ is vacuous.
+
+Take a sequence of counterexamples to the frame statement,
+excluding successively all rational hyperplanes, with homogeneous
+coordinate vector $x=(1,z)$. In positive spatial dimension the limit
+is generic of infinite height. Append all coordinates to the
+given readings $l_i$ and put $R=H^{1/(2r+2)}$. Embed the integer
+lattice by the readings divided by $R|l_i(x)|$. Zero rows use
+denominator one. Every other reading is nonzero at the limit by
+the rational-functional argument above. Write $d$ for the number
+of readings after adjoining coordinates. Failure of spanning at
+radius $2^d$ gives by transference a nonzero integer row as in
+Lemma~\ref{lem:sieve-products}, with
+$|a_i l_i(x)|\le 2^d/R$. Hence the short columns span. Subtract
+the time coordinate of each column times $x$ and select independent
+horizontal columns. The factor is at most $2^{d+1}R$, since time
+was among the readings. Thus even with this fixed factor, finitely
+many rational exceptions suffice. In dimension zero there are no
+columns to find.
+
+\paragraph{The unit bound.}
+In a number field with a chosen real embedding, write the terms as
+$x_i(z)=a_i\prod_j b_{ji}^{z_j}$ for $z\in\Z^m$. Choose $S$ so
+the finitely many nonzero coefficients and bases are $S$-units.
+If a subsum vanishes, divide it by the negative of one term.
+The $S$-unit equation for nondegenerate solutions applied to a
+minimal remaining subsum with sum one supplies a finite set
+containing some ratio of distinct terms.
+
+Consider a sequence of regular sums with $1+\|z\|_1=T\to\infty$.
+After subselection, group terms whose ratios are constant, allowing
+further subselection first to make the number of groups minimal.
+Every group sum is a nonzero constant times a representative by
+regularity. Enlarge $S$ for the new coefficients. Denote the
+resulting vector by $X$ and its projective multiplicative height
+by $\mathcal H(X)$. We have $\log\mathcal H(X)\le CT$ for some
+$C>0$ by submultiplicativity, using the height of the inverse
+column for a negative exponent. The grouped vectors eventually
+avoid each fixed proper linear subspace over the field. Otherwise
+an equation of that subspace, restricted to its nonzero coefficients,
+gives a vanishing sum on a subsequence. The finite ratio assertion
+forces a further grouping.
+
+At the chosen real place replace coordinate $j$ by the sum of
+the coordinates, leaving the other forms and all other places
+unchanged. The resulting forms are independent at each place.
+The product of their absolute values at the infinite places and
+at $S$, with multiplicities, is exactly
+\[
+                    \frac{|\sum_i X_i|}{|X_j|},
+\]
+by the product formula for every coordinate. For any $d>0$,
+the $S$-integral Subspace Theorem bounds this ratio below by
+$\mathcal H(X)^{-d/(2C)}\ge \exp(-dT/2)$ eventually.
+For a single group the ratio is one. Each original term is a
+fixed multiple of its group sum. The other half of the exponent
+absorbs these factors and the fixed normalization
+$1+\sum_i |a_i|$ of \texttt{PowerRow.Lower}.
+There are only finitely many subsums and comparison terms. This
+proves the asserted cutoff by contradiction along any unbounded
+sequence of failures.
+
+\paragraph{Scope of the specialization.}
+These two proofs supply the frame and unit arguments of the
+optimizer. In the file \texttt{CubicSchmidtMinimize.lean}
+the resulting correctness theorems for the optimizer and the
+threshold test have one arithmetic hypothesis left, the independence
+of real logarithms stated in~(S).
+The proof of finiteness does not tell us when to stop enumerating
+exceptional spaces, ratios or cutoffs. The decision procedure of
+the paper still uses the effective forms of (F) and (U).

@@ -1,0 +1,142 @@
+
+\section{The precision needed for the orbit test}
+\label{sec:orbit-rank}
+
+The rank dependence of hypothesis~(F) can be isolated further.
+The large-gap comparison here uses the prefix rescaling in \cite{tools}
+in place of the compact level patterns of
+Proposition~\ref{prop:small-slices}. For its arithmetic test we
+only use the rank of one matrix over the rationals. This avoids a
+dependence of the tolerance on either the degrees of orbit closures
+or the degree of a splitting field.
+
+\begin{lemma}[Dimension test]\label{lem:orbit-rank}
+Let $P$ be a cubic of degree at most three on $n$ variables,
+with coefficients in $q^{-1}\Z$, $q\ge1$ integral. Put
+$d=n^2+n$, and suppose $P'$ is in the closure of the orbit
+of $P$ under invertible affine substitutions, over $\C$.
+If the maximum coefficient distance satisfies
+\[
+ \|P'-P\|_\infty <
+       \big[10(d+1)^2q(1+\|P\|_\infty)\big]^{-2d},
+\]
+then $P'$ belongs to the orbit.
+\end{lemma}
+\begin{proof}
+The dimension of the orbit is the rank of the matrix with
+columns $\partial_i P$ and $X_j\partial_iP$ in the monomial
+basis, by differentiating the action in characteristic zero.
+An orbit in the boundary has smaller dimension by local
+closedness and irreducibility of the orbit closure. For rank
+$k>0$ a witnessing $k$-minor has absolute value at least
+$q^{-k}$. Perturbing the coefficients by at most $\eta<1$
+changes its determinant by at most
+$k!\,k\,3^k(1+\|P\|_\infty)^k\eta$. The stated condition
+preserves the rank lower bound. At rank zero there is no
+boundary.
+\end{proof}
+
+Work in the setting of Theorem~\ref{thm:finite}, either without
+any separated orbit or with the extra bounds on all the
+$\mu_b(u)$. Put
+\[
+           \lambda=\frac1{100(n+1)^3},\qquad
+           \delta=\frac{\lambda}{1000(n+1)^3}.
+\]
+Retain a conically independent presentation of $u$ with at
+most $n$ generators, adding other generators at coefficient
+zero to obtain a basis of $U$. Make the coordinate choices
+of Section~\ref{sec:frames} in that order, sorted by decreasing
+coefficients. For the transverse coordinates one may use
+independent rows of the matrices of the quadratic forms, since
+their spans equal the spans of their square roots' rows.
+Include the affine forms for each such choice, allowing a
+choice specific to the point.
+
+\begin{proposition}[Frame tolerance]\label{prop:tolerance}
+Let $T=\max(2,\|x\|)$. Suppose that in the chosen coordinates
+we have $n$ independent integral frame columns with loss
+$A T^\delta$ in \eqref{eq:frame}. Then
+\[
+                   \log T\le (n+1)^{O(1)} b ,
+\]
+where $b\ge1$ bounds the logarithms of $A$, the tube constants,
+and of the geometric and rational data specified just below.
+The argument permits a separate choice of order at each point.
+\end{proposition}
+
+Use $b$ to bound $\log^+$ of each basis and inverse norm, the
+coordinates of $a_0$, the coefficients of the centered polynomial,
+the common denominator of $f$ in the lattice basis, and the
+norms of the generators and their Hessian forms. Also bound by
+$b$ the log of the inverse of every nonzero trace of a generator
+form, and of every positive least eigenvalue of the sum of a
+prefix of generator forms on a block quotient whenever positive
+definite there. The coordinate and block norms and their conversion
+constants are included. If the statement is used on a projection,
+all data are taken in the projected presentation.
+
+\begin{proof}
+Assume $\log T$ larger than a sufficiently large polynomial in
+$n+1$ times $b$. Write $a_i=\log\max(1,t_i)/\log T$ for the
+coefficients in order and append $a_{m+1}=0$, where $m=\dim U$.
+By the two trace comparisons in Section~\ref{sec:frames},
+$a_1\ge 3/4$. Give the $i$th longitudinal coordinate weight
+$a_i$. Give each transverse coordinate added in the $i$th step
+weight $-a_i/2$, and the remaining ones weight zero. Each
+entry of the affine substitution $x-a_0+M X$ in these coordinates
+is bounded by $T^{w+2\delta}$ in its row of weight $w$. This
+uses $t_i H_{d_i}(e)\le B_0$ and
+$|(H_{d_i}e)_j|^2\le (H_{d_i})_{jj} H_{d_i}(e)$ in matrix
+notation. At $t_i<1$ one uses the bounded error directly.
+Here and below the assumed polynomial can absorb all factors
+$\exp((n+1)^{O(1)} b)$ into $T^\delta$. All monomials
+have weight at most zero. Consequently the substituted
+polynomial $P=f(x+M X)$ has coefficients at most $T^{7\delta}$.
+
+For each gap $a_i-a_{i+1}\ge\lambda$ consider the rescaling
+assigning new weights $2$ to the first $i$ longitudinal
+coordinates, $-1$ to the transverse rows already retained at
+step $i$, and zero to everything else. All monomials still
+have nonpositive weight. Those of strictly negative new weight
+had actual weight at most $-\lambda/2$. For a later longitudinal
+coordinate this follows since at least one transverse factor
+comes from the prefix, and the other has actual weight at most
+minus half that longitudinal weight. For a transverse-only term
+use $a_i\ge\lambda$. A prefix longitudinal coordinate involves
+only prefix rows and has new weight zero with its two factors.
+Thus after the same substitution, retaining only new weight zero
+gives a degeneration $P'$ with
+\[
+                \|P-P'\|_\infty\le T^{-\lambda/2+7\delta}.
+\]
+Lemma~\ref{lem:orbit-rank} gives affine equivalence. Indeed
+$\log q\le b$ and $d=n^2+n$, so that even $40d\delta<\lambda/4$.
+This argument compares with the orbit of $P$ itself. There is
+no field norm in the comparison.
+
+By the triangular equivalence of Section~\ref{sec:frames},
+the sum of the first $i$ longitudinal axes is the sum of the
+real singular spaces of the active blocks for this rescaling.
+Write $h_i$ for the rank of the sum of the first $i$ Hessian
+forms. Theorem~\ref{thm:triples} gives $2i-h_i\le0$. In
+equality all the active blocks yield a separated orbit, exactly
+as in Section~\ref{sec:frames}. In the version with bounds on
+$\mu_b$, the prefix sum is positive definite on each active
+block quotient. Since its multipliers are at least
+$T^\lambda$, this already contradicts the bounds.
+
+It remains to see that some equality must occur. With the
+original weights the weight sum is
+\[
+            \sum_{i=1}^m(a_i-a_{i+1})(i-h_i/2).
+\]
+It is at least $-(2n+1)\delta$ by integrality of the
+nonzero determinant of $M$. The total contribution from gaps
+less than $\lambda$ is at most $n^2\lambda$. The other gaps
+have total length at least $3/4-n\lambda$. If all their
+coefficients were negative the sum would be at most
+$n^2\lambda-(3/4-n\lambda)/2$, a contradiction. This proves
+the proposition.
+\end{proof}
+

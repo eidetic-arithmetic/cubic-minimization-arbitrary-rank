@@ -1,0 +1,238 @@
+\subsection{A single computable function in all dimensions}\label{sec:sieve-machine}
+
+There is a way to pass from the preceding argument to natural number
+programs without computing a compatible family of Galois orbits.
+The key is to enumerate more families than the ones used in the
+proof of completeness. A program can recognize enough of their
+properties by polynomial tests. Even on an accepted family it need
+never decide whether the logarithmic argument of
+Lemma~\ref{lem:sieve-log} applies.
+
+We give the inputs for this version explicitly. Use natural numbers
+for finite arrays, with a default entry beyond the end. Encode a
+signed integer by a pair $(u,v)$ of natural numbers with value $u-v$.
+Every algebraic coefficient below uses the same numbering.
+\begin{enumerate}
+\item A presentation of real closed field arithmetic
+(\texttt{Dialect}). It numbers all real algebraic constants and
+provides computable constructors for constants, variables, shifts of
+variable blocks, field arithmetic with total inverse, the indicator
+of positivity, and universal quantification over a real tuple of
+specified finite length. A computable Boolean test at the all-zero
+assignment asks whether the answer is one. The auxiliary semantics in
+the formalization allows hyperreal parameters, but the quantifiers
+range over standard reals. At a closed sentence every operation has
+its ordinary real meaning.
+\item The effective integer frame data (\texttt{Frames.Effective}).
+On input $k,r$ give the constant and exceptional hyperplanes for
+the first $r+1$ algebraic forms in $k+1$ coordinates, without
+repetitions or zero normals. Only the horizontal columns are needed.
+For $V=(1,v)$ integral off the exceptions, there must exist $k$
+independent integral horizontal columns $h$ with
+\[
+    |l(h)|^{2r+2}\le D_r(1+\|V\|_1)|l(V)|^{2r+2}
+\]
+for every listed $l$ and each column. One can take $V$ itself for
+the extra column. No program finding the columns is required.
+\item A computable verifier (\texttt{Powers.Refutations}).
+Let $B$ be an algebraic $m\times m$ matrix and $Q$ an algebraic
+$l\times m$ matrix. Acceptance of a natural number certificate must
+imply that
+\begin{equation}\label{eq:machine-query}
+  \exists p\in\Z^m\qquad
+  \sum_i Q_{ji}\prod_h B_{ih}^{p_h}>0\qquad(1\le j\le l)
+\end{equation}
+is false. When $B$ has positive entries, let $L_{ih}=\log B_{ih}$.
+Require a certificate for every false query with $B$ positive,
+$L$ invertible, and
+\begin{equation}\label{eq:machine-envelope}
+ L\in\operatorname{span}_{\R}
+   \{D\in\Q^{m\times m}: DL\in[L]\}.
+\end{equation}
+The verifier may reject every certificate outside this class.
+\end{enumerate}
+
+\begin{theorem}\label{thm:uniform-machine}
+Given these three inputs, there is a single total computable function
+$\N\to\N$ which on every encoded instance returns an empty or
+unbounded verdict or a minimizing integer point and its exact
+rational value. The predicate for a rational threshold is computable.
+The escape predicate needs only the first input.
+\end{theorem}
+
+\begin{proof}
+We describe the changes to the sieve and the search. Every stage has
+a bounded loop over codes $0,\ldots,b$. On each chart decode the
+following candidates for a scaling test.
+\begin{itemize}
+\item Use arbitrary real algebraic pairs $A_i,Y_i$ of mutually
+annihilating idempotents. Check that $P_i=A_i+Y_i$ are nonzero
+with $P_iP_j=0$ for $i\ne j$, and that $2A_i-Y_i$ is an
+infinitesimal symmetry of the marked tensor for each $i$.
+These are precisely the separation identities needed for the
+real cover. Indeed the three eigenspaces have weights $2,-1,0$.
+The time form kills the first two and a nonzero tensor component
+must have weight sum zero. Hence only the three zero weights or
+the triple $2,-1,-1$ can occur.
+\item Supply $m$ pairs of integral matrices. Check that the two
+members of each pair are inverse and that both satisfy the action
+identities of Section~\ref{sec:sieve-real}, with scales given by
+the corresponding column of a positive algebraic matrix $B$ and
+by its termwise inverse.
+\item Supply a natural number $c>1$ and $m$ integer vectors $z_i$.
+Require
+\[
+   \prod_{k,h}\max(B_{kh},B_{kh}^{-1})\le c,\qquad
+   c^{-1}\le
+     \frac{\prod_h B_{kh}^{(z_i)_h}}{c^{(m+1)\delta_{ki}}}
+   \le c
+   \quad\text{for every }k,i .
+\]
+\end{itemize}
+Ignore candidates failing any check. For the rank check, the
+columns $Lz_i$ differ from $(m+1)(\log c)e_i$ entrywise by at
+most $\log c$. Applying their matrix to a vector at a coordinate
+of maximal modulus proves injectivity, so $L$ is onto. Rounding
+any preimage under $L$ down coordinatewise costs at most $\log c$
+in every image coordinate by the product test. Thus the requested
+covering constant in \eqref{eq:sieve-cover} can be taken to be
+$c$. Conversely an onto $L$ admits such certificates by taking $c$
+large enough and rounding preimages of $(m+1)(\log c)e_i$.
+All the actual checks use only real algebraic numbers.
+
+Retain the scaling test with this constant and the frame retest
+using these letters. For a normalized point $Z=gX$ in the
+$b$-box still require integrality. Replace the sign table in that
+box by the following exclusion. Inspect all $l$, codes of $Q$ and
+certificates through $b$ for the given $B$. Whenever the verifier
+accepts, forbid the existence of real linear forms $u_j$ satisfying
+\begin{equation}\label{eq:match-real}
+   u_j(AX)>0,\qquad u_j(A_i Z)=Q_{ji}\quad\text{for every }j,i ,
+       \qquad A=\sum_i A_i .
+\end{equation}
+These are ordinary real quantifiers. On a genuine integer point take
+the covering word for $g$. Its inverse yields a solution of
+\eqref{eq:machine-query} whenever \eqref{eq:match-real} holds. Thus
+even a candidate for which \eqref{eq:machine-envelope} fails cannot
+remove a true witness.
+
+For the converse take the chart and full array of the completeness
+proof. The generators of Proposition~\ref{prop:one-sieve-unit}
+give an accepted code by the rank argument. The proof of
+Lemma~\ref{lem:sieve-log} gives \eqref{eq:machine-envelope}
+for this array. The same boundedness argument now puts $Z$ in a
+fixed box. Along the selected subsequence we may take $Z$ to be a
+single integer point. The actual walls $W_j$ give one fixed
+algebraic array $Q_{ji}=W_j(A_iZ)$. If the word sought in
+\eqref{eq:sieve-query} did not exist, \eqref{eq:machine-query}
+would be false. Its certificate, the number of rows and the
+coefficient code would all be included eventually. The leading signs
+give \eqref{eq:match-real} with $u_j=W_j$, a contradiction. The
+lifting argument now gives the original integer witness. This order
+of the proof is useful. The coefficient codes need no bound as a
+function of the box size.
+
+The antecedents of the tests and their conclusions are compiled to
+real expressions by computable operations on codes, including loops
+of input-dependent length. In particular the same compilation works
+for both escape certificates. For an integer numerator threshold run
+two searches. The first enumerates feasible integer witnesses.
+The second enumerates pairs consisting of a successful lower-bound
+test and a failed sieve stage. Failure of the threshold supplies a
+lower bound, so the two searches recognize complementary sets.
+This proves computability by Post's theorem. Apply the threshold
+test to the zero objective for emptiness. To verify a proposed
+finite answer check feasibility and the numerator, copy the positive
+denominator, and exclude the preceding numerator. Exactly one of
+the three verdicts has a witness, so searching for an accepted
+output is total. Comparing the finite value with a rational bound
+gives the last threshold assertion.
+\end{proof}
+
+The formal statements in the directory \texttt{effective} are
+\texttt{optimizer\_spec}, \texttt{below\_spec} and
+\texttt{unbounded\_computable} in the namespace
+\texttt{CubicMin.Machine}. They use Mathlib's \texttt{Computable}
+and \texttt{ComputablePred}. All dimensions occur inside the
+specification of the one function. One can use the three inputs as
+follows. Isolating intervals and real elimination give the first,
+and (F) gives the second. For the third, compute $[L]$ by
+multiplicative relations among the positive entries of $B$.
+The rational solutions of $D[L]\subseteq[L]$ are exactly those of
+$DL\in[L]$. Hence \eqref{eq:machine-envelope} can be checked by
+rational linear algebra, using the same relations for the final
+membership. To recognize invertibility it suffices to search for
+the displayed rank certificate. Off this domain the verifier
+can remain silent. On this domain the proof of
+Lemma~\ref{lem:sieve-log} works starting from the expansion in
+\eqref{eq:machine-envelope}, and the recursion of
+Proposition~\ref{prop:sieve-signs} applies under (U) and (S).
+A finite accepting computation of this negative search serves as
+certificate. Section~\ref{sec:sieve-checker} gives the construction
+verified in Lean, which avoids even the envelope test. The reduction
+supplies no bound on computation time.
+
+\begin{corollary}\label{cor:effective-escape}
+Escape to negative infinity is computable in arbitrary dimension
+without arithmetic hypotheses. On the numbering below, the uniform
+optimizer and rational threshold theorem require just the effective
+frame data and the verifier for \eqref{eq:machine-query}.
+\end{corollary}
+
+\begin{proof}
+We supply the first input of Theorem~\ref{thm:uniform-machine}
+within the computability proof. A natural number for a real
+algebraic constant specifies a rational polynomial and an open
+rational interval. Use the unique zero in that interval if there
+is exactly one, and otherwise use zero. Every output is algebraic,
+since the zero polynomial cannot have a unique root on an open
+interval. Every real algebraic number has such a code by isolation
+from the other real roots.
+
+For the numerical implementation of Section~\ref{sec:sieve-rcf},
+store an integer polynomial as a difference of two sums of
+monomials, each a list of variable indices. To represent a
+rational function on a piece, store its two polynomials and a
+conjunction of polynomial signs. Keep a positive denominator,
+including in the reciprocal branch by using $ab/a^2$ for the
+inverse of $a/b$ when $a\ne0$. For a sign query at roots the
+compiled program sums over binary masks. For $w>0$ the two
+choices of factor are $w,w^2$, and for $w=0$ they are $1,-w^2$.
+The sum of the signs of all the products is positive exactly
+when the conjunction holds and is always nonnegative. Thus the
+sum over distinct roots can be tested by Sturm--Tarski queries.
+The Euclidean loop carries two polynomials and two scalars
+representing the affine function of the remaining index. A swap
+subtracts that index from the end-sign difference. Trimming leaves
+it unchanged. The loop bound comes from the input coefficient
+arrays, so it works for all specializations at once.
+
+Encode a real function by a predicate in its arguments and an
+extra output coordinate. Take the unique value when it exists
+and zero otherwise. This convention gives a total semantics to
+an arbitrary input code. Composition is existential quantification
+over intermediate values. A block of $n$ variables is eliminated
+by iterating one-coordinate projection $n$ times. Even the graph
+of an algebraic literal is a formula over the prime field. At a
+closed test, polynomial signs are computed by comparing the counts
+of constant monomials on the two sides.
+
+In Lean one additional detail arises from the specification of
+\texttt{Dialect}. The evaluation laws also apply at nonstandard
+assignments, while a binder always quantifies over standard reals.
+Accordingly a constructor stores the operation and its arguments
+alongside the compiled graph. At a standard assignment use the
+graph. At a nonstandard assignment use the recorded operation on
+its strictly smaller argument codes. The two descriptions agree
+for each constructor at a standard assignment by the compilation
+proof. In particular a shift that drops a nonstandard variable
+can call the graph on the remaining assignment. Only the graph is
+needed for the decision at zero.
+
+{\emergencystretch=3em
+The file \texttt{CubicComputability.lean} applies the theorem to
+the program constructed in \texttt{QE.dialect}. The declarations
+for escape, minimization and threshold testing are respectively
+\texttt{escape\_spec}, \texttt{minimize} and \texttt{decideBelow}.\par}
+\end{proof}
+

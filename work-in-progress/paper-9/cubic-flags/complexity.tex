@@ -1,0 +1,148 @@
+\section{Complexity at each fixed recession rank}\label{sec:complexity}
+
+Write $L$ for total binary input length and $r$ for the dimension
+of the span of the recession cone. The decision problem is whether
+$f(x)\le t$ somewhere on $P\cap\Z^n$, with all input data rational.
+
+\begin{theorem}[Every fixed recession rank]\label{thm:complexity}
+Assume (F), (U) and (S). Then the following hold.
+\begin{enumerate}
+\item For every fixed $r\ge0$, threshold at recession rank at most
+$r$, or exactly $r$, in variable ambient dimension is strongly
+$\mathsf{NP}$-complete. Strict positivity is strongly
+$\mathsf{coNP}$-complete. For the fixed orthant in any fixed
+dimension at least three, threshold is $\mathsf{NP}$-complete
+using the hardness input \cite{wei}.
+\item The minimum value, with codes for emptiness and unboundedness,
+has polynomial bit length for fixed $r$. Computing it is
+$\mathsf{FP}^{\mathsf{NP}}$-complete under polynomial-time
+metric reductions in variable ambient dimension for each such
+rank. An attaining point of least maximum norm, when one exists,
+can be returned in time polynomial with an $\mathsf{NP}$ oracle
+in input length plus the length of that output.
+\item For fixed ambient dimension $n$, threshold and the value
+with status codes take deterministic $2^{O_n(L)}$ bit operations,
+and a finite optimum has $O_n(L)$ bits.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For membership one may first use the fixed-rank unboundedness
+certificate of \cite{unboundedcx}. Unboundedness implies a positive
+threshold answer. In the remaining argument, for completeness
+assume boundedness below and a positive threshold answer.
+For soundness every accepting certificate will imply a positive
+answer regardless of boundedness.
+
+The chart construction gives polynomial-bit bases and generators
+by the determinant bounds of \cite{unboundedcx}. In fixed ambient
+dimension these bit lengths are $O_n(L)$. The same holds on each
+subsequent slice in the fixed chart dimension by integer normal
+forms and the small-slice bounds. There are at most $r$ dimension
+drops after the first chart. Hence a positive instance has either
+a short ordinary witness, or an integral chart $x=b+Vy$ with
+$y\in\N^k$, $k\le r$, of polynomial description length and a
+certificate of the type in Proposition~\ref{prop:rep} for its
+pulled back polynomial. One may compose the parametrizations on
+the selected branch into this one chart. Verify $b\in P$ and
+that each column of $V$ is a recession vector.
+
+Here is a direct verifier for the second case. It does not have
+to verify that the proposed chart came from any particular
+exceptional list. In chart coordinates use the formal expression
+\[
+             Y=p+\sum_{j\in\Omega}\frac{v_j}{\alpha_j}
+\]
+with $p$ rational and small vectors $v_j$ in the Galois field.
+The array of vectors is equivariant, and $v_j$ in the construction
+is the projection of the bounded representative to slot $j$.
+Check the field data, the action on triples, the specified embedding
+and complex conjugation, and the prescribed products $c_b$.
+These are bounded-degree algebraic tests. In particular one can
+verify a primitive polynomial, all its roots in the field, and
+the automorphism tables by exact arithmetic. Require the action
+and the product constraints of Section~\ref{sec:decision}, with
+one real and a conjugate pair over each block.
+
+Test that $f(b+VY)$ is a constant at most $t$ as a Laurent
+identity after eliminating one variable per triple by its
+prescribed product. Verify lattice membership by substituting
+the given residues in the polynomial expression for $Y$ obtained
+using those products, checking the denominator clearing modulus
+as after Proposition~\ref{prop:rep}. Verify the $1/2$ error
+bound for the chosen $R$ from the $v_j$ and $c_b$. Impose the
+strict multiplier bounds and the exact remaining wall tests in
+the real slots by Theorem~\ref{thm:certificates}, together with
+the product and residue requirements. Thus acceptance supplies
+an actual integer point satisfying the original walls and the
+threshold, even when an approximating sequence of units was used
+in the proof of existence. The short data of Sections~\ref{sec:small}
+and~\ref{sec:certificates} prove completeness.
+In particular the required verification at rank five uses
+polynomial bit arithmetic under the stated inputs.
+
+Strong hardness follows already on a binary box with extra
+nonnegative rays. Encode a three-clause satisfiability instance
+by the usual linear clause inequalities and $0\le x_i\le1$,
+add $r$ free nonnegative variables, and take objective zero
+at threshold zero. If a nonempty polyhedron of exact recession
+rank is desired, use clauses of three distinct literals so that
+all coordinates $1/2$ are feasible. Complementation and shifting
+give the strict positivity result. The fixed-orthant claim
+uses \cite{wei} and padding by unused nonnegative variables.
+
+For the value bound, run the existence argument on a chart
+containing a minimizer, with its origin as incumbent. The
+ordinary witness has small value. In the second case the value
+is given by the bounded representative and small product data
+and is rational, so it has small bit length too. The earlier
+slice transformations preserve the value. Clear denominators
+and use the unboundedness and feasibility decisions and binary
+search. For the lower bound encode a polynomial-time computation
+with an $\mathsf{NP}$ oracle by a Boolean circuit guessing its
+answer transcript and certifying each yes answer with a witness.
+Require no certificate for a no answer. Lexicographic maximization
+of the transcript in chronological order makes all answers
+truthful by induction. Pad the computation to fixed length with
+dummy queries. Encode the circuit by linear gate inequalities
+on binary variables and minimize the negative binary value of
+the transcript. Extra unused rays give any specified recession
+rank. The original output is computable from the optimum and
+the input in polynomial time. This proves metric hardness.
+For the attaining point, find the least successful integer box
+radius by doubling and binary search at the known minimum.
+Binary search on successive coordinates then finds an attaining
+point within that box. All calls have rank at most the original
+rank and polynomial length in the indicated input and output sizes.
+
+Finally for fixed $n$ use the earlier polynomial-time unboundedness
+test \cite{unboundedcx} or its exponential-time specialization.
+The ordinary small witnesses, chart data, field data and the
+bounded number of small guesses outside the compact verifier
+range over $2^{O_n(L)}$ choices, each using $O_n(L)$ bits in
+total. For each use the deterministic state calculation of
+Theorem~\ref{thm:certificates}. Searching the $O_n(L)$-bit
+value range by threshold calls retains the time bound.
+\end{proof}
+
+\paragraph{Expanded output.}
+Even the rank-five family in \cite[Theorem on witnesses of
+exponential bit length]{mono} needs $2^{\Omega(L)}$ coordinate
+bits. The time claim in part (3) covers the value. The density
+step used for the decision certificate does not estimate the time
+of the first return to a shrinking target.
+
+\paragraph{Unrestricted lower bound.}
+Let $\mathrm{SC}_3$ be positivity of a signed sum of cube roots
+of positive binary integers with binary integral coefficients.
+The adaptive reduction in \cite[Part IV, equations (A18)--(A24)]{adaptive}
+proves $\mathsf{NP}^{\mathrm{SC}_3}$-hardness of unboundedness
+on explicitly given rational cones. The same construction gives
+this many-one lower bound for threshold. In a yes instance the
+constructed objective is unbounded below. In a no instance its
+values are at least $-\max(R^2/(4c),E(E+1))$ by (A23) there, with
+positive quantities of polynomial description length computed
+in the reduction. Take the threshold one below this lower bound.
+Strict positivity has the complementary hardness by shifting.
+The upper bounds proved here for each fixed rank do not assert
+a polynomial certificate size independent of the rank.

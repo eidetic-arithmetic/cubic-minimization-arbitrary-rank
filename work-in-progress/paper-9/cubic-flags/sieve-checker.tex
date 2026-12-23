@@ -1,0 +1,234 @@
+\subsection{Checking power inequalities by finite proofs}\label{sec:sieve-checker}
+
+We now supply the third input of Theorem~\ref{thm:uniform-machine}.
+There is a reason to distinguish recognition of a negative answer
+from running the recursion of Proposition~\ref{prop:sieve-signs}.
+The verifier can require a real implication at each recursive call.
+The implication suffices for soundness even if the proposed subspace
+is larger than the one in the proof of termination. Only completeness
+needs a choice of a subspace of strictly smaller quotient dimension.
+In particular we never have to recognize \eqref{eq:machine-envelope}.
+
+\paragraph{An elementary relation bound.}
+We first give a way to verify a bound for all the character kernels
+and all the translations needed in a finite proof. It uses a common
+integer polynomial and the given positive real embeddings.
+
+\begin{lemma}\label{lem:relation-path}
+Let $\alpha$ be an $a\times n$ matrix of positive algebraic numbers,
+$n\ge1$, and set
+\[
+ K=\left\{z\in\Z^n:\prod_j\alpha_{ij}^{z_j}=1
+                    \text{ for every }i\right\}.
+\]
+Take an integer $D>0$ and a monic polynomial
+$X^d-\sum_{j<d} f_j X^j$ with integer coefficients and $d\ge1$
+vanishing at every $D\alpha_{ij}$. Put
+\[
+ H=\left(D+\sum_{j<d}|f_j|\right)^n,\qquad
+ T=(2H)^{d^n},\qquad N=(HT+1)^a .
+\]
+Fix one coordinate $j_0$. The part of $K$ with $z_{j_0}=0$
+is generated under addition by its elements in $[-N,N]^n$.
+If $K$ has a point with $z_{j_0}=1$, it has such a point in
+the same box.
+\end{lemma}
+
+\begin{proof}
+For $z\in K$ and $R=\|z\|_\infty>N$ take the componentwise
+floors $p_k=\lfloor kz/R\rfloor$ for $0\le k\le R$. Each coordinate
+changes by at most one per step, monotonically from $0$ to $z_j$.
+For a single row $\beta$ of $\alpha$ write
+\[
+ \gamma_k=D^n\prod_j\beta_j^{-p_{k,j}},\qquad
+ r_j=kz_j-Rp_{k,j}.
+\]
+Since $0\le r_j<R$ and $\prod_j\beta_j^{z_j}=1$, we have
+\[
+ \gamma_k^R=\prod_j D^{R-r_j}(D\beta_j)^{r_j}.
+\]
+Thus $\gamma_k$ is an algebraic integer. Every conjugate of a root
+of our polynomial has modulus at most $D+\sum|f_j|$, by dividing
+the root equation by the modulus to the power $d-1$ when that
+modulus exceeds one. It follows that every conjugate of $\gamma_k$
+has modulus at most $H$, independently of $R$.
+
+For any $k,l$ the difference $\gamma_k-\gamma_l$ has at most
+$d^n$ distinct conjugates, since the images of the $n$ entries in
+the row determine the difference. If it is nonzero, the product
+of its distinct conjugates is a nonzero rational algebraic integer.
+Bounding all factors except the given one by $2H$ gives
+$T|\gamma_k-\gamma_l|\ge1$. Hence the integer
+$\lfloor T\gamma_k\rfloor\in[0,HT]$ determines $\gamma_k$
+among the values for that row.
+
+The list of these integers over all rows has at most $N$ values.
+Among $p_0,\ldots,p_N$ two labels agree, say at $k<l$.
+Then $u=p_l-p_k$ and $z-u$ are in $K$ with norms at most
+$l-k$ and $R-(l-k)$ respectively. Both are strictly smaller
+than $R$. For a distinguished coordinate initially zero both
+parts have zero there. For one initially equal to one exactly
+one part has a one and the other a zero. Induction proves both
+assertions.
+\end{proof}
+
+A common polynomial exists by clearing denominators, taking one
+monic integral equation per entry and multiplying. The verifier
+searches within an input bound $c$ for $D$, the degree and a code
+for the coefficients. It checks each equation in the real field
+and requires $N\le c$. Every sufficiently large $c$ works.
+The bound does not require any degree estimate for an ambient
+number field. It uses at most $d^n$ conjugates \emph{per row}.
+In Lean the polynomial has degree $\mathtt{d}+1$ and the results
+are \texttt{Relation.Bound.homogeneous},
+\texttt{Relation.Bound.affine} and \texttt{Relation.testProgram}
+in \texttt{CubicMin.Machine}.
+
+\paragraph{Subspaces and translates.}
+Write $V$ as the kernel of an integer matrix $A$. To consider
+$x\in V\cap\Z^m$ with $\exp(lLx)=e$ for an integral row $l$ and
+$e>0$ algebraic, use columns indexed by $(n,x)$, with the rows
+\[
+    (1,2^{A_{i1}},\ldots,2^{A_{im}}),\qquad
+    (e^{-1},\exp(lLe_1),\ldots,\exp(lLe_m)).
+\]
+Here $e_j$ are coordinate vectors. All entries are Laurent
+monomials in algebraic numbers. The equations in
+Lemma~\ref{lem:relation-path} say exactly that $x\in V$ and
+$\exp(lLx)=e^n$. The case $n=1$ provides a bounded representative
+whenever a representative exists. The case $n=0$ allows verification
+of the containment of all homogeneous solutions in any proposed
+linear subspace by inspecting the box. In particular taking
+$l=0,e=1$ lets us check $LV\subseteq V$. It suffices to test the
+integer points since $V$ is rational. The condition $Lx\in V$ is
+tested on $\exp(Lx)$ by the Laurent equations of $V$. These
+checks apply also to the ignored subspace $U$.
+
+\paragraph{Logarithms in the direction test.}
+For each positive entry $B_{ij}$ and a common positive integer
+$t$, take $u>0$ with $u^t=B_{ij}$ and use the inequalities
+\[
+  t(1-u^{-1})\le A_{ij}\le t(u-1).
+\]
+They contain $L_{ij}$ by $\exp(x)\ge 1+x$. To see convergence
+directly put $p=t(u-1)$, $q=t(u^{-1}-1)$. Bernoulli's inequality
+gives $p\le B_{ij}$, $q\le B_{ij}^{-1}$ and $p+q\ge0$.
+Thus $t(p+q)=-pq\le(B_{ij}+B_{ij}^{-1})^2$.
+Use the proof of the direction test in
+Proposition~\ref{prop:sieve-signs} with rational centers within
+$1/(2b+2)$ of $L$ and radii $1/(b+1)$. Once $b$ succeeds, one
+$t$ puts every interval inside the corresponding rational box.
+Only the polynomial tests on $u$ and $A_{ij}$ enter the verifier.
+
+
+\begin{theorem}\label{thm:checked-negative}
+Assume effective estimates (U) in the following single-row form.
+Given $B$, a row with nonzero coefficients as in
+Proposition~\ref{prop:sieve-signs} and $b$, a total program gives
+a cutoff for the lower estimate in the large case there and a
+finite list of algebraic numbers. Whenever a nonempty subsum
+vanishes at $Lx$, $x\in\Z^m$, some pair of distinct terms has
+$\exp((l_i-l_j)Lx)$ on the list. The requirements apply to
+positive $B$. Then there is a computable sound verifier for
+negative answers to \eqref{eq:machine-query}. Under the real
+logarithm case of (S) it is complete on the promise of
+Theorem~\ref{thm:uniform-machine}.
+\end{theorem}
+
+\begin{proof}
+The verifier requires $B>0$ entrywise. A certificate is a finite
+set of natural numbers. Each number records $V,U$, a system $s$
+of rows, and integers $b,t,c$ with $c\ge b$ and $t>0$. Its
+assertion is that no $x\in V\cap\Z^m$ satisfies $s$ at $Lx$.
+Write $s^*(y)$ for the Laurent polynomial tests of $s$ on
+positive coordinates, so $s^*(\exp z)$ means that $s$ holds at
+$z$. Allow a citation at $(W,y)$ if a strictly smaller record has
+the given code for $W$ as its exponent space and its own Laurent
+tests hold at $y$. The ignored space can change. An unused
+coordinate of the numerical encoding lets us put a new record
+above any finite set of records.
+
+Check $U\subseteq V$, invariance of both spaces, the reduced
+conditions on $s$, and the direction test with $b,t$. Check that
+$c$ dominates the cutoffs of all the single rows, and test that no
+solution exists in the $c$-box. Impose two further requirements.
+\begin{enumerate}
+\item For each row, each difference $l$ of forms of distinct
+terms, and each positive $e$ in its list, verify the relation
+cutoff at $c$. Require a space $W$ with code at most $c$.
+For each $x\in V\cap\Z^m$ in the box with $lLx=0$, require
+$x,Lx\in W$. For each $r\in V\cap\Z^m$ in the box with
+$\exp(lLr)=e$, require for all $y\in\exp W$ that
+$s^*(\exp(Lr)y)$ permits a citation at $(W,y)$. Multiplication
+is coordinatewise.
+\item If all tests in $s$ are strict, take every direction $v$
+in the $b$-box in $(V\setminus U)\cap\Z^m$. For all $y\in\exp V$
+require that the leading system in direction $v$, evaluated as
+Laurent tests at $y$, permits a citation at $(V,y)$.
+\end{enumerate}
+The final test requires that every positive $y$ with $Qy>0$
+permit a citation from the entire set at $(\R^m,y)$, using a
+fixed code for the full space. The sets $\exp W$ and $\exp V$
+are defined on positive coordinates by integer monomial equations.
+All these are bounded searches and real field tests. In particular
+a variable integer exponent in $[-c,c]$ can be evaluated by
+testing its absolute value against $0,\ldots,c$ and using the
+reciprocal for a negative exponent.
+
+For soundness, take a false record of least numerical code and
+a solution $x$ of least squared length. A vanishing subsum gives
+one of the listed possibilities by (U). The relation lemma gives
+a checked $r$ with matching ratio, and its homogeneous assertion
+gives $x-r,L(x-r)\in W$. The first requirement gives a smaller
+false record at $x-r$. In the remaining case the solution is
+outside the checked box, and the lower estimate and direction
+test force the leading signs as in Proposition~\ref{prop:sieve-signs}.
+The second requirement gives a smaller false record at $x$.
+This proves the assertion of every record, and the final implication
+excludes a witness to \eqref{eq:machine-query}.
+
+For completeness work under \eqref{eq:machine-envelope} with $L$
+invertible. The proof of Lemma~\ref{lem:sieve-log} applies directly
+from the displayed span condition. Induct on $\dim V-\dim U$
+for a system with a free offset in $U$. The real projection in
+Proposition~\ref{prop:sieve-signs} is pointwise. For every
+$z\in V$ the existence of an offset at $z$ is equivalent to the
+disjunction of the reduced systems at $z$. Each of those systems
+is infeasible on the lattice if the original projected problem is.
+Thus records for the reduced systems provide all the required
+citations on the positive torus.
+
+For a reduced system first choose the direction parameters.
+For each cancellation use the space $V'$ of
+Proposition~\ref{prop:sieve-signs} for $W$. Fix the codes of these
+finitely many spaces and take $c$ sufficiently large for all
+cutoff and code requirements. Now the translates to cover are
+finite. Each is infeasible on $(W,U)$ even with the offset, since
+a solution would translate back to a solution of $s$. In the
+strict case each leading system with offset in $U+[Lv]$ is
+infeasible by the density argument of that proposition. Both
+kinds of calls decrease the dimension difference. Take the
+union of their finite proofs and append the present record.
+Union preserves verification since each citation stays available.
+At the root project with zero offset. This proves completeness
+without a bound on the proof length.
+\end{proof}
+
+\begin{corollary}\label{cor:effective-minimum}
+On the algebraic numbering of Corollary~\ref{cor:effective-escape},
+effective frame data, the single-row estimates of
+Theorem~\ref{thm:checked-negative} and real logarithm independence
+suffice for uniform Turing computability of exact cubic integer
+minimization and the rational threshold predicate in every rank.
+\end{corollary}
+\begin{proof}
+\emergencystretch=3em
+Use the verifier in Theorem~\ref{thm:uniform-machine}.
+The Lean proof takes numerical bounds and finite lists through
+the two interfaces \texttt{Frames.Effective} and
+\texttt{Powers.EffectiveUnits}. Its hypothesis
+\texttt{RealLogIndependence} is a proposition used in completeness.
+The namespace \texttt{CubicMin.Machine} contains \texttt{effective\_minimize} for the optimizer and
+\texttt{effective\_below} for the threshold. Section~\ref{sec:explicit}
+derives both interfaces from a single numerical inequality.
+\end{proof}

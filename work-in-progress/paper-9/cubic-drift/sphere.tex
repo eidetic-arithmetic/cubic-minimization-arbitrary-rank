@@ -1,0 +1,152 @@
+
+\section{A cubic that computes every integer circuit on a ray}
+\label{sec:sphere}
+
+Straight-line programs below have integer constants $0,1$ and
+binary addition, subtraction and multiplication. Binary integer
+constants can be made from these operations. Reuse of \emph{both}
+inputs to multiplication is allowed. Let $c=4/5$ and $\lambda=3/5$.
+
+\begin{lemma}[Simultaneous scaling]\label{lem:sphere}
+Given an integer straight-line program of size $s$ with designated
+values $A_j$, one can construct in polynomial time a rational cone
+with scale $t\ge0$, variables $z$, a rational cubic form $F$
+and rational linear forms $L_j$ in $z$ with the following properties.
+\begin{enumerate}
+\item The cone is given by linear equations and box bounds
+$|z_i|\le t$. The zero set of $F$ there is a rational ray
+$(t,tz^*)$. On the ray $L_j(tz^*)=t b A_j$ for a common $b>0$.
+\item For a positive rational $\eta$ of polynomial bit length
+computed in the construction,
+\[
+                F(t,z)\ge\eta\,t\|z-tz^*\|^2
+\]
+on the entire real cone. All $L_j$ have coefficient $\ell^1$
+norm at most one.
+\end{enumerate}
+Neither $b$ nor the entries of $z^*$ have to be written out.
+\end{lemma}
+
+\subsection{Retaining old registers}
+
+We describe the computation first at $t=1$. Split a vector into
+the live coordinates $p$ and the remaining coordinates $v$.
+The live coordinates will retain the earlier registers.
+Pad $v$ by zeros to a multiple of four. On each quadruple use
+\[
+ I(x,y,z,w)=(-y,x,-w,z),\qquad
+ J(x,y,z,w)=(-z,w,x,-y).
+\]
+Then $v,Iv,Jv$ are pairwise orthogonal with equal norm.
+After padding $p$ by zeros, take an orthogonal rational change
+of the live variables with coordinates $(a,u)$, where $u$
+has even dimension. Let $J_0$ be rotation by a quarter turn
+in each successive pair of $u$. Use the following map, with
+the semicolon separating live from remaining output coordinates:
+\begin{equation}\label{eq:retention}
+ T(p,v)=\big(
+       c p,\ \lambda a^2\ ;\
+       \lambda(\|u\|^2+\|v\|^2),\
+       \lambda a(u+J_0u),\
+       cv+\lambda a(Iv+Jv)\big).
+\end{equation}
+Padding the old $p$ with zeros need not increase the number of
+retained coordinates. In particular only \emph{one} live coordinate
+is added. With $R=\|p\|^2+\|v\|^2$ we have the identity
+\[
+ \|T(p,v)\|^2=c^2R+
+    \lambda^2\big(a^4+(R-a^2)^2+2a^2(R-a^2)\big)
+             =c^2R+\lambda^2R^2 .
+\]
+Its use of the previous $v$ is important. Keeping a full copy
+of the vector as well as a separate quadratic image at every
+step could make the dimension exponential. Here the length of
+$v$ increases only by the padded live dimension plus a constant.
+
+We can take $a$ to be any rational linear form in $p$ of
+coefficient norm at most one. To complete its row to a rational
+unit vector, write the nonnegative deficit as $h/d^2$, using
+a common denominator $d$. Each binary place in $h$ is one or
+two squares of powers of two. Append their roots divided by $d$
+on new zero coordinates. The reflection through the hyperplane
+orthogonal to the difference from the first coordinate vector
+gives the orthogonal completion, using the identity for zero
+difference. This needs polynomial time and polynomial length
+in the description of the row.
+
+\subsection{Simultaneous scaling for a whole program}
+
+Start at the live vector $(1)$ with no other coordinates.
+Maintain each register $A_i$, including the constant one,
+by a row $p_i$ of coefficient $\ell^1$ norm at most one on
+the current live vector. Its value on the ideal vector is
+$b_0 A_i$ for a common scale $b_0>0$, initially one.
+We explain a layer that retains all these registers and
+executes one more program gate.
+
+List every product needed, including $A_i\cdot1$ for retention.
+An addition or subtraction can use the two products by one.
+For a product $A_i A_j$ use two steps of \eqref{eq:retention}
+with the rows $(p_i+p_j)/2$ and $(p_i-p_j)/2$ on the
+\emph{old} live coordinates. All rows for a layer are fixed
+before the first step and use just these coordinates, which
+are scaled by $c$ at each step. If the layer takes $l$ steps,
+the new live coordinate created at position $h$ at the end
+of the layer has value
+\[
+      \lambda c^{l+h-2}b_0^2
+                    \big((A_i\pm A_j)/2\big)^2 .
+\]
+Multiply that coordinate in the new readout row by
+$c^{l-h+2}/4$. Subtracting the two resulting terms realizes
+the product at the common new scale
+$\lambda c^{2l} b_0^2/4$. A sum or difference of two
+products uses at most four terms with coefficients of
+magnitude at most $1/4$. Thus the invariant holds. All
+new rows have bit length polynomial in $l$, independently
+of the old bit lengths. The number of steps, the row sizes,
+the padding and all vector lengths are polynomial in $s+1$.
+Read the requested $L_j$ on the last vector.
+
+\subsection{Cubic cost and stability}
+
+Let $T_i$ denote the successive maps. For a step from $x$
+to $w$ homogenize $T_i$ to degree two using $t$, writing
+$T_{i,t}$. Use the cubic form
+\[
+ P_i=t\|w\|^2-2\langle w,T_{i,t}(x)\rangle+
+               (c^2+2\lambda^2)t\|x\|^2-\lambda^2 t^3.
+\]
+Use separate vectors at all steps, pin the first to $(t)$
+and use the stated boxes. For $t>0$ write $u_i$ for the
+vectors divided by $t$, starting at $u_0=(1)$. Put
+\[
+  e_i=\|u_i-T_i(u_{i-1})\|,\qquad d_i=\|u_i\|^2-1 .
+\]
+Exactly $P_i/t^3=e_i^2-\lambda^2d_{i-1}^2$. In particular
+there is no linear term in $d_{i-1}$.
+
+Take $N$ at least two and at least the largest padded vector
+length. On the boxes,
+\[
+ |d_i|\le B(e_i+|d_{i-1}|),\qquad B=10(N+1)^2 .
+\]
+Indeed $\|u_i\|\le\sqrt N$, $\|T_i(u_{i-1})\|\le N+1$
+and $c^2R+\lambda^2R^2-1=(R-1)(1+\lambda^2 R)$.
+For $K=8B^2$ use $F=\sum_{i=1}^m K^{m-i}P_i$, where $m$
+is the number of steps. Squaring the preceding bound,
+summing with weights $K^{-i}$, and using $d_0=0$ gives
+\[
+ \sum K^{-i}d_{i-1}^2\le\tfrac13\sum K^{-i} e_i^2,\qquad
+               F\ge\tfrac23t^3\sum_i e_i^2 .
+\]
+The exact sequence consists of rational unit vectors.
+For completeness a bound $D\ge1$ on all Lipschitz constants
+on the boxes can be computed by summing the absolute
+coefficients of the first derivatives and adding one.
+Let $u_i^*$ be the exact sequence. Successive substitution
+gives $\|u_i-u_i^*\|\le\sum_{h\le i}D^{i-h}e_h$.
+These bounds prove the lemma, for instance with
+$\eta=1/(2(m+1)^2 D^{2m})$. At $t=0$ all boxes collapse.
+Padding with a dummy gate permits $m\ge1$ throughout.
+\hfill$\square$

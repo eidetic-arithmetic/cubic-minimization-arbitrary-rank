@@ -1,0 +1,334 @@
+
+\section{A dimension inequality without a splitting hypothesis}\label{sec:intrinsic}
+
+We now remove the splitting hypothesis of
+Theorem~\ref{thm:triples}. This strengthening is independent of
+the integral frame. It also gives an inequality for \emph{every}
+subspace of the singular flat, useful when the growth rates
+are unequal. The proof is at the level of linear algebra over
+algebraic numbers, with a compactness argument for Hermitian
+forms in the equality case. The Lean proof in the preceding
+section applies to the earlier statement.
+
+Retain the assumptions at the start of Section~\ref{sec:triples}
+on the rational cubic $C$, the positive semidefinite $H_d$,
+its kernel $W$, zero radical, $B(W,W,V)=0$, and full rational
+envelope. Work on the whole $V$ over $\ol\Q$ and then over
+$\C$, writing $n=\dim V>0$ and $m=\dim W$. For subspaces $D,U$
+write
+\[
+          K_D(U)=\{x\in D:B(U,x,V)=0\},\qquad K(U)=K_V(U).
+\]
+All dimensions refer to vector spaces.
+
+\begin{theorem}\label{thm:intrinsic}
+No splitting assumption is required for the following conclusions.
+\begin{enumerate}
+\item For every rational $D\subset V$ and $U\subset W\cap D$,
+\[
+                \dim D-\dim K_D(U)\ \ge\ 2\dim U .
+\]
+In particular $3\dim(W\cap D)\le\dim D$.
+\item If $3m=n$, the cubic is a direct sum of trilinear
+blocks as in Theorem~\ref{thm:triples}. In particular there
+exists a complement $Y$ to $W$ with $C|_Y=0$. The three
+slots of each finest block are the conjugates of its real
+singular space and form a direct sum.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Two dimensions for each lost dimension}
+
+Take the distinct conjugates $W_i$ of the \emph{whole} $W$,
+indexed by a transitive Galois set $I$ of cardinality $N$.
+We have $\bigcap_i W_i=0$ by full span and zero radical.
+Use all involutions obtained by conjugating complex
+conjugation, with center $j$ the corresponding image of $W$.
+Use $\tau$ also for the semilinear action on vectors. With
+$d_j$ the corresponding image of $d$, the implication
+\[
+               v\notin W_j\quad\Longrightarrow\quad
+                      B(d_j,v,\tau v)\ne0
+\]
+follows precisely as in \eqref{eq:positive-conj}.
+Hence the uniqueness of the center and the support rules
+\eqref{eq:reflection}--\eqref{eq:reflection2} hold on $I$.
+No projector occurs in those rules.
+
+For $i,j$ there is an allowed involution $\sigma$ with
+$\sigma i=j$. In fact in the doubling argument proving
+\eqref{eq:reflection2}, interchange the starting indices
+so that $x_0=i$. The other center lies on that orbit and
+every $x_{2t}$ is the image of $i$ by an allowed involution.
+If $l$ is the center of $\sigma$, the support rules give
+\[
+           W_i\cap W_j=W_i\cap W_l .
+\]
+Indeed a vector in the left side must have $l$ in its
+support, and a vector in the right side has support invariant
+under $\sigma$.
+
+Let $D$ be rational and $U\subseteq W_i\cap D$. Fix $j$ and
+put $U'=U\cap W_j$, $a=\dim U-\dim U'$. For an involution
+$\tau$ centered at $j$,
+\[
+  K_D(U')\ \supset\ K_D(U)+(W_j\cap D)+\tau U .
+\]
+The last inclusion uses $U'\subset W_{\tau i}$ by the support
+rule. Modulo $K_D(U)+(W_j\cap D)$ the image of $\tau U$ has
+dimension at least $a$. Indeed if $\tau v$ belongs to this
+sum for $v\in U$, then $B(d_j,v,\tau v)=0$, forcing
+$v\in W_j$. Likewise the image of $W_j\cap D$ modulo $K_D(U)$
+has dimension at least $a$: take $\sigma$ as above and use
+$\sigma U\subset W_j\cap D$ and the same argument with $d_l$.
+Rationality of $D$ keeps both images in $D$. This proves
+\begin{equation}\label{eq:two-lost}
+           \dim K_D(U')-\dim K_D(U)\ \ge\ 2a .
+\end{equation}
+Intersect $U$ successively with all the $W_j$ and telescope
+to zero. This proves the first assertion, since
+$K_D(W_i\cap D)$ contains $W_i\cap D$. The proof works over
+the algebraic numbers. A failure for a complex subspace $U$
+would give an algebraic one by the determinantal conditions
+on generators, so it holds over $\C$ as well.
+
+Suppose now that $3m=n$. Since $K(W_i)=W_i$ by the kernel
+condition at $d_i$, every step of \eqref{eq:two-lost} with
+$D=V$ starting at $W_i$ is an equality, in any order. Thus
+for every nonempty intersection $U$ of members of the family
+we have
+\begin{equation}\label{eq:tightK}
+ \operatorname{codim}_V K(U)=2\dim U,\qquad
+ \dim\big((W_j+K(U))/K(U)\big)=\dim U-\dim (U\cap W_j).
+\end{equation}
+The second identity uses the two separate lower bounds in
+the proof of \eqref{eq:two-lost}.
+
+\subsection{A balanced subspace of the arrangement}
+
+For a subspace $D$ put
+\[
+          \phi(D)=\sum_i\dim(D\cap W_i)-(N/3)\dim D .
+\]
+This function is supermodular:
+$\phi(D+E)+\phi(D\cap E)\ge\phi(D)+\phi(E)$, by the
+dimension formula on each intersection. Its maximum is zero.
+Indeed a maximizer of largest dimension is unique by
+supermodularity. Over $\ol\Q$ this makes it rational by
+Galois invariance, and the first part of the theorem gives
+$\phi\le0$ there. Complex subspaces give no higher maximum,
+again by determinantal conditions. Call a subspace with
+$\phi=0$ tight. Sums and intersections of tight subspaces
+are tight. Moreover, at such a sum
+\[
+              (D+E)\cap W_i=(D\cap W_i)+(E\cap W_i)
+\]
+for every $i$, since equality holds in each dimension
+inequality. Both $0$ and $V$ are tight.
+
+\begin{lemma}\label{lem:balancedD}
+In every nonzero rational tight subspace there is a nonzero
+rational tight $D$ with a Hermitian metric for which the
+orthogonal projections $P_i$ onto $D\cap W_i$ satisfy
+\[
+                            \sum_i P_i=(N/3)I_D .
+\]
+\end{lemma}
+\begin{proof}
+Take a nonzero tight subspace $D_0$ of minimal dimension
+inside the given subspace, over $\ol\Q$. It has no nonzero
+proper complex tight subspace. Sum its Galois conjugates to
+get a rational tight $D$. This is the direct sum of a
+sublist, since intersection with a preceding tight sum
+is either zero or the whole new subspace. The direct sum
+decomposes each $D\cap W_i$ by the preceding identity.
+We can thus work separately on $D_0$ and its conjugates.
+
+Write $e=\dim D_0$, set $c=N/3$ and let $M_i$ be basis
+matrices of $D_0\cap W_i$ in fixed coordinates. Minimize
+\[
+              \prod_i \det(M_i^* H M_i)
+\]
+over positive definite Hermitian $H$ of determinant one,
+with empty determinant one. To see that the minimum exists,
+diagonalize a sequence of metrics with log eigenvalues
+$b_1\ge\cdots\ge b_e$ summing to zero. Pass to a subsequence
+with convergent orthonormal eigenbases. In the limiting basis
+take the first independent rows of each $M_i$ greedily from
+top to bottom. Write $q_j$ for the total number of selected
+rows among the first $j$, with multiplicity over the $i$.
+For $0<j<e$ we have $q_j>c j$, by applying strict negativity
+of $\phi$ to the span of the last $e-j$ eigenvectors.
+Also $q_e=ce$. The selected minors stay bounded away from
+zero. By Cauchy--Binet the log product along this subsequence
+is bounded below by
+\[
+          \sum_{j<e}(q_j-cj)(b_j-b_{j+1})-O(1) .
+\]
+Thus on any escaping sequence there is a subsequence tending
+to infinity in cost. Compactness of the bounded eigenvalue
+range gives a minimum. At a minimum take orthonormal
+coordinates for the new metric and vary it by $\exp(tA)$ for
+traceless Hermitian $A$. The log derivative is
+$\sum_i\tr(P_i A)$, so the sum is scalar. Its trace gives
+the asserted scalar.
+\end{proof}
+
+\paragraph{Relation to Brascamp--Lieb data.}
+Lemma~\ref{lem:balancedD} is an instance of the structure theory
+of Brascamp--Lieb inequalities \cite{bcct}. Consider the datum on
+$D^*$ formed by the restriction maps
+$B_i:D^*\to(D\cap W_i)^*$, all with exponent $p=3/N$. For a
+subspace $E\subset D$ the image of its annihilator under $B_i$
+has dimension $\dim(D\cap W_i)-\dim(E\cap W_i)$. Hence the scaling
+condition $\dim D^*=p\sum_i\dim B_iD^*$ says that $D$ is tight. Given
+this, the dimension condition $\dim E^\perp\le p\sum_i\dim B_iE^\perp$
+of \cite{bcct} says $\phi(E)\le0$, and its critical subspaces are the
+proper nonzero tight $E\subset D$. So the minimal tight $D_0$ in the
+proof is exactly a \emph{simple} datum. A metric on $D$ identifies
+$B_i$ with the orthogonal projection onto $D\cap W_i$, so the
+conclusion $\sum_iP_i=(N/3)I$ says that the datum is equivalent to a
+\emph{geometric} one in the sense of Ball and Barthe \cite{barthe}.
+Simple data admit Gaussian extremizers and are therefore equivalent to
+geometric data \cite{bcct}. The determinant product minimized in the
+proof is a form of Lieb's Gaussian Brascamp--Lieb functional
+\cite{lieb}, and the escape estimate is the usual compactness argument
+for it. The cited results are stated over $\R$. The proof above is
+the Hermitian version, which needs nothing beyond what is written.
+Operator scaling gives an algorithmic form of the same minimization
+\cite{ggow}. We use none of this; it explains why the lemma holds.
+
+
+\subsection{Recovering a large support from the cubic}
+
+Fix $D$ as in Lemma~\ref{lem:balancedD}. The cubic need not
+have zero radical upon restriction to $D$. Keep its third
+argument in all of $V$, using
+\[
+      T:V\longrightarrow\operatorname{Sym}^2 D^*,
+      \qquad T(z)=B(z,-,-)|_{D\times D},\qquad R=T(V).
+\]
+With the induced Hermitian metric on forms, the operators
+\[
+        A_i q=q(P_i\,\cdot,\cdot)+q(\cdot,P_i\,\cdot)
+\]
+are self-adjoint and sum to $2N/3$ times the identity.
+They have eigenvalues among $0,1,2$ by using orthonormal
+coordinates adapted to the individual projection. On $R$
+the component of eigenvalue two vanishes for every $i$,
+by $B(W_i,W_i,V)=0$. And $T(W_i)$ lies in the zero
+eigenspace of $A_i$. It follows that
+\[
+ \begin{split}
+  (2N/3)\dim R
+    &=\sum_i \tr(\operatorname{pr}_R A_i|_R)\\
+    &\le \sum_i(\dim R-\dim T(W_i))\\
+    &\le (2N/3)\dim R .
+ \end{split}
+\]
+In the last step use $\phi(\ker T)\le0$ and $m=n/3$.
+Thus $R$ is invariant under every $A_i$: in an orthonormal
+basis of $R$ extending one of $T(W_i)$ each remaining vector
+must lie in the one-eigenspace.
+
+Consider the rational linear space of endomorphisms $P$
+of $D$ whose induced infinitesimal action on symmetric
+forms preserves $R$. It is defined over $\Q$ since $D,T$
+are. For a real member $P$ the exponentials $\exp(tP)$
+preserve the common zero locus of $R$ in real $D$, by
+exponentiating the action. That locus is exactly
+$D\cap W$ over the reals, since it is cut out by
+$B(v,v,V)=0$ and $H_d$ is positive semidefinite with
+kernel $W$. Differentiation shows $P(D\cap W)\subset D\cap W$.
+Apply this to a rational basis of the space of endomorphisms,
+conjugate by Galois and then take complex linear combinations.
+It follows that \emph{each} $P_i$ preserves \emph{every}
+$D\cap W_j$. Self-adjointness gives preservation of their
+orthogonal complements too. The projections therefore commute.
+
+Take a simultaneous eigenvector. Its support has cardinality
+exactly $N/3$, by the sum of the projections. We can take
+a vector of that support over $\ol\Q$, since the incidences and
+nonincidences are defined there. This proves that every
+nonzero rational tight subspace contains a vector with support
+of size $N/3$. No support can be larger, by applying $\phi\le0$
+to its line.
+
+\subsection{Splitting off all large supports}
+
+For every occurring support $A$ of size $N/3$ put
+$U_A=\bigcap_{i\in A} W_i$.
+All its nonzero vectors have support exactly $A$. Take
+$j\notin A$ and an involution $\tau$ centered there. Then
+$A'=\tau A$ is disjoint from $A$. For an involution centered
+in $A$, its image of $A'$ is disjoint from $A'$ and from
+$A$. Hence $A''=I\setminus(A\cup A')$ is another support.
+These three form a partition. By the support rules any
+involution fixing one part at its center swaps the other two.
+A partition containing $A$ is unique, since a reflection
+at any fixed index outside $A$ gives a second part.
+Consequently every large support disjoint from $A$ is either
+$A'$ or $A''$. The three spaces $U_A,U_{A'},U_{A''}$ have
+the same dimension $u$ by conjugacy.
+
+In $V/K(U_A)$, of dimension $2u$ by \eqref{eq:tightK},
+the images of $U_{A'}$ and $U_{A''}$ are complementary
+of dimension $u$ each. Indeed take $j\in A''$ and an
+involution centered there. Its image of $U_A$ is
+$U_{A'}$, injective even modulo $K(U_A)+W_j$ by the
+positivity argument of \eqref{eq:two-lost}. Likewise
+$U_{A''}$ maps injectively modulo $K(U_A)$ by using a
+center in $A'$. Now $U_{A''}\subseteq W_j$.
+For every $i\in A'$ the image of $W_i$ coincides with the
+image of $U_{A'}$ by \eqref{eq:tightK}; likewise on $A''$.
+For $i\in A$ it is zero.
+
+Project along this quotient onto $U_{A'}$ parallel to
+the image of $U_{A''}$. This is a retraction preserving
+every $W_i$. It kills every other large support space:
+besides $U_{A''}$ they all meet $A$ in their supports
+and hence belong to $K(U_A)$. Such retractions exist for
+all the large support spaces. In particular their sum
+$D_*$ as subspaces is direct, and adding the retractions
+gives a retraction onto $D_*$ preserving every $W_i$.
+The subspace $D_*$ is rational by Galois invariance.
+The retraction may also be made rational by averaging
+over a finite Galois extension. Its kernel $D'$ is a
+rational complementary subspace and
+$W_i=(D_*\cap W_i)\oplus(D'\cap W_i)$ for all $i$.
+Thus $D'$ is tight. If nonzero it contains a vector of
+large support by the preceding argument, contradicting
+complementarity.
+
+We have proved that $V$ is the direct sum of the $U_A$.
+Any nonzero tensor entry on three summands uses pairwise
+disjoint supports. Thus the cubic splits over the partitions,
+with each term trilinear in the three associated spaces.
+For the index corresponding to $W$, exactly one slot in
+each partition belongs to $W$, and the remaining slots
+supply the asserted complement. Passing to the finest
+blocks now gives the last assertion by the argument of
+Section~\ref{sec:frames} on the connected scaling and
+Theorem~\ref{thm:triples}. This proves
+Theorem~\ref{thm:intrinsic}.
+\hfill$\square$
+
+\begin{corollary}\label{cor:prefix}
+Let $d_1,\ldots,d_s$ be independent in $W$ with $H_{d_i}$
+positive semidefinite. Then
+\[
+       \rank(H_{d_1}+\cdots+H_{d_i})\ge 2i
+                           \qquad(1\le i\le s).
+\]
+\end{corollary}
+\begin{proof}
+The kernel is $K(\langle d_1,\ldots,d_i\rangle)$ by positivity.
+Apply Theorem~\ref{thm:intrinsic}.
+\end{proof}
+
+The prefix bound controls the volume even when only some
+directions grow. A volume bound alone does not give a last
+successive minimum bound or exclude an exceptional very good
+rational approximation. The frame argument below still serves
+that purpose.
+

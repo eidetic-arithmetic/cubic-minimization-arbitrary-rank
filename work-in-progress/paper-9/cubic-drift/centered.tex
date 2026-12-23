@@ -1,0 +1,75 @@
+\subsection{One centered test suffices in the ordinary model}
+We can dispense with the separate linear algorithm in
+Theorem~\ref{thm:centered}. The issue is that the small radius
+in \eqref{centered} prevents simply imposing the original bounds
+as the centered box. We use the slacks twice, for isolation
+on a wide box and then for an approximation in its interior.
+
+\begin{theorem}\label{thm:onecenter}
+Cubic integer unboundedness is in $\mathsf{PSPACE}$ if and
+only if the promised centered residue test \eqref{centered}
+has a total polynomial space algorithm correct on the promise.
+For the linear part of the reduction even matrices of the form
+$I+2^j A^t A$ suffice. No closure under unbounded nesting of
+succinct solvers is required.
+\end{theorem}
+\begin{proof}
+The necessity and the reduction to two tests are in
+Theorem~\ref{thm:centered} and its converse. Suppose the centered
+algorithm is given. For a nonempty bounded linear system,
+order the original integer variables and take the least
+feasible tuple $x_*$ in lexicographic order. Include the
+coordinate bounds in the inequalities and take the vector
+$s_*$ of nonnegative integer slacks. There is a linear system
+of equations $Cs=d$ describing the affine slack relations
+exactly: read the original variables from the lower bound
+slacks, then substitute in every other row. Use explicit
+integer lower bounds. Integrality of $s$ therefore suffices
+to recover integral original variables. Let $n$ be the
+number of slacks plus one, set $\delta=1/(64n^2)$, and take
+$M$ a power of two in $[4n/\delta,8n/\delta)$.
+
+Guess all entries of $s_*$ less than $8M$ exactly. For every
+other entry guess $k$ with $2^k\le s_{*i}<2^{k+1}$ and put
+$D_i=2^{k-2}$. Guess $c_i$ by rounding $s_{*i}$ down to a
+multiple of $D_i/M$. This last guess needs only the quotient,
+less than $8M$. Write $s_i=c_i+z_i$, keeping the exact
+entries fixed. The correct translated system has a solution
+with $|z_i|\le D_i/M$, and has at most one on the entire
+box $|z_i|\le D_i$. Indeed all slacks there are nonnegative
+and any other solution reflects about $s_*$ to a nonnegative
+one since $2D_i\le s_{*i}$. The reflected tuple contradicts
+lexicographic minimality. This also proves the assertion
+when some slacks are zero.
+
+Homogenize these equations by $z_0$, with $D_0=M$, obtaining
+$Az=0$. Pad to dimension $n$ with coordinates fixed to zero by
+equations and of width one. Use
+\[
+                  Q=I+2^j A^tA
+\]
+where $j$ is large enough that $2^{-j}\sum_i D_i^2\le
+\delta^2/4$. This matrix satisfies the promise for every guess.
+For primes $p>2M$ use only residues with $z_0\equiv1\pmod p$,
+forcing $z_0=1$. Every successful test imposes $Az=0$
+since $\|Az\|^2\le\delta^2<1$. The desired solution passes
+because $R[z]\le n/M^2$. On a correct guess precisely one
+residue vector occurs for each such prime.
+
+Enumerate the residue vectors and use the first successful
+one for each of sufficiently many primes to recover the
+signed words uniquely by Chinese remaindering. A number of
+primes linear in the maximum coordinate bit bound suffices,
+so their addresses and residues have polynomial length.
+Use the same balanced formulas as above. Reject missing
+answers and verify the reconstructed candidate directly.
+All guesses can be enumerated. This proves linear
+feasibility in polynomial space, completing the equivalence.
+\end{proof}
+
+This isolates a remaining decision problem involving only
+a homogeneous form that is strictly positive on the nonzero
+integer points of its specified box. Its real negative directions
+outside the lattice test can still matter. Even the special
+positive definite matrices in the proof retain the compressed
+linear problem.

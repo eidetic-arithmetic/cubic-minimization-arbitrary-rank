@@ -1,0 +1,293 @@
+\section{Short certificates for sign conditions on unit orbits}\label{sec:certificates}
+
+Keep the fixed-format height convention of Section~\ref{sec:uniform}.
+We give details of the certificate language to distinguish testing a
+threshold from printing a point. Let $D,G,J,\Omega,M$ be as in
+Sections~\ref{sec:signs} and~\ref{sec:decision}. All field degrees
+and numbers of coordinates are bounded. Use a Galois presentation
+of height $O(L)$ with a specified embedding. The unknown $\alpha$
+is an equivariant array of nonzero algebraic integers in $D$ with
+positive real slots. The data prescribe its products $c_b$ over
+each triple, residue classes modulo a positive integer $q$, and
+possibly other monomial equations
+\begin{equation}\label{eq:monomial}
+                 \alpha^m=a_m,\qquad m\in\Z^\Omega .
+\end{equation}
+All exponent rows are bounded and the right sides, residue
+representatives and modulus are small. The equations include
+their conjugates. Additional tests are Boolean signs of sums
+\begin{equation}\label{eq:algebraic-row}
+         \sum_j a_j\exp(\xi_j z),\qquad
+ z=(\log|\alpha_i|)_{i\in\Omega},
+\end{equation}
+with small real algebraic coefficients and bounded rational
+characters. Bounded rational rows have both numerators and
+denominators bounded independently of $L$.
+
+\begin{theorem}\label{thm:certificates}
+Assume (F), (U) and (S). Then existence for these data has a polynomial
+bit certificate verifiable in polynomial time. With fixed format
+it can also be decided deterministically in $2^{O(L)}$ bit
+operations. The signs may involve units in several different
+fields at once.
+\end{theorem}
+
+\subsection{Removing signs by small monomial equations}
+
+We first reduce to a bounded number of additional equations
+\eqref{eq:monomial} with small guessed right sides. This is a
+nondeterministic reduction, or a deterministic one by enumerating
+the guesses in $2^{O(L)}$ time. We explain both necessity and
+sufficiency of the alternatives.
+
+Let $P\subset M$ be the common rational kernel of the exponent
+rows, including the prescribed products. It is $G$-stable.
+During the reduction keep a $G$-stable $H\subset P$, initially
+zero, such that all tested characters kill $H$. Put
+$A=P\cap H^\perp$ in the standard permutation inner product.
+Use the decomposition
+\[
+          z=z_H+z_A+z_\perp,\qquad z_\perp\in(P^\perp)_\R .
+\]
+These are rational projections commuting with $G$ and $z$ is
+$J$-fixed. The last component has norm $O(L)$ by taking absolute
+values in the small equations. Put $Z=\|z_A\|_\infty$.
+All entries of $\alpha$ have finite-place cost $O(L)$ since
+they are integral and their products over triples are prescribed.
+For any bounded integral $m$ killing $H$,
+\begin{equation}\label{eq:observed}
+                  h(\alpha^m)\ll L+Z.
+\end{equation}
+Indeed all conjugates of $m$ kill $H$, and at the finite places
+use the cost bound. The degree and the logarithmic discriminant
+of all fields needed for \eqref{eq:algebraic-row} satisfy the
+hypotheses of Lemma~\ref{lem:uniform-sums}. To justify this even
+for large $\alpha$, first average the characters over $J$.
+After clearing a bounded denominator, a character value is a
+positive real monomial in $D$ by conjugation and positivity at
+real slots. Adjoining its bounded root can ramify only at primes
+over the denominator of the exponent or the finite support of the
+monomial. The latter primes have total logarithmic size $O(L)$.
+For example clear the finite denominators by a rational integer
+$\le\exp(O(L))$ raised to the root degree, and use the discriminant
+of the monic binomial order, or of an irreducible factor by the
+discriminant product formula. The other coefficient extensions
+have small defining data. The same argument bounds the finite
+cost of the terms after including coefficients.
+
+Induct on $\dim A^J$. Combine characters with equal restrictions
+to $A^J$. Their ratios of values are known small positive algebraic
+numbers, since after $J$-averaging the differences vanish on $P$
+and hence are rational combinations of the exponent rows. Use
+positive rational powers of the absolute values of the prescribed
+monomials. A failed consistency condition on the prescriptions
+can never give a solution of the final equations. Drop zero
+coefficients and keep track of constant signs.
+
+If $Z\le C L$ for a fixed sufficiently large $C$, guess all
+the character values as small positive algebraic numbers by
+\eqref{eq:observed}, test the signs exactly, and impose the
+corresponding monomial equations by clearing the exponent
+denominators after $J$-averaging. The powered monomials are
+positive, so this does not introduce a choice of sign.
+Include the conjugate equations as usual. This also handles
+$\dim A^J=0$.
+
+If some nonempty subsum of a row vanishes, take a minimal one.
+By Lemma~\ref{lem:uniform-sums}(1) its term ratios have height
+$O(L)$. Guess a ratio of two character values in it, impose the
+corresponding small equation and its conjugates, and recur on
+the original sign conditions. The new kernel contains $H$ and
+$\dim A^J$ drops, since the characters were distinct on $A^J$.
+For soundness the imposed ratio alone is sufficient, since all
+original tests remain in force.
+
+In the remaining case apply the weak-order construction of
+Theorem~\ref{thm:units} on $A^J$. The separation of groups on
+$z_A$ by $\delta Z$ is changed by at most $O(L)$ on $z$.
+Lemma~\ref{lem:uniform-sums}(2) and \eqref{eq:observed} allow
+an arbitrarily small fixed loss $\epsilon Z+O(L)$ in the
+logarithm of each nonzero group sum relative to its largest
+character. Thus for $Z>C L$, with a sufficiently large fixed
+$C$, one of the finitely many rational choices of $v\in A^J$
+gives the signs by the highest groups. The list of choices and
+all exponent rows here depend only on the fixed format.
+
+Set $N=\Q[G]v$. Test the required strict signs of these groups
+at $z+h$, for some $h\in(N^J)_\R$. Every witness under consideration
+passes with $h=0$. Conversely a passing test, for any $\alpha$
+satisfying the monomial and residue conditions, gives a solution
+of the current sign problem. Multiply $\alpha$ by equivariant
+units from a full lattice in $\mathcal A(N)$, as in
+Section~\ref{sec:decision}. Take powers to preserve every
+monomial exactly, all signs of real slots, and residues modulo
+$q$. This is possible since $N\subset P$ and all the conditions
+on units after clearing torsion are finite-index conditions.
+Lemma~\ref{lem:dense} realizes $t v+h+o(1)$ as their vector of
+logarithmic sizes, so dominance and strictness prove the claim.
+
+Because the $N$ projection of $z$ is $J$-fixed, the variable $h$
+can absorb that projection completely. Replace the argument by
+$(1-\pi_N)z+h$, where $\pi_N$ is orthogonal projection. Eliminate
+the free positive real variables corresponding to $h$ as in
+Theorem~\ref{thm:units}. All new characters kill $H+N$, and
+the fixed-format elimination keeps the data small. Replace $H$
+by $H+N$ and recurse. This proves the reduction. In particular
+the certificate never needs to give an upper bound for a
+Kronecker return time.
+
+\subsection{A bounded height before compression}
+
+We are left with monomial equations, equivariance, integrality,
+real signs and congruences. If these have a solution then they
+have one whose entries have logarithmic heights $\le\exp(O(L))$.
+Indeed $z_\perp$ is already bounded by $O(L)$, now with $P$
+the final kernel. In $P^J$ we can use a full independent list
+of allowed unit log vectors of norms $\le\exp(O(L))$ to reduce
+the remaining component into a parallelepiped.
+
+We give details of this size estimate. In a number field of bounded
+degree and logarithmic discriminant $O(L)$ there are independent
+units of full rank with heights $\le\exp(O(L))$. One elementary
+proof uses the weighted sum-zero space of archimedean logs.
+For any target $w$ in that space, Minkowski gives a nonzero
+integer of the field with absolute values at most
+$\exp(w_i+C_1 L)$ at the embeddings. Its absolute norm is at most
+$\exp(O(L))$ and the lower bounds $\exp(w_i-O(L))$ follow from
+norm at least one. There are at most $\exp(O(L))$ ideals of that
+bounded index, by counting lattice Hermite forms in fixed dimension.
+Take successive equally spaced targets along each of a fixed basis
+of directions, with spacing $C_2 L$ much larger than the errors.
+Two targets among the first $\exp(O(L))$ have the same principal
+ideal. Their quotient is a unit. The directions of these log
+vectors can be made close enough to the chosen basis for independence.
+This gives the asserted bound without computing a regulator.
+For the equivariant arrays, tensor this spanning set for $E$ with
+a bounded rational basis of $P$ and average over $G$.
+Clearing bounded denominators and torsion gives generators of
+a full lattice by Lemma~\ref{lem:dense}. A further positive power
+at most $\exp(O(L))$ per generator ensures residue one, by the
+sizes of the finite rings. The asserted parallelepiped bound
+follows. The finite cost of the solution is unchanged by units.
+
+\begin{remark}[The single unit has small height]\label{rem:one-unit-height}
+The same argument, run along one direction, bounds the unit of
+Proposition~\ref{prop:one-sieve-unit}. Take the target direction $w$
+with $w_\sigma=-1$ at the embeddings other than $a,\bar a$, balanced at
+$a$ and $\bar a$ so that the weighted sum vanishes. Among the first
+$\exp(O(L))$ targets $kC_2Lw$ two give the same principal ideal. Their
+quotient $u_1$ satisfies $\log|\sigma u_1|=k'C_2Lw_\sigma+O(L)$ for
+some $1\le k'\le\exp(O(L))$, so it has the required signs and
+logarithmic height $\exp(O(L))$. The congruence power costs a factor at
+most $\exp(O(L))$, by the size of the residue ring. Each $z^i_{kj}$ is
+a product of at most $[D:\Q]$ conjugates with exponents of absolute
+value at most two. Hence the generators $\rho_i$ have entries of
+logarithmic height $\exp(O(L))$, and $\log C_0\le\exp(O(L))$.
+Section~\ref{sec:small} does not need this bound, because there unit
+normalization is replaced by small representatives.
+\end{remark}
+
+\subsection{An elementary compact verifier}
+
+For clarity we describe how to handle all the large entries with
+no oracle for circuit comparison. Use a common bounded-degree
+Galois field $D$ and a small integral basis for its ring of
+integers. For verification a small order containing the specified
+residue representatives is sufficient. Supply a basis of the order,
+check linear independence, containment of one and closure under
+multiplication. Such an order consists of algebraic integers.
+For completeness the full ring has a small basis by lattice
+reduction and the discriminant bound, or by taking the Hermite
+form of an overorder of a small integral power basis. All field
+operations and checks here use bounded-degree number fields with
+small defining data.
+
+For each unknown give a product
+\begin{equation}\label{eq:compact}
+                 \alpha_i=\prod_{j=0}^{m} b_{ij}^{\,2^j},
+            \qquad m=O(L),\quad h(b_{ij})=O(L).
+\end{equation}
+Require nonzero factors written in the order basis with rational
+denominators prime to $q$. We explain completeness. Write
+$\theta_0=\alpha_i$, $\theta_{m+1}=1$, and for $1\le j\le m$
+choose integral $\theta_j\equiv1\bmod q$ whose logarithmic sizes
+are $2^{-j}$ times those of $\alpha_i$ up to $O(L)$ at every
+embedding. To do this, take the archimedean box of radii
+$|\sigma\alpha_i|^{2^{-j}}$ with disks at complex places.
+The product of radii with multiplicities is between one and
+$\exp(O(L))$ by the finite cost. The first lattice minimum is at
+least $\exp(-O(L))$ by the norm, so the last is at most
+$\exp(O(L))$ by Minkowski's second theorem. Round in the coset
+of one modulo $q$ times the resulting independent list. A
+nonzero point in an $\exp(O(L))$-dilate is obtained, moving
+by one list vector times $q$ if necessary. Its lower bounds
+follow again from the norm. Its principal ideal has index at
+most $\exp(O(L))$. Choose $m$ large enough that the final
+scaled logarithms are $O(L)$. Then
+$b_{ij}=\theta_j/\theta_{j+1}^2$ proves \eqref{eq:compact}.
+Its height is $O(L)$ by the archimedean estimates and the absolute norms
+of the displayed integral numerators and denominators. The denominator in
+an order basis can be taken prime to $q$ since
+$\theta_{j+1}\equiv1\bmod q$.
+
+Read the product from $m$ down to zero by the update
+$u\gets b_{ij}u^2$, starting at one. To certify integrality
+supply full integral ideal lattices $I_j$ of index
+$\le\exp(O(L))$ in the order, checking
+\[
+           I_{m+1}=\mathcal O,\qquad I_j=b_{ij} I_{j+1}^2
+\]
+by rational lattice arithmetic, where $\mathcal O$ denotes the
+chosen order. The principal ideals of the $\theta_j$ work.
+Conversely the recurrence forces the final value to be integral.
+Residues are computed by the same update modulo $q$, since all
+denominators are invertible there. Require every factor at a real
+slot to be real in the chosen embedding. The sign at that slot
+is then the sign of its factor of index zero. For
+completeness choose the $\theta_j$ there in the real subfield
+$D^J$ by the identical box argument in that subfield. Those
+integers also have small ideal norms in $D$ and the congruences
+remain valid in the full ring.
+
+Equivariance and each monomial equation are verified exactly.
+Form the corresponding product of the compact expressions and
+their field conjugates, with bounded signed multiplicities. It has
+factors $b_j$ of height $O(L)$ and must equal a specified small
+element $a$. In the update above every intermediate value is
+small for a true equality. Indeed if $u_j=b_j u_{j+1}^2$ and
+$u_0=a$, then
+\[
+              h(u_{j+1})\le (h(u_j)+h(b_j))/2 .
+\]
+Thus the verifier can reject on exceeding a fixed linear bit
+bound in field coordinates and otherwise do the exact operations.
+This argument uses no test of the sign of a large difference.
+The sign step of the preceding reduction has already been
+verified on small algebraic numbers.
+
+There are $O(L)$ stages and a bounded number of $O(L)$-bit
+objects in each. For deterministic time, retain all possible
+states at a stage, consisting of the current ideal lattices,
+residues and small intermediate values for the equality tests.
+Enumerate the next small factors, checking the recurrences, and
+merge identical resulting states. There are $2^{O(L)}$ states
+and at most $2^{O(L)}$ choices per state. The final sign test uses
+only the factors at the last update. Together with the bounded
+number of previous reduction steps and enumeration of small
+field data, this proves Theorem~\ref{thm:certificates}.
+
+\paragraph{Relation to compact representations.}
+The product \eqref{eq:compact} is the compact representation of
+algebraic integers introduced by Buchmann, Thiel and Williams for real
+quadratic orders \cite{btw}, and by Thiel for general number fields
+\cite{thiel}. There it gives fundamental units, whose standard
+representation can have exponentially many bits, a representation of
+polynomial size. Thiel used it to show that principal ideal testing
+is in $\mathsf{NP}$, and that verifying the class number is in
+$\mathsf{NP}\cap\mathsf{coNP}$ under the generalized Riemann
+hypothesis. The verifier above uses the same representation with
+three additions: residue classes modulo $q$ carried through the
+update, real factors at real slots so that a sign is read off the
+last factor, and integrality certified by the chain of ideal lattices
+$I_j$. Completeness is proved here by Minkowski's second theorem in
+place of the reduction arguments of \cite{btw,thiel}.

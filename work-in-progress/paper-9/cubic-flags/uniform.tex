@@ -1,0 +1,221 @@
+\section{Uniform estimates in fixed dimension}\label{sec:uniform}
+
+For bit complexity it matters whether the cutoff can be taken
+uniformly in the coefficients. We give the details needed here.
+We now use hypothesis~(F) in its bounded-degree form, the tangent input
+\cite[\S10, short logarithmic tangent vectors, part (2)]{vojta},
+including the Euler congruence there. All degree bounds,
+dimensions, list lengths and positive tolerances in this section
+are fixed. The variable $L\ge1$ bounds logarithmic heights. We
+write $O(L)$ with constants allowed to depend on those fixed
+bounds. Heights $h$ are absolute logarithmic Weil heights.
+Fields have bounded degree. An algebraic datum of height $O(L)$
+can be encoded with $O(L)$ bits under these conventions, using a
+minimal polynomial and an isolating box.
+
+\begin{lemma}[Uniform frames]\label{lem:uniform-frame}
+Fix $\epsilon>0$, rational.
+\begin{enumerate}
+\item For integral $x\in\Z^n$, and a list of real algebraic affine
+forms of coefficient heights at most $L$, \eqref{eq:frame} holds
+with $A=\exp(O(L))$ outside a bounded number of rational affine
+hyperplanes of logarithmic heights $O(L)$. The number is independent
+of $L$.
+\item Let $F$ be a variable number field with
+$\log|\operatorname{disc} F|=O(L)$ and let
+$x\in\mathcal O_F^n$ be nonzero. For a fixed list of rational
+homogeneous linear forms, put $T=\max(2,\max_{\sigma,j}|\sigma x_j|)$.
+There is an integral frame, possibly in a bounded-degree extension
+by fixed algebraic numbers, satisfying
+\[
+        |\sigma l(m_j)|\le \exp(O(L))T^\epsilon |\sigma l(x)|
+\]
+at every embedding, outside a fixed finite union of proper linear
+spaces over $\ol{\Q}$. This assertion is used for $n\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We spell out a relative version of the construction of
+\cite[\S\S1--2]{obs}. In the first assertion clear denominators
+and let $s$ list the integral algebraic coefficients of the forms
+and all their conjugate lists. We can scale a whole form by an
+integer $\le\exp(O(L))$. This does not change its inequalities.
+Take a normal field of bounded degree containing the entries. Its
+logarithmic discriminant is $O(L)$ by the discriminant bound on
+a primitive integral element of height $O(L)$, obtained by a small
+linear combination. In the second assertion omit $s$ and take
+the normal closure of $F$ if necessary. The same discriminant
+bound holds by the compositum discriminant inequality.
+
+The point of using $s$ as extra coordinates is that the functions
+$l_s(X)$ and $l_s^\circ(Y)$ now come from a fixed list of
+polynomials over $\Q$. We describe one step on the tuple of $s$,
+the point and the columns already chosen. Its entries are integral.
+Write $H$ for the maximum of 2 and the absolute values of their
+conjugates. On any fixed positive dimensional geometrically
+irreducible tuple variety over a fixed number field, use a smooth
+open, a smooth projective compactification with strict normal
+crossings and a morphism to the projective closure of the original
+tuple space. Resolve also the zeros and poles of the nonzero
+restricted polynomials being tested, including all tuple coordinates.
+These operations can shrink the open by a proper closed subset.
+The log differentials $dP/P$ are then bounded on the logarithmic
+tangent unit balls at infinity. The height of the lifted point
+is $\le C\log H+C'$ on a smaller open by an inverse rational map.
+Apply the quoted tangent theorem with degree bounded by the degree
+of the tuple field over the fixed base and tolerance sufficiently
+small. Off a fixed proper closed set it supplies a basis with
+\[
+            |dP(v)|\ll H^\delta |P|
+\]
+at all embeddings for any prescribed $\delta>0$. Identically
+vanishing restrictions have zero derivative. All constants and
+exceptional sets at this step concern a fixed presentation.
+
+In ordinary tuple coordinates these tangent vectors become integral
+after multiplication by an integer $\le\exp(O(L))$. Here is the
+finite-place check. At a good rational prime unramified in the
+point field, $p v$ is integral logarithmically and its reduction
+is a multiple of the Euler vector. The ordinary tangent image of
+that vector vanishes modulo the maximal ideal by the Euler lemma
+of \cite[\S10]{vojta}. At an unramified prime this is reduction
+modulo $p$. Thus the ordinary image of $v$ is integral. The map to
+the original projective space is defined on the good model after
+omitting finitely many primes, and the tuple reduces to its affine
+chart by integrality. At ramified good primes clear one $p$ by
+the tangent theorem itself. The product of these primes is bounded
+by the discriminant of the compositum with the fixed fields used
+so far, hence by $\exp(O(L))$. At the finitely many omitted primes
+the model norms and the map give fixed denominators on the inverse
+image of the integral affine chart. This is uniform in bounded
+local degree, since there are only finitely many local extensions
+of bounded degree up to isomorphism. Equivalently one can use
+bounds from the fixed local presentations.
+
+In the first assertion restrict the basis to tangent vectors
+vertical for $s$. The matrix of $ds$ on the cleared columns has
+integral entries bounded at every embedding by
+$\exp(O(L))H^\delta$, by inclusion of the coordinate functions.
+Kernel vectors formed from maximal minors give a spanning set of
+vertical vectors with the same bounds on tested derivatives, up
+to replacing $\delta$ by a fixed multiple and $\exp(O(L))$ by
+another such factor. Thus the derivatives of the tested forms on
+a coordinate column are just the linear parts with the parameters
+held fixed. The second assertion has no vertical restriction.
+
+For the first assertion start with zero columns, and for the
+homogeneous second assertion start with $x$ itself. Given $k<n$
+independent columns, on the rank open let $W'$ be their span.
+If its Grassmann map varies vertically, a vertical tangent changes
+one of the columns modulo $W'$ on a smaller open. Use the tests
+$l_s^\circ$ on all the chosen columns. If the span is constant
+along the generic fiber up to algebraic choices, test instead
+whether $x$ modulo that span varies vertically. If so use the
+tests $l_s(x)$ and append a derivative of $x$. This includes the
+case $k=0$. These alternatives refer to differentials on a smooth
+open where the parameter map has constant rank.
+For the first assertion a new column defined over a number field
+can be made rational by taking the trace after multiplication by
+a member of an integral field basis of heights $O(L)$.
+Such a spanning list is obtained by powers of a small primitive
+element, including the fixed field generators. Some trace enlarges
+the rational span by nondegeneracy of the trace pairing, and every
+trace has the required bounds since the tests included all
+conjugate lists and the old point and columns are rational.
+For the second assertion keep the new algebraic column.
+
+If neither differential varies, the affine plane $x+W'$ is
+algebraic over the parameter function field in characteristic zero.
+On a smaller open, its coordinates in an affine Grassmann chart
+therefore satisfy fixed univariate equations with coefficients
+polynomial in $s$ and nonvanishing leading coefficient. This follows
+also by applying the differential criterion to the affine-plane map.
+Their specializations have bounded degrees and heights $O(L)$.
+In the first assertion the plane at the tuple is rational, so
+a containing rational hyperplane has height $O(L)$, and there are
+only boundedly many choices for the fixed $s$. In the second
+assertion the plane is linear because $x$ is already a column,
+and the choices are fixed. Zero-dimensional strata give the same
+conclusions.
+
+At fixed $k$ apply the construction on the whole tuple space
+and on the components of each discarded proper closed set,
+allowing fixed extensions to define geometric components.
+Dimension drops until either a column is appended or an exception
+is recorded. The fields needed in subsequent steps are included
+by finitely many successive fixed extensions. There is no
+unbounded-degree iteration. By including all coordinate tests,
+the new tuple height is bounded by $\exp(O(L))$ times a fixed
+power of $T$. The derivative losses along a path consist of at
+most $n$ successful appends. At each append choose the tolerance
+to spend at most $\epsilon/n$ in the exponent of $T$, using the
+previous tuple bound and the fixed minor sizes. This proves both
+assertions. All the finite trees can be constructed using~(F).
+\end{proof}
+
+For a tuple $u$ of nonzero elements of a bounded-degree field,
+say its finite-place cost is at most $L$ if
+$\sum_{v\nmid\infty}n_v\sum_i|\log|u_i|_v|\le L$ with the usual
+local degree weights. The next bounds will also be used for
+variable generators. They do not require a fixed set of primes.
+
+\begin{lemma}[Uniform sums]\label{lem:uniform-sums}
+Assume the field has logarithmic discriminant $O(L)$ and the
+finite-place cost is $O(L)$. Write $h([u])$ for projective height.
+\begin{enumerate}
+\item If $\sum u_i=0$ with no nonempty proper vanishing subsum,
+then $h([u])=O(L)$.
+\item If there is no nonempty vanishing subsum, at a specified
+embedding and for any fixed $\delta>0$,
+\[
+          \left|\sum u_i\right|\ge \max_i|u_i|\,
+                         \exp(-\delta h([u])-O(L)).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Divide by one entry and clear finite denominators with an integer
+of size $\exp(O(L))$, possible by the finite-place bound and bounded
+degree. All entries are now integral, and
+$\log T\ll h([u])+L$ in the notation of
+Lemma~\ref{lem:uniform-frame}. Also
+$\sum_{v\mid\infty}n_v\log|u_i|_v=O(L)$ for each new entry by
+the product formula. In the zero case work on the hyperplane
+of the sum using all but one entry as integral coordinates.
+At each embedding use as independent forms the entries omitting
+a largest one there. The weighted sum of their logarithmic sizes
+is $-h([u])+O(L)$. In the second case work in the full space
+and keep all entries as forms except at the specified embedding,
+where a largest one is replaced by the sum. The resulting
+log product is at most
+\[
+       O(L)+n_v\log\bigl(|\textstyle\sum u_i|_v/\max_i|u_i|_v\bigr).
+\]
+In an extended field make this replacement over every lift of the
+chosen place. Use the finite list of all the possible forms in
+Lemma~\ref{lem:uniform-frame}(2). The product formula on the
+nonzero integral frame determinant bounds either log product below
+by $-O(L)-n\epsilon\log T$ off the fixed linear exceptions, where
+$n$ is the number of coordinates. Choose $\epsilon$ sufficiently
+small for the indicated conclusion. Cases of dimension one are
+immediate.
+
+On an exceptional space there is an extra fixed linear relation,
+independent of the original sum in the zero case. In that case
+eliminate a term between the relations. In the second case the
+extra relation can use all entries, and the first assertion for
+this length is already available. Take a minimal vanishing block
+of the extra relation after omitting zero coefficients. Its
+coefficients are fixed algebraic numbers. By the first assertion
+for this block length, two of the original entries have ratio of
+height $O(L)$. Merge these entries in the original sum. Their sum
+is nonzero except in the trivial two-term zero case. The new
+finite-place cost is $O(L)$ since the factor $1+u_i/u_j$ has
+height $O(L)$, and projective heights before and after merging
+differ by $O(L)$, as do the logarithms of the local maxima.
+Induction on length gives both statements. The bounded-degree
+fixed extensions used for exceptional coefficients preserve the
+discriminant bound.
+\end{proof}

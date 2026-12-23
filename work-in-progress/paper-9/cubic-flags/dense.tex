@@ -1,0 +1,269 @@
+\section{Covering a sublevel set by cylinders}\label{sec:dense}
+
+The minimization algorithm finds one good point. This section describes
+all points of a cubic sublevel set at once. It covers the set by finitely
+many pieces of one shape, a translate of a torus times an affine space
+embedded affinely, on each of which the set is Zariski dense. Such a cover
+exists unconditionally (Proposition~\ref{prop:cl-cover}). Under (F), (U)
+and (S) each piece also has a short certificate
+(Theorem~\ref{thm:allpoints} and Proposition~\ref{prop:escape}), and the
+cover can be computed (Proposition~\ref{prop:cert-cover}). Both versions
+run the same reductions: charts, escape directions, slices of small
+depth, radical lifts and unit normalization. They differ only at the
+leaves. The effective version uses certified sign paths, and Schanuel's
+conjecture for density. The existence version uses the Subspace Theorem
+and Laurent's theorem on subgroups of tori. We give the effective
+construction first, in Sections~\ref{sec:torus-cert}
+to~\ref{sec:escape-cert}, because the existence proof in
+Section~\ref{sec:cl-cover-proof} reuses its reductions.
+Section~\ref{sec:structure} deduces the structure of the Zariski closure
+from the cover. Closure and density are Zariski closure and density over
+$\ol{\Q}$ throughout.
+
+\begin{definition}\label{def:cylinder}
+A closed subset $Z\subset\mathbb A^n_{\ol\Q}$ is a \emph{cylinder} if
+$Z=\psi(T\times\mathbb A^s)$, where $\psi$ is an injective affine map
+$\mathbb A^I\times\mathbb A^s\to\mathbb A^n$ over $\ol\Q$ and
+$T\subset\mathbb G_m^I$ is a translate of a subtorus that is closed in
+$\mathbb A^I$. We allow $I=\varnothing$, so that $T$ is a point. We call
+$s$ the number of free coordinates and the columns of $\psi$ on
+$\mathbb A^s$ its free columns.
+\end{definition}
+
+A cylinder is irreducible and isomorphic to $T\times\mathbb A^s$.
+
+\begin{proposition}[Cylinder cover]\label{prop:cl-cover}
+Let $X$ be a rational cubic sublevel on the lattice points of a rational
+polyhedron in $\Q^n$. There are finitely many cylinders $Z_1,\ldots,Z_q$
+with integral free columns such that $X\subset\bigcup_kZ_k$ and the
+following hold for every $k$.
+\begin{enumerate}
+\item[(a)] $X\cap Z_k$ is Zariski dense in $Z_k$.
+\item[(b)] For every $N\ge1$, $X\cap Z_k$ contains a lattice simplex of
+size $N$ with $s_k$ independent integral steps in the span of the
+free columns.
+\end{enumerate}
+If $f$ is bounded below on the lattice points of the polyhedron, the
+cylinders can be chosen with the following \emph{box property}. For
+every nonzero polynomial $R$ on $T_k\times\mathbb A^{s_k}$ and every
+$N\ge1$, there are $t\in T_k$ and an integer translate
+$u_0+\{0,\ldots,N\}^{s_k}$ whose image under $\psi_k(t,\cdot)$ lies in
+$X$, with $R\ne0$ at all those parameters.
+\end{proposition}
+
+The box property implies (a), using any $R$ that vanishes on
+$X\cap Z_k$. It also implies (b), with $R=1$. The proof, in
+Section~\ref{sec:cl-cover-proof}, uses none of (F), (U) and (S).
+
+\subsection{Keeping a torus through the sign certificate}\label{sec:torus-cert}
+
+Sections~\ref{sec:torus-cert} to~\ref{sec:escape-cert} assume the
+hypotheses of Theorem~\ref{thm:complexity}. They give bit bounds for the
+questions raised in \texttt{closure.tex} of \cite{tools}. A witness to nonvanishing of a polynomial need not specify a
+point at which to evaluate it.
+
+For a rational subspace $P\subset M$ write $T_P$ for the connected
+subtorus of $(\mathbb G_m)^\Omega$ defined by all characters
+$m\in\Z^\Omega$ killing $P$, set equal to one. Write $\Gamma_P$
+for a full lattice of equivariant unit arrays for $P$, with
+sufficient powers taken to preserve every residue condition, real
+sign and monomial constraint under consideration. We can take these
+arrays in $T_P$ itself by clearing torsion on a lattice basis of
+the annihilator. The following fact uses the special permutation
+module in Section~\ref{sec:decision}.
+
+\begin{lemma}\label{lem:torus}
+For each $G$-stable $P\subset M$, the arrays in $\Gamma_P$ are
+dense in $T_P$. For $N=\Q[G]v$ as in Lemma~\ref{lem:dense}, the
+arrays realizing the strict leading signs at a successful
+elimination step are dense in $T_N$, with the starting array fixed.
+\end{lemma}
+\begin{proof}
+The span of $G M^J$ is $M$. In fact on each triple the vector
+$(2,-1,-1)$ with first coordinate in the real slot is $J$-fixed
+and its translates by the block stabilizer span the sum-zero
+plane. Projecting equivariantly gives $\Q[G]P^J=P$. If a character
+is torsion on $\Gamma_P$, so is every conjugate character by
+equivariance. Taking logarithmic sizes and using
+Lemma~\ref{lem:dense} shows that all those rows vanish on $P^J$.
+The character thus kills $P$. This proves density by independence
+of distinct group characters.
+
+For the second assertion take the approximating sequence of
+Lemma~\ref{lem:dense}, with the required offset, in a full
+sublattice for $N$. Its exponents in a lattice basis divided by
+$t$ tend to a vector with rationally independent coordinates,
+as proved there. Hence the sequence eventually avoids any fixed
+finite union of proper rational affine subspaces of the exponents.
+A nonzero Laurent polynomial on $T_N$ can vanish on the lattice
+only on such a union. Indeed combine like characters, take a
+minimal zero subsum and use finiteness of the term ratios by
+the $S$-unit theorem. Its ineffective form \cite{ess} suffices here. Each resulting ratio equation has smaller
+rank by the first part, since the character difference is
+nontorsion. The signs hold eventually by strictness. This proves
+density even with the stated tests.
+\end{proof}
+
+\begin{proposition}\label{prop:dense}
+In the fixed-format problem of Theorem~\ref{thm:certificates}, a
+successful certificate can be augmented by a small translate of a
+subtorus $T_P$ on which solutions are dense. Every solution lies
+on such a certified translate. The certificates still have the
+bounds of that theorem.
+\end{proposition}
+\begin{proof}
+Keep the final kernel $P$ of the exponent rows in
+Section~\ref{sec:certificates}. Choose a basis of the saturated
+integer annihilator $P^\perp\cap\Z^\Omega$, with the standard
+pairing. All its rows are bounded in fixed format, by integer
+normal forms. Guess the actual monomial values on this basis and
+include them and their conjugates in the compact verification.
+They have height $O(L)$ at every solution of the previous final
+equations. Indeed the $P^\perp$ projection of the logarithmic
+sizes is $O(L)$ and this applies also to conjugate rows. The
+finite-place cost is $O(L)$. The kernel is unchanged. Any actual
+array $\alpha_*$ satisfying the augmented monomial problem gives
+the same coset $\alpha_* T_P$. A small Laurent parametrization of
+it follows by completing the saturated basis to a unimodular
+basis and using free nonzero variables for the remaining monomials.
+The lattice in this computation has bounded dimension and the
+exponents have bounded size. No large $\alpha_*$ appears in the
+parametrization.
+
+Here are details that the sign eliminations retain density.
+Throughout the recursion each previously eliminated subspace
+$N$ is in $H$ and survives in the final $P$. At the end all
+remaining signs follow from the monomial equations. Thus an entire
+orbit of $\alpha_*$ by $\Gamma_P$ works at that stage. It is
+dense on the translate by Lemma~\ref{lem:torus}. Reverse the
+steps. Imposition of additional equations, including equations
+coming from vanishing subsums, only restricted the solution set.
+At a leading-group step take each array realizing the projected
+conditions. Along its $T_N$-translate a dense subset now realizes
+the preceding conditions by Lemma~\ref{lem:torus}. Multiplication
+by the chosen units preserves the final monomial equations and
+residues. The closure of the lifted solutions therefore contains
+the starting array itself, whether or not that array met the
+preceding signs. This proves density by induction.
+
+For coverage take a given solution and at each step make the
+choices justified by that solution. At a leading-group step the
+free offset can reproduce the actual sizes before projection.
+Thus the same solution satisfies all subsequent tests. The final
+guesses of saturated monomials keep it on the stated translate,
+even if the compact verification uses a different solution of
+the last equations. There are only a bounded number of extra
+small objects.
+\end{proof}
+
+\subsection{Free coordinates and polynomial images}\label{sec:free-coords}
+
+Let $X=\{x\in P_0\cap\Z^n:f(x)\le b\}$ for a rational polyhedron
+$P_0$ and rational cubic $f$ bounded below on its lattice points.
+Here and below cubics may have lower degree. Let $r$ be the
+recession rank. Write $B=g(r)(L+1)^c$ for a bit bound with a
+computable function $g$ and absolute exponent $c$, allowing both
+to increase. In fixed ambient dimension we can take $B=O_n(L)$.
+A Laurent map below has domain a product of a torus and an affine
+space. Only the torus variables can have negative exponents.
+
+\begin{theorem}[Sublevel certificates]\label{thm:allpoints}
+There is a finite collection of Laurent maps $\psi$ such that
+every point of $X$ lies in one of their images and for each map
+\[
+    \{s:\psi(s)\in X\}\ \text{is dense in its domain}.
+\]
+Each map comes with an accepting certificate of size at most $B$
+verifiable in time at most $B$. Each has at most $g(r)$ parameters
+and exponents of size at most $g(r)$. Its coefficients have degree
+at most $g(r)$ and height at most $B$. In fixed ambient dimension
+one can obtain the entire collection in $2^{O_n(L)}$ bit operations.
+\end{theorem}
+\begin{proof}
+Work in monoid charts, as in Theorem~\ref{thm:min}, retaining the
+supplied threshold $b$ even on slices. With this threshold all the
+size bounds through Proposition~\ref{prop:rep} apply to every
+sublevel point, except for the preference step on the radical.
+An ordinary small point gives a constant map. On a terminal pure
+chart use the verifier of Theorem~\ref{thm:complexity} and
+Proposition~\ref{prop:dense}, inserting the small coset
+parametrization in $Y$. On the domain of this parametrization
+the solution parameters are dense since the torus coordinates
+are a monomial isomorphism. The integrality, nonnegativity and
+constant objective checks give the desired assertion. We may
+compose a map with any small integral affine map taking its
+whole orthant into the preceding domain. In particular, all
+affine cuts and subsequent charts above have this form.
+
+We give the missing radical step and describe its verification.
+At the point where preference was used, a small integral radical
+vector $v$ satisfies $A(-,v)=0$. If $L(v)\ne0$ (here $L$ denotes
+the linear part), take more than
+$(b-\min f)/|L(v)|$ steps in the decreasing direction for a
+nonempty sublevel. Some wall must be hit, giving small layers by
+Theorem~\ref{thm:complexity} for the chart minimum.
+For $L(v)=0$ the polynomial is invariant in direction $v$.
+Orient $v$ with a positive entry and subtract a maximal
+nonnegative integer multiple of $v$ while keeping the point in
+the orthant. We reach a layer $y_i<v_i$ for some positive entry.
+Fix that layer coordinate. Every point over it has form
+\[
+           y+jv,\qquad j\in\N,\qquad
+           j\le \min_{v_k<0}\lfloor y_k/(-v_k)\rfloor
+\]
+with no upper bound if there is no such $k$. Choose an active
+upper index and split its coordinate into residue classes to
+remove its floor. The condition that the resulting integer is
+nonnegative and at most each other bound is linear. Parametrize
+the residue by a lattice coset. Monoid charts in this
+lower-dimensional domain give $y=a+Du$, $u\in\N^l$, and, when
+present, upper index $m=m_0+h u$ integral and nonnegative on
+the entire orthant. The coefficients have the same small bounds
+by the fixed-dimensional chart construction. The recursion on $u$
+uses the restriction of $f$ to $y$, which still has the required
+lower bound.
+
+Given a certified parametrization of the child coordinates $u$,
+the lift uses the following elementary tests. Check that
+$a+Du$ and $a+Du+mv$ are integral nonnegative for every
+$u\in\N^l$, by their constants and columns, and do the same for
+$m$. In the unbounded case check the lower endpoint and $v\ge0$.
+If $m$ is constant after substitution of the child map, choose
+a fixed index between zero and that integer. Its bit length is
+at most $B$ by substitution, or by evaluation at torus parameters
+one and affine parameters zero. If $m$ is nonconstant, adjoin
+a free affine coordinate $j$. Indeed for any degree $d$ the
+realized child parameters where $m>d$ are dense. Removing the
+levels $0,\ldots,d$ removes only a proper closed set from the
+irreducible parameter domain. Interpolation in $j$ at $0,\ldots,d$
+now proves density of the actual lifts. For an infinite progression
+the same argument applies without removing any levels.
+These alternatives cover every index, including the short
+progressions over exceptional parameter values in the nonconstant
+case.
+
+For clarity, a verifier need never check completeness of a chart
+list or recognize a radical. Starting from a leaf with a dense
+set of realized nonnegative integer parameters in the sense of
+its \emph{output coordinates}, check the successive affine maps
+and interval lifts just described. At the outermost chart check
+the base and recession columns against $P_0$. Check that the
+pullback of $f$ on the final map is identically a rational
+constant at most $b$. This last property follows in the
+construction by invariance at each interval lift and constancy
+at the leaf. Conversely these tests suffice for the density
+claim. Constant values of intermediate upper indices are checked
+by Laurent identities, as is nonconstancy in the other case.
+
+There are at most $r$ dimension drops inside the first chart.
+All parametrizations after the initial chart have bounded format
+as a function of $r$, and the operations just described preserve
+the size and verification bounds of Section~\ref{sec:parameter}.
+Finiteness follows by taking all successful maps within those
+bounds. In fixed ambient dimension enumerate the small descriptions,
+using the deterministic state calculation of
+Section~\ref{sec:certificates} for each compact test. Only the
+result of such a test is needed to write a map. This avoids
+enumerating all paths through its states.
+\end{proof}
+

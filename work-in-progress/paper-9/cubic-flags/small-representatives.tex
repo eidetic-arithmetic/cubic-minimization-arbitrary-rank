@@ -1,0 +1,197 @@
+\section{Height bounds for slices and orbit representatives}\label{sec:small}
+
+Here and in the next two sections fix the rank of a monoid chart.
+All constants may depend on this rank. Use $L$ for the bit length
+of the rational chart data, including the threshold. Each use of
+$O(L)$ on a logarithmic height also asserts bounded algebraic
+degree. We call such data small in this section.
+
+\begin{proposition}[Uniform slice sizes]\label{prop:small-slices}
+If the data in Theorem~\ref{thm:finite} are small with bounded list
+lengths and $B_0\le\exp(O(L))$, the box radius is at most
+$\exp(O(L))$ and the affine hyperplanes can be taken small and
+bounded in number. Their choice can be made independent of $B_0$.
+\end{proposition}
+
+\begin{proof}
+Here are details of uniformity. In fixed dimensions a bounded list
+of fixed-degree algebraic operations, linear solves, eliminations
+and real algebraic sample selections on small data gives small
+data. This follows for instance by fixed-format elimination and
+univariate root bounds. Nonzero quantities used this way have
+absolute values at least $\exp(-O(L))$. In the proof of
+Theorem~\ref{thm:finite} this applies to the bases, their inverses,
+the square rows, the defining equations of each orbit closure and
+the field-norm bounds in \eqref{eq:liouville}. For orbit equations
+one can also eliminate once with symbolic coefficients, stratifying
+by the vanishing of leading coefficients of a Gr\"obner basis
+computation. Equivalently use fixed-variable degree bounds for
+elimination followed by linear algebra. The equations and the
+exponents $D_p$ have bounded degrees and sizes of the exponents,
+and $c_p\ge\exp(-O(L))$.
+
+Suppose the frame losses were $T^{o(1)}$ on a sequence with
+$L=o(\log T)$ and $B_0\le T^{o(1)}$. Every fixed-data factor in
+the weight estimates of Section~\ref{sec:frames} costs only
+$T^{o(1)}$ on this sequence. The order and limiting levels can be
+chosen on a subsequence of fixed format. Use the same level
+pattern for the corresponding $F_0$ in each individual instance.
+No limit of the coefficients or of the zero spaces is taken.
+The error for negative weights is still $T^{-\eta+o(1)}$ for
+a fixed $\eta>0$. Thus the arithmetic test forces exact orbit
+equality in every sufficiently late instance. The triangular
+argument and the block theorem apply in each such instance.
+The determinant gives a nonnegative weight sum after fixing
+the discrete dimensions on a subsequence. In the normalized
+case the smallest eigenvalue of the positive sum used after
+\eqref{eq:active} is at least $\exp(-O(L))$, which still gives
+the contradiction.
+
+Consequently for some fixed $k$ the real tests with frame factor
+$T^{1/k}$ and error bounds $T^{1/k}$ fail whenever $\log T\ge kL$,
+under the respective hypotheses. Otherwise taking $k\to\infty$
+would give the preceding sequence. Lemma~\ref{lem:uniform-frame}(1)
+with tolerance $1/(2k)$ gives the claimed hyperplanes. Enlarging
+the constant in $\log T\ge kL$ absorbs its factor $\exp(O(L))$
+and any fixed bound on $(\log B_0)/L$ without changing the list.
+
+For an explicit way to choose the loss, use the compact set of
+ordered levels in $[0,1]^m$ with largest level 1, where $m$ is the
+number of generators. At each point the strict negative monomial
+weights are separated from zero, all strictly positive levels are
+separated from zero, and every strictly negative possible determinant
+sum for that order and those discrete dimensions is separated
+from zero. Empty lists impose no condition. Choose a neighborhood
+so small that the variation in each linear weight, times
+$10(1+\max_p\deg p+\max_p D_p)^2$, is less than these positive
+margins. Keep the degeneration of the center of the neighborhood.
+This leaves room for the polynomial evaluation loss in
+\eqref{eq:liouville}, the determinant loss and the eigenvalue test.
+One may take a finite subcover by rational such neighborhoods by
+real elimination, using rational centers with the same ties and
+zero levels. For actual logarithms divide by the largest
+$\log\max(1,t_i)$, which is $\log T+O(L)$ in the relevant range.
+Take all other losses smaller than the resulting fixed margins.
+This describes a choice depending only on the fixed format and the
+height bounds for the algebraic operations.
+\end{proof}
+
+All geometric steps in Section~\ref{sec:decision} up to the
+normalization now use small data. The disjunction of
+Theorem~\ref{thm:flags} is a fixed-format real algebraic statement,
+and a bound can be selected by real elimination. One can
+increase the depth to impose $\mu_b(u)\ge\exp(C L)$ for any
+fixed $C$ at a cost of at most $\exp(O(L))$ on the depth bound,
+by the explicit comparison with $s d$. For a proper rational
+envelope, a small annihilator follows by linear algebra over a
+field basis. The same argument gives small integral radical
+vectors. The partition into blocks and all needed Galois orbits
+are computed in bounded degree by the centroid and fixed-format
+linear algebra. This justifies these claims also for the projected
+tests and the bounded rational slices.
+
+\subsection{Replacing a unit fundamental domain}
+
+Unit normalization itself need not have a small covering radius
+in the sense just used. For a bit bound we replace that step.
+Suppose all the orbits are separated and use the notation at the
+end of Section~\ref{sec:decision}. The algebra of equivariant
+arrays of scalars on $\Omega$ is a product $\mathcal E$ of number
+fields, one for each orbit of spaces, of total degree $|\Omega|$.
+For each orbit take the field fixed by a stabilizer. The integral
+arrays are its ring of integers, with products understood for the
+different orbits. Write $\rho(\alpha)$ for multiplication by the
+array $\alpha$ on the corresponding spaces. This is rational.
+The logarithmic discriminants are $O(L)$ by the small defining
+data. The real and complex embedding slots of this product are
+exactly those used on the triples.
+
+\begin{proposition}[Small representatives]\label{prop:rep}
+Off finitely many rational slices with small coefficients,
+a sufficiently deep sublevel point admits
+\begin{equation}\label{eq:represent}
+     x=p+\rho(\alpha)^{-1}y,\qquad
+     y\in\Z^n,\quad \|y\|\le\exp(O(L)),
+\end{equation}
+where $\alpha\in\mathcal O_{\mathcal E}$ has positive real
+coordinates. Its block products
+$c_b=\alpha_{b,0}\alpha_{b,+}\alpha_{b,-}$ are nonzero small
+algebraic integers. One has
+$\alpha_{b,0}^{-1}\ge\exp(-O(L))\mu_b(u)$ on every block.
+The depth bound and the radii specifying bounded slices are
+$\le\exp(O(L))$.
+\end{proposition}
+
+\begin{proof}
+Use the same separate projected generators as in the normalization
+in Section~\ref{sec:decision}, now for the pure cubic $C$ centered
+at zero. Apply Proposition~\ref{prop:small-slices} in its normalized
+case, with the error constant to be specified later. Denote by
+$P_0$ the product of the exceptional hyperplane equations. Its
+degree is bounded. We may assume $P_0(x-p)\ne0$ by taking the
+corresponding small rational slices first.
+
+Take $\mu_b=\mu_b(u)\ge1$. In the embedding space of each field
+use radii $\mu_b^{-1/2}$ at the real slots and $\mu_b^{1/4}$ at
+each member of the nonreal pair. The product of radii counted
+with the real dimensions is one. The corresponding product of
+intervals and disks has volume bounded below by a fixed positive
+constant. The first minimum of the integer ring lattice for this
+body is at least one by the integral norm. Minkowski's second
+theorem therefore gives a full independent list in its
+$\exp(O(L))$-dilate, using the discriminant bound. Combine the
+lists for the field factors, using vectors supported in their
+respective factors.
+
+Let $q\le\exp(O(L))$ be a positive integer clearing the
+denominators of the projectors and of $p$ including their products.
+Take $\alpha=q\theta^2$ with $\theta$ an integral combination of
+the independent list. We can choose the coefficients from a fixed
+bounded grid so that no field component is zero and
+\[
+                      P_0(\rho(\alpha)(x-p))\ne0 .
+\]
+Indeed multiply this polynomial condition by the product of the
+field norms of $\theta$. As a polynomial in the real list
+coefficients it is nonzero, since one can set all slots of
+$\theta$ to $q^{-1/2}$ over the reals. Its degree is bounded,
+so a grid with more values in each variable than the degree
+suffices. This argument selects a point for a size bound only.
+
+Now $y=\rho(\alpha)(x-p)$ is integral by equivariance and the
+choice of $q$. On every block
+\[
+       0<\alpha_{b,0}\le\exp(O(L))/\mu_b,\qquad
+       |\alpha_{b,+}|\le\exp(O(L))\sqrt{\mu_b}.
+\]
+Thus the products $c_b$ are integral with all conjugates bounded
+by $\exp(O(L))$. The new longitudinal vector is
+$u'_b=\alpha_{b,0}u_b$ and its least eigenvalue is at most
+$\exp(O(L))$. The longitudinal error is small in magnitude and
+the transverse error is at most $\exp(O(L))$ by
+$\|e_{b,\mathrm{trans}}\|^2\le B_0/\mu_b$.
+Moreover $H_{u'}(\rho(\alpha)e)=\sum_b c_b H_{u_b}(e_b)$
+is bounded above by $\exp(O(L))$, since each summand is
+nonnegative and the original sum is bounded. This is within
+the normalized tube of Proposition~\ref{prop:small-slices}
+with the asserted size of the new constant. Since $P_0(y)\ne0$,
+the box bound proves \eqref{eq:represent}.
+\end{proof}
+
+In \eqref{eq:represent} the objective is the small algebraic
+expression $c_*+\sum_b C_b(y_b)/c_b$. The lattice condition can
+be imposed by residue classes of $\alpha$ modulo a positive integer
+$M_0\le\exp(O(L))$. Indeed in each inverse entry replace the
+reciprocal by the product of the other two entries divided by
+$c_b$. Clear the denominators of the resulting coefficients,
+including the projectors. Two integral equivariant arrays
+congruent modulo that integer give rational vectors differing by
+an integral vector in this formula. Representatives of residue
+classes are small in a small integral basis. Finally, with
+$\alpha_{b,0}^{-1}>R$ on every block, the inverse nonreal
+entries have modulus $(c_b\alpha_{b,0}^{-1})^{-1/2}$.
+One may choose $R\le\exp(O(L))$ so that the wall error is below
+$1/2$, since $1/c_b$ has height $O(L)$. By the last assertion of
+Proposition~\ref{prop:rep} this costs only another small depth
+cut. The resulting test involves just strict signs in the real
+entries, congruences, and prescribed products in triples.

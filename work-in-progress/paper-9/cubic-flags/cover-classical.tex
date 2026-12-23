@@ -1,0 +1,557 @@
+\subsection{An ineffective frame}\label{sec:cl-frame}
+
+The rest of this section proves Proposition~\ref{prop:cl-cover}. It
+proves existence only, with no claim that the data can be computed.
+
+\paragraph{Inputs.} We use the following classical theorems.
+\begin{enumerate}
+\item Minkowski's second theorem on successive minima.
+\item The lower bound $|l(x)|\ge cH^{-D}$ for a nonzero value of a
+real algebraic affine form $l$ at a rational point $x$ with bounded
+denominators and $\|x\|\le H$, by taking a norm.
+\item Schmidt's Subspace Theorem \cite{schmidt,schmidtLNM}. If
+$\Lambda_1,\ldots,\Lambda_k$ are linearly independent linear forms
+in $k$ variables with real algebraic coefficients and $\epsilon>0$,
+the nonzero integer vectors $z$ with
+$\prod_i|\Lambda_i(z)|<\|z\|^{-\epsilon}$ lie in finitely many proper
+rational subspaces. The proof gives no bound on those subspaces.
+\item Dirichlet's unit theorem, in the form of the first assertion of
+Lemma~\ref{lem:dense}. The density assertion of that lemma uses~(S)
+and is not used here.
+\item Laurent's theorem \cite{laurent}. If $\Gamma$ is a finitely
+generated subgroup of $\mathbb G_m^N(\ol\Q)$ and $Y\subset\mathbb G_m^N$
+is a closed subvariety, then $Y\cap\Gamma$ is a finite union of cosets
+of subgroups of $\Gamma$.
+\item Dirichlet's simultaneous approximation theorem, and the flatness
+theorem: a convex body in $\R^r$ with no points of a lattice $\Lambda$
+has width at most $\omega(r)$ with respect to some nonzero vector of
+the dual lattice \cite{kl}.
+\item Del Pia's escape-ray theorem \cite[Proposition~4]{delpia}. If a
+real polynomial of degree at most three is unbounded below on the integer
+points of a rational polyhedron $P$, there are $x\in P\cap\Z^n$ and a
+nonzero $d$ in the recession cone of $P$ with $f(x+td)\to-\infty$ as
+$t\to\infty$. An independent proof is in the section on curved trajectories
+of \cite{unbounded}.
+\end{enumerate}
+From this paper we use Theorem~\ref{thm:flags}, Theorem~\ref{thm:triples},
+the algebraic arguments of Sections~4.2 and 4.3, and the geometry of
+Sections~6.1 to 6.3. None of these invokes (F), (U) or (S). We do \emph{not} use the effective frame
+\eqref{eq:frame}, the effective $S$-unit bounds~(U), Theorem~\ref{thm:units},
+or any bit bound. The ineffective frame below already appears in
+\cite[\texttt{classical.tex}]{tools}. We give the proof here with the
+estimates written out.
+
+\begin{lemma}[Classical frame]\label{lem:cl-frame}
+Let $l_1,\ldots,l_N$ be real algebraic affine forms on $\Q^n$ whose
+linear parts span the dual space, and let $\delta>0$. There are a
+constant $H_0$ and finitely many proper rational affine subspaces
+$E_1,\ldots,E_s$ such that every $x\in\Z^n$ outside them with
+$H=\max(2,\|x\|)\ge H_0$ has $n$ independent integer vectors
+$m_1,\ldots,m_n$ with
+\[
+ |l_i^\circ(m_j)|\le H^\delta|l_i(x)|\qquad(1\le i\le N,\ 1\le j\le n).
+\]
+The subspaces depend only on the forms and on $\delta$.
+\end{lemma}
+
+\begin{proof}
+Write each $l_i$ in a $\Q$-basis of a number field containing its
+coefficients. The rational points where $l_i$ vanishes then form a
+rational affine subspace, which is proper unless $l_i=0$. Put these
+subspaces in the list and assume $l_i(x)\ne0$ for nonzero $l_i$.
+By input~2, $|l_i(x)|\ge cH^{-D}$.
+
+Order the forms by $|l_i(x)|$, increasing, and choose greedily a basis
+$b_1,\ldots,b_n$ of linear parts from forms $L_1,\ldots,L_n$. Put
+$s_i=|L_i(x)|$, so $s_1\le\cdots\le s_n$. Every other $l_i^\circ$ is a
+fixed linear combination of chosen $b_k$ with $s_k\le|l_i(x)|$. There
+are finitely many orders. It therefore suffices to find independent
+integer $m_j$ in $c_0H^{\delta}$ times
+\[
+                   \Pi=\{v:\ |b_i(v)|\le s_i,\ 1\le i\le n\}
+\]
+for a constant $c_0>0$ depending on the order. Then replace $\delta$
+by $\delta/2$ and absorb the constant for large $H$. Let
+$\lambda_1\le\cdots\le\lambda_n$ be the successive minima of $\Pi$
+with respect to $\Z^n$, and suppose $\lambda_n>c_0H^\delta$.
+
+\emph{A small dual vector.} Choose independent integer $m_1,\ldots,m_{n-1}$
+with $m_j\in\lambda_j\Pi$. The integer covector
+$y(v)=\det(m_1,\ldots,m_{n-1},v)$ is nonzero. Write $y=\sum_i a_ib_i$.
+Evaluating on the dual basis of the $b_i$ and expanding the
+determinant in $b$-coordinates gives
+\[
+ |a_i|\le C\prod_{j<n}\lambda_j\prod_{k\ne i}s_k .
+\]
+Minkowski gives $\prod_{j\le n}\lambda_j\cdot\prod_k s_k\le C'$, so
+\begin{equation}\label{eq:cl-dual}
+               |a_i|\le C''H^{-\delta}/s_i\qquad(1\le i\le n).
+\end{equation}
+Together with $s_i\ge cH^{-D}$ this gives $\|y\|\le C_1H^{D_1}$.
+
+\emph{A descent through rational subspaces of the dual.} We build a
+finite rooted tree of rational subspaces $Y$ of the dual space, one
+tree for each order. The root is the whole dual space. Let $Y$ have
+dimension $k\ge1$ and contain $y$. Row reduce a basis of $Y_\R$ in
+the ordered basis $b_1,\ldots,b_n$, choosing pivots from the right.
+This gives a basis
+\[
+ \beta_i=b_i+\sum_{j<i,\ j\notin I}c_{ij}b_j\qquad(i\in I),\quad |I|=k,
+\]
+with real algebraic $c_{ij}$. For $y\in Y$ the coefficient of
+$\beta_i$ is exactly the coefficient $a_i$ of $b_i$. The
+$a_i$ are $k$ independent linear forms with real algebraic
+coefficients in integer coordinates on the lattice $Y\cap\Z^n$.
+
+\emph{Case 1:} $\prod_{i\in I}s_i\ge H^{-k\delta/2}$. Then
+\eqref{eq:cl-dual} gives
+$\prod_{i\in I}|a_i(y)|\le C''^kH^{-k\delta/2}\le C_2\|y\|^{-k\delta/(2D_1)}$.
+By input~3 with $\epsilon=k\delta/(4D_1)$, all such $y$ with
+$\|y\|$ beyond a constant lie in finitely many proper rational
+subspaces $Y'\subset Y$. For each of the finitely many smaller
+nonzero $y$, some $a_i(y)$ vanishes once $H$ is large. Otherwise the
+left side is bounded below. Then $y$ lies in the rational points of
+$\{a_i=0\}\cap Y$, again a proper rational subspace. Make all these
+$Y'$ children of $Y$. For $k=1$ Case 1 cannot occur for large $H$,
+since $|a(y)|\ge|a(y_0)|>0$ for a generator $y_0$.
+
+\emph{Case 2:} $\prod_{i\in I}s_i<H^{-k\delta/2}$. The affine forms
+$L_i'=L_i+\sum_{j<i,\ j\notin I}c_{ij}L_j$ satisfy
+$|L_i'(x)|\le C_3s_i$, because $s_j\le s_i$ for $j<i$. This is why
+the pivots are chosen from the right. Their linear parts lie in
+$Y_\R$. Let $q_1,\ldots,q_k$ be a basis of the lattice $Y\cap\Z^n$
+and $z=(q_1(x),\ldots,q_k(x))\in\Z^k$. Then
+$L_i'(x)=\Lambda_i(z,1)$ for linear forms $\Lambda_i$ in $k+1$
+variables. Together with $\Lambda_0(z,w)=w$ they are independent.
+At $(z,1)$ their product is below $C_3^kH^{-k\delta/2}$, while
+$\|(z,1)\|\le C_4H$. Input~3 puts $(z,1)$ in finitely many proper
+rational subspaces of $\Q^{k+1}$ when $H$ is large. Each is given by
+an equation $\rho\cdot z+r_0w=0$ with $\rho\ne0$, since $w=1$. Hence
+$x$ lies on the proper rational affine subspace
+$\sum_k\rho_kq_k(x)=-r_0$. The $q_k$ are independent, so it is proper.
+Add these subspaces, over all nodes of all trees, to the list.
+
+Each node has finitely many children and dimension drops along every
+edge, so each tree is finite. Given $x$ off the list with $H$ large
+and $\lambda_n>c_0H^\delta$, follow $y$ down the tree. At each node
+Case 1 moves $y$ to a child. Since leaves of dimension one admit no
+Case 1, Case 2 occurs at some node and puts $x$ on the list. This is
+a contradiction, so $\lambda_n\le c_0H^\delta$. The tree, the
+exponents and therefore the list depend only on the forms, $\delta$
+and the order.
+\end{proof}
+
+\subsection{The finite test without effectivity}
+
+\begin{lemma}[Ineffective finite test]\label{lem:cl-finite}
+The two assertions of Theorem~\ref{thm:finite} hold with ``computable''
+removed. A finite cover by slices is now a bounded box and finitely many
+proper rational affine subspaces that exist. In the second assertion the
+list of subspaces can be chosen independently of $B_0$.
+\end{lemma}
+
+\begin{proof}
+Arithmetic enters Sections~4.2 and 4.3 only through the frame
+\eqref{eq:frame} with factor $T^{o(1)}$, through the integrality
+$|\det M|\ge1$, and through the lower bounds \eqref{eq:liouville}. The
+last two are classical. The degeneration to $F_0$, the triangular
+equivalence and the use of Theorem~\ref{thm:triples} are algebraic.
+Section~4.4 first finds, by a real argument with no lattice, an integer
+$k$ at which the real test fails. In that test $B_0$ is replaced by
+$T^{1/k}$, so $k$ does not depend on $B_0$. It then applies the frame
+with $\epsilon=1/(2k)$ to the fixed list of forms. Apply
+Lemma~\ref{lem:cl-frame} instead, with $\delta=1/(2k)$. The exceptional
+subspaces depend only on the forms and $k$, hence not on $B_0$. A lattice
+point off them with $T\ge\max(k,H_0,B_0^k)$ would pass the failed test,
+which is impossible. The points with smaller $T$ form the bounded box.
+\end{proof}
+
+\subsection{The escape reduction}\label{sec:cl-escape}
+
+This subsection proves the reduction behind
+Proposition~\ref{prop:escape} in the form needed here, existence only.
+It follows \cite[\texttt{escape.tex}]{tools}. A \emph{lattice domain} is
+the image of the integer points of a rational polyhedron under an
+injective integral affine map. Say that a set $A$ has \emph{simplices in}
+a rational affine space $G$ if for every $k\ge1$ it contains
+\[
+ a+\Bigl\{\textstyle\sum_i j_iv_i:\ j_i\in\N,\ \sum_ij_i\le k\Bigr\}
+\]
+with $a\in G\cap\Z^n$ and integral $v_1,\ldots,v_{\dim G}$ independent in
+the direction of $G$. The base and steps may depend on $k$. Then
+$A\cap G$ is Zariski dense in $G$, since a polynomial of degree at most
+$k$ in simplex coordinates that vanishes on the simplex vanishes on its
+affine span. Injective integral affine maps preserve this property.
+
+\begin{lemma}[Strict quadratic sets]\label{lem:cl-strict}
+Let $g$ be a real quadratic polynomial and $P$ a rational polyhedron. The
+set $A=\{x\in P\cap\Z^n:\ g(x)<0\}$ lies in a finite union of rational
+affine spaces $G$, in each of which $A$ has simplices.
+\end{lemma}
+
+\begin{proof}
+Induct on $\dim P$. By the charts of Step~1 below we may take $P$ to be
+the orthant $\R^r_{\ge0}$ with lattice $\Z^r$. Write $g=H+\ell+c$ with $H$
+quadratic and $\ell$ linear, and use the same letter for the symmetric
+matrix of $H$. Let $K'=\{x\ge0:\ g(x)<0\}$.
+
+\emph{Full space.} Suppose $H(e)<0$ for some $e\ge0$. Then a rational,
+hence an integral, such $e$ exists, and $g(te+y)=t^2H(e)+O_k(t)$
+uniformly for $y\in\{0,\ldots,k\}^r$. So $A$ contains translates of every
+box, and has simplices in $\R^r$. Suppose instead $He=0$ and $\ell(e)<0$
+for some $e\ge0$. Let $p\in\N^r$ round $te$ on the support of $e$ and be
+zero elsewhere, so $p=te+h$ with $\|h\|_\infty\le\frac12$. Since $He=0$,
+$g(p+y)=H(h+y)+t\ell(e)+\ell(h+y)+c$, which tends to $-\infty$ uniformly
+on the box. Again $A$ has simplices in $\R^r$.
+
+\emph{Convex case.} Suppose $H$ is positive semidefinite, so $K'$ is
+convex. We may assume $K'\neq\varnothing$; then $K'$ has interior points,
+by perturbing a point of $K'$ into the open orthant. If some nonzero
+integral row $\rho$ is bounded on $K'$, then $A$ lies on finitely many
+layers $\rho=c$, and we finish by induction. Otherwise fix $k\ge1$. We
+claim that $K'\cap k\Z^r$ affinely spans $\R^r$. If not, it lies in a
+rational hyperplane $\{\rho=c\}$, with $\rho$ unbounded above on $K'$
+after a change of sign. Put $K''=K'\cap\{\rho>c\}$, which has interior
+points and no points of $k\Z^r$. No nonzero rational row $\rho'$ is bounded
+on $K''$. Indeed, given $y\in K'$ choose $z\in K''$ with
+$\rho(z)>2c-\rho(y)$, so that the midpoint $m$ lies in $K''$ by
+convexity, and $\rho'(y)=2\rho'(m)-\rho'(z)$. Exhaust the interior of
+$K''$ by convex bodies containing a common ball of radius $\varepsilon$.
+By flatness each has width at most $k\,\omega(r)$ along a nonzero
+integral row, whose norm is then at most $k\,\omega(r)/(2\varepsilon)$.
+One row recurs infinitely often and is bounded on $K''$, a contradiction.
+Now choose affinely independent $q_0,\ldots,q_r\in K'\cap k\Z^r$ and put
+$v_i=(q_i-q_0)/k\in\Z^r$. For $j\in\N^r$ with $\sum j_i\le k$,
+\[
+ q_0+\sum_ij_iv_i=\Bigl(1-\sum_i\frac{j_i}{k}\Bigr)q_0
+                    +\sum_i\frac{j_i}{k}\,q_i\in K'
+\]
+by convexity. So $A$ has simplices in $\R^r$.
+
+\emph{Remaining case.} Now $H\ge0$ on the orthant but $H$ is not positive
+semidefinite, and $\ell(e)\ge0$ whenever $e\ge0$ and $He=0$. We claim
+that some coordinate of every point of $K'$ is bounded by a constant
+$M$, so that $A$ lies on finitely many layers $x_i=c$ and induction
+applies. Suppose instead that $x_k\in K'$ have all coordinates tending
+to infinity. We build kernel directions one at a time. Suppose that
+$x_k=y_k+\sum_{i<m}s_{k,i}e_i$ with $y_k\in K'$, $s_{k,i}\ge0$, and
+$e_i\ge0$ in $\ker H$ with $\ell(e_i)=0$. Each $e_i$ adds a zero
+coordinate to $y_k$ that persists, and $g(y_k)=g(x_k)<0$. If the $y_k$ are
+bounded along a subsequence, the $x_k$ diverge in all coordinates only
+if $\sum_i e_i$ is strictly positive. A strictly positive vector $v$ in
+$\ker H$ together with $H\ge0$ on the orthant gives
+$H(z)=\varepsilon^{-2}H(v+\varepsilon z)\ge0$ for all $z$ and small
+$\varepsilon$, so $H$ is positive semidefinite, a contradiction. If
+$\|y_k\|\to\infty$, pass to a subsequence with $y_k/\|y_k\|\to e\ge0$.
+From $0\le H(y_k)<-\ell(y_k)-c$ we get $H(e)=0$ and $\ell(e)\le0$. As
+$e$ minimizes $H$ on the orthant, $He\ge0$ entrywise, with
+$(He)_j=0$ where $e_j>0$. Since $e^{\mathsf T}He_i=0$ and all entries
+are nonnegative, $(He)_j>0$ forces $e_j=0$ and $(e_i)_j=0$ for $i<m$.
+Then $y_{k,j}=x_{k,j}\to\infty$. Writing $y_k=y_k'+y_{k,j}\epsilon_j$
+with $\epsilon_j$ the unit vector, $H(y_k)\ge2y_{k,j}(Hy_k')_j$, and
+$(Hy_k')_j\ge\frac12(He)_j\|y_k\|$ eventually. This contradicts
+$H(y_k)=O(\|y_k\|)$. So $He=0$, hence $\ell(e)=0$, and
+$g(y-se)=g(y)$. Subtract from $y_k$ the largest multiple of $e$ that
+keeps it in the orthant. A new coordinate becomes zero, so after at most
+$r$ steps the remainders are bounded.
+\end{proof}
+
+\begin{lemma}[Escape reduction]\label{lem:cl-escape}
+Let $X$ be a rational cubic sublevel $\{x\in P\cap\Z^n:\ f(x)\le b\}$.
+There are finitely many rational affine spaces $F$, in each of which $X$
+has simplices, and finitely many lattice domains on whose points $f$ is
+bounded below, which together cover $X$.
+\end{lemma}
+
+\begin{proof}
+Induct on $\dim P$, and chart as in Step~1 below, so $P=\R^r_{\ge0}$.
+Write $f=C+Q+L+c$ as in Section~\ref{sec:flags}. For $d,w\in\R^r$,
+\begin{equation}\label{eq:cl-expand}
+ C(td+w)=t^3C(d)+t^2\,\nabla C(d)\cdot w+3tB(d,w,w)+C(w).
+\end{equation}
+
+\emph{Two full-space tests.} If $C(e)<0$ for some $e\ge0$, then as in
+Lemma~\ref{lem:cl-strict} an integral such $e$ gives
+$f(te+y)\to-\infty$ uniformly on every box, and $X$ has simplices in
+$\R^r$. Assume $C\ge0$ on the orthant. At a zero $d\ge0$ of $C$, $d$
+minimizes $C$, so $\nabla C(d)\ge0$, with $\partial_iC(d)=0$ where $d_i>0$.
+Suppose that for every integer $m\ge0$ some zero $d_m\ge0$ of $C$ has
+$Q(d_m)+m\,\nabla C(d_m)\cdot\mathbf 1<0$. Fix $k$, put $d=d_k$, and round
+$td$ on its support to $p=td+h$ as before. For $y\in\{0,\ldots,k\}^r$,
+\eqref{eq:cl-expand} and $\nabla C(d)\cdot h=0$ give
+\[
+ f(p+y)=t^2\bigl(Q(d)+\nabla C(d)\cdot y\bigr)+O_k(t),\qquad
+ Q(d)+\nabla C(d)\cdot y\le Q(d)+k\,\nabla C(d)\cdot\mathbf 1<0 .
+\]
+So $X$ has simplices in $\R^r$.
+
+\emph{Shift.} Otherwise fix such an integer $m$. The points with some
+coordinate below $m$ lie on finitely many layers, treated by induction.
+On the rest put $x=m\mathbf 1+x'$. The new quadratic part is
+$Q'(x')=Q(x')+3mB(\mathbf 1,x',x')$, so $Q'(d)\ge0$ at every zero
+$d\ge0$ of $C$. Rename $f$ accordingly. These are the first two signs of
+Section~\ref{sec:flags}. The layers $x_i=0$ go to the induction as well.
+
+\emph{Generators of $S$.} Let $S=\{d\ge0:\ B(d,d,-)=0,\ Q(d)=0\}$ and,
+for a support $\sigma$, let $S_\sigma$ be its vectors with support exactly
+$\sigma$. Let $d,d'\in S_\sigma$. For small real $s$, $d+sd'\ge0$, and
+$C(d+sd')=0$ because both $B(d,d,-)$ and $B(d',d',-)$ vanish. Its gradient
+$6sB(d,d',-)$ is $\ge0$ for $s$ of both signs, so $B(d,d',-)=0$. Likewise
+$Q(d+sd')=2sA(d,d')\ge0$ gives $A(d,d')=0$. Hence the span $W_\sigma$ of
+$S_\sigma$ satisfies $B(W_\sigma,W_\sigma,-)=0$ and $A(W_\sigma,W_\sigma)=0$,
+and $S_\sigma=W_\sigma\cap\{x\ge0:\ \text{support }\sigma\}$. Its closure is a
+polyhedral cone inside the closed set $S$. Let $\mathcal D$ be the finite
+set of generators of all these cones. Every $d\in S$ is a nonnegative
+combination of members of $\mathcal D$. For $d\in S$, \eqref{eq:cl-expand}
+gives
+\begin{equation}\label{eq:cl-ray}
+ f(z+sd)=f(z)+s\,g_d(z),\qquad g_d(z+sd)=g_d(z)
+ \qquad(z\in\R^r,\ s\in\R),
+\end{equation}
+and $g_d$ is linear in $d$.
+
+\emph{Escape spaces.} For $d\in\mathcal D$ apply
+Lemma~\ref{lem:cl-strict} to $A_d=\{x\in\N^r:\ g_d(x)<0\}$. Keep the
+spaces $G_1,\ldots,G_s$ it gives that are maximal among them; they still
+cover $A_d$. We show that $X$ has simplices in each $G=G_i$. Fix a
+simplex $\Sigma\subset A_d\cap G$ of size $k$. Since $A_d\cap G$ is dense
+in the irreducible $G$ and $G\not\subset G_j$ for $j\ne i$, there is
+$x_0\in A_d\cap G$ in no other $G_j$. Let $L=\Sigma\cup\{x_0\}$. By
+Dirichlet's theorem there are integers $q\to\infty$ and integral
+$p=qd+h\ge0$ supported on the support of $d$, with $h\to0$; if $d$ is
+rational take $h=0$. By \eqref{eq:cl-ray}, for $x\in L$ and
+$1\le j\le s+1$,
+\[
+ g_d(x+jp)=g_d(x+jh),\qquad f(x+jp)=f(x+jh)+jq\,g_d(x+jh).
+\]
+As $h\to0$ the right sides tend to $g_d(x)<0$ and to $-\infty$. So for
+suitable $q$ all these points lie in $A_d$ and in $X$. Two of the points
+$x_0+jp$ lie in the same $G_{i'}$. It contains the line through them,
+hence $x_0$, so $G_{i'}=G$ and $p$ is parallel to $G$. Then $\Sigma+p$ is a
+simplex of size $k$ in $G$ inside $X$. Take all these $G$, over all
+$d\in\mathcal D$, as the spaces $F$.
+
+\emph{Coverage.} Clearing denominators, each $F$ is $\{Rx=r\}$ with
+integral $R$ and $r$. A lattice point avoids $F$ exactly when
+$R_ix\le r_i-1$ or $R_ix\ge r_i+1$ for some row. Hence the points of
+$\{x\in\Z^r:\ x\ge\mathbf 1\}$ outside all $F$ are the integer points of
+finitely many rational polyhedra $P_j\subset\{x\ge\mathbf 1\}$, whose
+real points also avoid every $F$. Suppose $f$ is unbounded below on
+$P_j\cap\Z^r$. Del Pia's theorem gives $x\in P_j\cap\Z^r$ and $d\ne0$,
+$d\ge0$, with $f(x+td)\to-\infty$. By \eqref{eq:cl-expand}, $C(d)=0$ and
+$Q(d)+\nabla C(d)\cdot x\le0$. Both terms are nonnegative and $x>0$, so
+$\nabla C(d)=0$ and $Q(d)=0$. Thus $d\in S$, and \eqref{eq:cl-ray} gives
+$g_d(x)<0$. Writing $d$ as a nonnegative combination of members of
+$\mathcal D$, linearity gives $g_{d'}(x)<0$ for some $d'\in\mathcal D$.
+So $x\in A_{d'}$ lies in some $F$, a contradiction. The layers, the
+spaces $F$ and the domains $P_j$ cover $X$.
+\end{proof}
+
+\subsection{Proof of the cylinder cover}\label{sec:cl-cover-proof}
+
+We prove Proposition~\ref{prop:cl-cover}, including the bounded-below
+refinement, by induction on $n$. The case $n=0$ is a point. The steps
+follow Theorem~\ref{thm:min} and the proof of Theorem~\ref{thm:allpoints},
+now applied to every point of $X$ instead of a preferred minimizer, and
+with Lemmas~\ref{lem:cl-frame} and~\ref{lem:cl-finite} in place of (F).
+Two remarks make the induction work. An injective integral affine image of
+a cylinder cover with the box property is again one. A proper rational
+affine slice of $X$ is again a cubic sublevel on the lattice points of a
+rational polyhedron, in fewer lattice coordinates.
+
+\begin{proof}
+\emph{Step 1: charts.} The Minkowski--Weyl decomposition and conic
+Carath\'eodory cover the lattice points of the polyhedron by finitely
+many injective integral affine images of orthants $\N^r$, as in
+Section~6.1. It suffices to treat one orthant chart, with $K=\R^r_{\ge0}$.
+
+\emph{Step 2: escape.} If $f$ is not bounded below on $\N^r$, apply
+Lemma~\ref{lem:cl-escape}. It gives finitely many rational affine spaces
+$F$ in which $X$ has simplices. Each $F$ is a cylinder with
+$I=\varnothing$ and integral free columns spanning its direction. This
+is (b), and (a) follows by interpolation. Escape spaces do not occur when
+$f$ is bounded below. The remaining points lie in finitely many lattice
+domains on which $f$ is bounded below. Charting them again by Step~1
+reduces us to a chart on which $f$ is bounded below. This reduction uses
+flatness, Dirichlet's theorem and Del Pia's escape-ray theorem, but no
+arithmetic input.
+
+\emph{Step 3: depth.} Let $f$ be bounded below on the chart and $b$ the
+threshold. Theorem~\ref{thm:flags} gives a constant beyond which every
+point of $X$ is within bounded distance of $U$. The points of smaller
+depth lie on finitely many slices $x_i=c$. If $S\cap\operatorname{int}K$
+is empty, all points are of this kind. Slices go to the induction.
+
+\emph{Step 4: the reductions of Section~6.1.} These apply to every point
+of $X$, as stated in the proof of Theorem~\ref{thm:allpoints}. If $U$
+has proper rational envelope, a nonzero integral annihilator takes
+boundedly many values, so the points lie on slices. If the minimum of
+$g_d$ modulo $W$ is positive, the parameter $s$ is bounded on $X$, which
+bounds the depth, so the points lie on finitely many slices. A nonzero
+radical is removed by the interval lifts in the proof of Theorem~\ref{thm:allpoints}. The child
+problem is a sublevel of the restriction of $f$ in fewer lattice
+coordinates. It is still bounded below, so by induction it has a cover
+by cylinders $Z'$ with the box property. Over each $Z'$ a lift either
+fixes the index $j$ or adds $j$ as a free coordinate along an integral
+vector $v$. In the
+second case the new map $(t,u,j)\mapsto\psi'(t,u)+jv$ is injective
+because $v$ is transverse to the layer. It remains to see that the lifted
+points have the box property, and hence are dense. Let $R(t,u,j)$ be
+nonzero of degree $e$ in $j$. Only finitely many integers $j$ make
+$R(\cdot,\cdot,j)$ vanish identically, so choose $j_0$ with
+$R(\cdot,\cdot,j_0+i)\ne0$ for $0\le i\le N$. Let $m(t,u)$ be the
+integral affine upper index, if there is one. When $m$ is nonconstant
+on $Z'$, apply the box property of $Z'$ to the product of the
+$R(\cdot,\cdot,j_0+i)$ and of $m-i'$ for $0\le i'\le j_0+N$. This
+product is nonzero because $Z'$ is irreducible. At realized parameters
+$m$ is a nonnegative integer, and it avoids $0,\ldots,j_0+N$, so
+$m>j_0+N$. Every index $0\le j\le m$ is realized, so the boxes lift to
+realized boxes of size $N+1$ in $j$. When $m$ is constant on $Z'$, only
+the finitely many fixed indices $0\le j\le m$ occur. Each gives the
+translate of $Z'$ by $jv$, which keeps the box property. Without an
+upper bound the argument is the same without the factors $m-i'$. After these steps the cubic has
+zero radical and $W$ has full rational envelope, and \eqref{eq:global-sign}
+and \eqref{eq:global-center} hold.
+
+\emph{Step 5: separated orbits.} Remove the separated orbits as in
+Section~6.2. If any block remains, the first assertion of
+Lemma~\ref{lem:cl-finite}, applied in the projection as in that section,
+covers the points by finitely many slices and a bounded box. A bounded
+box gives finitely many points, each a cylinder with $I=\varnothing$ and
+$s=0$. Otherwise $f(x)=c_*+C(x-p)$ with $p\in\Q^n$ and all blocks in
+triples, as in Section~6.2.
+
+\emph{Step 6: normalization.} Build the unit lattice $\Gamma$ and the
+action $\Phi_\gamma$ of Section~6.3. The lattice comes from
+Proposition~\ref{prop:one-sieve-unit}, which uses only Dirichlet's
+theorem. Run the normalization \eqref{eq:normalize} and
+the pull-back of exceptional hyperplanes with the second assertion of
+Lemma~\ref{lem:cl-finite} in place of Theorem~\ref{thm:finite}. The
+order of choices there is exactly the one Section~6.3 needs. The list of
+subspaces is fixed before $B_0$ is enlarged, and the box is recomputed
+afterwards. Every deep point of $X$ then lies on one of finitely many
+rational hyperplanes, which are slices, or has the form
+$x=\Phi_\beta y_0$ with $\beta\in\Gamma$ and $y_0$ in a finite set
+$Y_0$ of lattice points.
+
+\emph{Step 7: unit leaves.} Fix $y_0\in Y_0$ and put
+$S=\{\beta\in\Gamma:\ \Phi_\beta y_0\in X\}$. This set contains all
+points of $X$ on the orbit, with no restriction on the multipliers.
+Theorem~\ref{thm:units} is therefore not needed. Let $\pi_j$ be the
+projections onto the individual spaces of the triples, $j\in\Omega$,
+and $v_j=\pi_j(y_0-p)$. Let $I=\{j:\ v_j\ne0\}$. Then
+\[
+ \Phi_\beta y_0=p+\sum_{j\in I}\beta_jv_j .
+\]
+The vectors $v_j$ for $j\in I$ lie in distinct summands of a direct sum,
+so the map $\phi(\sigma)=p+\sum_{j\in I}\sigma_jv_j$ on $\mathbb A^I$
+is injective. Since $y_0-p$ is rational, $\tau(v_j)=v_{\tau j}$ for
+$\tau\in\Gal(\ol\Q/\Q)$. The stabilizer of a block acts transitively on
+its three spaces, so each block contributes all three of its indices to
+$I$ or none. The entries of every $\beta\in\Gamma$ have product one over
+each block. Hence the image $\bar S$ of $S$ in $\mathbb G_m^I$ lies in
+the closed subset $Y_1$ of $\mathbb A^I$ where the product over each
+retained block is one, and $Y_1\subset\mathbb G_m^I$. The image of
+$\Gamma$ in $\mathbb G_m^I$ is finitely generated. Let $Y$ be the
+Zariski closure of $\bar S$. By Laurent's theorem $Y\cap\Gamma$ is a
+finite union of cosets $\gamma_i\Gamma_i$, and
+$\bar S\subset Y\cap\Gamma\subset Y$. Hence $Y$ is the union of the
+closures of the $\gamma_i\Gamma_i$. Here $\Gamma$ lies in the norm-one
+torus $\mathbf T_C$ of Proposition~\ref{prop:norm-torus}, and its image
+lies in the image $\mathbf T_I$ of $\mathbf T_C$ in $\mathbb G_m^I$. Give
+$\mathbb G_m^I$ the rational structure in which the Galois group permutes
+the indices, as it permutes the $v_j$. The closure $H_i$ of $\Gamma_i$
+is then an algebraic subgroup of $\mathbf T_I$ defined over $\Q$, since
+$\Gamma_i$ consists of rational points. $\Gamma_i$ meets every
+component of $H_i$, so the closure of $\gamma_i\Gamma_i$ is a finite
+union of translates $\gamma H_i^\circ$ with $\gamma\in\Gamma$, and every
+irreducible component of $Y$ is one of them. Each component lies in $Y_1$, so it is closed in $\mathbb A^I$.
+Because $\bar S$ is dense in $Y$, the set $\bar S$ meets each component
+$T$ in a dense subset. The cylinders $\phi(T)$, composed with the chart
+map, cover the orbit points of $X$, and $X$ is dense in each. The box
+property with $s=0$ is this density.
+
+Steps 1--7 cover $X$ by finitely many cylinders with (a) and (b).
+Off the escape spaces each cylinder has the box property. Injective
+integral affine maps, such as charts and slices, preserve all three
+properties. There are finitely many charts, escape spaces, slices,
+representatives and Laurent components, and the slices are handled by
+induction.
+\end{proof}
+
+\begin{remark}[Scope of the proof]\label{rem:cl-scope}
+The proof uses none of (F), (U) and (S), and every arithmetic step is
+classical. Three steps that such arguments often leave to the reader
+are proved in full here.
+\begin{enumerate}
+\item The escape reduction of Step~2 is proved in full in
+Lemmas~\ref{lem:cl-strict} and~\ref{lem:cl-escape}. Its only outside
+input is Del Pia's escape-ray theorem, which is independent of the rest of
+this paper and has a second proof in \cite{unbounded}.
+\item Lemma~\ref{lem:cl-finite} relies on the degeneration and
+equivalence arguments of Sections~4.2 and~4.3. These were checked line by
+line. Their
+only arithmetic inputs are the frame, $|\det M|\ge1$ and
+\eqref{eq:liouville}. The checks are recorded there in the passages on
+discarded generators, on the tangent to the orbit and on the zero radical.
+\item The identification $U=W$ and $a_0-p\in W$ used in Step~5 is now
+proved in Section~6.2.
+\end{enumerate}
+The decomposition into triples rests on Theorem~\ref{thm:triples}. Its
+configuration theorem has a Lean proof; the passage from the cubic to the
+configuration is on paper. No part of this proof is formalized. Everything
+it proves is ineffective. It gives no bound on the number of cylinders, on
+$H_0$, or on the exceptional subspaces.
+\end{remark}
+
+\subsection{Certified cylinders}\label{sec:cert-cover}
+
+Under (F), (U) and (S) the cover of Proposition~\ref{prop:cl-cover} comes
+out of the effective construction directly.
+
+\begin{proposition}[Computable cylinder cover]\label{prop:cert-cover}
+Assume (F), (U) and (S). Use charts with independent columns. Then the
+image of each map obtained in the coverage proofs of
+Theorem~\ref{thm:allpoints} and Proposition~\ref{prop:escape} is a
+cylinder, and these cylinders form a cover as in
+Proposition~\ref{prop:cl-cover}. In fixed ambient dimension the cover
+can be computed in $2^{O_n(L)}$ bit operations.
+\end{proposition}
+
+The statement concerns the maps \emph{obtained in the coverage proofs}.
+Not every map that a verifier accepts needs this geometry.
+
+\begin{proof}
+At a bounded leaf the image is a point. At a unit leaf the map has the
+form
+\[
+ p+\sum_{j\in I}v_js_j,\qquad s_j=\alpha_j^{-1},
+\]
+where $(\alpha_j)$ ranges over the certified translate of $T_P$ from
+Proposition~\ref{prop:dense} and $I$ consists of the slots where the
+representative has nonzero projection. As in Step~7 of
+Section~\ref{sec:cl-cover-proof}, the $v_j$ lie in distinct summands of
+a direct sum, so the map is injective, and each triple contributes all of
+its indices to $I$ or none. The product of the $s_j$ over each retained
+triple is a fixed nonzero number. Projecting a translate of a subtorus
+to the retained slots gives a translate of a subtorus, closed in the
+coordinate torus by the integer normal form of a monomial map. By the
+product equations it is closed in $\mathbb A^I$. So the leaf image is a
+cylinder with $s=0$, and the solutions are dense in it by
+Proposition~\ref{prop:dense}. This density is the box property with
+$s=0$.
+
+At a free lift in the proof of Theorem~\ref{thm:allpoints}, $y$ lies in
+an affine layer transverse to the added direction $v$, since $y_i$ is
+fixed and $v_i>0$. So the map on the old coordinates together with the
+new parameter is injective, with integral free column $v$. The box
+property passes to the lift by the argument of Step~4 of
+Section~\ref{sec:cl-cover-proof}. A fixed-index lift is a translate, and
+the remaining embeddings are injective integral affine maps. Escape
+pieces are rational affine spaces carrying the simplex property. Their
+images are closed, so every map has a cylinder as image, with (a) and
+(b), and with the box property off the escape pieces. The images cover
+$X$ by Theorem~\ref{thm:allpoints} and Proposition~\ref{prop:escape}.
+The last assertion is the enumeration statement of
+Theorem~\ref{thm:allpoints}.
+\end{proof}

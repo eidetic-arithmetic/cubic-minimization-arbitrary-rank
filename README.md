@@ -82,6 +82,10 @@ The companion monograph is in [`beyond-minimization/`](beyond-minimization/), wi
 
 It treats why degree three is the exact algebraic and expressive threshold, the exponential-tower optimizer heights and the NEXP-, NP- and PSPACE-hardness that cubic integer problems generate, and where the exact boundary of single signed cubic equations stands. Its Lean 4.36.0 package is in [`beyond-minimization/Lean/`](beyond-minimization/Lean/), built by the second workflow; to check it by hand, run `bash beyond-minimization/scripts/verify.sh`.
 
+## Working drafts
+
+[Paper 9: Boundary flags, conjugate splittings and coupled units, and the drift companion](work-in-progress/paper-9/README.md). Separate draft versions; the released paper and Lean package above are unchanged.
+
 ## License
 
 The Lean formalization and code are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,421 @@
+\section{A finite sieve and the Lean reduction}\label{sec:lean-sieve}
+
+Sections~\ref{sec:frames} to~\ref{sec:decision} decide a threshold by
+computing three things in advance: a depth beyond which sublevel points
+lie in a tube, the radius of that tube, and the exceptional slices of
+the finite test. This section gives a second route to
+Theorem~\ref{thm:min} that computes none of them. It replaces them by a
+sequence of finite real tests, the \emph{stages}, indexed by $b\in\N$.
+Each stage asks for one real point with finitely many properties, all of
+which an actual minimizer has. Theorem~\ref{thm:sieve} says that, when
+the objective is bounded below, the threshold is reached exactly when
+every stage has a solution. A missed threshold is therefore certified by
+one failed stage, and the search of Section~\ref{sec:sieve-search}
+decides the problem.
+
+The sieve was designed to be checked in Lean, and its correctness has
+been verified relative to the inputs listed below
+(Section~\ref{sec:sieve-search}). Two choices make this possible. First,
+the arithmetic input~(F) is used only at lattice points, in the direction in
+which the rest of the paper uses it: lattice points satisfy the frame.
+The stages impose the same inequalities on real points with real
+matrices, and never treat a real point as a lattice point; placing a lattice
+hypothesis on a relaxed point would change the argument. Second,
+the sign query of Section~\ref{sec:signs} is reduced to strict
+homogeneous linear inequalities on the real slots
+(Lemma~\ref{lem:sieve-lift}).
+
+Clear denominators and write $p$ for the resulting problem with integer
+objective numerator $F$. Let $z\in\Z$ be the threshold. A stage with
+parameter $b$ asks for a real point $x$ that passes four groups of
+tests: local optimality and chart tests
+(Section~\ref{sec:sieve-point}), a sign table for finitely many
+arrays of slots (also Section~\ref{sec:sieve-point}), a scaling test
+(Section~\ref{sec:sieve-real}) and a frame test
+(Section~\ref{sec:sieve-real}). Different stages may use different
+points. The precise predicate is \texttt{Input.Survives} in the Lean
+file \texttt{CubicSieve.lean}.
+
+\subsection{The point, the charts and the sign table}\label{sec:sieve-point}
+
+
+Require feasibility and $F(x)\le z$. For every integer move of
+sup norm at most $b$ preserving feasibility, forbid a strict
+improvement. Also forbid a tie decreasing squared Euclidean length.
+Use every affine map $y\mapsto o+My$ with integral origin and
+columns of sup norm at most $b$, at most $b$ columns, full column
+rank and saturated image lattice. To check saturation at full
+column rank $k$, test that $Mt\in\Z^n$ and $\|t\|_\infty<1$
+imply $t=0$. Indeed one may subtract the integer parts of the
+coordinates of any counterexample to saturation. This is a finite
+real test since $\|Mt\|_\infty\le kb$ in that cube. Whenever
+$x=o+My$, impose the following.
+\begin{enumerate}
+\item For each integral linear form $l$ of coefficient norm at
+most $b$ with $|l(y)|\le b$, require $l(y)\in l(\Z^k)$, where
+$k$ is the number of columns. The gcd of the coefficients gives
+the finite set of allowed values in the indicated interval.
+\item Write $f$ for the objective on this chart. Keep the
+nonconstant walls and let $K$ be the cone cut out by their
+linear parts. If $o$ is feasible and $y\in K$, impose the return
+inequalities of Section~\ref{sec:flags}. In the notation
+$f=C+Q+L+c$, with $B$ the polarization of $C$, they read
+\[
+   3B(d,y,y)+2Q(d,y)+L(d)\ge0
+   \quad(d\in K,\ B(d,d,-)=0,\ Q(d)=0).
+\]
+Here $Q(d,y)$ denotes the symmetric bilinear form of $Q$.
+\item Apply the tests below to the marked vector $X=(1,y)$.
+The marking is the time coordinate $\tau$, and $T$ is the
+symmetric trilinear form with $T(X,X,X)=3f(y)$. Write $W_j$
+for the linear parts of the retained walls, extended by zero
+on the time coordinate.
+\end{enumerate}
+
+Use an exhaustive enumeration of algebraic arrays in each
+dimension. At stage $b$ inspect entries $0,\ldots,b$ of each list
+with at most $b$ blocks. A valid array consists of distinct
+projections $P_i$ and their three slots $P_{ij}$, $0\le j\le2$,
+as in Section~\ref{sec:triples}. The array is Galois stable, each
+block is real, its stabilizer acts transitively on its slots, and
+conjugation fixes just slot zero in it. The full list of identities
+is in \texttt{Galois.Layout} and \texttt{Galois.Layout.Compatible}.
+The permutation tests take place in a finite normal field of
+definition. Within each block the slots annihilate one another
+in pairs and sum to $P_i$. Test that the $P_i$ are mutually
+orthogonal idempotents of the time-zero centroid, that $P_{i0}$
+is an idempotent under $P_i$ on both sides and that $3P_{i0}-P_i$
+is an infinitesimal symmetry of the marked tensor. By transitivity
+the latter two tests cover every slot. All tensor identities can
+be checked on basis vectors. These conditions suffice for the
+actions below, even on nonprimitive factors. Primitivity enters
+only in the proof that the enumeration contains a complete array.
+The compatible array gives a unique real cover, with
+\[
+       A_i=P_{i0},\qquad Y_i=P_i-A_i,\qquad R=1-\sum_i P_i.
+\]
+The empty array is allowed. Write $A=\sum_i A_i$.
+
+For each valid array use a finite symmetric set $S$ of generators of
+integral transformations as in Section~\ref{sec:decision}. They fix
+time and preserve $T$. They fix $R$ pointwise, commute with
+$R,A_i,Y_i$ and act by positive real scalars on $A_i$. Write
+$\Gamma$ for the words in $S$. Use an integer $C_0\ge1$ such that
+for every request $r_i>0$ a word has scalars $t_i$ satisfying
+\begin{equation}\label{eq:sieve-cover}
+              r_it_i\le C_0,\qquad 1\le C_0r_it_i
+              \quad\text{for all }i .
+\end{equation}
+Such a constant comes from the logarithmic covering radius.
+For each integral $Z$ with $\|Z\|_\infty\le b$ tabulate
+\begin{equation}\label{eq:sieve-query}
+   \exists \gamma\in\Gamma\quad
+              W_j(A\gamma Z)>0\quad\text{for all }j.
+\end{equation}
+These are the only sign queries to Section~\ref{sec:signs}.
+Their rows are $\sum_i W_j(A_i Z)t_i$.
+
+\input{sieve-units}
+\input{sieve-signs}
+
+\subsection{Real matrices and finite words}\label{sec:sieve-real}
+
+\paragraph{The scaling test.} For each request $r_i>0$ require the existence of a real
+endomorphism $g$ and positive real $t_i$ satisfying
+\eqref{eq:sieve-cover}, preservation of $\tau,T$, and
+\[
+  gR=Rg=R,\quad gA_i=A_i g=t_i A_i,\quad gY_i=Y_i g .
+\]
+Set $Z=gX$. If $\|Z\|_\infty\le b$, require membership in the
+finite integer box. In that case, if all $W_j(AX)>0$, require
+an affirmative entry in \eqref{eq:sieve-query} for $Z$.
+
+\paragraph{Frame data.} The frame test uses data fixed once and for all,
+supplied by~(F). Enumerate the real algebraic linear forms on the
+marked space. For each $r\ge0$ fix a finite list $E_r$ of proper
+rational hyperplanes and a positive integer $D_r$ such that the
+following \emph{integer implication} holds for the first $r+1$ forms. At
+every lattice point $V$ of time one avoiding $E_r$ there is a
+nonsingular integral matrix $H$ such that, for each listed form $l$ and
+each column $h$ of $H$, with $a=l(V)$ and $d=l(h)$,
+\begin{equation}\label{eq:sieve-frame}
+  d=a(d/a),\qquad |d/a|^{2m}\le D_r(1+\|V\|_1)
+       \quad (0\le m\le r).
+\end{equation}
+Here $d/0=0$, so a vanishing $a$ forces $d=0$. This follows from~(F)
+with exponent $1/(2r)$ for $r>0$, after adjoining the point itself to
+the horizontal columns and enlarging the constant. At $r=0$ any
+positive exponent suffices. Enclose each proper exceptional affine space
+in a proper rational affine hyperplane and homogenize.
+
+\paragraph{The frame test.} This is one more condition on the same $g$.
+For each $r=0,\ldots,b$ with $X$ avoiding $E_r$, require a word $\delta$ of length at most
+$(k+1)^{|E_r|}$ and a nonsingular \emph{real} matrix $H$ satisfying
+\eqref{eq:sieve-frame} at $V=\delta Z$. Impose also the following
+finite checks on $H$. Start with its entries and the integers
+in $[-b,b]$, and close for $b$ rounds under addition, subtraction
+and multiplication. Require every resulting value of absolute
+value below one to vanish. This completes the stage. With the
+finite data and table supplied, all remaining quantifiers are
+over the real closed field. Neither $g$ nor $H$ has an integrality
+requirement outside the specified tests.
+
+\begin{lemma}\label{lem:sieve-forward}
+If the objective is bounded below on the lattice points and the
+threshold is reached, every stage has a solution.
+\end{lemma}
+\begin{proof}
+Choose a minimizing lattice point of least squared length. Its
+coordinates in each tested chart are integral by saturation.
+The return inequalities follow from the integer lower bound.
+Choose an actual word for $g$. The integer box and sign checks
+hold, since $g^{-1}$ recovers $X$. For the exceptional list let
+$P$ be the product of its $m$ defining linear forms. The vectors
+$(\delta Z)^{\otimes m}$ of words of length at most $a$ span
+an increasing family of subspaces of dimension at most
+$(k+1)^m$. Upon the first equality the span is stable under every
+generator. Since $P(g^{-1}Z)\ne0$, one of the prescribed words has
+$P(\delta Z)\ne0$. The arithmetic implication provides an
+integral $H$ there, which passes all ring checks.
+\end{proof}
+
+
+\subsection{Why every surviving threshold is attained}
+
+\begin{theorem}[The finite sieve]\label{thm:sieve}
+Assume the objective is bounded below on the integer feasible
+set, allowing that set to be empty. Then $z$ is reached if and
+only if every stage has a solution. The reverse implication uses
+the definitions of the real tests and the unit covering property.
+It does not use the integer frame implication.
+\end{theorem}
+
+\begin{proof}
+The forward implication is Lemma~\ref{lem:sieve-forward}.
+We prove the reverse implication, formalized as
+\texttt{Input.reaches\_of\_survives}. The proof finds an actual lattice
+point in six steps.
+
+\emph{Step 1: a limit point and a free chart.} Take one real point per
+stage and work in the ultrapower of the reals along a free
+ultrafilter on the stage numbers. A quantity is limited if it
+is bounded in absolute value by an ordinary real. A vector is
+limited coordinatewise. All fixed finite lists of conditions
+hold simultaneously in the limit.
+
+By the gcd tests every limited integral linear reading in a
+fixed chart is an ordinary allowed integer. Successively
+restrict to its level whenever the linear part is nonzero.
+The rank drops. In the resulting chart every nonzero rational
+linear form on the free coordinates is unlimited. Choose a
+feasible integer origin by rounding far inside the cone of
+the remaining wall directions, as in \texttt{Slice.locate}.
+Indeed all nonconstant wall readings there are positive
+unlimited, so there is an ordinary strict direction, which can
+be taken rational. Shifting to the new origin preserves freeness.
+All fixed move and return tests pass on this chart. The
+tie-breaking rule excludes a flat pair of opposite moves by
+freeness. The case of no remaining coordinates is included.
+
+\emph{Step 2: the tube and the array.} Write $X=q+e$ for the marked point in the tube of
+Section~\ref{sec:decision}. Thus $e$ is limited,
+$T(q,X,X)$ is limited and $q$ is a positive combination of
+ordinary algebraic rays with positive semidefinite contractions
+and a common zero. For the ordinary interior direction $u$ of
+the flag put
+\[
+       W=\{v:\tau(v)=0,\ T(u,v,v)=0\}.
+\]
+Here and below a spatial direction has been lifted with time
+zero. We use two features of the marked tensor.
+\begin{enumerate}
+\item Every separated projector $P=A'+Y'$ has $\im A'\subset W$
+and $Y'W=0$. On the transverse image of
+$Y'$ the form $T(u,-,-)$ is positive definite.
+\item There is an assigned finite array containing a full
+primitive factor of every nonzero algebraic separation.
+The proof refines centroid
+idempotents, descends them by positivity, and applies the
+three-space argument to the conjugate gradings. More precisely,
+one sums the grading operators $3A'-P$ over a finite orbit. This
+rational infinitesimal symmetry cannot have a nonzero rational
+weight. A rational weight vector outside $W$ would give, by
+polarization, a nonzero eigenfunctional of weight $-2$ times
+the given weight. Iteration contradicts finite dimension, and
+$W$ contains no nonzero rational vector by freeness. The support
+induction then gives joint spanning and balance, followed by
+the reflection argument of Section~\ref{sec:triples}.
+\end{enumerate}
+
+This one array occurs eventually. No a priori bound for its
+index is needed. In Lean these two features are \texttt{Marked.Axis} and
+\texttt{Galois.Extension.layout}.
+
+\emph{Step 3: scales.} In each block choose a scale $\mu_i$ such that
+\begin{align}
+ &\mu_i \text{ is positive unlimited},\qquad
+   T(q,v_i,v_i)/\mu_i\text{ is limited for some ordinary }
+   0\ne v_i\in\im Y_i, \label{eq:sieve-wit}\\
+ &T(q,w,w)\text{ limited}\quad\Longrightarrow\quad
+          \mu_i\|Y_i w\|^2\text{ limited}. \label{eq:sieve-cost}
+\end{align}
+For clarity, write $q=\sum_a s_a d_a$ in the ray list above.
+For each ordinary nonzero transverse vector $v$, take the
+largest $s_a$ with $T(d_a,v,v)>0$. Such a weight exists and
+is unlimited, since $q-\lambda u$ remains a permissible direction
+for every ordinary $\lambda>0$ by depth. Take the least of the
+resulting weights. This is a minimum over a finite set and gives
+\eqref{eq:sieve-wit}. For \eqref{eq:sieve-cost}, the transverse
+cost is at most the whole cost by positivity and separation.
+Normalize $Y_iw\ne0$ by its largest coordinate and pass to the
+standard part. Some ray of weight at least $\mu_i$ has strictly
+positive contraction on this standard part. Its cost alone
+bounds the stated product (\texttt{Decomposition.least}).
+
+\emph{Step 4: rescaling.} Use the requests $r_i=\mu_i$ by taking representatives in the
+ultrapower. The same $g$ meets the scaling and retest conditions.
+Then $gX=gq+ge$ is in a tube with a limited error and the same
+energy. To see the estimate without any metric bound on the
+admissible real matrices, use
+\[
+    t_i T(u,Y_i g e,Y_i g e)=T(u,Y_i e,Y_i e).
+\]
+This follows by moving $P_i$ to the first slot and using
+$P_i u=A_i u$. The right side is $O(1/\mu_i)$ by
+\eqref{eq:sieve-cost}, since $T(q,e,e)=T(q,X,X)$. Positive
+definiteness on the transverse image gives the assertion.
+The enlarged rays $P_i d_a,Rd_a$ retain semidefiniteness,
+pairwise orthogonality for $T$, and their common zero, by
+the centroid identities. The terms of $gq$ have positive
+coefficients on these rays with zero projections omitted.
+
+\emph{Step 5: the rescaled point is limited.} Suppose $gX$ were unlimited. At each fixed precision $r$,
+freeness of $X$ avoids $E_r$. From the finite word list take
+one $\delta$ working on an ultrafilter set. Each such fixed
+$\delta$ multiplies every enlarged ray by a fixed positive
+scalar and preserves the tensor. Hence $\delta gX$ satisfies
+the column bounds for the \emph{same} pencil of $gq$ at
+every fixed subpower tolerance. The word may depend on $r$.
+Choose a diagonal sequence of precisions tending to infinity
+slowly enough to retain every fixed column bound, as well as
+the short-frame bounds with $D_r$ absorbed in the scale.
+For each fixed polynomial with integer coefficients in the
+matrix entries the finite ring tests exclude nonzero
+infinitesimal values. Clearing denominators gives the same
+conclusion for the rational ring. This diagonal argument needs no
+genericity of $gX$ (\texttt{FrameBook.trials}, \texttt{Pencil.trials},
+\texttt{Tube.tilted}).
+
+The single-gap argument now gives a nonzero separation
+$P=A'+Y'$ for which $Y'v=0$ whenever $v$ is ordinary and
+$T(gq,v,v)$ is limited. One may choose algebraic projections
+with this property by \texttt{Large.algebraic}. Take $P_i$
+contained in $P$. For the vector in \eqref{eq:sieve-wit},
+\[
+     T(gq,v_i,v_i)=t_i T(q,v_i,v_i)
+\]
+is limited. Consequently $v_i=Pv_i=A'v_i\in W$, contradicting
+$Y_i v_i=v_i\ne0$. This proves boundedness of $gX$ simultaneously
+on all blocks and on the remainder.
+
+\emph{Step 6: an actual point.} The box test therefore makes $Z=gX$ an ordinary lattice point,
+constant on an ultrafilter set. Moreover $RX=RZ$ is limited
+and $Y_iX=Y_i e$ is limited. All $W_j(AX)$ are positive
+unlimited by depth. The table entry \eqref{eq:sieve-query} holds.
+The next lemma replaces $Z$ by a word translate satisfying all
+the cone inequalities. Time and objective are preserved. Together
+with the feasible origin this produces an original feasible
+integer point reaching $z$.
+\end{proof}
+
+
+\begin{lemma}[Lifting a strict sign]\label{lem:sieve-lift}
+For an ordinary point $Z$ on a chart as in the preceding proof,
+\eqref{eq:sieve-query} implies that some word sends $Z$ to a
+point with every $W_j$ strictly positive. Only the covering property
+and the action identities are needed for this implication.
+\end{lemma}
+\begin{proof}
+Translate by the word in \eqref{eq:sieve-query}, obtaining $V$
+with $W_j(AV)>0$. For $n\ge1$, use \eqref{eq:sieve-cover} with
+all requests $1/n$ to choose $g_n$ and a word inverse $h_n$.
+Along a subsequence the ratios $t_{in}/n$ tend to $a_i>0$.
+For any fixed $V'$,
+\[
+          n^{-1}g_n V'\longrightarrow \sum_i a_i A_i V'.
+\]
+Indeed $R$ is fixed, and the transverse contraction estimate
+in the preceding proof bounds $Y_i g_n V'$.
+Take $m$ large on the same subsequence. Then
+\[
+         m\sum_i a_i A_i h_m V
+             =\sum_i \frac{a_i}{t_{im}/m}A_i V
+             \longrightarrow AV
+             \qquad (m\longrightarrow\infty).
+\]
+Choose $m$ so all strict signs hold. Fixing this $m$, they
+hold on $g_n h_m V$ for sufficiently large $n$ in the
+subsequence. (The Lean proof, \texttt{Cover.Group.lift}, takes these
+two limits as standard parts.)
+\end{proof}
+
+\input{sieve-escape}
+\input{sieve-rcf}
+
+\subsection{Search, and what is formalized}\label{sec:sieve-search}
+
+Run the escape test of Theorem~\ref{thm:sieve-escape} first. In the bounded case the
+failure of a single stage certifies that a threshold is missed.
+Dovetail the tests for the zero objective at zero with a search
+over feasible integer points and a stage excluding the preceding
+numerator at each trial point. The former search terminates for
+the empty set. On a nonempty set a minimizer exists by discreteness
+of the numerator, and the latter search terminates. This proves
+the three-way assertion, with a minimizing point in the finite case.
+
+The Lean proof in \texttt{lean} separates correctness from the
+implementation of the arithmetic. Theorem~\ref{thm:sieve} is
+\texttt{Input.sieve}. For each $b$, \texttt{RCF.sentence} produces a
+closed real sentence. Its language has algebraic constants, the
+ordered field operations with $a/0=0$, absolute value, natural powers,
+finite sums and conjunctions, Boolean operations and quantification
+over finite real tuples. It has no predicate for integer points.
+The compilation proof includes the bounded cube test for charts,
+the gcd levels, all finite word and ring tests, the compatibility
+test and the substitution of a Boolean table for the unit signs.
+In particular, no real variable chosen in a stage is an argument
+to a sign query. By \texttt{RCF.sentence\_iff}, a threshold on a
+bounded-below input is reached precisely when all the resulting
+sentences are true.
+
+The three-way conclusion is \texttt{CubicMin.minimize\_correct} in
+\texttt{CubicMinimize.lean}. Its companion
+\texttt{CubicMin.atMost\_correct} covers all rational thresholds,
+even on unbounded inputs. Both use three arithmetic hypotheses.
+\begin{enumerate}
+\item \texttt{AffineFrame}, the integer-point statement~(F) at
+$\epsilon=1/(2r+2)$. The proof constructs the time-one frame data
+from this statement.
+\item \texttt{UnitBounds}, the finite ratios and lower estimate
+of (U) in the form used in Proposition~\ref{prop:sieve-signs}.
+\item \texttt{RealLogIndependence}, the consequence of (S)
+for rationally independent real logarithms of positive algebraic
+numbers.
+\end{enumerate}
+The proof constructs the listing of arrays, integral generators,
+covering property, decision for unit powers, real elimination,
+single-stage evaluator and escape decision in Lean.
+In particular, \texttt{CubicMin.unbounded\_correct} uses none
+of the three arithmetic hypotheses. The listing uses countability, and the arithmetic data use
+classical choice, including for equality on algebraic numbers,
+relation lattices and rational enclosures. The proof verifies relative correctness.
+Sections~\ref{sec:sieve-machine} and~\ref{sec:sieve-checker}
+give a separate computability proof by finite verification,
+which avoids computing these choices. No input result is postulated as a Lean
+axiom, and the proof gives no bit bound for the first empty stage.
+The module map is \texttt{LEAN-MAP.md}.
+
+\input{sieve-schmidt}
+\input{sieve-effective}
+\input{sieve-checker}
+\input{sieve-explicit}

@@ -1,0 +1,98 @@
+\section{Sublevel sets lie near a wall or an interior zero flat}\label{sec:flags}
+
+The flag method for integral sequences already appears in
+\cite{unbounded}, including the bounded-remainder observation for
+bounded energy. Here we work on a single real semialgebraic
+relaxation. A balance between the return quadratic and the
+translated cubic on each face gives a uniform wall-or-distance cutoff.
+
+Let $V=\R^n$ with lattice $\Z^n$ and let $K$ be a full-dimensional
+pointed rational polyhedral cone. Write $K=\{x:\ell_j(x)\ge0,\ 1\le j\le q\}$
+using nonzero integral forms and put $m(x)=\min_j\ell_j(x)$.
+Use the Euclidean norm in these coordinates. We consider a polynomial
+\[
+ f(x)= C(x)+Q(x)+L(x)+c,\qquad C(x)=B(x,x,x),\qquad Q(x)=A(x,x)
+\]
+with rational data, symmetric $B,A$ and linear $L$. Throughout this
+section assume $f$ is bounded below on $K\cap\Z^n$. Put
+\[
+ S=\{d\in K:B(d,d,-)=0,\ Q(d)=0\},\quad
+ H_d(z)=3B(d,z,z),\; g_d(z)=H_d(z)+2A(d,z)+L(d).
+\]
+Fix a rational sublevel $a$. The following is a real semialgebraic set
+over the rationals, even with the universal quantifier in its last condition.
+\[
+ \mathcal R_a=\{x\in K:f(x)\le a,\quad g_d(x)\ge0\ \text{for all }d\in S\}.
+\]
+
+\begin{theorem}[Boundary flags]\label{thm:flags}
+Every lattice point of the sublevel belongs to $\mathcal R_a$.
+If $S\cap\operatorname{int}K=\varnothing$, then $m$ is bounded above
+on $\mathcal R_a$. Otherwise put $U=\operatorname{span}_{\R}
+(S\cap\operatorname{int}K)$. There is a computable constant $b$ such that
+\[
+ x\in\mathcal R_a\quad\Longrightarrow\quad
+ m(x)\le b\quad\text{or}\quad \dist(x,U)\le b .
+\]
+The first case of the theorem has a computable bound as well.
+No Diophantine approximation estimate is needed here.
+\end{theorem}
+
+\begin{example}[A running example]\label{ex:run-flags}
+Let $\alpha\approx4.0606$ be the real root of $T^3-4T^2-1$. Its other
+roots $\beta,\ol\beta$ are complex with $|\beta|^2=\alpha^{-1}$, so
+$\Q(\alpha)$ is a complex cubic field, of discriminant $-283$, and
+$\alpha$ is a unit of norm one. Write $x=(U,V,W)$ for
+$U+V\alpha+W\alpha^2$ and put
+\[
+ N(x)=N_{\Q(\alpha)/\Q}(U+V\alpha+W\alpha^2)
+     =U^3+4U^2V+16U^2W-3UVW-8UW^2+V^3+4V^2W+W^3 .
+\]
+Take $K=\R^3_{\ge0}$ and $f=N$. With $\lambda_0(x)=U+V\alpha+W\alpha^2$
+and $\lambda_1(x)=U+V\beta+W\beta^2$ we have $N=\lambda_0|\lambda_1|^2$.
+On $K$, $\lambda_0(x)\ge U+V+W$, so $N\ge0$ there and $N\ge1$ at
+nonzero lattice points. Here $Q=0$, and $S$ is the ray spanned by
+\[
+ d=(\alpha^{-1},\ \alpha-4,\ 1)\approx(0.2463,\ 0.0606,\ 1),
+\]
+the coefficient vector of $(T-\beta)(T-\ol\beta)=T^2+(\alpha-4)T+\alpha^{-1}$,
+so that $\lambda_1(d)=0$. Indeed $B(x,x,-)$ vanishes at a real $x$ only
+when $\lambda_1(x)=\lambda_2(x)=0$. The ray lies in the interior of $K$,
+so $U=\R d$. For $d\in S$ the return polynomial is
+$g_d=H_d=\lambda_0(d)|\lambda_1|^2\ge0$, so
+$\mathcal R_a=K\cap\{N\le a\}$.
+
+Multiplication by $\alpha$ acts by $(U,V,W)\mapsto(W,\,U,\,V+4W)$. It
+preserves $N$ and the orthant. The powers $\alpha^k$ lie in
+$\mathcal R_1$, for example $\alpha^5=(16,4,65)$ and
+$\alpha^{10}=(17676,4353,71776)$. Their walls grow, while their distances
+to $U$, about $0.058$ and $0.0013$, decay like $|\beta|^k=\alpha^{-k/2}$.
+This is the second alternative of Theorem~\ref{thm:flags}. For
+$y=\alpha^k$ with $k\ge3$ the induction below stops after one step:
+the largest coordinate is $W$, $w=y/W$ tends to $d$, and the residual
+$y-W(y)\,d$ is $O(|\beta|^k)$. The script
+\texttt{check\_running\_example.py} in the source folder verifies every
+number in this example and in Examples~\ref{ex:run-triples},
+\ref{ex:run-units} and~\ref{ex:run-closure}.
+\end{example}
+
+\subsection{Signs from lattice returns}
+
+We have $C\ge0$ on $K$ by rational approximation and scaling.
+Also $Q(d)\ge0$ at every zero of $C$ in $K$. In fact take positive
+$t\to\infty$ with $td$ within $o(1)$ of lattice points in the span
+of its minimal face. This is recurrence modulo the full lattice of
+that rational span, and the lattice points are eventually feasible.
+Divide by $t^2$ and use boundedness below. The same recurrence gives
+the return inequality of \cite[\S7A]{obs} for every $d\in S$.
+Indeed $f(y+td)=f(y)+t g_d(y)$ identically. For fixed feasible integral
+$x$ take $y=x+v-td$ with $v$ a returning lattice point. Divide by $t$
+and pass to the limit to obtain $g_d(x)\ge0$.
+
+Fix $d\in S$. On $K$ we have $H_d\ge0$ by expanding $C(d+s z)$
+for $s>0$ small. Moreover $2A(d,z)\ge0$ on $K\cap\{H_d=0\}$.
+To see this, take lattice returns $v=tz+o(1)$ in the minimal face of
+$z$ and divide $g_d(v)\ge0$ by $t$. The error in the quadratic is
+$o(t)$ even when $z$ is not in the radical of $H_d$.
+
+\input{flag-step}

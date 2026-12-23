@@ -1,0 +1,219 @@
+\section{Common growth within a Galois orbit and a linear test for the walls}\label{sec:classes}
+
+There is a further simplification specific to the optimization
+problem. The unit tests from Section~\ref{sec:certificates}
+allow arbitrary systems of characters. For the threshold problem
+we can work with homogeneous linear inequalities at the top,
+and relate repeated coefficients by a small permutation group.
+Within a rational orbit the least eigenvalues used in the
+normalization are comparable, even on a chart meeting a rank
+drop of the pencil. Throughout this section use a terminal pure
+chart as in Section~\ref{sec:decision}. All bounds called small
+refer to the convention of Section~\ref{sec:small}.
+
+\subsection{The permutation group on the slots}
+
+Let $\mathcal B$ be the set of blocks. Label the three slots
+over each $b$ by $\mathbb F_3$ with the real one labeled $0$.
+On the indices the image $\bar G$ of $G$ lies in
+\[
+          \mathbb F_3^{\mathcal B}\rtimes
+             (\{\pm1\}^{\mathcal B}\rtimes S_{\mathcal B})
+\]
+by the affine description of permutations of three letters.
+Complex conjugation has image $c=(0,-1)$, negating each slot.
+Write $V_3$ for the subgroup of pure translations in $\bar G$
+and $C_0$ for the inverse image in $G$ of the centralizer
+of $c$ in $\bar G$. Then
+\begin{equation}\label{eq:central}
+     \bar G=V_3\rtimes\overline{C_0},\qquad
+     [G:C_0]=3^{\dim V_3}.
+\end{equation}
+Indeed if $(t,L)$ is in the image, its commutator with $c$
+is translation by $2t$, so $t\in V_3$. The element $(0,L)$
+commutes with $c$. In particular $C_0$ is transitive on each
+$G$-orbit of blocks and preserves the whole real-slot space
+$W$. The field fixed by $C_0$ in the chosen normal field is
+real in the given embedding.
+
+Write $\lambda_b:V_3\to\mathbb F_3$ for the $b$th component.
+Each $\lambda_b$ is nonzero since the stabilizer is transitive
+on the three slots. Call blocks equivalent if
+$\lambda_b=\pm\lambda_{b'}$, and let $\mathcal I$ denote the
+set of these classes, permuted by $G$. Equivalently, for
+every $g\in G$, the two real slots go either both to real
+slots or both to nonreal slots. One direction follows by
+conjugating translations by the linear part of $g$.
+For the other use pure translations and equality of kernels
+of nonzero linear functionals. The equivalence is independent
+of the labeling.
+
+\begin{lemma}[Common growth]\label{lem:common-growth}
+For $u$ in $W\cap K$ and blocks $b,b'$ in the same $G$-orbit,
+\[
+             \|u_b\|\asymp\|u_{b'}\|,\qquad
+             \mu_b(u)\asymp\mu_{b'}(u).
+\]
+The comparisons include simultaneous zeros. All comparison
+constants can be taken $\le\exp(O(L))$ in fixed format.
+\end{lemma}
+\begin{proof}
+The cone $W\cap K$ has an algebraic ray list $d_i$ fixed
+entrywise by $C_0$. Indeed the equations of $W$ in reduced
+row form are fixed by that group. Intersect with the
+coordinate walls and normalize extreme rays by coordinate
+sum one. For any subset $I$ of rays the forms
+\[
+                  \sum_{i\in I}H_{d_{i,b}}
+\]
+on the different blocks of one orbit have the same rank.
+They are carried to one another by $C_0$. Rank is algebraic
+and independent of the metrics or complements. The same
+argument gives simultaneous vanishing of the $d_{i,b}$
+in an orbit.
+
+Write $u=\sum t_i d_i$ with $t_i\ge0$. The trace of the
+positive semidefinite form on the quotient is comparable to
+$\|u_b\|$ since the linear map to forms is injective on the
+real-slot space by zero radical. Additivity of trace gives
+the first comparison from the ray list. For the second order
+the $t_i$ nonincreasingly. The first prefix whose sum of forms
+is positive definite on the quotient ends at the same index
+$j$ on the two blocks, by rank and positivity. Such a prefix
+exists by the presence of an interior positive definite direction.
+The least eigenvalue is at least $t_j$ times that of the
+unweighted prefix sum. On a unit vector in the kernel of the
+previous prefix the quadratic is at most $t_j$ times the sum
+of all the operator norms. This proves the second comparison.
+The finite list, eigenvalues and inverses of nonzero eigenvalues
+are bounded by ordinary algebraic size estimates.
+\end{proof}
+
+In particular if $P$ is a union of blocks in a single orbit
+and all the blocks of that orbit have one-dimensional real
+slots, nonzero real sizes from this cone are comparable on
+the entire orbit. The higher-dimensional assertion compares
+the normalizing scales without assuming that the selected
+vector stays away from the singular directions of a pencil.
+
+\begin{corollary}[Small ratios]\label{cor:class-ratios}
+For the array $\alpha$ in Proposition~\ref{prop:rep}, if $b,b'$
+are equivalent and are in the same $G$-orbit, then
+$\alpha_{b,0}/\alpha_{b',0}$ has height $O(L)$.
+\end{corollary}
+\begin{proof}
+The estimates there and the nonzero small products imply
+\[
+ \log\alpha_{b,0}=-\log\mu_b+O(L),\qquad
+ \log|\alpha_{b,+}|=\log|\alpha_{b,-}|=\tfrac12\log\mu_b+O(L).
+\]
+Apply each Galois element. The images belong to the same
+block orbit, and are either both real or both nonreal.
+Lemma~\ref{lem:common-growth} gives the ratio bound on
+absolute values at every embedding. The finite cost is
+$O(L)$ by integrality and the triple products.
+\end{proof}
+
+\subsection{Free multipliers indexed by classes}
+
+Define $v\in M^J$ by $(2,-1,-1)$ on every block and put
+$N=\Q[G]v$. Then
+\begin{equation}\label{eq:free-classes}
+     N^J=\{ (a_b(2,-1,-1))_b:
+                     a_b=a_{b'}\text{ for equivalent blocks}\}.
+\end{equation}
+Indeed $C_0$ fixes $v$ and the $J$-averages of the translates
+by $t\in V_3$ have scalar entry
+\[
+       \begin{cases}1&\lambda_b(t)=0,\\
+                    -1/2&\lambda_b(t)\ne0 .
+       \end{cases}
+\]
+The corresponding functions of $t$ for inequivalent blocks
+are orthogonal for the uniform measure on $V_3$, since two
+nonproportional functionals are jointly uniform. Their
+squares have positive average. This proves \eqref{eq:free-classes}
+by row rank, over $\Q$.
+
+Use the representation and notation of the verifier in
+Section~\ref{sec:complexity}. In particular
+$Y=p+\sum_{j\in\Omega}v_j/\alpha_j$ is integral in chart
+coordinates whenever the array passes the monomial and residue
+conditions, and the objective is constant on the allowed
+triple products. Write $u_b^*=v_{b,0}$, a vector in real
+chart coordinates. Consider the strict linear feasibility test
+\begin{equation}\label{eq:LP}
+          \exists (s_I)_{I\in\mathcal I}>0,\qquad
+       \sum_{I\in\mathcal I}s_I\sum_{b\in I}
+                               \frac{u_b^*}{\alpha_{b,0}}>0
+\end{equation}
+with vector inequality coordinatewise.
+
+\begin{theorem}[Homogeneous wall test]\label{thm:homogeneous}
+For a terminal deep point one can require \eqref{eq:LP} as
+the only sign test on the walls, apart from positivity of the
+real entries of $\alpha$. Conversely any solution of the
+array equations and residue conditions giving \eqref{eq:LP}
+produces feasible integral points of the same value and
+arbitrarily large depth, under~(S) through
+Lemma~\ref{lem:dense}. The earlier descent handles the
+excluded layers. This statement concerns the search over
+arrays, not feasibility of one fixed array before translation.
+\end{theorem}
+\begin{proof}
+At an original point $Y$ of sufficiently large depth the
+nonreal error in the projection to $W$ is bounded by the
+tube estimate. Thus $P_W(Y-p)>0$ as a vector in chart
+coordinates. In the array description this is exactly the
+left side with all $s_I=1$.
+
+Conversely multiply the inverse array by equivariant product-one
+units from a full lattice for $N$, taking the powers needed to
+preserve residues and signs. By \eqref{eq:free-classes} the
+offset having real component $\log s_I$ on a class and nonreal
+components $-\frac12\log s_I$ belongs to $(N^J)_\R$.
+Lemma~\ref{lem:dense} permits log sizes $t v$ plus this offset
+plus $o(1)$ with $t\to+\infty$. After division by $e^{2t}$
+the resulting chart points tend to the strict positive vector
+in \eqref{eq:LP}. The bounded center disappears and the
+nonreal terms before division are $O(e^{-t})$ for the chosen
+starting array. Integrality and value are unchanged. Hence
+all the chart walls hold eventually.
+\end{proof}
+
+\begin{corollary}[Only coincidences between orbits remain]
+\label{cor:only-shared}
+In the columns of \eqref{eq:LP} one can retain just one
+unknown real multiplier per incident pair consisting of a class
+and a block orbit, and divide out one such multiplier in each
+column. All other ratios within the pair can be guessed as small
+positive numbers and imposed as exact monomial equations.
+If no class meets two block orbits the residual linear program
+has small algebraic data, without any use of the uniform sum
+bounds in Section~\ref{sec:uniform}. If in addition there is
+only one class, hypothesis~(S) is unnecessary
+for this terminal test.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:class-ratios} for completeness,
+and impose the guessed ratios exactly for soundness. Divide
+each column by one positive factor, absorbing it into $s_I$.
+In the indicated case all columns now have small data.
+Linear feasibility can be tested by rescaling strict lower
+bounds to one and using ordinary linear algebra over the
+ordered field of the data. For a single class only common
+expansion with zero offset is needed. Simultaneous recurrence
+modulo the full lattice of log sizes supplies this without
+(S).
+\end{proof}
+
+For general classes the remaining real elimination in
+\eqref{eq:LP} uses just signs of minors of an augmented matrix.
+One can take the system with all lower bounds one, which has
+a vertex whenever nonempty since it contains no full line.
+Cramer's rule and the extra rows then give the tests.
+Every minor uses at most one unknown multiplier from each
+class per term. This localization applies before any subsequent
+sign elimination. It depends on the positivity of the original
+walls at depth, and makes no claim about arbitrary polynomial
+tests on the unit lattice.

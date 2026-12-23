@@ -1,0 +1,188 @@
+\section{The Zariski closure of a cubic sublevel set}\label{sec:structure}
+
+The cylinder cover of Section~\ref{sec:dense} determines the Zariski
+closure of a sublevel set, before any coordinate is observed or projected
+out. Each component is an anisotropic torus times an affine space, and
+the affine part is detected by arithmetic progressions in the set. The
+finite band, curve and product theorems of Section~\ref{sec:rigidity}
+rest on this description. It needs none of (F), (U) and (S). The
+complexity statements in Sections~\ref{sec:obs-tests}
+and~\ref{sec:thin} do use them.
+
+A torus over $\Q$ is an algebraic group that becomes a product of
+multiplicative groups over $\ol{\Q}$. It is anisotropic over $\Q$ if it
+contains no positive-dimensional split subtorus over $\Q$. Equivalently
+it has no nontrivial rational character, by semisimplicity over $\Q$ for
+the finite Galois action on the character space.
+
+\begin{theorem}[Components before projection]\label{thm:cylinders}
+Let $X$ be any rational cubic sublevel on the lattice points
+of a rational polyhedron. Each geometric irreducible component
+$Z$ of its Zariski closure is defined over $\Q$ and has the form
+\[
+                   Z=Z_0+V
+\]
+in a rational linear splitting of the ambient space. Here $V$
+is a rational vector space and $Z_0$ in a complementary subspace
+is isomorphic over $\Q$ to an anisotropic torus. More precisely,
+$Z_0$ is isomorphic over $\Q$ to a subtorus of a quotient of the
+norm-one torus $\mathbf T_{C'}=\prod_OR_{F_O/\Q}R^1_{K_O/F_O}\mathbb G_m$
+of Proposition~\ref{prop:norm-torus}, for a norm-type cubic $C'$ that
+arises from $f$ by charts, slices and the reductions of
+Section~\ref{sec:decision}. In particular every component is smooth. Every polynomial map from affine
+space into $Z$ has constant projection to $Z_0$.
+
+For nonempty $X$, the largest dimension of an affine linear
+space in the closure is the largest $s$ for which $X$ contains
+lattice simplices of arbitrarily large size with $s$ independent
+steps. The locations and steps may depend on the size.
+In particular the closure contains a line exactly when $X$
+contains arbitrarily long nonconstant arithmetic progressions.
+
+These assertions use none of (F), (U) and (S). Under these hypotheses
+one can compute the components and the largest $s$.
+\end{theorem}
+
+The proof reads the closure off the cylinder cover. The torus factor
+carries no line because a polynomial with no zero on $\ol\Q$ is
+constant. Its rationality and anisotropy come from the integer points
+on it.
+\begin{proof}
+Let $Z_1,\ldots,Z_q$ be as in Proposition~\ref{prop:cl-cover}. Since
+$X\cap Z_k$ is dense in $Z_k$ and $X\subset\bigcup Z_k$, the closure
+$\ol X$ is $\bigcup Z_k$. Its irreducible components are the maximal
+$Z_k$. Fix a component $Z=\psi(T\times\mathbb A^s)$ and write
+$\psi(t,u)=\phi(t)+Du$.
+
+\emph{Rationality.} The component $Z$ is one of the $Z_k$, so it is the
+closure of $X\cap Z$. This is a set of rational points, and hence $Z$ is
+defined over $\Q$.
+
+\emph{The linear part.} A morphism from $\mathbb A^1$ to $T$ is constant,
+because the units of $\ol\Q[x]$ are constants. Hence every affine line in
+$Z\cong T\times\mathbb A^s$ has direction in $V=D(\ol\Q^s)$. Conversely
+$Z+V=Z$. So $V$ is the set of directions of lines in $Z$, together with
+zero. It is determined by $Z$, hence Galois-stable and rational. Choose a
+rational complement $V'$ and let $\pi$ be the projection onto $V'$ along
+$V$. Then $Z=Z_0+V$ with $Z_0=Z\cap V'=\pi(Z)$, which is closed and
+defined over $\Q$. If $\pi\phi(t)=\pi\phi(t')$, then
+$\phi(t)-\phi(t')\in V$, and injectivity of $\psi$ gives $t=t'$. Solving
+$\phi(t)+Du\in V'$ for $u$ is linear in $\phi(t)$. Hence
+$t\mapsto\pi\phi(t)$ is an isomorphism $T\to Z_0$ over $\ol\Q$.
+
+\emph{A torus over $\Q$.} Choose $x_0\in X\cap Z$ and put $o=\pi(x_0)$,
+a rational point. Transporting the group law of $T$, translated so that
+the preimage of $o$ is the identity, makes $Z_0$ a torus over $\ol\Q$
+with identity $o$. A morphism of tori over $\ol\Q$ that sends identity to
+identity is a homomorphism, since the units of a Laurent polynomial ring
+are monomials times constants. For $\tau\in\Gal(\ol\Q/\Q)$, the
+$\tau$-conjugate law is another torus structure on the same variety with
+the same identity $o$. The identity map is then a homomorphism between
+the two laws, so they coincide. Thus the multiplication is Galois-stable
+and defined over $\Q$, and $Z_0$ is a torus over $\Q$.
+
+\emph{Anisotropy.} Let $\chi$ be a character of $Z_0$ defined over $\Q$.
+Represent $\chi$ and $\chi^{-1}$ by polynomials with rational
+coefficients on $V'$. The points $\pi(x)$ for $x\in X\cap Z$ have
+denominators bounded by those of $\pi$. Hence the values of $\chi$ and
+$\chi^{-1}$ at these points have bounded denominators. Their product is
+one, so both lie in a finite set $F$. The points $\pi(X\cap Z)$ are
+dense in $Z_0$, so $\chi(Z_0)\subset F$. Since $Z_0$ is irreducible,
+$\chi$ is constant, equal to $\chi(o)=1$. So $Z_0$ has no nontrivial
+rational character and is anisotropic.
+
+\emph{Which torus.} If $Z_0$ is a point there is nothing to prove.
+Otherwise the factor $T$ of $Z$ was produced in Step~7 of the proof of
+Proposition~\ref{prop:cl-cover}, at a leaf with cubic $C'$, as a
+translate $\gamma H^\circ$ with $\gamma\in\Gamma$ and $H^\circ$ a subtorus
+over $\Q$ of the image $\mathbf T_I$ of $\mathbf T_{C'}$. The later steps
+only compose with injective integral affine maps and add free
+coordinates. The isomorphism $t\mapsto\pi\phi(t)$ from $T$ to $Z_0$ is
+defined over $\Q$, since $\phi$ is Galois-equivariant for the rational
+structure of Step~7, and $h\mapsto\gamma h$ is an isomorphism
+$H^\circ\to T$ over $\Q$ because $\gamma$ is a rational point. So $Z_0$,
+with the torus law whose identity is the rational point $\pi\phi(\gamma)$,
+is isomorphic to $H^\circ$ over $\Q$. By the uniqueness shown above,
+this is the law constructed there, up to translation by a rational
+point, which is an isomorphism over $\Q$. A subtorus of a quotient of an
+anisotropic torus is anisotropic, so this gives a second proof of
+anisotropy, by Proposition~\ref{prop:norm-torus}(d).
+
+\emph{Smoothness and polynomial maps.} $Z\cong Z_0\times V$ is smooth.
+A morphism from affine space to $Z_0$ is given by units of a polynomial
+ring, which are constants.
+
+\emph{Simplices.} Suppose $X$ contains lattice simplices of size $N$ with
+$s$ independent steps for arbitrarily large $N$. Take $N$ at least the
+largest degree in a finite set of equations defining $\ol X$. A
+polynomial of degree at most $N$ in simplex coordinates that vanishes on
+such a simplex vanishes on its affine span. So $\ol X$ contains an
+affine space of dimension $s$. Conversely, an affine space of dimension
+$s$ in $\ol X$ is irreducible and lies in some component $Z$. Its
+directions lie in $V$, so $\dim V\ge s$. The component $Z$ is one of
+the $Z_k$, and its free columns span $V$. By (b), $X\cap Z$ contains
+lattice simplices of every size with $\dim V$ independent integral
+steps. Keeping $s$ of the steps gives the required simplices. For
+$s=1$ this is the statement about arithmetic progressions.
+
+\emph{Computation.} Under (F), (U) and (S),
+Proposition~\ref{prop:cert-cover} gives the cylinders $Z_k$ explicitly.
+The components are the maximal ones, and inclusions between them can be
+decided by algebraic elimination. Each $Z_k$ contains an affine space of
+dimension $s_k$. By the linear part above, an affine space in $\ol X$
+has dimension at most $s_k$ for a component $Z_k$ containing it. So the
+largest $s$ is $\max_ks_k$.
+\end{proof}
+
+\begin{remark}
+Neither the isomorphism claim nor the assertion on simplex size
+has been inferred merely from unirationality. The use of every
+original coordinate is essential. For example projecting a
+unit orbit to one unbounded integer coordinate gives a line
+as its closure, even if the observed integers are sparse.
+\end{remark}
+
+\begin{remark}[Relation to norm form equations]\label{rem:schmidt}
+Let $N$ be the norm form of Example~\ref{ex:norm}, scaled to have
+integral values. The integer points of a sublevel set $\{N\le b\}$ on
+which $N>0$ lie on finitely many orbits of the group of units of norm one that
+preserve the module, since each equation $N=m$ with $0<m\le b$ has
+finitely many solutions up to such units. This group has rank one. The Zariski closure of the
+points on an infinite orbit is nevertheless the whole level surface
+$\{N=m\}$, a translate of the two-dimensional norm-one torus of $K$,
+which is anisotropic. Indeed this surface is a single orbit of the
+torus $\mathbf T_N=R^1_{K/\Q}\mathbb G_m$ of
+Proposition~\ref{prop:norm-torus}, since $N\ne0$ there, and the units of
+norm one are Zariski dense in $\mathbf T_N$ by
+Corollary~\ref{cor:units-dense}. Concretely, a proper closed subgroup
+would be killed by a nontrivial character, and comparing absolute values
+and arguments this would force some power $\varepsilon^n$ with $n\ne0$
+of a unit of infinite order to be rational, hence equal to one, which is
+impossible. By Laurent's theorem the same
+holds for any infinite subset of the orbit. Theorem~\ref{thm:cylinders} says that this
+picture persists for every cubic sublevel set, with affine directions
+added. It is an analogue, for sublevel sets, of Schmidt's theorem that
+the solutions of a norm form equation fall into finitely many families,
+each an orbit of the units of a submodule \cite{schmidt}. Schmidt's
+proof introduced the Subspace Theorem, which also drives the
+proof of Proposition~\ref{prop:cl-cover} through
+Lemma~\ref{lem:cl-frame}.
+\end{remark}
+
+\begin{example}[The running example, concluded]\label{ex:run-closure}
+Let $X=\{x\in\N^3:N(x)\le5\}$ as in Example~\ref{ex:run-units}. Both
+orbits are infinite, so by Remark~\ref{rem:schmidt} the Zariski closure
+of $X$ has three components: the origin and the two level surfaces
+$N=1$ and $N=4$. Each surface is a translate of the two-dimensional
+norm-one torus of $\Q(\alpha)$, which is anisotropic. The origin is the
+case of a zero-dimensional torus. $V=0$ for all three. By Theorem~\ref{thm:cylinders},
+$X$ contains no arbitrarily long nonconstant arithmetic progressions.
+Directly, a level surface $\lambda_0\lambda_1\lambda_2=m\ne0$ contains
+no line. Along a line each $\lambda_i$ is affine, a product of affine
+functions is constant only if each factor is, and the $\lambda_i$ are
+coordinates. Among eight terms of a progression in $X$, at most one is the
+origin, so four of the others have the same value $m\in\{1,4\}$ of $N$.
+The cubic $N-m$ then vanishes at four collinear points, hence on their
+line, which is impossible. So every arithmetic progression in $X$ has at
+most seven terms.
+\end{example}

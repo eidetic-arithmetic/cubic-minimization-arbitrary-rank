@@ -1,0 +1,62 @@
+\input{preamble}
+\title{Cubic integer unboundedness and succinct quadratic inequalities\\[4pt]
+\large Keeping products on one ray and packing repeated integer multiplications}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce a single integer quadratic inequality with coefficients
+given by straight-line programs to cubic integer unboundedness.
+The construction retains earlier registers through quadratic
+maps of a Euclidean unit sphere. Only their cubic costs enter the
+objective. We then show how to multiply a free integer by an
+exponentially long polynomial-space output using a linear integer
+system with these coefficients. In particular cubic integer
+unboundedness is $\mathsf{PSPACE}$-hard. We prove a reverse
+reduction as well. This gives a many-one equivalence with a
+single quadratic integer inequality whose coefficients are
+sparse sums of powers of two with binary exponents.
+The same degree is attained on a full orthant with bounded integer
+coefficients, a copositive top with a unique rational zero ray
+and only the alternatives $-\infty$ and minimum zero.
+For the space question we show that positive semidefinite
+boxed threshold is in polynomial space exactly when succinct
+linear feasibility is. In the indefinite case a centered
+lattice test alone is equivalent for the space upper bound. We prove unconditional polynomial space for separated quadratic coefficients and NP-completeness for explicit polynomials in a common large radix.
+The full problem already occurs with a single use of a second bare binary shift in a sum of squares plus a matching of signed products. Both shift addresses are fixed by one unary parameter.
+\end{abstract}
+\input{sphere}
+\input{reduction}
+\input{packing}
+\input{identity}
+\input{bare}
+\input{flags}
+\input{centered}
+\input{radix}
+\input{twoscales}
+\input{shift}
+\begin{thebibliography}{9}
+\bibitem{cir} OpenAI Codex for J.~Gray, \emph{Bounded arithmetic in cubic integer minimization}, companion paper in \texttt{../spherical-circuits/}, local price lemma in \texttt{orthant.tex}.
+\bibitem{berkowitz} S.~J.~Berkowitz, \emph{On computing the
+determinant in small parallel time using a small number of
+processors}, Information Processing Letters 18 (1984), 147--150.
+\bibitem{canny} J.~Canny, \emph{Some algebraic and geometric
+computations in PSPACE}, STOC 1988, 460--467.
+\bibitem{cx} J.~Gray, \emph{Complexity and certificates for
+cubic integer unboundedness}, in \emph{The Definitive Cubic
+Monograph}, Part I, December 2026, especially the finite-direction
+criterion and the strict algebraic quadratic witness bound.
+\bibitem{neff} C.~A.~Neff, \emph{Specified precision polynomial
+root isolation is in NC}, Journal of Computer and System Sciences
+48 (1994), 429--463. \href{https://doi.org/10.1016/S0022-0000(05)80061-3}{DOI}.
+\bibitem{bcp} I.~Barros, M.~Cadilhac and G.~A.~P\'erez,
+\emph{NEXP-completeness of existential Presburger arithmetic with divisibility},
+\href{https://arxiv.org/abs/2606.14167v4}{arXiv:2606.14167v4},
+17 September 2026.
+\bibitem{hab} W.~Hesse, E.~Allender and D.~A.~M.~Barrington,
+\emph{Uniform constant-depth threshold circuits for division and
+iterated multiplication}, Journal of Computer and System Sciences
+65 (2002), 695--716. \href{https://doi.org/10.1016/S0022-0000(02)00025-9}{DOI}.
+\end{thebibliography}
+\end{document}

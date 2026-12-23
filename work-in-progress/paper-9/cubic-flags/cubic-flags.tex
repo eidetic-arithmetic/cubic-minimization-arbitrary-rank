@@ -1,0 +1,407 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ol}{\overline}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Cubic integer minimization in arbitrary rank\\[4pt]\large Boundary flags, conjugate splittings and coupled units}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.} \and Nick Etz\footnotemark[1]}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two conditional proofs of decidability of cubic integer
+minimization on arbitrary rational polyhedra. The first uses an
+effective lattice frame (F), effective $S$-unit bounds (U) and a
+consequence of Schanuel's conjecture (S). The second, verified
+in Lean, derives a single computable optimizer in all dimensions
+from a numerical Subspace Theorem and algebraic independence of
+rationally independent real logarithms of positive algebraic numbers.
+A boundary argument first forces an interior
+common zero flat or a bounded wall coordinate. At unequal growth rates
+a short integral frame forces exact splittings of the cubic. Positivity
+and Galois conjugation force triples of spaces in the equality case.
+Simultaneously normalizing the least transverse eigenvalues leaves
+a finite set of representatives modulo rational slices. A density
+argument for coupled logarithms decides which unit orbits meet the
+original polyhedron. Tracking heights uniformly in fixed rank gives
+$\mathsf{NP}$-complete threshold at each fixed recession rank in
+variable ambient dimension, including rank five. Even on the
+fixed three-dimensional orthant the minimum value is
+$\mathsf{FP}^{\mathsf{NP}}$-complete. A separate unconditional
+lower bound gives an exponential gap in that dimension.
+Companion papers \cite{cir,budget} prove unconditional
+$\mathsf{NEXP}$-hardness in unrestricted rank, even with
+two possible finite minima, bounded integer coefficients and
+only one real zero ray of the leading form on the orthant.
+They give a matching upper bound at every fixed bound of at
+least two on the gap between the zero flats and their rational
+envelopes, with none of the three hypotheses needed at gap two. The companion note \cite{QF}
+gives a conditional $\mathsf{TOWER}$ upper bound in unrestricted
+rank for threshold and the value.
+We also prove unconditionally that a single sublevel sound for a
+bounded-width polynomial graph of degree at least two admits
+only finitely many positive inputs.
+\end{abstract}
+
+\paragraph{Status.}
+This paper proof is for review. Section~\ref{sec:lean-sieve}
+gives an alternative finite sieve. Its Lean proof reaches the
+arbitrary-rank optimizer relative to the stated forms of (F),
+(U) and (S). It constructs the escape test, unit actions, sign
+decision and real stages, including real quantifier elimination.
+The escape decision is independent of all three hypotheses.
+Section~\ref{sec:sieve-schmidt} also specializes the Lean proof
+to classical choices of the frame and unit bounds, leaving only
+the real logarithm case of (S).
+Sections~\ref{sec:sieve-machine} and~\ref{sec:sieve-checker}
+prove uniform Turing computability in Lean, including real
+elimination and the verifier for strict power inequalities.
+Corollary~\ref{cor:effective-minimum} uses effective frame data,
+two estimates on a single exponential sum and independence of
+real logarithms. Theorem~\ref{thm:explicit-minimum} derives both
+arithmetic programs from the single numerical statement (A)
+in Section~\ref{sec:explicit}. The Lean proof checks the implication
+from (A) and real logarithm independence. The proofs of these
+two propositions and the upper complexity bounds are outside
+the formalization.
+We do not assert a practical running time.
+The decision problem for a single signed cubic equation has a
+different acceptance condition.
+
+\paragraph{Context.}
+Integer optimization with polynomial data is undecidable once quadratic
+constraints are allowed, by Jeroslow \cite{jeroslow}. With linear
+constraints the degree of the objective is the natural parameter.
+Degree four is already undecidable without constraints: a system of
+quadratic Diophantine equations has an integer solution exactly when
+the sum of their squares has minimum zero, and such systems are
+undecidable by Matiyasevich's theorem \cite{matiyasevich}. In degree
+two the decision problem is in $\mathsf{NP}$, by Del Pia, Dey and
+Molinaro \cite{ddm}. Convex objectives can be minimized in polynomial
+time in fixed dimension, by Khachiyan and Porkolab \cite{kp}. See
+\cite{hklw} for a survey. In degree three, Wei \cite{wei} proved
+$\mathsf{NP}$-hardness already over three nonnegative integers. This
+paper treats the cubic case in arbitrary dimension.
+
+Over the reals, a quadratic bounded below on a polyhedron attains its
+minimum, by Frank and Wolfe \cite{fw}. The same holds for cubics, by
+Andronov, Belousov and Shironin \cite{abs}, with a complete proof by
+Klatte \cite{klatte}, and for convex polynomial programs, by Belousov
+and Klatte \cite{bk}. Over the integers, attainment is automatic for
+rational data, because the values lie on a fixed grid. The question is
+instead where the sublevel set lies at infinity. Theorem~\ref{thm:flags}
+answers it by a recession analysis in the spirit of those attainment
+theorems.
+
+The arithmetic that appears at infinity is that of norm forms. In the
+equality case of Theorem~\ref{thm:triples} the cubic is norm-type
+(Section~\ref{sec:norm-type}). On real points it is a real-linear family
+of Hermitian forms on a complex space, twisted by a cubic field
+(Proposition~\ref{prop:hermitian}). The norm form of a complex cubic
+field is the one-dimensional case, and twisting a ternary cubic gives
+examples that are not norm forms (Example~\ref{ex:twisted}). Galois
+descent classifies them (Theorem~\ref{thm:norm-class}): each orbit of
+blocks is the trace, from a totally real field $F$, of a linear form on
+the norm of a vector space over a cubic extension of $F$ with mixed
+signature. Theorem~\ref{thm:cylinders} is an analogue,
+for sublevel sets, of Schmidt's finiteness of families of solutions of
+norm form equations \cite{schmidt} (Remark~\ref{rem:schmidt}).
+Deciding which unit orbits meet a polyhedron is a question about signs
+of exponential polynomials on a lattice. That is where Schanuel's
+conjecture enters, as in the conditional decidability of the real
+exponential field by Macintyre and Wilkie \cite{mw}.
+
+\paragraph{Hypotheses.}
+The first proof uses the following three arithmetic hypotheses.
+Each result states which of them it assumes.
+\begin{itemize}
+\item[(F)] \emph{Effective frame.} For a finite list of real
+algebraic affine forms and rational $\epsilon>0$, lattice points
+outside computable proper rational affine subspaces have a frame
+of integer columns that is short relative to the values of the
+forms, with a computable constant. The precise form is
+\eqref{eq:frame} in Section~\ref{sec:frames}. The uniform form with
+height dependence is Lemma~\ref{lem:uniform-frame}. Both are derived
+in \cite[\S\S1--2]{obs} from the short logarithmic tangent vectors
+of \cite[\S10]{vojta}. Without effectivity, (F) follows from
+Schmidt's Subspace Theorem (Lemma~\ref{lem:cl-frame}).
+\item[(U)] \emph{Effective $S$-unit bounds.} In a finitely generated
+group of $S$-units, a nondegenerate vanishing sum with fixed
+coefficients has an effective finite list of projective ratios, and
+a sum with no vanishing subsum satisfies the effective lower bound
+\eqref{eq:blockbound}. Both are derived in \cite[\S8]{obs} from the
+same input as (F). The finiteness of ratios holds ineffectively by the
+theorem of Evertse, Schlickewei and Schmidt \cite{ess}.
+\item[(S)] \emph{Schanuel's conjecture}, as stated in \cite{sch}. It
+is used only through the density assertion of Lemma~\ref{lem:dense}
+and through its case for real logarithms. The fragment actually needed
+is the nonvanishing of certain polynomials of degree $\dim N^J-1$ in
+independent logarithms of units \eqref{eq:dense-fragment}. It is
+automatic when that degree is at most one
+(Corollary~\ref{cor:dense-two}), so at most two blocks need no~(S).
+Without~(S), the procedures of Sections~\ref{sec:signs}
+and~\ref{sec:decision}, run with a parallel search for explicit
+witnesses, still never answer incorrectly; (S) is used only to show
+that they halt on negative instances (Remarks~\ref{rem:units-sound}
+and~\ref{rem:min-sound}). The real case of Schanuel's conjecture is
+also the hypothesis of Macintyre and Wilkie \cite{mw}.
+\end{itemize}
+The sources for (F), (U) and (S) are the OpenAI preprints
+\cite{vojta,sch} of December 2026 and the derivation \cite{obs}. They
+have not been refereed. For computability alone, the second proof
+also gives an alternative to the effective inputs (F) and (U).
+It uses the explicit inequality (A) of \cite{A} and only the real
+logarithm case of (S). The source of (A) consulted here gives
+a formal statement with a proof placeholder. We treat it as
+a hypothesis. Sections~\ref{sec:flags}, \ref{sec:triples}
+and~\ref{sec:intrinsic} use none of the three hypotheses. Neither do
+the lower bounds of Sections~\ref{sec:hardness}
+and~\ref{sec:bounded-hardness}, Theorems~\ref{thm:programs}
+and~\ref{thm:sep}, the cylinder cover of Proposition~\ref{prop:cl-cover}, the
+structural part of Theorem~\ref{thm:cylinders} or
+Theorems~\ref{thm:bands}, \ref{thm:nocurve} and~\ref{thm:products}.
+
+\paragraph{Proof plan.}
+Section~\ref{sec:flags} treats arbitrary flags of faces.
+Section~\ref{sec:triples} is a structural result about one summand
+of the cubic. Section~\ref{sec:intrinsic} proves a stronger
+dimension and equality theorem before splitting.
+Section~\ref{sec:frames} uses the first version in a finite test
+on a family of tubes. Section~\ref{sec:signs} is an independent
+arithmetic lemma. The algorithm and its precise hypotheses are in
+Theorem~\ref{thm:min}. In particular, directions used to normalize
+an orbit need not preserve the walls. Sections~\ref{sec:uniform}--\ref{sec:complexity}
+prove the fixed-rank bit bounds. Section~\ref{sec:hardness} gives
+the lower bounds in three variables.
+Sections~\ref{sec:bounded-hardness} and \ref{sec:programs}
+give unrestricted lower bounds.
+Section~\ref{sec:parameter}
+proves parameterized completeness and describes the gap that
+remains for unrestricted complexity. Section~\ref{sec:bridge} shows that the equality case of
+Theorem~\ref{thm:triples} needs no separate dimension hypothesis, gives
+a variant of the finite test with a single growth gap, and compares the
+argument with the parallel notes \cite{tools}. Section~\ref{sec:classes}
+proves that least eigenvalues grow together within a Galois orbit and
+reduces the wall test to a linear program. Section~\ref{sec:dense}
+covers the entire sublevel set by finitely many cylinders, tori times
+affine spaces. The cover exists unconditionally and is computable under
+(F), (U) and (S). Section~\ref{sec:structure} reads off the Zariski
+closure from it, and Section~\ref{sec:rigidity} shows what linear
+readouts of a sublevel set cannot express.
+Section~\ref{sec:lean-sieve} gives a second proof of
+Theorem~\ref{thm:min} by a finite sieve of real tests. It computes no
+depths of descent, gives no complexity bound, and has been
+checked in Lean under the two propositions in
+Theorem~\ref{thm:explicit-minimum}.
+
+\paragraph{One torus.}
+One algebraic group ties the arithmetic parts together. The equality
+case of Theorem~\ref{thm:triples} forces the cubic at infinity to be
+norm-type, and Theorem~\ref{thm:norm-class} identifies such cubics with
+linear forms on norms from cubic extensions $K/F$ of totally real
+fields. A norm-type cubic $C$ is preserved by its norm-one torus
+$\mathbf T_C=\prod_OR_{F_O/\Q}R^1_{K_O/F_O}\mathbb G_m$
+(Proposition~\ref{prop:norm-torus}), which is anisotropic over $\Q$ with
+real rank equal to the number of blocks. The split part of
+$\mathbf T_C(\R)$ is the scaling with weights $(2,-1,-1)$ along which
+lattice points escape. Its integral points are the units that return
+every deep lattice point to a bounded box in Section~\ref{sec:decision}.
+The sign conditions of Section~\ref{sec:signs} are sign conditions on
+sums of characters of $\mathbf T_C$ at its integral points, which is
+the setting of~(U), and the fragment of~(S) concerns their logarithms.
+These integral points are Zariski dense in $\mathbf T_C$
+(Corollary~\ref{cor:units-dense}), and the torus factors of the
+Zariski closures in Theorem~\ref{thm:cylinders} are subtori of
+quotients of such tori.
+\input{boundary}
+\input{triples}
+\input{intrinsic}
+\input{frames}
+\input{unit-signs}
+\input{minimization}
+\input{uniform}
+\input{small-representatives}
+\input{orbit-rank}
+\input{certificates}
+\input{complexity}
+\input{sharp}
+\input{bounded-hardness}
+\input{programs}
+\input{parameter}
+\input{overlap}
+\input{classes}
+\input{dense}
+\input{escape-cert}
+\input{cover-classical}
+\input{structure}
+\input{tests}
+\input{rigidity}
+\input{sieve}
+\begin{thebibliography}{99}
+\bibitem{cir} OpenAI Codex for J.~Gray,
+\emph{Bounded arithmetic in cubic integer minimization},
+companion paper in \texttt{../spherical-circuits/}.
+\bibitem{budget} OpenAI Codex for J.~Gray, \emph{Complexity of
+cubic integer minimization: A sharp transition on the zero
+directions at infinity}, companion paper in \texttt{../rank-budgets/}.
+\bibitem{QF} OpenAI Codex for J.~Gray, \emph{An exterior-power
+route to quantitative integral frames}, companion note in
+\texttt{../quantitative-frames/}, December 2026.
+\bibitem{nosq} J.~Gray with AI assistance, all-rank No-Squaring,
+\texttt{External.Chapter12SharpSquare} and the sharp band theorem,
+unpublished notes.
+\bibitem{tools} J.~Gray with AI assistance, \emph{Useful tools
+on cubic}, \href{https://github.com/Jason1649/Math/tree/27bf35c00145e489f89b1f63346839e3ec1b7262/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic}{revision 27bf35c}, especially the trace calculation
+in \texttt{divisibility.tex} and the support decomposition
+in \texttt{triples.tex}.
+\bibitem{obs} J.~Gray with AI assistance, \emph{Cubic minima and the
+arithmetic of observation}, 12 December 2026.
+\href{https://github.com/Jason1649/Math/blob/85dc5750ddf52f9e77ca858d31ad54b24b879fbc/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/cubic-minima-and-observation/Cubic-Minima-and-Observation.tex}{Repository source}.
+\bibitem{unbounded} J.~Gray with AI assistance, \emph{Deciding
+unboundedness for a single cubic integer objective}, in \cite{mono},
+Part I, \texttt{unbdd}, particularly the sections on curved trajectories
+and bounded-below thresholds.
+\bibitem{unboundedcx} J.~Gray with AI assistance, \emph{Complexity
+and certificates for cubic integer unboundedness}, in \cite{mono},
+Part I, \texttt{unbddcx}, finite charts and fixed-rank certificates.
+\bibitem{adaptive} J.~Gray with AI assistance, \emph{Unrestricted
+cubic complexity, radical hardness and compact integer search},
+in \cite{mono}, Part I, \texttt{unrestr}, Part IV.
+\bibitem{mono} J.~Gray with AI assistance, \emph{The definitive cubic
+monograph}, \href{https://github.com/Jason1649/Math/blob/85dc5750ddf52f9e77ca858d31ad54b24b879fbc/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/The-Definitive-Cubic-Monograph.tex}{TeX contents and references}.
+\bibitem{wei} L.~Wei, \emph{Cubic optimization over three nonnegative
+integers is NP-hard}, \href{https://arxiv.org/abs/2611.07269}{arXiv:2611.07269},
+version 1, 5 November 2026.
+\bibitem{vojta} OpenAI, \emph{Vojta's conjecture and strong
+Bombieri--Lang}, December 2026, \S10, short logarithmic tangent vectors,
+part (2), and the Euler vector lemma.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L5316}{Revision 0a7d702b}.
+\bibitem{A} \emph{Effective Subspace Theorem},
+file \texttt{EffectiveSubspace.lean}
+in the
+\href{https://alpo.ge/statements_only.tar.gz}{archive of Lean statements}
+hosted by L.~Alp\"oge, retrieved 13 December 2026. The source
+hash and the declarations used here are recorded in
+\texttt{CubicExplicitStatement.lean}.
+\bibitem{ono} T.~Ono, \emph{Arithmetic of algebraic tori}, Ann. of Math.
+(2) \textbf{74} (1961), 101--139.
+\bibitem{pr} V.~Platonov and A.~Rapinchuk, \emph{Algebraic Groups and
+Number Theory}, Pure Appl. Math. 139, Academic Press, Boston, 1994.
+\bibitem{schmidt} W.~M.~Schmidt, \emph{Norm form equations},
+Ann. of Math. (2) 96 (1972), 526--551.
+\bibitem{schmidtLNM} W.~M.~Schmidt, \emph{Diophantine Approximation},
+Lecture Notes in Mathematics 785, Springer, 1980.
+\bibitem{abkm} E.~Allender, P.~B\"urgisser, J.~Kjeldgaard-Pedersen and
+P.~B.~Miltersen, \emph{On the complexity of numerical analysis},
+SIAM J. Comput. 38 (2009), 1987--2006.
+\bibitem{abs} V.~G.~Andronov, E.~G.~Belousov and V.~M.~Shironin,
+\emph{On solvability of the problem of polynomial programming},
+Izv. Akad. Nauk SSSR, Tekhn. Kibernet. 1982, no.~4, 194--197 (in Russian).
+\bibitem{barthe} F.~Barthe, \emph{On a reverse form of the
+Brascamp--Lieb inequality}, Invent. Math. 134 (1998), 335--361.
+\bibitem{bmrt} M.~Bate, B.~Martin, G.~R\"ohrle and R.~Tange,
+\emph{Closed orbits and uniform $S$-instability in geometric
+invariant theory}, Trans. Amer. Math. Soc. 365 (2013), 3643--3673.
+\bibitem{bcct} J.~Bennett, A.~Carbery, M.~Christ and T.~Tao,
+\emph{The Brascamp--Lieb inequalities: finiteness, structure and
+extremals}, Geom. Funct. Anal. 17 (2008), 1343--1415.
+\bibitem{bk} E.~G.~Belousov and D.~Klatte, \emph{A Frank--Wolfe type
+theorem for convex polynomial programs}, Comput. Optim. Appl. 22 (2002),
+37--48.
+\bibitem{btw} J.~Buchmann, C.~Thiel and H.~C.~Williams,
+\emph{Short representation of quadratic integers}, in: Computational
+Algebra and Number Theory (Sydney, 1992), Math. Appl. 325, Kluwer,
+Dordrecht, 1995, 159--185.
+\bibitem{delpia} A.~Del Pia, \emph{A geometric characterization of
+unbounded integer cubic optimization problems via thin rays},
+arXiv:2511.02983, version~2, September 2026.
+\bibitem{ddm} A.~Del Pia, S.~S.~Dey and M.~Molinaro, \emph{Mixed-integer
+quadratic programming is in NP}, Math. Program. 162 (2017), 225--240.
+\bibitem{ferrand} D.~Ferrand, \emph{Un foncteur norme}, Bull.\ Soc.\
+Math.\ France \textbf{126} (1998), 1--49.
+\bibitem{fw} M.~Frank and P.~Wolfe, \emph{An algorithm for quadratic
+programming}, Naval Res. Logist. Quart. 3 (1956), 95--110.
+\bibitem{ggow} A.~Garg, L.~Gurvits, R.~Oliveira and A.~Wigderson,
+\emph{Algorithmic and optimization aspects of Brascamp--Lieb
+inequalities, via operator scaling}, Geom. Funct. Anal. 28 (2018),
+100--145.
+\bibitem{harrison} D.~K.~Harrison, \emph{A Grothendieck ring of higher
+degree forms}, J. Algebra 35 (1975), 123--138.
+\bibitem{hklw} R.~Hemmecke, M.~K\"oppe, J.~Lee and R.~Weismantel,
+\emph{Nonlinear integer programming}, in \emph{50 Years of Integer
+Programming 1958--2008}, Springer, 2010, 561--618.
+\bibitem{hlyz} H.-L.~Huang, H.~Lu, Y.~Ye and C.~Zhang, \emph{On centers
+and direct sum decompositions of higher degree forms}, Linear Multilinear
+Algebra, doi:10.1080/03081087.2021.1985057.
+\bibitem{jeroslow} R.~C.~Jeroslow, \emph{There cannot be any algorithm
+for integer programming with quadratic constraints}, Oper. Res. 21
+(1973), 221--224.
+\bibitem{kl} R.~Kannan and L.~Lov\'asz, \emph{Covering minima and
+lattice-point-free convex bodies}, Ann.\ of Math.\ \textbf{128} (1988),
+577--602.
+\bibitem{kp} L.~Khachiyan and L.~Porkolab, \emph{Integer optimization on
+convex semialgebraic sets}, Discrete Comput. Geom. 23 (2000), 207--224.
+\bibitem{klatte} D.~Klatte, \emph{On a Frank--Wolfe type theorem in cubic
+optimization}, Optimization 68 (2019), no.~2--3.
+\bibitem{mw} A.~Macintyre and A.~J.~Wilkie, \emph{On the decidability of
+the real exponential field}, in \emph{Kreiseliana: About and Around Georg
+Kreisel}, A~K Peters, 1996, 441--467.
+\bibitem{lieb} E.~H.~Lieb, \emph{Gaussian kernels have only Gaussian
+maximizers}, Invent. Math. 102 (1990), 179--208.
+\bibitem{lmfdb} The LMFDB Collaboration, \emph{The L-functions and
+modular forms database}, number field 3.1.283.1,
+\url{https://www.lmfdb.org/NumberField/3.1.283.1}.
+\bibitem{mfk} D.~Mumford, J.~Fogarty and F.~Kirwan, \emph{Geometric
+Invariant Theory}, 3rd ed., Ergeb. Math. Grenzgeb. 34, Springer,
+Berlin, 1994.
+\bibitem{matiyasevich} Yu.~V.~Matiyasevich, \emph{Hilbert's Tenth
+Problem}, MIT Press, 1993.
+\bibitem{evertse} J.-H.~Evertse, \emph{On sums of $S$-units and
+linear recurrences}, Compositio Math. 53 (1984), 225--244.
+\bibitem{ess} J.-H.~Evertse, H.~P.~Schlickewei and W.~M.~Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative
+group}, Ann. of Math. (2) 155 (2002), 807--836.
+\bibitem{laurent} M.~Laurent, \emph{\'Equations diophantiennes
+exponentielles}, Invent. Math. 78 (1984), 299--327.
+\bibitem{ow-positivity} J.~Ouaknine and J.~Worrell, \emph{On the
+Positivity Problem for simple linear recurrence sequences}, in:
+Automata, Languages, and Programming (ICALP 2014), Lecture Notes in
+Comput. Sci. 8573, Springer, 2014.
+\bibitem{ow-ultimate} J.~Ouaknine and J.~Worrell, \emph{Ultimate
+Positivity is decidable for simple linear recurrence sequences}, in:
+Automata, Languages, and Programming (ICALP 2014), Lecture Notes in
+Comput. Sci. 8573, Springer, 2014.
+\bibitem{sch} OpenAI, \emph{Schanuel's conjecture}, December 2026,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/build/main.tex\#L155}{statement at revision 0a7d702b}.
+\bibitem{thiel} C.~Thiel, \emph{Under the assumption of the
+generalized Riemann hypothesis verifying the class number belongs to
+$\mathrm{NP}\cap\mathrm{co}\text{-}\mathrm{NP}$}, in: Algorithmic
+Number Theory (ANTS-I, Ithaca, 1994), Lecture Notes in Comput. Sci.
+877, Springer, 1994.
+\end{thebibliography}
+\end{document}

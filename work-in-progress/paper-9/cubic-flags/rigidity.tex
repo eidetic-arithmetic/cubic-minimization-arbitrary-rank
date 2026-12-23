@@ -1,0 +1,284 @@
+\section{What a linear readout of a sublevel set cannot express}\label{sec:rigidity}
+
+This section sharpens the counting conclusion of the all-rank
+No-Squaring theorem \cite{nosq}. For one fixed gate there cannot
+even be an unbounded sequence of accepted inputs in a fixed-width
+polynomial band. We also exclude infinite subsets of Pell curves
+and give a restriction on multiplication. The proofs are
+qualitative and use none of (F), (U) and (S). The new step
+takes place on a single deep point of a pure chart.
+It does not solve an equation by turning it into a sublevel.
+
+Allow any rational cubic sublevel on lattice points with
+Presburger restrictions and a Presburger relation as output.
+Write $A\subset\Z^q$ for the outputs. Equivalently for our
+purposes take a finite union of affine readings of orthant
+charts with one cubic sublevel each. Indeed first take the
+Presburger graph, decompose it into linear sets and substitute
+their nonnegative integer coordinates. Restrictions such as
+positive input may be imposed before doing this.
+
+\begin{theorem}[Finite bands]\label{thm:bands}
+Suppose the two integer readings $(u,v)$ satisfy
+\[
+                 u>0,\qquad |v-p(u)|\le B
+\]
+at every accepted point, where $B$ is fixed and $p$ is any real
+polynomial of degree at least two. Then the set of accepted
+pairs is finite. In particular a fixed gate sound for the exact
+square has only finitely many distinct positive inputs, without
+any height restriction on the hidden coordinates.
+\end{theorem}
+
+\subsection{Reduction for an affine reading}
+
+We record precisely the pieces needed for the proof. Fix any
+integer $k\ge1$. The following alternatives cover $A$.
+\begin{enumerate}
+\item Finitely many affine spaces in which actual outputs
+contain arbitrarily large lattice simplices.
+\item Points on progressions of length at least $k+1$ in $A$,
+with nonzero step from a fixed finite list.
+\item Finitely many points, and finitely many types of points
+\begin{equation}\label{eq:twoweights}
+      a=\pi(x)=c+w+z,\qquad c=\pi(p),\quad w=D P_W(x-p)
+\end{equation}
+on pure orthant charts, with $\pi$ rational affine of linear
+part $D$. Here $x$ is a feasible lattice point,
+$f(x)=c_*+C(x-p)$ with $p$ rational, and $P_W$ is the sum of
+the real-slot projectors. So $w$ reads the real slots of $x-p$
+and $z=a-c-w$ reads the complex ones. In the chart, \emph{before}
+applying $D$, every coordinate of $P_W(x-p)$ is strictly positive.
+All admissible unit transformations of $x$ staying in the chart
+orthant give actual outputs via $\pi$.
+\end{enumerate}
+A type in the last case fixes the chart, the affine reading,
+the rational center, and the decomposition, but allows $x$ to
+vary.
+
+Indeed first take the escape reduction of
+Lemma~\ref{lem:cl-escape}. An affine image of a space with the
+simplex property has that property, by keeping a subset of steps
+with independent images. For the bounded charts use the
+depth, slice and orbit reductions in Steps~3--5 of the proof of
+Proposition~\ref{prop:cl-cover}. On a radical interval lift with
+nonzero visible step, any interval with at least $k+1$ entries
+qualifies in case 2. For the shorter ones fix the index among
+$0,\ldots,k-1$ and retain its feasibility by a linear condition.
+If the step is invisible take index zero. Thus in the recursive
+calls we have an ordinary affine reading. All the remaining
+proper slices lower dimension. At a terminal pure chart there
+is no need even to normalize the point by units: $x-p$ is a
+vector of $W$ plus a bounded error by the tube. Hence
+$(I-P_W)(x-p)$ is bounded. Enlarge the depth cutoff to make
+$P_W(x-p)$ strictly positive, taking the omitted layers by
+induction. The affine unit action of Section~\ref{sec:decision}
+preserves integrality and $C(x-p)$, proving the last assertion.
+This establishes the reduction. It is important that $x$ here
+has to pass the chart walls but no additional nonlinear sign
+tests on the parameters.
+
+\subsection{The two weights of a reading}
+
+Write $P_\omega$ for the projector onto the space of slot $\omega\in\Omega$,
+so that $\sum_\omega P_\omega=I$ and $P_W$ is the sum over the real slots. An admissible
+unit transformation $\Phi_\beta$ multiplies slot $\omega$ by $\beta_\omega$ and
+fixes $p$, so
+\begin{equation}\label{eq:unitreading}
+       \pi(\Phi_\beta x)=c+D\sum_{\omega\in\Omega}\beta_\omega P_\omega(x-p).
+\end{equation}
+At $\beta=1$ this is \eqref{eq:twoweights}. Everything below comes from
+two facts about \eqref{eq:unitreading}. The multipliers on each triple
+have product one, so a real multiplier is the inverse square of the
+modulus of its complex partners. And Galois conjugation permutes the
+slots.
+
+Use a normal field $K$ of definition with group $G$. For any
+point \eqref{eq:twoweights} we have
+\begin{equation}\label{eq:readtrace}
+         \frac{1}{|G|}\sum_{\sigma\in G}\sigma w
+                   =\frac13(a-c).
+\end{equation}
+Indeed $D$, $x$ and $p$ are rational, so $\sigma w=D\,\sigma(P_W)(x-p)$
+with $\sigma(P_W)=\sum_{\omega\text{ real}}P_{\sigma\omega}$. Each Galois orbit
+of slots is a union of whole triples, by transitivity of the block
+stabilizers, and each triple has exactly one real slot. Averaging over
+$G$, each $P_\omega$ therefore occurs with weight
+$\#\{\text{real slots in }G\omega\}/\#G\omega=1/3$, so the average of
+$\sigma(P_W)$ is $I/3$. In particular if one coordinate of $w$
+vanishes, so do its conjugates, and that reading equals the
+corresponding coordinate of $c$.
+
+For this fixed $x$ we can make all the real multipliers of an
+admissible unit transformation equal to
+$\exp(2t+o(1))$ simultaneously along a sequence $t\to\infty$.
+Indeed their logarithms form a full lattice by Dirichlet's
+theorem as in the first part of Lemma~\ref{lem:dense}.
+Take near returns of the ray $(2t,\ldots,2t)$ modulo that
+lattice. The nonreal multipliers have modulus $\exp(-t+o(1))$.
+Consequently, for every fixed positive integer $m$, all powers
+$1\le j\le m$ of the same transformation eventually preserve
+the orthant at $x$. After division by $\exp(2jt)$ the chart
+points converge to the strictly positive vector $P_W(x-p)$.
+The corresponding readings divided by $\exp(2jt)$ tend to $w$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bands}]
+There is a uniform bound on the length of progressions in the
+band, as observed in \cite[\texttt{progressions.tex}]{tools}.
+Vertical nonconstant progressions have at most $2B+1$ points.
+For a nonvertical progression of length $k+1$, take a difference
+of order $d=\deg p$ with index stride $\lfloor k/d\rfloor$.
+It kills $v$ and gives
+\[
+ d!|\operatorname{lc}(p)|\,
+   |\Delta u\lfloor k/d\rfloor|^d\le 2^d B .
+\]
+Here $\Delta u$ is the nonzero integer input step. Choose $k$
+past that bound. Cases 1 and 2 above can contribute only a
+finite set. In case 3, if $w_u\ne0$, the expanding outputs have
+$u/\exp(2t)\to w_u$ and $v=O(\exp(2t))$. Positivity forces
+$w_u>0$, contradicting the degree of $p$. Hence $w_u=0$.
+By \eqref{eq:readtrace} the input is exactly $c_u$. There are
+only finitely many centers and only finitely many possible
+outputs for each input.
+\end{proof}
+
+The same proof works whenever lengths of progressions are
+bounded and along all outputs with $u\to+\infty$ one has
+$|v|/u\to\infty$. In the polynomial case with rational data,
+hypothesis~(F) suffices for a finite
+candidate list: take the displayed stride bound, use the
+effective frame lists and layers, and read off the centers and
+constant outputs. For a nonconstant affine slope along a
+radical direction, one can use the lower bound obtained from
+the boundary cover itself. On deep points with bounded remainder
+$e$ one has $f(x)\ge f(e)$ by the return signs, and the
+remaining layers are lower-dimensional. This gives an effective
+lower bound by induction in the bounded-below case. The exact
+tests to filter the finite list may use the full decision
+theorem.
+
+\subsection{A curve forced by any polynomial identity}
+
+\begin{lemma}\label{lem:curve}
+For every point of type \eqref{eq:twoweights}, the closure of
+$A$ contains the entire parametrized set
+\begin{equation}\label{eq:curve}
+                       c+s^2 w+s^{-1}z,\qquad s\in\C^\times .
+\end{equation}
+If $A$ is contained in a set defined by equations of degree at
+most two, then that set contains $c+\operatorname{span}_{\C}(w,z)$.
+\end{lemma}
+\begin{proof}
+Take any polynomial vanishing on $A$ and substitute
+\eqref{eq:unitreading}, with a separate multiplier variable for
+each slot. This gives a polynomial $\sum_\nu b_\nu X^\nu$.
+Assign weight 2 to each real variable and $-1$ to each nonreal
+variable. Write $m$ for the number of monomials, omitting the
+trivial zero case. For one sufficiently late admissible tuple
+$\lambda$ in the common expansion above we have
+\[
+           \sum_\nu b_\nu(\lambda^\nu)^j=0
+                     \qquad(1\le j\le m).
+\]
+If two evaluated monomials coincide, their weights agree:
+their log moduli are their respective weights times $t$
+plus $o(1)$, with only finitely many comparisons. Group by
+equal evaluated monomials. The Vandermonde matrix on their
+distinct nonzero values, with powers starting at one, has full
+column rank. Hence the sum of the $b_\nu$ in each group is zero.
+Adding groups gives zero sum in each weight. Substitution of
+$s^2$ and $s^{-1}$ now proves \eqref{eq:curve}.
+
+For a polynomial of degree at most two in $c+U w+V z$, the
+six monomials $1,U,V,U^2,UV,V^2$ have distinct weights
+$0,2,-1,4,1,-2$. Hence each coefficient vanishes separately.
+\end{proof}
+
+\begin{theorem}[No nonlinear curve]\label{thm:nocurve}
+Any one-dimensional irreducible component of the closure of
+$A$ is a rational affine line. In particular an observation
+lying in an affine algebraic curve with no line component is
+finite, even if the curve has infinitely many integral points.
+For example a Pell equation $v^2-Du^2=1$ with nonsquare
+positive integer $D$ can contribute only finitely many
+pairs if it holds at \emph{all} accepted outputs.
+\end{theorem}
+\begin{proof}
+Use a finite system of defining equations for the closure.
+Choose $k$ at least their largest degree. In cases 1 and 2 of
+the reduction, apart from finitely many points, the output
+lies on a line contained in the closure by interpolation.
+In case 3 with $w,z$ dependent, \eqref{eq:curve} either gives
+a line in the closure through $a$ or $a=c$. Thus on a nonlinear
+curve component, away from the other components and finitely
+many points, only the independent case could give a dense set.
+
+Fix such an output on that curve. The parametrized set is
+irreducible, contains the output, and is a closed curve in its
+affine plane: in the coordinates with origin $c$ and vectors
+$w,z$ it is $UV^2=1$. Hence it is the component itself. That
+component is defined over $\Q$, since it contains a dense set
+of integer points. Its projective closure has two points at
+infinity, of intersection multiplicities one and two with the
+hyperplane at infinity. Indeed its plane equation is
+$UV^2=T^3$, in homogeneous coordinates $[U:V:T]$.
+Thus Galois fixes both directions separately. Since $a-c=w+z$
+is rational, the unique decomposition into these independent
+directions gives $w,z$ rational. But then
+\eqref{eq:readtrace} gives $w=(w+z)/3$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Products with bounded error]\label{thm:products}
+Let integer outputs $(u_1,\ldots,u_d,v)$, $d\ge2$, satisfy
+\[
+                   |v-u_1\cdots u_d|\le B
+\]
+on the entire observed set. There is a fixed bound $M$ such
+that whenever no factor vanishes, at most one factor has
+absolute value exceeding $M$. In particular a sound multiplication
+test on two nonzero inputs is confined to finitely many rows
+and columns.
+\end{theorem}
+\begin{proof}
+We first bound at least one factor. Put
+$F=v-\prod_i u_i$ and use the single polynomial identity
+\[
+                \prod_{e\in\Z,\ |e|\le B}(F-e)=0.
+\]
+Choose $k$ at least its degree. On any affine space from case 1,
+$F$ is constant by the simplex property and irreducibility.
+If any factor vanishes identically we are done on that space.
+Otherwise degree in its affine coordinates allows at most
+one nonconstant factor. This treats the finite list of spaces.
+
+In case 2 the same identity holds along the entire progression
+line by interpolation. Again $F$ is constant on the line.
+If a factor is identically zero we may discard the line.
+If no factor varies then $v$ is constant too, contrary to
+the nonzero step. Thus exactly one factor varies, with index
+$i$, and
+\[
+               \Delta v=(\Delta u_i)\prod_{j\ne i}u_j .
+\]
+The step belongs to a fixed finite list. At points with
+nonzero factors this bounds every other factor by integrality.
+
+In case 3 substitute \eqref{eq:curve}. Here $F$ is constant
+in $s$ since the Laurent ring is a domain. The coefficient
+at $s^{2d}$ forces $\prod_i w_i=0$. By \eqref{eq:readtrace}
+some $u_i$ equals its value at the rational center, in a
+finite list. This bounds at least one factor in all cases.
+
+For $d>2$ now fix the index and nonzero value of a bounded
+factor by a Presburger restriction. The proof just given also
+applies with a fixed nonzero integer coefficient on the
+product, by including it in the leading coefficient and
+slope calculations. Iterate, taking the maximum of finitely
+many bounds.
+\end{proof}
+
+These statements concern the \emph{whole} set of outputs of a
+single sublevel with linear integer observations. Intersecting it
+with a nonlinear graph, extracting the least accepted output, or
+using a signed equation can give different sets.

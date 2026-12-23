@@ -1,0 +1,100 @@
+\subsection{Eliminating the real quantifiers}\label{sec:sieve-rcf}
+
+The sieve uses a decision for real sentences. The sign recursion
+also needs elimination with free variables, since the output of
+one projection supplies the exponent rows of the next problem.
+We describe the algorithm verified in \texttt{RealQE.elimination}.
+It uses ordinary Sturm--Tarski queries. We give the details to
+specify what happens when a specialization changes a degree or
+makes a denominator vanish.
+
+\begin{proposition}\label{prop:sieve-rcf}
+A formula in the real language of the stages is equivalent, at
+all real values of its free variables, to a finite disjunction of
+conjunctions of polynomial tests $f>0$ and $f=0$. The coefficients
+are real algebraic. Each row has at least one monomial, all its
+coefficients are nonzero and its exponent vectors are distinct.
+For a closed sentence the decision uses only field operations
+and sign on real algebraic numbers.
+\end{proposition}
+
+\begin{proof}
+Write $\sigma$ for sign with $\sigma(0)=0$. An intermediate
+expression is a circuit in field operations and $\sigma$, with
+$0^{-1}=0$. Such circuits compute indicators, for instance
+\[
+  [t>0]=(\sigma(t)^2+\sigma(t))/2,\qquad
+  [t=0]=1-\sigma(t)^2.
+\]
+They also compute absolute value as $t\sigma(t)$. Indicators
+give Boolean operations and conditional branches. In the other
+direction every circuit is a rational function $a/b$ on each
+member of a finite cover by conjunctions of polynomial tests,
+with $b>0$ there. Use common denominators for addition and
+subtraction. For inversion split on the sign of $a$, giving
+$b/a$, $0$ or $(-b)/(-a)$. For sign use the same split and
+constant outputs. To test the output for positivity append
+$a>0$ to each conjunction.
+
+For one existential variable it now suffices to handle a
+conjunction on univariate polynomials $f_i$, whose coefficients
+are circuits in the remaining variables. In a specialization,
+form $P$ as the product of the nonzero $f_i$, leaving even the
+identically zero $f_i$ in the conjunction. Check the signs at
+the two infinite ends and at the real roots of $P$ and $P'$.
+Indeed the signs are constant between consecutive roots of $P$
+and Rolle's theorem supplies a root of $P'$ in each bounded
+gap. The two end tests also suffice when $P$ is constant.
+Throughout we use the empty root list for the zero polynomial.
+
+Here is the finite computation at roots. Let $I(p,q)$ be twice
+the Cauchy index of $q/p$, with a passage from $-\infty$ to
+$+\infty$ contributing $2$. Set it to zero for constant $p$,
+including zero. For $p\ne0$, cancel common linear factors at
+each real root before computing the contribution. The identities
+used in Lean are
+\begin{align*}
+ I(p,q+pa)&=I(p,q),\\
+ I(p,q)+I(q,p)&=\sigma(pq)(+\infty)-\sigma(pq)(-\infty),\\
+ I(p,p'w)&=2\sum_{p(x)=0}^{\mathrm{distinct}}\sigma(w(x)).
+\end{align*}
+For the first identity adding a polynomial cannot change a pole
+contribution. For the second, after cancellation at a root the
+two contributions sum to the jump in the sign of $pq$, since
+the removed product is a square. Sum the jumps along the real
+line. For the last identity, at a root of multiplicity $m$ the
+principal part of $p'w/p$ is $m w(x)/(X-x)$, with no pole if
+$w(x)=0$. These proofs also give the identities for common roots
+and zero numerators.
+
+For uniform termination let $d_p$ be natural degree, with
+$d_0=0$. Stop if $d_p=0$. If $d_q<d_p$ use reciprocity.
+Otherwise subtract from $q$ the product of $p$ and
+\[
+ \frac{\operatorname{lc}(q)}{\operatorname{lc}(p)} X^{d_q-d_p}.
+\]
+In both branches $2d_p+d_q$ strictly decreases. Thus a bound on
+the two input degrees gives a budget before specialization. Each
+step uses a finite coefficient scan for the actual degree and
+leading coefficient. The sign at the negative end also uses
+the parity of the degree. These operations are circuits.
+
+Finally, sum the product of the required sign indicators over
+the distinct roots of $p=P$ or $P'$. Expanding the indicators
+and using multiplicativity of $\sigma$ expresses the count as
+a linear combination of the queries above. A positive count
+certifies an acceptable root. This eliminates one variable.
+Iteration and negation handle tuple and universal quantifiers.
+For the final output collect terms by exponent vector and remove
+zero coefficients. Replace tests $0>0$ and $0=0$ by $-1>0$
+and $1>0$ respectively. This gives exactly the required rows.
+For a sentence evaluate the final circuit on the empty tuple.
+\end{proof}
+
+The proof identifies the standard elements of the ultrapower
+with real coordinates for the entire formula, including the
+bound variables. For use in the sign recursion, each supported
+monomial is read as a character with the same nonnegative
+exponent vector. This last identification holds even when
+some coordinates vanish.
+

@@ -1,0 +1,84 @@
+
+\section{One quadratic with straight-line program coefficients}
+\label{sec:reduction}
+
+We use a decision problem with a single strict quadratic test.
+The input is an explicit list of the terms in a quadratic
+polynomial $Q$ on $n$ variables, with all integer coefficients
+given by one straight-line program. Ask whether $Q(y)<0$ for
+some $y\in\Z_{\ge0}^n$. Call this problem $\mathcal Q$.
+Unused variables can always be removed.
+
+\begin{theorem}\label{thm:drift}
+There is a polynomial-time many-one reduction from $\mathcal Q$
+to unboundedness below of an integral cubic on lattice points
+of a pointed rational polyhedron. The no case has nonnegative
+objective everywhere on those points.
+\end{theorem}
+
+\begin{proof}
+Write $Q(y)=\sum_{j=1}^q A_j m_j(y)$ with $m_j$ monomials
+of degree at most two, allowing one. Use
+Lemma~\ref{lem:sphere} and define $h=1+\sum y_i$.
+Adjoin $y\ge0$, $t\ge h$ and use
+\[
+           F(t,z)+\sum_{j=1}^q L_j(z)m_j(y)+D_0 h^3,
+        \qquad D_0\ge q^2/(4\eta).
+\]
+If $Q(y)<0$, fix this integer $y$ and take positive integral
+multiples of an integral point on the exact ray, with $t\to\infty$.
+The value is $tbQ(y)+D_0h^3$ and tends to $-\infty$.
+Conversely let $e=\|z-tz^*\|$. On each integer level $y$
+with $Q(y)\ge0$ the objective is at least
+\[
+       \eta t e^2-q e h^2+D_0 h^3
+           \ \ge\ D_0h^3-\frac{q^2h^4}{4\eta t}\ \ge\ 0 .
+\]
+The cone variables can in fact remain real in this bound.
+Clear positive denominators. Shift each signed box variable by
+$t$ if desired. All constraints can be put on nonnegative
+variables. Addition and doubling with separate copies of
+coordinates give a fixed finite coefficient alphabet, by
+applying a coefficient to one factor of each monomial, using
+a coordinate fixed to one for constants and avoiding duplicate
+terms. All new coordinates are determined, and all constructions
+have polynomial size.
+\end{proof}
+
+\begin{corollary}\label{cor:ilp}
+Feasibility of linear systems in nonnegative integers with
+straight-line program coefficients reduces to the two alternatives
+$-\infty$ and minimum zero for a cubic on a pointed cone.
+The top cubic is nonnegative on the entire real cone. One can
+require a fixed finite coefficient alphabet.
+\end{corollary}
+\begin{proof}
+Use slack variables and write the system $A y=d$.
+Take $Q(y)=2\|A y-d\|^2-1$. Its coefficients have short programs.
+Use the preceding proof with $h=\sum y_i$, $t\ge h$ and
+$D_0 h^3$ as before. The estimate $|m_j(y)|\le h^2$ for
+constant terms at $h=0$ would fail. To avoid this, introduce
+a nonnegative integer $r$ and work instead on the cone
+\[
+       h=r+\sum y_i,\quad t\ge h,\qquad
+           Q'(y,r)=2\|A y-dr\|^2+2(r-1)^2-1.
+\]
+Use all terms of $Q'$ of positive degree with the linear
+readouts. The constant is $+1$. For that term choose the
+readout for one and require it to be nonnegative on the
+cone. The exact ray is preserved. At $h=0$ this gives
+nonnegative cost and the origin has value zero. At $h\ge1$
+the previous proof applies. A negative $Q'$ on the lattice
+requires $r=1$ and $Ay=d$, and these conditions suffice.
+For the cubic top alone its quadratic input is
+$2\|A y-dr\|^2+2r^2\ge0$ for all real arguments, so the
+same bound applies for every $h>0$ and is immediate at
+$h=0$. No coordinate pinned to one is needed for the
+coefficient conversion since all terms of the cubic
+objective have positive degree.
+\end{proof}
+
+A single-product comparison at the end of the construction
+would already allow straight-line program signs. What changes
+the lower bound below is that every integer base variable can
+be multiplied by a prescribed value on the \emph{same} scale.

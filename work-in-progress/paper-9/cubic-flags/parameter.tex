@@ -1,0 +1,106 @@
+\section{Parameterized complexity in the recession rank}\label{sec:parameter}
+
+There is also a uniform classification with a parameter. We use
+$\mathsf{para\mbox{-}NP}$ in the sense of nondeterministic time
+$g(r)(L+1)^c$ for a computable function $g$ and an absolute
+constant $c$. Parameterized many-one reductions must run in
+deterministic time of that form and bound the output parameter
+by a computable function of the input parameter.
+
+\begin{theorem}\label{thm:para}
+On the same inputs as Theorem~\ref{thm:complexity}, threshold is
+$\mathsf{para\mbox{-}NP}$-complete parameterized by recession rank.
+It is also $\mathsf{para\mbox{-}NP}$-complete parameterized by
+ambient dimension. For a computable $g$ and an absolute $c$,
+there is an algorithm for the value with status codes using
+$g(r)(L+1)^c$ time with an $\mathsf{NP}$ oracle. In particular
+there is a deterministic algorithm in space $g(r)(L+1)^c$ and
+time $2^{g(r)(L+1)^c}$, increasing $g,c$ as necessary.
+\end{theorem}
+\begin{proof}
+We detail the uniformity needed to pass from fixed ranks to this
+claim. The anchor and recession-generator description in
+\cite{unboundedcx} uses $(L+1)^{O(1)}$ bits with absolute exponent,
+by determinants of input submatrices. Substituting a degree-three
+polynomial uses only a polynomial number of products of bounded
+length. Write $L_0=(L+1)^{c_0}$ for a bound on the length of a
+chosen chart and its data, allowing a factor depending on $r$.
+For unboundedness the same uniformity follows from
+\cite[small strict quadratic witnesses, equation for $B$]{unboundedcx}.
+The degree of a direction sample is bounded in terms of $r$, and
+the power of the coefficient length in that bound is absolute.
+The direction and integer-base certificate is checked in the
+explicit chart without having to verify extremality.
+
+For bounded inputs every subsequent orthant has dimension at most
+$r$. After passing to one such chart the number of wall forms is
+also bounded by $r$. In the size proofs of
+Sections~\ref{sec:uniform}--\ref{sec:certificates}, a fixed-format
+operation on algebraic data of logarithmic height $H$ increases
+it to at most $C(H+1)$ with computable $C$ depending on format.
+This includes finding rational lattice parametrizations on one
+slice by minors and integer normal forms. Although one can have
+many slices, a certificate selects a single branch. There are
+at most $r$ chart drops. Thus all small data have bit size at
+most $g_1(r)L_0$ for a computable $g_1$.
+
+In more detail, the numbers of variables, forms, degrees and real
+algebraic extensions in the geometric constructions are bounded by
+computable functions of $r$ alone, by elimination with symbolic
+coefficients. The finite level covers used in
+Proposition~\ref{prop:small-slices} and the rational weak orders
+in the sign argument use only these format bounds. One can
+enumerate all the bounded discrete choices, including group
+actions and rows of characters. At a sign elimination step,
+first eliminate with the coefficients as formal parameters,
+then specialize the resulting polynomials, keeping the tests for
+vanishing coefficients. This also bounds the character lists
+at the next step in terms of the previous format. The number of
+steps is bounded by the initial dimension. For each required
+tolerance the stratifications of Lemma~\ref{lem:uniform-frame}
+are effective on the universal tuple spaces, independently of
+$L_0$. All constants in the resulting height bounds can therefore
+be computed before reading the particular chart coefficients.
+The density lemma requires no modulus of approximation for the
+certificate. The proof of the compact verifier uses at most
+$g_2(r)L_0$ stages and the same bound on the bit sizes per stage.
+
+For verification, polynomial identities with boundedly many
+monomials and arithmetic in explicit fields take a number of
+bit operations polynomial with absolute exponent in these sizes
+and degrees. One may use polynomial-time factorization over
+$\Q$ to check a primitive presentation. For comparisons, clear
+denominators and isolate univariate real roots using polynomial
+bit complexity in degree and coefficient length. The real
+eliminations on the sign side can use the precomputed formulas
+just described. Thus no loop of length $L_0^{r}$ or enumeration
+of large integers is needed in the verifier. The parameter
+precomputation itself costs a computable function of $r$, because
+the constants in (F) and (U) are effective. Recession rank can be
+computed by linear programming, for instance by detecting all
+inequalities tight on the whole recession cone and taking their
+common kernel. This proves membership for either parameter.
+
+A bounded nondeterministic computation of this running time can
+be mapped to a Boolean satisfiability instance in parameterized
+polynomial time by the usual computation tableau. The reduction
+of Theorem~\ref{thm:gap} has constant output dimension and rank.
+This proves both hardness claims.
+
+The same reasoning bounds the length of the finite value by
+$g_3(r)L_0$ after clearing denominators. The feasibility,
+unboundedness and threshold computations can be submitted to a
+single ordinary $\mathsf{NP}$ oracle by the same tableau construction.
+Search the indicated range by binary search. Deterministic
+enumeration of the certificates gives the stated time and space
+bounds.
+\end{proof}
+
+This parameterized result leaves open the ordinary complexity class
+when the rank grows without restriction. In particular the proof
+uses (F), from \cite{vojta}, on presentations depending
+on the rank. It gives no elementary growth estimate for the
+function $g$. The adaptive radical lower bound of
+Section~\ref{sec:complexity} applies even with that parameter
+unbounded.
+

@@ -1,0 +1,161 @@
+\subsection{Removing the boundedness promise}\label{sec:escape-cert}
+
+The note \cite{tools} gives a reduction to bounded charts and affine
+spaces for arbitrary cubic sublevels. We explain how to certify
+those spaces locally. In particular, the certificate for a space
+does not count or list the other components. For a rational
+affine space $F$, say that a set has the simplex property in $F$
+if for each $k\ge1$ it contains a translate in $F$ of
+\[
+          \left\{\sum_{i=1}^{\dim F} j_i w_i:
+                   j_i\in\N,\ \sum j_i\le k\right\}
+\]
+with independent integral steps in the direction of $F$.
+This implies density by interpolation. Size bounds below use $B$
+as in Theorem~\ref{thm:allpoints}.
+
+\begin{lemma}[Lifting the whole rational envelope]\label{lem:envelope}
+In orthant coordinates fix an algebraic $d\in S$, and let $E$ be
+its rational envelope. If $\{x\in\N^n:g_d(x)<0\}$ has the simplex
+property in $F$, then the cubic sublevel at any fixed bound has
+that property in $F+E$.
+\end{lemma}
+\begin{proof}
+Here $d\ne0$. Use near returns $p=td+h\in E\cap\Z^n$ with
+$t\to\infty$, $h\to0$ and $p\ge0$. These exist by recurrence
+modulo $E\cap\Z^n$, since $E$ is supported on the support of $d$.
+Every tail spans $E$, since its rational span contains the limit
+$d$ of the scaled returns. Fix a simplex of size $k$ in the strict
+quadratic set. From the tail choose enough independent returns
+modulo the direction of $F$ to complete its steps to a basis for
+the direction of $F+E$. Also choose one return as a common
+translation, whether or not any extra steps are needed. For a
+vertex or any other point $x$ of the given discrete simplex, the
+translated values have the form
+\[
+         f(x+h')+t' g_d(x+h'),
+\]
+with $h'$ a sum of at most $k+1$ small errors and $t'$ at least
+the least of the chosen return times. For this finite list of
+$x$ take the tail so far out that all the displayed expressions
+are below the bound. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:escape}
+Theorem~\ref{thm:allpoints} holds without the boundedness
+hypothesis, allowing additional affine maps whose images $F$
+carry the simplex property in the sublevel. On such a map $f$
+need not be constant.
+\end{proposition}
+\begin{proof}
+We detail the size and verification issues in the reduction of
+\cite[\texttt{escape.tex}]{tools}. Use an integral orthant chart
+of independent generators. All subsequent real tests are of
+format bounded in terms of its dimension, and small data remain
+small by the estimates of Section~\ref{sec:parameter}.
+If $C$ is negative somewhere on the orthant, the full chart
+space works by scaling a rational negative direction to accept
+translates of arbitrary finite boxes. Otherwise test for a real
+$m\ge0$ such that
+\[
+    Q(d)+m\, C'(d){\bf1}\ge0
+         \qquad(d\ge0,\ C(d)=0).
+\]
+If none exists the full chart space again works. For each $k$,
+take a direction violating the condition at $m=k$ and round
+$td$ within its support. At all the points obtained by adding
+the box $[0,k]^n\cap\Z^n$, the coefficient of $t^2$ is strictly
+negative, uniformly in the rounding. Indeed $C'(d)$ is
+nonnegative and kills variations within the support.
+Both full-space criteria can be checked directly by real
+elimination. Otherwise round a small algebraic $m$ up to an
+integer, take the omitted coordinate layers by induction,
+and translate by $m{\bf1}$. This gives the first two signs of
+Section~\ref{sec:flags}.
+
+The finitely many generators of $S$ on its support cones in
+\cite{unbounded} are small, by the fixed-format support equations
+and algebraic sampling. For each such $d$ cover the strict
+quadratic set $g_d<0$ on the lattice by small rational affine
+spaces carrying the simplex property. Here is a summary of the
+argument with its local certificates. In any subchart write
+the pulled back quadratic as $H+J+c$, with homogeneous quadratic
+$H$ and linear $J$.
+\begin{itemize}
+\item A negative value of $H$ in the orthant or a nonnegative
+matrix-kernel vector with $J<0$ suffices for the whole subchart
+space. Scale and round as above, using vanishing of the polar
+row in the second case.
+\item For positive semidefinite $H$, take the convex real region
+in the orthant given by the strict test. If nonempty with no
+nonzero rational row of finite width, its lattice points have
+the simplex property in full dimension by the flatness argument
+of \cite[\texttt{escape.tex}, strict quadratics]{tools}.
+Indeed the points of the region in $k\Z^l$ affinely span the
+ambient $l$-space. Otherwise cut past a rational hyperplane
+containing them, on an unbounded side. The cut is full dimensional,
+and any finite-width row on it has finite width on the whole
+region by taking midpoints with points sufficiently far inside
+the cut. Flatness gives a rational row of finite width on the cut,
+a contradiction. To apply flatness, exhaust the interior by
+convex bodies containing a common ball, so the candidate dual
+rows have bounded norm. Take an affinely independent list of
+points in $k\Z^l$ and divide differences by $k$ to get the
+simplex by convexity.
+The space of finite-width real rows is defined by a fixed real
+formula. Extract a basis by sampling and compute its rational
+part by expanding coefficients in a number field. If nonzero,
+a small integral row of finite width gives small layers by real
+elimination. Take the corresponding cuts by induction.
+\item In all remaining cases the strict real region has a
+bounded minimum coordinate by the subtraction argument in
+\cite[\texttt{escape.tex}, strict quadratics]{tools}. Briefly, if
+every coordinate tends to infinity, a limiting direction $e$
+of the normalized points has $H(e)=0$ and $J(e)\le0$.
+A positive partial of $H$ at $e$ would force growth faster
+than linear by integrating from the corresponding coordinate
+wall. Thus $e$ is in the matrix kernel and $J(e)=0$. Subtract
+maximally in this direction. At every later step a positive
+partial must occur where all earlier kernel directions vanish,
+so the same argument still applies. Each step fixes another
+zero. A bounded remainder would imply a strictly positive
+vector in the kernel, forcing positive semidefiniteness by
+copositivity. Thus real elimination gives small coordinate
+layers, treated by induction.
+\end{itemize}
+Empty regions may be dropped, and a point chart is checked
+directly. For verification supply just one resulting subchart,
+its affine embedding into the orthant, and the test certifying
+the simplex property in its full space. The direction $d$ need
+only be certified to belong to $S$. Compute its rational envelope
+by linear algebra. Lemma~\ref{lem:envelope} gives the claimed
+affine map, which can be taken injective by using an independent
+basis.
+
+To check coverage, take the layers with a zero coordinate by
+induction. On the positive orthant remove the finitely many
+certified spaces for the strict quadratic sets. Split their
+complements into rational polyhedral lattice domains by clearing
+denominators, using the unit gap for a strict integral row.
+On every remaining domain the objective is bounded below on
+integer points. Otherwise the escape-ray theorem of
+\cite{unbounded} gives an integer base $x$ there and a nonzero
+real recession direction $d$ with $f(x+td)\to-\infty$. It
+follows that $C(d)=0$ and $Q(d)+C'(d)x\le0$. Both terms are
+nonnegative, and $x$ is strictly positive. Thus $d\in S$ and
+$g_d(x)<0$. By linearity in $d$ one of the generator tests
+would have removed $x$.
+
+Although a remaining domain can have many inequalities, all
+their separate bit bounds have the indicated size. For a
+monoid chart use vertices and rays from at most a dimension's
+worth of independent rows at a time, and at most that many
+independent recession generators in rounding the conic part.
+Thus the same bit bounds apply to a single chosen chart.
+Apply Theorem~\ref{thm:allpoints} there. Verification checks
+only the embedding into the original domain and the tests for
+the individual map. It never enumerates the deleted spaces or
+the cells of their complement. The arithmetic and enumeration
+arguments of that theorem now apply unchanged.
+\end{proof}
+

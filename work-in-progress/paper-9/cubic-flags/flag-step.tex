@@ -1,0 +1,141 @@
+\subsection{One combined direction}
+
+Here is a proof in which the induction terminates by deleting
+coordinates. Suppose the asserted bound fails. Choose
+$y_k\in\mathcal R_a$ with $m(y_k)>k$ and, when $U$ is defined,
+$\dist(y_k,U)>k$. We argue along subsequences of this sequence.
+
+\paragraph{Conventions.}
+The letters $d,e,h,u,v$ and the scalar $b$ denote fixed vectors and
+numbers. The letters $y,z,q,w,r,s$ denote sequences indexed by $k$,
+and we suppress the index. An equality or inequality involving
+sequences means that it holds for every $k$ in the current
+subsequence. We write $O(1)$ for a bounded sequence, $o(1)$ for a
+sequence tending to $0$, $t\to\infty$ when $t_k\to+\infty$, and
+$s\gg t$ when $s_k/t_k\to+\infty$. Each step below passes to a
+subsequence once, and there are at most $n$ steps. Along the
+original sequence every wall value $\ell_j(y)$ tends to $+\infty$.
+
+Write
+\[
+ u\perp_f v\quad\Longleftrightarrow\quad B(u,v,-)=0,\quad A(u,v)=0.
+\]
+This is a symmetric bilinear relation. For $u,v\in S$ and $x\in K$ we
+have $A(u,v)\ge0$ and $B(u,v,x)\ge0$. In fact $H_u(v)=0$, so the former
+follows from the linear sign just proved and the latter by expanding
+$H_u(v+tx)$ at $t=0^+$. Since $K$ spans $V$, it follows that if
+$u,v,u'\in S$ and $(u+v)\perp_f u'$, then $u\perp_f u'$ and
+$v\perp_f u'$. We call this the splitting property. For $h$ with
+$h\perp_f h$ the same expansion as in Section~1.1 gives
+\begin{equation}\label{eq:flag-shift}
+                 f(x+th)=f(x)+t\,g_h(x)\qquad(x\in V,\ t\in\R),
+\end{equation}
+and $g_u(x)$ is linear in $u$.
+
+\paragraph{The invariant.}
+We keep a fixed $d\in S$, a residual sequence $z$ and a sequence
+$s\gg 1+\|z\|$. Put $q=y-z$. The invariant consists of
+\begin{align*}
+ &\text{(i)}\quad \ell_j(d)=0\ \Longrightarrow\ \ell_j(z)\to\infty,\\
+ &\text{(ii)}\quad q\perp_f q,\ \text{and}\ q\perp_f u\
+   \text{for every fixed}\ u\in S\ \text{with}\ d\perp_f u,\\
+ &\text{(iii)}\quad f(z)+s\,g_d(z)\le f(y).
+\end{align*}
+Initially take $d=0$, $z=y$ and $s=(1+\|y\|)^2$. Since $d\perp_f d$,
+(ii) gives $q\perp_f d$, so $g_d(z)=g_d(y)\ge0$ throughout.
+
+\subsection{Balance at the next scale}
+
+Suppose $z$ is unbounded. Pass to a subsequence along which
+$r=\max_i|z_i|\to\infty$, the maximum is attained at a fixed index
+$i_0$ with a fixed sign, and $w=z/r$ converges to a vector $h$. Then
+$|h_{i_0}|=1$. Choose a fixed real $b>0$ large enough that
+$\ell_j(h+bd)>0$ on each wall positive at $d$. On the other walls
+$\ell_j(z)\to\infty$ by (i). Thus $h+bd\in K$, and for \emph{every}
+fixed $v$,
+\[
+              w+bd+r^{-1}v\in K\qquad\text{for all large }k.
+\]
+Since $d\in S$, $C(w+bd)=C(w)+bH_d(w)$ and $H_d(w+bd)=H_d(w)$. Hence
+$C(w)+bH_d(w)\ge0$ and $H_d(w)\ge0$. If $H_d(h)=0$, then
+$2A(d,h)\ge0$ by using $h+bd$ in the linear sign condition. Put
+\[
+ J=2A(d,w)+r^{-1}L(d),\quad G=rH_d(w)+J=g_d(z)/r\ge0,
+ \quad D=Q(w)+r^{-1}L(w)+r^{-2}(c-a).
+\]
+Then $J\to2A(d,h)$ and $D\to Q(h)$. Divide (iii) by $r^2$ and use
+$f(y)\le a$. Regrouping gives
+\[
+ 0\le r\bigl(C(w)+bH_d(w)\bigr)+(s/r-b)G\le -D-bJ .
+\]
+Both terms in the middle are nonnegative for large $k$, since
+$s/r\to\infty$, and the right side is $O(1)$. Hence $G\to0$. It follows
+that $rH_d(w)=G-J$ is bounded, that $H_d(h)=0$, and that
+$rH_d(w)\to-2A(d,h)$. The limit is $\ge0$ because $rH_d(w)\ge0$, and
+$\le0$ by the sign above. So $A(d,h)=0$ and $rH_d(w)\to0$. Then
+$rC(w)$ is bounded, and $rC(w)\ge -b\,rH_d(w)\to0$. Letting
+$k\to\infty$ in $rC(w)+(s/r)G\le-D$ gives $Q(h)\le0$.
+
+\subsection{Two derivatives and an exact pivot}
+
+Set $w'=w+bd$ and $e=h+bd$. Then $rC(w')=r(C(w)+bH_d(w))$ and
+$rH_d(w')=rH_d(w)$ are bounded. Pass to a subsequence along which
+they converge, to $\gamma$ and $\eta$. For every fixed $v$, expand
+$rC(w'+v/r)\ge0$ and $rH_d(w'+v/r)\ge0$ and let $k\to\infty$:
+\[
+          0\le\gamma+3B(e,e,v),\qquad 0\le\eta+6B(d,e,v).
+\]
+A linear form bounded below on $V$ vanishes, so $B(e,e,-)=0$ and
+$B(d,e,-)=0$. Thus $C(e)=0$. Since $e\in K$, $Q(e)\ge0$. Also
+$Q(e)=Q(h)+2bA(d,h)+b^2Q(d)=Q(h)\le0$. So $Q(e)=Q(h)=0$. We have
+proved $e\in S$, $d\perp_f e$, $d\perp_f h$, $e\perp_f h$ and
+$h\perp_f h$.
+
+Replace $(d,z,s)$ by $(d+e,\ z-rh,\ r)$. We check the invariant. The
+vector $d+e$ lies in $S$. The new residual is $z-rh=r(w-h)$, which is
+$o(r)$, so $r\gg1+\|z-rh\|$. For (i), a wall tight on $d+e$ is tight
+on both summands, hence kills $h=e-bd$. So $\ell_j(z-rh)=\ell_j(z)$,
+which tends to $+\infty$ by the old (i). For (ii), apply the old
+invariant to $u=d$ and $u=e$. This gives $q\perp_f h$, so the new
+shift $q+rh$ is orthogonal to itself. If $u\in S$ and
+$(d+e)\perp_f u$, the splitting property gives $d\perp_f u$ and
+$e\perp_f u$. Hence $q\perp_f u$ and $h\perp_f u$, so
+$(q+rh)\perp_f u$. For (iii), use
+\eqref{eq:flag-shift}, $(d+e)\perp_f h$ and linearity of $g$ in its
+index:
+\begin{align*}
+ f(z-rh)+r g_{d+e}(z-rh)
+ &= f(z)-r g_h(z)+r g_{d+e}(z)\\
+ &=f(z)+r(1+b)g_d(z)\le f(z)+s\,g_d(z)\le f(y),
+\end{align*}
+for large $k$, since $g_d(z)\ge0$ and $s/r\to\infty$. Every
+coordinate of $z$ that vanishes along the subsequence remains zero,
+and coordinate $i_0$ becomes zero because $w_{i_0}=h_{i_0}=\pm1$.
+So each step adds a vanishing coordinate.
+
+\paragraph{Conclusion.}
+After at most $\dim V$ steps the residual $z$ is bounded. By (i) no wall
+vanishes at $d$, so $d\in S\cap\operatorname{int}K$. If
+$S\cap\operatorname{int}K=\varnothing$, this is already a
+contradiction, which proves the first case of
+Theorem~\ref{thm:flags}. Otherwise $\ell_j(q)=\ell_j(y)-\ell_j(z)\to\infty$,
+so $q\in\operatorname{int}K$ for large $k$. Since $q\perp_f q$ and
+$q\perp_f d$, the vector $d+q$ lies in $S\cap\operatorname{int}K$ for
+large $k$. So $q=(d+q)-d\in U$, and $\dist(y,U)\le\|z\|=O(1)$. This
+contradicts $\dist(y_k,U)>k$. Along a further subsequence $z$ converges
+to some $z_*$, and (iii) gives $g_d(z_*)=0$. All sets defining the
+alternatives of Theorem~\ref{thm:flags} are given by real algebraic
+conditions. Quantifier elimination tests each integer bound, and the
+proof shows that some bound succeeds.
+
+\begin{remark}[The ultrapower form]
+The Lean proof \texttt{CubicMin.Model.boundary} runs the same induction
+in Mathlib's ultrapower $\R^*$ of the reals. There a bounded sequence
+becomes a finite element, a sequence tending to $0$ an infinitesimal,
+a sequence tending to $+\infty$ a positive infinite element, and a
+limit along a subsequence the standard part. The extractions above
+disappear. The steps of the two proofs correspond one to one. Other
+modules of the accompanying Lean development derive the signs and the
+return inequalities from a lower bound on the integer points of the
+cone.
+\end{remark}

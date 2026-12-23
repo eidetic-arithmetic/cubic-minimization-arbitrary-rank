@@ -1,0 +1,433 @@
+\section{Sign conditions on orbits of algebraic units}\label{sec:signs}
+
+Here is the arithmetic result needed for polyhedral inequalities on
+the orbits. It generalizes the separate power predicates in
+\cite[\S\S8--10]{obs}. This section assumes hypotheses~(U)
+and~(S). Only the density assertion of Lemma~\ref{lem:dense} uses~(S).
+
+Let $D\subset\C$ be a finite Galois extension of $\Q$, $G$ its
+Galois group, $\iota$ complex conjugation (possibly trivial),
+$J=\langle\iota\rangle$, and
+$E=\mathcal O_D^\times\otimes_{\Z}\Q$. Write $\lambda(u)=\log|u|$
+at the chosen embedding and extend it rationally to $E$.
+For a rational $G$-module $M$ of finite dimension with $M^G=0$, put
+\[
+ \mathcal A(M)=(M\otimes_\Q E)^G,\qquad
+ \ell=1\otimes\lambda:\mathcal A(M)\longrightarrow (M^J)_\R .
+\]
+A lattice $\Gamma$ in $\mathcal A(M)$ will always mean a full
+$\Z$-lattice given by a rational basis. For $\xi\in M^*$ and
+$\gamma\in\mathcal A(M)$ the value $\exp(\xi\ell(\gamma))$ is
+positive real algebraic and computable, by taking absolute values and
+positive roots. In particular no exponential function on variable
+real arguments is needed in the decision procedure.
+
+\paragraph{The torus behind $\mathcal A(M)$.}
+These objects are the integral points of a torus. Let $\mathbf T$ be a
+torus over $\Q$, split by $D$, with $X_*(\mathbf T)\otimes\Q=M$. Then
+$\mathbf T(\mathcal O_D)=X_*(\mathbf T)\otimes\mathcal O_D^\times$, and
+$\mathcal A(M)$ is $\mathbf T(\Z)\otimes\Q$ for any arithmetic subgroup
+$\mathbf T(\Z)$, since these are commensurable with the Galois
+invariants of $\mathbf T(\mathcal O_D)$. The condition $M^G=0$ says that
+$\mathbf T$ is anisotropic over $\Q$, and $\dim M^J$ is its real rank.
+The map $\ell$ is the logarithm of absolute values on $\mathbf T(\R)$,
+with values in the Lie algebra $(M^J)_\R$ of its split part. The first
+assertion of Lemma~\ref{lem:dense} is therefore the unit theorem for
+tori: an arithmetic subgroup of an anisotropic torus over $\Q$ is a
+cocompact subgroup of $\mathbf T(\R)$ of rank equal to the real rank
+\cite{ono,pr}. For the slot module
+of a norm-type cubic, $\mathbf T$ is the norm-one torus $\mathbf T_C$ of
+Proposition~\ref{prop:norm-torus}, and the proof below is Dirichlet's
+theorem for $\mathbf T_C$. The density assertion is finer. It asks
+that the rational direction $v$ wind densely in the compact quotient
+$(N^J)_\R/\ell(\Gamma\cap\mathcal A(N))$. This is a statement about
+the position of a lattice of logarithms relative to rational
+subspaces, and that is where~(S) enters.
+
+\begin{lemma}[A dense direction]\label{lem:dense}
+The map $\ell$ becomes an isomorphism over $\R$. Let $v\in M^J$
+be nonzero and $N=\Q[G]v$. For every $h\in (N^J)_\R$ there are
+$t\to+\infty$ and $\gamma\in\Gamma\cap\mathcal A(N)$ with
+\[
+                 \ell(\gamma)-t v\longrightarrow h .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $P=\Q[G/J]$ and $P^0$ for its augmentation kernel.
+Dirichlet's unit theorem identifies $E_\R$ with $(P^0)_\R$ by the
+map with coordinates $\lambda(g^{-1}u)$ at $gJ$. In
+$(M\otimes P^0)^G$ taking the $J$-coordinate has inverse
+\[
+ w\longmapsto\sum_{gJ}g w\otimes e_{gJ},\qquad w\in M^J.
+\]
+The sum of the coordinates is zero because $M^G=0$. This proves
+the isomorphism assertion. It also gives a rational $G$-isomorphism
+$E\simeq P^0$ by rational approximation in the rational vector space
+of intertwiners. Choose one such rational isomorphism for what follows.
+
+It suffices to prove density with $M=N$, using the intersection
+lattice. Replace $\lambda$ by a variable real $J$-invariant functional
+$b$ on $E$, and write $A_b=1\otimes b$ on $\mathcal A(M)$ in fixed
+rational bases. Its matrix entries are rational linear functions of
+$b$. At $b_0$ given by the $J$-coordinate under the chosen rational
+isomorphism, $A_{b_0}$ is invertible. We claim that the values of
+$A_b^{-1}v$ satisfy no nonzero rational homogeneous linear identity
+as functions of $b$.
+Indeed their derivatives at $b_0$ in directions $b'$ are
+\[
+ -A_{b_0}^{-1} A_{b'} A_{b_0}^{-1}v.
+\]
+Taking $b'$ to be evaluation at $gJ$ averaged over $J$ gives
+$A_{b'} A_{b_0}^{-1}v=(g v+\iota g v)/2$. These span $M^J$ by
+cyclic generation. The derivatives thus span the full source.
+
+The entries of the actual $\lambda$ in rational coordinates on the
+space of $J$-invariant functionals are algebraically independent.
+Indeed they can be taken to be values on a rational basis of $E^J$.
+After clearing denominators and taking a further square, such basis
+elements are represented by positive real units. Their logarithms are
+rationally independent, and (S) gives algebraic independence.
+Thus a rational linear identity at $A_\lambda^{-1}v$ would be a
+rational function identity by clearing the determinant, which we
+have excluded. In a lattice basis the coordinates are therefore
+rationally independent. The continuous Kronecker theorem on
+$(M^J)_\R/\ell(\Gamma)$ gives the assertion, including every positive
+tail, by approximating the class of $-h$.
+\end{proof}
+
+Hypothesis~(S) enters only through the density assertion, and only
+through a fragment of it whose size is governed by $\dim N^J$. Let
+$m=\dim N^J$ and let $L$ be the matrix of $\ell$ on a basis of
+$\Gamma\cap\mathcal A(N)$, in a rational basis of $N^J$. By the
+continuous Kronecker theorem the density assertion is equivalent to
+\begin{equation}\label{eq:dense-fragment}
+ q^{\mathsf T}\operatorname{adj}(L)\,v\ne0
+ \qquad\text{for every nonzero }q\in\Q^m,
+\end{equation}
+because $L^{-1}=\operatorname{adj}(L)/\det L$ and $\det L\ne0$. The
+entries of $L$ are rational linear forms in the values of $\lambda$ on
+a rational basis of $E^J$, and these values are linearly independent
+over $\Q$. The left side of \eqref{eq:dense-fragment} is therefore a
+polynomial of degree $m-1$ in these values, with rational
+coefficients. The proof above shows that it is not the zero polynomial.
+(S) is used only to conclude that it does not vanish at the actual
+logarithms.
+
+\begin{corollary}[Density in rank at most two]\label{cor:dense-two}
+If $\dim N^J\le2$, the density assertion of Lemma~\ref{lem:dense}
+holds without~(S). Hence Theorem~\ref{thm:units} below holds without~(S)
+whenever $\dim M^J\le2$. For the slot module of
+Section~\ref{sec:one-unit} this is the case of at most two blocks.
+\end{corollary}
+
+\begin{proof}
+For $m\le2$ the polynomial in \eqref{eq:dense-fragment} has degree at
+most one. A nonzero rational linear form in real numbers that are
+linearly independent over $\Q$ does not vanish. The induction in
+Theorem~\ref{thm:units} uses the lemma only for submodules $N$ with
+$N^J\subset M^J$.
+\end{proof}
+
+\begin{remark}[What remains of (S)]\label{rem:S-fragment}
+For $m\ge3$, \eqref{eq:dense-fragment} asks that certain polynomials of
+degree $m-1\ge2$ with rational coefficients do not vanish at linearly
+independent logarithms of positive real algebraic numbers. Already for
+$m=3$, with $q$ and $v$ coordinate vectors, the polynomial is a
+$2\times2$ minor of the logarithm matrix. Statements of this kind, such as the four exponentials
+conjecture, are open. Baker's theorem does not help, since it concerns
+linear forms with algebraic coefficients, while the difficulty here is
+the degree. We do not know an unconditional proof of
+\eqref{eq:dense-fragment} for $m\ge3$, even for the special matrices of
+Proposition~\ref{prop:one-sieve-unit}.
+\end{remark}
+
+\begin{theorem}[Unit inequalities]\label{thm:units}
+One can decide whether some $\gamma\in\Gamma$ satisfies a Boolean
+combination of sign tests on finitely many rows
+\[
+          \sum_j a_j\exp(\xi_j\ell(\gamma)),
+ \qquad a_j\in\ol{\Q}\cap\R,\quad \xi_j\in M^* .
+\]
+All data other than the unknown $\gamma$ are fixed as part of the
+input. The assertion allows any full sublattice and any fixed
+rational translate, absorbing the translate into the coefficients.
+\end{theorem}
+
+\begin{proof}
+Induct on $\dim M^J$. Dimension zero requires just evaluation.
+Average the $\xi_j$ over $J$, combine equal characters in each row
+and remove zero coefficients. First process witnesses with a nonempty
+vanishing subsum in some row. Choose a minimal one. Hypothesis~(U)
+gives finitely many possible ratios of its
+terms, since the finitely many coefficients and generator values lie
+in a fixed number field and in a computable $S$-unit group. Take any
+two terms in the minimal sum. This imposes
+$\exp(\xi\ell(\gamma))=\alpha$ for a nonzero $J$-invariant
+difference $\xi$ and a fixed positive algebraic $\alpha$.
+Standard multiplicative relation algorithms decide this equation and
+provide a solution coset when nonempty.
+
+Its homogeneous lattice is precisely
+$\Gamma\cap\mathcal A(N)$ where
+\[
+               N=\bigcap_{g\in G}\ker(\xi g)\subset M.
+\]
+In fact $(\xi\otimes 1)\gamma\in E^J$, on which $\lambda$ is
+injective over $\Q$ by the real-unit argument above. Invariance of
+$\gamma$ then gives the other equations. Since $\xi$ is nonzero on
+$M^J$, the rank drops. Apply induction on the coset to the entire
+original formula. This branch may accept additional genuine
+solutions with the prescribed ratio, which causes no problem.
+
+It remains to cover points with no vanishing subsum in any row.
+Put $z=\ell(\gamma)$ and use a rational norm such as the maximum
+coordinate norm. For any rational $\epsilon>0$, every nonempty
+subsum in such a row has absolute value at least
+\begin{equation}\label{eq:blockbound}
+      c_\epsilon\exp\bigl(\max_{j\text{ in subsum}}\xi_j z
+                            -\epsilon\|z\|\bigr)
+\end{equation}
+for an effective positive constant. This is the lower bound in hypothesis~(U),
+from \cite[\S8]{obs}. The logarithmic projective height of the terms
+is at most $C(1+\|z\|)$, since their exponents in a fixed list of
+generators are bounded by that quantity by Lemma~\ref{lem:dense}.
+The inverse matrix bound is computable by real approximation until
+a nonzero determinant is certified. The finitely many small projective
+heights in the lower bound can be handled by enumeration.
+
+Enumerate all joint weak orders of the $\xi_j$ on a nonzero vector
+of $(M^J)_\R$. Choose one nonzero rational $v\in M^J$ for each
+realizable order. There is a computable $\delta>0$ such that for
+every $z\ne0$ some chosen $v$ satisfies
+\[
+         \xi_j v>\xi_k v\quad\Longrightarrow\quad
+         (\xi_j-\xi_k)z>\delta\|z\|.
+\]
+Indeed on the unit sphere the order at each point works on an open
+neighborhood with a positive margin. Use compactness and search by
+real elimination. Group terms within each row by the value of
+$\xi_jv$. By \eqref{eq:blockbound} with $\epsilon<\delta$, for
+sufficiently large $\|z\|$ the strict sign of the highest group in
+each nonempty row determines that row. The remaining bounded set of
+lattice points is effectively finite.
+
+For each chosen $v$, let $N=\Q[G]v$ and impose the required strict
+signs on just the highest groups, with the argument replaced by
+\[
+                        \ell(\gamma_0)+h,\qquad
+ \gamma_0\in\Gamma,\quad h\in(N^J)_\R .
+\]
+Enumerate sign assignments satisfying the original Boolean formula,
+keeping identically zero rows fixed. Every large witness considered
+above passes one such test with $h=0$. Conversely, if a test passes,
+take $\gamma=\gamma_0+\gamma'$ using the approximation
+$\ell(\gamma')=t v+h+o(1)$ of Lemma~\ref{lem:dense}.
+After factoring out the largest exponential in $t$ in each row,
+the tested group has a nonzero limiting value and the other groups
+decay. Thus the original signs occur at actual lattice points.
+
+To decide the test, choose a rational $G$-stable complement $N'$ to
+$N$ by averaging a projection. The sum of the two intersection
+lattices has finite index in $\Gamma$. Split into its cosets and
+absorb the $\mathcal A(N)$ part into $h$. In a rational basis of
+$N^J$, the exponentials of the coordinates of $h$ divided by a
+common denominator are free positive real variables. All tested
+expressions are Laurent polynomials in them and in a finite list
+of characters on the remaining lattice. Real quantifier elimination
+gives Boolean signs of sums of characters there, and
+$\dim(N')^J<\dim M^J$. This finishes the induction.
+\end{proof}
+
+\begin{remark}[Without (S) a negative answer is still correct]\label{rem:units-sound}
+In the proof only the converse step, from a passing test to an actual
+solution, uses the density assertion. The forward step, that every
+large witness passes a test with $h=0$, and the treatment of vanishing
+subsums and of bounded points use (U) but not~(S). So without~(S) a
+negative answer of the procedure is still correct. Run it in parallel
+with an enumeration of $\Gamma$, and accept only when an explicit
+$\gamma$ with the required exact signs is found. The resulting procedure
+never answers incorrectly, assuming~(U). Hypothesis~(S), in the form
+\eqref{eq:dense-fragment}, is used only to show that it halts on
+instances with no solution.
+\end{remark}
+
+\paragraph{Relation to positivity of linear recurrences.}
+Theorem~\ref{thm:units} is a lattice analogue of the Skolem and
+Positivity problems for linear recurrence sequences. Its proof has the
+same two parts as the analysis of Ouaknine and Worrell. Vanishing
+subsums are a Skolem-type question. Here (U) lists their possible
+ratios, and the ineffective finiteness \cite{ess} mirrors the non-effectivity of the
+Skolem--Mahler--Lech theorem. Nonvanishing sums are controlled by a
+lower bound for sums of $S$-units of the shape \eqref{eq:blockbound}.
+Ineffective bounds of this shape follow from the Subspace Theorem
+\cite{evertse}. Ouaknine and Worrell use bounds of this kind to decide
+\emph{ultimate} positivity of simple linear recurrences of every order
+\cite{ow-ultimate}. They note that their threshold beyond which the
+sign is constant is not computable, and that computing it would decide
+Positivity itself. In the proof above the same issue is the step
+``the remaining bounded set of lattice points is effectively finite'',
+and supplying that threshold is exactly what the effectivity in (U)
+contributes. Without effectivity the proof still shows that for large
+$\|z\|$ the signs are governed by finitely many tests, the analogue of
+ultimate positivity. Their unconditional effective results for
+Positivity, for simple recurrences of order at most nine, rely
+instead on Baker's theorem on linear forms in logarithms
+\cite{ow-positivity}.
+
+\subsection{Explicit generators from one unit}\label{sec:one-unit}
+
+Section~\ref{sec:decision} needs an explicit lattice in $\mathcal A(M)$
+for one module, the slot module of the blocks in triples. For that
+module one unit of $D$ produces a whole basis, by averaging over the
+embeddings. This subsection uses only Dirichlet's unit theorem, and
+neither~(U) nor~(S).
+
+An \emph{assigned array} of $m$ blocks consists of projections
+$P_1,\ldots,P_m$ and, for each $i$, three slot projections
+$P_{i0},P_{i1},P_{i2}$ with sum $P_i$, all with entries in a number
+field $D\subset\C$. Every embedding $\sigma$ of $D$ into $\C$, applied
+entrywise, permutes the blocks and their slots. Complex conjugation
+fixes each block and fixes slot zero of each block. The embeddings
+fixing a block act transitively on its three slots. The blocks of
+Theorem~\ref{thm:triples}, with $P_{i0}$ the projection onto the real
+space, form an assigned array. Its \emph{slot module} is
+\[
+ M=\Bigl\{(q_{ij})\in\Q^{m\times3}:\ \textstyle\sum_jq_{ij}=0
+       \text{ for every }i\Bigr\},
+\]
+with the Galois group of a normal closure of $D$ permuting
+coordinates. Transitivity on slots gives $M^G=0$. A vector fixed by
+conjugation has the form $(q_{i0},-q_{i0}/2,-q_{i0}/2)$ on each block,
+so $\dim M^J=m$.
+
+For an embedding $\sigma$ and indices $i,k,j$ put
+$w_\sigma(i,k,j)=2$ if $P_{kj}=\sigma P_{i0}$, put
+$w_\sigma(i,k,j)=-1$ if $P_{kj}$ is one of the other two slots of
+$\sigma P_i$, and put $w_\sigma(i,k,j)=0$ otherwise. For a unit $u$ of
+$D$ put
+\begin{equation}\label{eq:one-unit}
+ z^i_{kj}=\prod_\sigma(\sigma u)^{w_\sigma(i,k,j)},\qquad
+ \rho_i=I+\sum_{k,j}\bigl((z^i_{kj})^2-1\bigr)P_{kj}.
+\end{equation}
+Thus $\rho_i$ acts on slot $P_{kj}$ by the scalar $(z^i_{kj})^2$. The
+array $(z^i_{kj})_{k,j}$ is the average over the embeddings of the
+pattern $(2,-1,-1)$ on block $i$, tensored with $u$.
+
+\begin{proposition}[One unit for an entire array]\label{prop:one-sieve-unit}
+Let an assigned array of $m\ge1$ blocks be given. Let $\Delta$ be a
+positive integer with $\Delta P_{kj}$ integral over $\Z$ for all
+$k,j$, and let $e\ge1$ be an integer. There is a unit $u$ of $D$ with
+$u\equiv1\pmod{e\Delta}$ such that the matrices $\rho_i$ of
+\eqref{eq:one-unit} have the following properties.
+\begin{enumerate}
+\item[(a)] Each $\rho_i$ is a rational matrix preserving every block,
+with scalar product one over the slots of each block and a positive
+real scalar on each slot zero. The construction with $u^{-1}$ gives
+$\rho_i^{-1}$. Both $\rho_i-I$ and $\rho_i^{-1}-I$ are $e$ times
+integral matrices, and the $\rho_i$ commute.
+\item[(b)] The matrix $\Lambda_{ki}=\log|z^i_{k0}|$ is nonsingular.
+Hence the arrays $\bigl((z^i_{kj})^2\bigr)_{k,j}$, $1\le i\le m$, form
+a basis of a full lattice in $\mathcal A(M)$.
+\item[(c)] Let $C_0$ be the least integer at least
+$\exp\bigl(2\sum_{k,i}|\Lambda_{ki}|\bigr)$. For every
+$r\in\R^m_{>0}$ there is $n\in\Z^m$ such that the scalars
+$t_k=\prod_i(z^i_{k0})^{2n_i}$ of $\prod_i\rho_i^{n_i}$ on the slots
+zero satisfy $r_kt_k\le C_0$ and $1\le C_0r_kt_k$ for every $k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $a$ for the inclusion of $D$ and $\bar a$ for its conjugate. By
+Dirichlet's theorem there is a unit $u_1$ with $\log|\sigma u_1|<0$
+for every embedding $\sigma\ne a,\bar a$. Indeed choose a vector in the
+logarithmic hyperplane that is strictly negative at the other places,
+dilate it and round in the unit lattice. Such places exist, since some
+embedding moves a slot zero. A positive power $u$ of $u_1$ is
+$\equiv1\pmod{e\Delta}$, because the residue ring is finite. It has the
+same sign pattern:
+\[
+ \lambda_\sigma=\log|\sigma u|<0\quad(\sigma\ne a,\bar a),\qquad
+ \sum_\sigma\lambda_\sigma=0 .
+\]
+
+(a) An automorphism $\tau$ of $\ol\Q$ sends $P_{kj}$ to some
+$P_{k'j'}$, and $w_{\tau\sigma}(i,k',j')=w_\sigma(i,k,j)$. Hence
+$\tau z^i_{kj}=z^i_{k'j'}$, so $\tau\rho_i=\rho_i$ and $\rho_i$ is
+rational. For each $\sigma$ the weights on the slots of one block are
+$(2,-1,-1)$ in some order or zero, so the product over each block is
+one. Conjugation fixes $P_{k0}$, which gives $\ol{z^i_{k0}}=z^i_{k0}$,
+so the scalar on slot zero is a positive real square. Since $u\equiv1$
+modulo $e\Delta$, so is every $z^i_{kj}$ and its inverse. Then
+$\bigl((z^i_{kj})^{\pm2}-1\bigr)P_{kj}$ is $e$ times an algebraic
+integer matrix, and the rational sum is $e$ times an integral matrix.
+The $\rho_i$ are simultaneously diagonal in the slots, so they commute.
+
+(b) Let $x\ne0$. Replacing $x$ by $-x$ we may choose $k$ with
+$x_k=\max_i|x_i|>0$. For each $\sigma$ exactly one block $i$ has
+$\sigma P_i=P_k$, and
+\[
+ b_\sigma=\sum_iw_\sigma(i,k,0)x_i\in\{2x_i,-x_i\}
+ \quad\text{for this }i,\qquad b_\sigma\le2x_k .
+\]
+There is equality at $a$ and $\bar a$. Some embedding fixes $P_k$ and
+moves $P_{k0}$ to $P_{k1}$, and there $b_\sigma=-x_k<2x_k$. Since
+$\sum_\sigma\lambda_\sigma=0$,
+\[
+ (\Lambda x)_k=\sum_\sigma\lambda_\sigma b_\sigma
+              =\sum_\sigma\lambda_\sigma(b_\sigma-2x_k)>0,
+\]
+because every term is $\ge0$ and the last one is positive. So $\Lambda$
+has no kernel. The arrays in (b) are Galois equivariant with product
+one over each block, so they lie in $\mathcal A(M)$ after passing to a
+normal closure. Their images under $\ell$ are determined by the
+slot-zero coordinates $2\Lambda$, which are independent. As $\ell$ is
+an isomorphism over $\R$ and $\dim M^J=m$, they span a full lattice.
+
+(c) Solve $2\Lambda x=-\log r$ and take $n_i=\lfloor x_i\rfloor$. Then
+$\log(r_kt_k)=2\sum_i\Lambda_{ki}(n_i-x_i)$ has absolute value at most
+$2\sum_{k,i}|\Lambda_{ki}|$.
+\end{proof}
+
+In the language of Proposition~\ref{prop:norm-torus}, the matrices
+$\rho_i$ lie in $\mathbf T_C(\Q)$ when the array comes from a norm-type
+cubic $C$. By part~(a) they lie in the arithmetic group
+$\mathbf T_C(\Q)\cap\mathrm{GL}_n(\Z)$, and by part~(b) and the unit
+theorem for tori they generate a subgroup of finite index in it. Such a
+subgroup is as large as possible in the Zariski topology.
+
+\begin{corollary}[Zariski density of units]\label{cor:units-dense}
+Let $C$ be norm-type, and let $\Gamma\subset\mathbf T_C(\Q)$ be a
+subgroup whose image under $\ell$ spans $(M^J)_\R$, for instance the
+group generated by the $\rho_i$ of
+Proposition~\ref{prop:one-sieve-unit}. Then $\Gamma$ is Zariski dense in
+$\mathbf T_C$. Consequently, if $x\in V$ has nonzero projection to every
+space of every block, the Zariski closure of $\Gamma x$ is the orbit
+$\mathbf T_Cx$, which is closed and isomorphic to $\mathbf T_C$.
+\end{corollary}
+
+\begin{proof}
+For $\gamma\in\Gamma$ let $s_j(\gamma)$ be its scalar on the space $j$.
+By construction of $\ell$, the coordinates of $\ell(\gamma)\in M_\R$
+are $\log|s_j(\gamma)|$. Let $H$ be the Zariski closure of $\Gamma$, an
+algebraic subgroup defined over $\Q$ since $\Gamma$ consists of rational
+points. If $H\ne\mathbf T_C$, some nontrivial character $\chi$ of
+$\mathbf T_C$ is trivial on $H$. Write $\chi$ as an integer vector
+$(c_j)$ modulo the relations, so $\chi=\prod_js_j^{c_j}$. Then
+$\sum_jc_j\log|s_j(\gamma)|=0$ for all $\gamma\in\Gamma$, so $\chi$,
+viewed as a linear form on $M$, vanishes on $\ell(\Gamma)$ and hence on
+$M^J$. Every Galois conjugate of $\chi$ is also trivial on $H$, because
+$H$ is defined over $\Q$, so it too vanishes on $M^J$. Thus $\chi$
+vanishes on $\Q[G]M^J$. On each block $M^J$ contains the vector
+$(2,-1,-1)$ with $2$ at the real space and zeros on the other blocks.
+Its conjugates put the entry $2$ at every space, and on one block the
+three such vectors span the vectors with sum zero. So $\Q[G]M^J=M$,
+and $\chi$ vanishes on $M=X_*(\mathbf T_C)\otimes\Q$. Then $\chi$ is
+trivial, a contradiction.
+
+If $x$ has nonzero projections $x_j$, the orbit map $t\mapsto tx$ is
+injective, and its image is the closed set of $\sum_jy_j$ with
+$y_j\in\ol\Q^\times x_j$ and $\prod_{j\text{ over }b}y_j/x_j=1$ on every
+block. It is an isomorphism onto this orbit, and carries the dense
+subset $\Gamma$ to a dense subset.
+\end{proof}

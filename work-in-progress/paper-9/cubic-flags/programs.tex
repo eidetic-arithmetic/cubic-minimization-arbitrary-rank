@@ -1,0 +1,519 @@
+\section{Hardness from arithmetic branching programs}\label{sec:programs}
+
+We give a wider unrestricted lower bound. An arithmetic branching
+program is a finite directed acyclic graph with a source, a sink
+and edge weights. Its value is the sum over source-to-sink paths
+of the products of the edge weights. We allow signed binary
+rational weights and the unique real roots of arbitrary squarefree
+rational polynomials given by dense coefficient lists and having
+exactly one real root. One can also allow affine forms in these
+weights by splitting edges. Denote the language of programs with
+strictly positive value by $\mathcal L$. Malformed words give
+a negative answer. The domain conditions can be checked in
+polynomial time by univariate polynomial arithmetic.
+
+\begin{theorem}\label{thm:programs}
+The following lower bounds hold under deterministic polynomial-time
+many-one reductions, without (F), (U) or (S).
+\begin{enumerate}
+\item Unboundedness below is $\mathsf{NP}^{\mathcal L}$-hard,
+including adaptive queries with exact zero values.
+\item Threshold is hard for the following problem. Given a Boolean
+circuit producing a list of arithmetic branching programs of the
+above kind on a guessed bit string, is there a string for which
+all the programs have strictly positive value? Malformed outputs
+fail. In particular this covers adaptive queries whenever all
+nontrivial queries are promised nonzero or have a polynomial-time
+zero test. In this reduction the alternatives for the lattice
+infimum are $-\infty$ and zero.
+\end{enumerate}
+Both reductions use pointed rational cones in nonnegative
+orthants and an absolute finite set of integer coefficients.
+The degree-three homogeneous part is nonnegative on the
+entire real cone.
+\end{theorem}
+
+The oracle includes signed sums of cube roots and arithmetic
+formulas over those roots: concatenate disjoint programs for a
+product and take parallel paths for a sum. The number of paths
+of a general input program can be exponential. We do not assert
+a strict separation between oracle classes.
+
+\paragraph{Relation to $\mathsf{PosSLP}$.}
+These oracles sit inside the counting hierarchy. Allender,
+B\"urgisser, Kjeldgaard-Pedersen and Miltersen \cite{abkm} show that
+$\mathsf{PosSLP}$, the sign of an integer given by a division-free
+straight-line program, lies in $\mathsf{CH}$. They show that the
+Boolean part of polynomial time over the reals with algebraic constants
+lies in $\mathsf P^{\mathsf{PosSLP}}$, and that the sum of square roots
+problem lies in $\mathsf P^{\mathsf{PosSLP}}$. The same argument
+handles $\mathcal L$. The value $\beta$ of a program of length $l$ is
+a polynomial of degree at most $l$ in each weight, with coefficients
+of polynomial bit length. So $\beta$ has degree at most the product
+of the degrees of the weights and logarithmic height polynomial in
+the input length, and by Liouville's inequality $\beta\ne0$ implies
+$|\beta|\ge2^{-2^{\mathrm{poly}}}$.
+Each weight can be isolated with polynomially many bits and then
+refined by Newton's method, which doubles the precision at each step,
+and the error of the value is at most $2^{\mathrm{poly}}$ times the
+error of the weights. Thus $2^{\mathrm{poly}}$ bits, reached in
+polynomially many arithmetic steps, decide the sign. This is a
+polynomial-time computation over the reals without constants, so
+$\mathcal L\in\mathsf P^{\mathsf{PosSLP}}$ by \cite{abkm}. Since $\mathsf{CH}$ is
+closed under $\mathsf{NP}$ oracles, the hard classes of
+Theorem~\ref{thm:programs} and of Section~\ref{sec:bounded-hardness}
+are contained in $\mathsf{CH}$. Nothing better than $\mathsf{CH}$ is
+known even for sums of square roots, which are not known to lie in
+$\mathsf{NP}$.
+
+\subsection{A rational cubic with a prescribed zero direction}
+
+\begin{lemma}\label{lem:arbitrary-root}
+Let $p$ have degree $m\ge3$, be squarefree over $\Q$ and have
+exactly one real root $\alpha$. Put $d=(1,\alpha,\ldots,\alpha^{m-1})$.
+One can find in polynomial time an integral cubic form $C$ on
+$\R^m$, a rational polyhedral cone $D$ with $d$ in its interior,
+and rational $0<c\le1\le B$ of polynomial bit length such that
+$X\in D$ implies $X_0\ge0$, $\|X\|_\infty\le B X_0$ and
+\begin{equation}\label{eq:arbitrary-root}
+  c X_0\|X-X_0d\|^2\le C(X)\le
+                      B X_0\|X-X_0d\|^2 .
+\end{equation}
+Moreover $C(d)=0$ and $\nabla C(d)=0$.
+\end{lemma}
+\begin{proof}
+Let $d_j$ be the columns formed similarly from all complex roots,
+$d_0=d$, and $\xi_j$ the coordinate rows of the inverse of the
+resulting Vandermonde matrix. Conjugation fixes index zero and
+pairs the others. Consider the real form
+\[
+        C_*(X)=\xi_0(X)\sum_{j\ne0}\xi_j(X)\xi_{\bar j}(X).
+\]
+Its gradient vanishes at every $d_j$: each product uses three
+distinct indices. On $X=X_0d+e$ with $e_0=0$ its quadratic
+term in $e$ is
+\[
+               X_0\sum_{j\ne0}|\xi_j(e)|^2 ,
+\]
+positive definite for $X_0>0$. Rational linear equations on
+the coefficients of a cubic $C$ impose the same gradient
+vanishings, by reducing each component of
+$\nabla C(1,T,\ldots,T^{m-1})$ modulo $p(T)$. Denote their
+common real solution space by $U$. Thus $C_*\in U$ and the
+orthogonal projection onto $U$ in coefficient coordinates is
+a rational matrix computable by linear algebra.
+
+We include details of the precision required. The maximum
+root modulus, its powers through $m$, all inverse root
+separations and all entries of the Vandermonde matrix and its
+inverse are bounded by $2^{\mathrm{poly}(l)}$ for input
+length $l$, by the root bound, discriminant formula and
+cofactors. These give computable bounds of polynomial bit
+length by taking absolute values in the formulas, using
+$|\operatorname{disc}(p)|\ge1$ after primitive integral
+scaling. For $e_0=0$ we have $\xi_0(e)=-\sum_{j\ne0}\xi_j(e)$.
+Thus the least eigenvalue of the displayed quadratic with
+$X_0=1$ is bounded below by the reciprocal of $m$ times
+the squared operator norm of the Vandermonde matrix.
+The coefficient map taking a cubic to its quadratic term
+at $d$ has norm bounded by a polynomial in $m$ times
+$1+\|d\|$. Approximate the coefficients of $C_*$ by rationals
+to make the error in this quadratic term, even after orthogonal
+projection, less than half the lower bound. Polynomial precision
+in the roots suffices by the product and inverse bounds above.
+Root isolation and approximation for a squarefree rational
+univariate polynomial at this precision take polynomial time.
+Project the rational approximation and clear denominators by a
+positive integer. The result $C$ has polynomial coefficient bits
+and its quadratic term at $d$ on $e_0=0$ has a positive rational
+lower eigenvalue bound of polynomial bit length.
+
+In the exact Taylor formula only the quadratic and cubic
+terms in $e$ remain. Use a rational $\delta>0$ of polynomial
+bit length small enough that the cubic error for
+$\|e\|\le\delta X_0$ is at most half the quadratic lower
+bound. For example use the sum of the absolute coefficients
+to bound $|C(e)|/\|e\|^3$. Take $D$ given by $X_0\ge0$ and
+\[
+        |X_j-r_jX_0|\le\delta X_0/(2m)\quad(1\le j<m)
+\]
+with rationals $|r_j-d_j^{\rm coord}|<\delta/(4m)$, where
+$d_j^{\rm coord}$ denotes coordinate $j$ of $d$. Then $d$
+is interior and the asserted bounds follow by the triangle
+inequality. Degree one is just rational arithmetic.
+\end{proof}
+
+One real root is important in this lemma. For instance, two
+distinct real conjugate columns with these gradient vanishings
+would force the cubic to vanish on their line, precluding the
+positive quadratic term transverse to one column. We make no
+claim about roots with multiple real conjugates.
+
+\subsection{Computing signs at a real direction}
+
+Use the following equivalent program format, with a polynomial
+increase of size. A list of registers starts with one and zero.
+A new register is a rational linear combination of earlier ones
+or the product of one earlier register by an allowed real root.
+Indeed at a vertex sum all incoming values after the edge
+multiplications. If all queries have polynomial bit length,
+one common binary bound $A$ of polynomial bit length suffices
+for the absolute values of every register in every query on
+every branch. Bound each weight by the ordinary root or
+coefficient bound and multiply along at most the number of
+registers, allowing the number of incoming terms at each step.
+This also bounds all products of amplification factors for
+additive gate errors. The estimates can be increased uniformly
+from a word length bound alone.
+
+First fix a list of queries with proposed answers, including
+separate choices for exact equality. With a homogeneous variable
+$t\ge0$ represent each real register $r$ by a variable $y$
+on the scale $tr$, imposing $|y|\le 2At$. Impose rational
+linear combinations exactly. To multiply $y$ by $\alpha$ put
+$K=2A+1$ and use two copies of Lemma~\ref{lem:arbitrary-root}
+with
+\[
+        X_0=Kt+y,\qquad X'_0=Kt,\qquad
+                   y_{\rm out}=X_1-X'_1 .
+\]
+Both first coordinates are at least $t$. Impose the cone
+conditions. At cost zero this realizes the intended product.
+Let $F$ be the sum of the cubic costs and $E$ the sum of
+squared errors $\|X-X_0d\|^2$ over all copies, including
+primed ones. We have $F\ge c tE$ and \emph{all} computed
+output errors on the $t$ scale are bounded by $B\sqrt E$
+for a common $B$ of polynomial bit length. This follows by
+successive substitution, since the fresh multiplication
+error is at most the sum of the two vector errors.
+
+For proposed strict answers orient each output so that its
+required sign is positive. Impose $y_{\rm out}\ge s$ with
+$0\le s\le t$. For proposed zeros impose $y_{\rm out}=0$.
+An auxiliary strict test $1>0$ may always be included.
+On a correct list one may take $t=1$, $s>0$, all registers
+exact, and all cubics zero. A false strict comparison forces
+$s\le B\sqrt E$, regardless of its separation from zero.
+A falsely claimed \emph{equality} requires more care. An error
+as small as an arbitrary nonzero program value suffices to
+turn the computed register into zero. We will use the fact
+that for any single fixed list with a false equality there is
+a positive lower bound on $E/t^2$, without a polynomial bit
+bound for it.
+
+\subsection{One cone for a Boolean family}
+
+\begin{proof}[Proof of Theorem~\ref{thm:programs}]
+For the oracle reduction guess the Boolean choices and a
+transcript of a polynomial-time verifier with oracle $\mathcal L$.
+Resolve each valid query along this transcript into a signed
+strict test or an equality, consistently with the answer bit.
+Handle malformed words by the specified deterministic rule.
+For the circuit problem in part (2) only strict tests occur.
+The circuits check acceptance and also output the complete
+linear and cubic data for the chosen list, computed by the
+polynomial-time construction above. Use uniform register and
+bit bounds for all branches, padding by zero variables and
+zero terms. Rational data can be cleared one row at a time
+and the forms of Lemma~\ref{lem:arbitrary-root} are integral.
+Use shifts by multiples of $t$ for signed registers and
+coordinates so all ordinary variables $u$ are nonnegative
+and $\le U t$, with $U$ of polynomial bit length independent
+of the branch. Include the pins to zero for padding. These
+shifts only change the linear and cubic words by polynomial
+bit computations.
+
+We give the compilation details because the cubic part must
+remain nonnegative even for fractional choices on the cone.
+Use homogeneous Boolean variables $b\in[0,t]$ for all bits
+and gates as in Section~\ref{sec:bounded-hardness}, with the
+linear gate constraints at scale $t$. For any variable
+$0\le u\le U t$ use the linear selector
+\[
+              0\le u_b\le U b,\qquad
+              0\le u-u_b\le U(t-b).
+\]
+Include $u=t$ among possible selected variables. A signed
+binary word times a variable is a linear combination of
+these selectors, with separate positive and negative words.
+This realizes all linear constraints and all coefficients
+of cubic terms, selecting one factor of each monomial.
+Let $\widetilde F$ be the resulting cubic.
+For rounding $b$ to $b^*\in\{0,t\}$ and
+$D_1=\sum_b|b-b^*|$, the changes to individual selectors
+are at most $U D_1$. Thus the change in the cubic on the box
+is at most $B_1 t^2D_1$, and the errors in the rounded linear
+constraints are at most $B_1D_1$, for a common positive integer
+$B_1$ of polynomial bit length. Throughout this proof constants
+of this kind can be taken uniformly by the bit bounds for
+words and the sums of absolute coefficients.
+
+If the rounded bits fail the gate constraints, $D_1\ge t/C_1$
+for an absolute constant $C_1$ by the local integer gate
+inequalities. Otherwise the rounded word defines a valid
+branch. Its exact linear constraints in the ordinary variables
+(including $s,t$) define a nonempty closed cone, since zero
+belongs. A feasible point $(u',s',t')$ on that branch exists
+at distance at most $B_2 D_1$ from the current point, with
+$B_2$ of polynomial bit length. Indeed project onto the
+cone. The projection error is a nonnegative combination of
+independent active outward row normals, by conic
+Carath\'eodory. The coefficient sum is at most a polynomial-bit
+constant times the error norm by minors of the integral rows.
+Pairing this expression with the error vector bounds its
+squared norm by the coefficient sum times the largest violation.
+This gives the assertion, uniformly in the branch.
+
+Write
+\[
+          D_2=t\sum_b b(t-b)\ge t^2D_1/2,\qquad
+                     F_*=\widetilde F+K_1D_2 .
+\]
+Choose $B_2\ge C_1+1$. On $D_1\le t/(2B_2)$ with $t>0$,
+the rounded branch is valid and $t'\ge t/2$.
+The cubic on the projected point differs from $\widetilde F$
+by at most $B_3 t^2D_1$, by the box gradient bound and the
+selector estimate. On the other region use just
+$|\widetilde F|\le B_4 t^3$. Thus a polynomial-bit $K_1$
+ensures
+\[
+ F_*\ge
+ \begin{cases}
+    F(u',s',t')+t^2 D_1,& D_1\le t/(2B_2),\\
+    t^3,& D_1>t/(2B_2).
+ \end{cases}
+\]
+This proves real nonnegativity and includes $t=0$ trivially.
+For a near branch with a false strict answer we have
+$s\le B\sqrt{E'}+B_2D_1$ for its projected squared error $E'$.
+Since $D_1\le t$ in this region the estimates imply
+$F_*\ge c_1 t s^2$ with a uniform positive rational $c_1$
+of polynomial bit length. The same holds on the far region
+by $s\le t$, reducing $c_1$ if needed.
+
+Use objective
+\begin{equation}\label{eq:programobjective}
+                    F_*-ts+K_2 t,\qquad
+                    K_2\ge 1/(4c_1)
+\end{equation}
+with integral $K_2$. This is nonnegative whenever the last
+lower bound holds, by completing the square.
+On a near branch with a false equality of true output $\beta\ne0$
+we have $B\sqrt{E'}\ge|\beta|t'$. Hence $F_*\ge c' t^3$ for
+some $c'>0$ for that branch. This makes
+\eqref{eq:programobjective} bounded below there. Finiteness
+of the branch list suffices. In the absence of an accepting
+transcript this proves boundedness below, and for part (2)
+it proves minimum zero since the false equality case is absent.
+
+If there is a truthful accepting transcript, the real point with
+$t=1$ and $s>0$ described above has $F_*=0$ on the exact branch.
+Take positive multiples tending to infinity and approximate
+them within bounded distance by lattice points of the same
+rational cone with the Boolean choices fixed exactly. For
+example express the point as a nonnegative linear combination
+of integral rays on that cone and take floors of the scaled
+coefficients. The degree-three cost along these points is
+$O(t)$ by \eqref{eq:arbitrary-root}, since the vector errors
+remain bounded and the bit penalty vanishes. But $-ts$ has
+negative quadratic growth there. This proves unboundedness.
+Threshold $-1$ therefore suffices in part (2).
+
+To bound the alphabet use the addition and doubling equations
+of Section~\ref{sec:bounded-hardness}, including for every
+large coefficient of a monomial in \eqref{eq:programobjective}.
+All copied coordinates are fixed by the original ones,
+preserving both the cone and lattice calculations. All
+coordinates are nonnegative and forced zero at $t=0$, so the
+cone is pointed.
+\end{proof}
+
+\subsection{A value-size obstruction from separation}
+
+\begin{theorem}\label{thm:sep}
+Given a branching program as above of length $l$ and value
+$\beta$, in polynomial time one can produce a rational cubic on
+a pointed rational cone with the following properties.
+At $\beta=0$ its integer infimum is $-\infty$. Otherwise it
+has a finite minimum $m$ and
+\[
+       (A/|\beta|)^4\le |m|\le 2^{\mathrm{poly}(l)}
+                                               (A/|\beta|)^4,
+       \qquad m<0 ,
+\]
+where $A\ge\max(1,|\beta|)$ is an explicitly computed integer
+of polynomial bit length. The cone and objective can use an
+absolute finite set of integer coefficients. Consequently a
+polynomial bound on the bit length of every finite cubic minimum
+would give polynomial-bit separation from zero for every
+nonzero value of these programs.
+\end{theorem}
+\begin{proof}
+Choose a register bound $A$ as above and append a rational
+division by $A$, giving true output $\gamma=\beta/A$.
+Use the unbranched construction, with no comparison imposed.
+Let $y$ be the computed final register and $F$ the cubic cost.
+On the real cone,
+\[
+             F+t y^2\ge c' t^3|\gamma|^2
+\]
+for positive $c'$ of polynomial bit length. Indeed
+$|\gamma|t\le |y|+B\sqrt E$ and $F\ge ctE$.
+Use the objective $F+t y^2-Kt^2$ for a positive integer $K$
+to be specified. The lower bound gives
+$m\ge-4K^3/(27(c')^2|\gamma|^4)$ when $\gamma\ne0$.
+
+The exact real computation with $t=1$ lies in the cone.
+For any real $T\ge1$ there is an integral point within
+maximum distance $D$ of its $T$-multiple, with $D\ge1$ an
+integer of polynomial bit length given by the dimension times
+a minor bound for integral ray generators. Indeed take floors
+in an independent conic presentation, using signed coordinates
+or their rational shifts. The register errors in the cubic
+blocks at this point are bounded by a polynomial-bit
+constant independent of $T$, by the root bounds. For $T\ge 2D$
+one has $T/2\le t\le2T$ and therefore
+\[
+            F+t y^2\le C(T+|\gamma|^2 T^3)
+\]
+for a computable integer $C$ of polynomial bit length, by
+\eqref{eq:arbitrary-root} and $|y-T\gamma|\le D$ after
+enlarging $D$ for the shifts. Take
+$K=8C(1+2D)+8$. If $\gamma\ne0$ use
+$T=2D/|\gamma|^2$ to get an objective at most $-T^2$.
+For $\gamma=0$ let $T$ tend to infinity. The coefficient
+reduction again uses only addition, copying and doubling.
+\end{proof}
+
+In particular the possibility of an enormous negative finite
+answer is tied to a separation question already for sums of
+explicit cube roots. The theorem does not assert that such
+sums have superpolynomial cancellation.
+
+\subsection{Branching programs on a real nonnegative instance}
+
+\begin{theorem}\label{thm:program-bounded}
+Assume the case of (S) for real logarithms.
+The strict comparison problem in Theorem~\ref{thm:programs}(2)
+with only rational weights and cube roots of positive integers
+reduces also to the two finite values of
+Theorem~\ref{thm:adaptive-positive}. In particular one can
+require homogeneity, real nonnegativity and a constant
+coefficient alphabet. No effective tangent estimate is needed.
+\end{theorem}
+
+\begin{proof}
+We use the norm blocks and exact bit penalties of
+Section~\ref{sec:bounded-hardness}. Now the different blocks
+must be able to run at independently prescribed positive
+multiples of one clock. We arrange this even for repeated
+radicals before applying density.
+
+Convert the programs to the register format. For each
+multiplication by $\theta=\sqrt[3]a$ on a possibly signed
+register use two positive inputs, a shifted register and the
+shift, taking the difference of the results. The old register
+bound makes both inputs at least one at scale one by taking
+the shift sufficiently large. Perfect cubes are rational
+operations. For \emph{each occurrence} of a remaining positive
+input multiplication use a fresh prime $p$ dividing none of
+the original radicands and replace it by two successive
+multiplications and a rational division, using
+\[
+                  \sqrt[3]a=\sqrt[3]{ap}\sqrt[3]{p^2}/p .
+\]
+These radicands are noncubes and their classes in
+$\Q^\times/\Q^{\times 3}$ are pairwise nonproportional over
+$\mathbb F_3$. Within a pair this uses the nontrivial class
+of $a$, and across pairs it uses the fresh prime. The first
+polynomially many primes suffice since the total number of
+prime factors to avoid is at most the total word length.
+The Boolean circuit can do this after reading the guessed
+branch, using trial division by the candidate primes. Give
+unused positions extra fresh prime radicands and dummy inputs
+one, so the number $m$ of noncube blocks is fixed and positive.
+There is a polynomial-bit uniform bound on the absolute values
+of the new registers and intermediate inputs by the same
+path estimate as before. All nonrational multiplications now
+have strictly positive ideal inputs bounded below by one.
+
+Write $a_i$ for the resulting radicands and
+$\theta_i=\sqrt[3]{a_i}$. Kummer theory over $\Q(\zeta_3)$
+identifies the translations in the normal closure with the
+dual of the span of the radicand classes, labeling the three
+roots by $0,1,2$. A rational noncube stays a noncube in this
+quadratic extension. Thus all classes of
+Section~\ref{sec:classes} for these triples are singletons.
+By \eqref{eq:free-classes} and Lemma~\ref{lem:dense}, for
+arbitrary positive real numbers $u_i$ there are congruent
+norm-one blocks $(x_i,y_i,z_i)$ of
+Section~\ref{sec:bounded-hardness} and integral $t\to\infty$
+with
+\begin{equation}\label{eq:free-sync}
+       (x_i,y_i,z_i)/t\ \longrightarrow\
+                     (u_i,u_i/\theta_i,u_i/\theta_i^2).
+\end{equation}
+Indeed use a full lattice of positive norm-one units congruent
+to one modulo $J$ in each order, real log sizes
+$2T+\log u_i+o(1)$ and $t$ the nearest integer to $e^{2T}/3$.
+Equivalently apply the density proof on the product of the
+individual rank-one unit lattices, whose finite-index congruence
+conditions do not affect it. The conjugates have modulus
+decaying as the inverse square root. This proves
+\eqref{eq:free-sync} by inverting the embeddings.
+
+Here are details for a linear verification using only integer
+registers. Use a signed variable $Y_j$ for each register at
+scale $t$ and $0<s\le t$ for a common strict margin. Impose
+all rational register equations within additive error one
+after returning them to register scale, including the initial
+constants. For a radical multiplication with input $Y_j$
+and output $Y_k$ require
+\[
+       |x_i-Y_j|\le s/B,\qquad Y_k=a_i z_i,\qquad
+                s\ge B,\qquad
+             Y_{\rm final}\ge s
+\]
+where the last inequality is required on each oriented
+program output. Dummies do not need a final inequality.
+Take the coefficient $B$ sufficiently large of polynomial
+bit length. To verify this choice, on the norm-one levels
+the local multiplication error is at most
+$\theta_i(2+s/B)$ by \eqref{eq:unit-read}. All other local
+errors are at most one. Successive substitution bounds each
+final error by $B_0(1+s/B)$ with $B_0$ of polynomial bit
+length determined from the uniform coefficient and path
+bounds. Choose $B\ge4B_0+1$. Then every final error is at
+most $s/2$, proving strict positivity of the true programs.
+
+Conversely for true strict comparisons choose $s/t$ tending
+to a fixed positive number below one and below half the
+smallest true output. In \eqref{eq:free-sync} use as $u_i$
+the exact positive real input values at scale one. Compute
+the integer registers in order, rounding rational combinations
+to nearest integers and using the prescribed $a_i z_i$ at
+the other gates. The normalized values converge to the true
+ones, so all tests eventually hold. We can require every
+register and every block coordinate to be in a common box
+$[-U t,U t]$ with a polynomial-bit $U$, by using twice the
+uniform register and input bounds. Negative registers are
+shifted as before.
+
+Finally compile this list and its rational words by the
+Boolean construction of Section~\ref{sec:bounded-hardness}.
+A fallback uses dummy computations and a true strict test,
+with noncube radicands. The norm terms are still the only
+cubic terms requiring variable coefficients. For the enlarged
+box use the selector ranges with the enlarged bound and
+multiply the rounding and gradient constants there by a
+sufficient power of $2U+2$. Concretely on a box of side
+$Vt$ the selector change is at most $V|b-b^*|$,
+the gradient bound per variable is $3B_N V^2t^2$ for
+expanded coefficient sum $B_N$, and the rounded cubic has
+absolute value at most $B_N V^3t^3$. These replace the
+three corresponding estimates in the proof of
+Theorem~\ref{thm:adaptive-positive}. Take
+$K\ge 6B_N V^3+2C(B_N V^3+1)+1$ there. The exact branch
+and fallback proof for \eqref{eq:bounded-objective} now gives
+the same two minima.
+\end{proof}

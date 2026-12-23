@@ -1,0 +1,179 @@
+\subsection{Computing the sign table}\label{sec:sieve-signs}
+
+We give a second derivation of the sign decision for the particular
+generators of Proposition~\ref{prop:one-sieve-unit}. It explains how
+the induction in \texttt{PowerSystem.search} works. In particular
+the density calculation needs only the square matrix of real
+logarithms. Write $L_{ki}=2\log|z^i_{k0}|$ and, for a vector or
+matrix $X$, write $[X]$ for the smallest real linear subspace
+defined over $\Q$ and containing $X$, using all entries at once.
+
+\begin{lemma}\label{lem:sieve-log}
+For $v\in\Q^m$, the space $H=[Lv]$ is $L$-invariant and contains
+$v$. Under (S) one has $[L^{-1}v]=H$. Consequently, for every
+$y\in H$ there exist $t\to+\infty$ and $p\in H\cap\Z^m$ along
+which $Lp-tv\to y$.
+\end{lemma}
+\begin{proof}
+Put $T_\sigma=(w_\sigma(i,k,0))_{k,i}$, so
+$L=2\sum_\sigma\lambda_\sigma T_\sigma$. We have
+$T_\sigma L\in[L]$. In fact, extend $\sigma$ to $g$ on the
+algebraic closure. For each $k,i$ the entry of $T_\sigma L$ is
+$4\log|g^{-1}z^i_{k0}|$. This follows from equivariance and the
+fact that the log modulus on either of the complex slots is minus
+half the one on the real slot. Every rational relation among the
+entries of $L$ can be cleared to a product of real algebraic
+numbers equal to $\pm1$. Apply $g^{-1}$ and take log moduli.
+
+A rational linear map $A$ has $A[X]\subseteq[AX]$. Thus
+$[L]$ is stable under left multiplication by each $T_\sigma$
+and hence by $L$. By invertibility it is stable under left
+multiplication by $L^{-1}$ too. It contains $I$, then each
+$T_\sigma$, then $LT_\sigma$. Similarly, evaluating $T_\sigma L$
+at the rational vector $v$ shows $T_\sigma Lv\in H$. Thus $H$
+is stable under all the $T_\sigma$, under $L$ and under $L^{-1}$.
+In particular $v$ and $q=L^{-1}v$ lie in $H$.
+
+By (S), a rational basis chosen from the entries of $L$ is
+algebraically independent. Since $LT_\sigma\in[L]$, there is a
+derivation $\partial$ with $\partial L=LT_\sigma$. Prescribe the
+corresponding entries on that basis, extend it to a transcendence
+basis and extend the derivation through the separable algebraic
+extension. Differentiating $Lq=v$ gives $\partial q=-T_\sigma q$.
+Differentiating each rational relation on $q$ now gives
+$T_\sigma q\in[q]$. As above, $[q]$ is stable under $L$, so it
+contains $L^2q=Lv$. This proves the equality
+(\texttt{LogEnvelope.transfer}).
+The positive tail of the real flow in direction $q$ is dense in
+$H/(H\cap\Z^m)$ by Kronecker's theorem. Approximate $-L^{-1}y$
+there and apply $L$.
+\end{proof}
+
+\begin{proposition}\label{prop:sieve-signs}
+Assume (U) and (S). All entries of the table
+\eqref{eq:sieve-query} can be decided by recursion on a dimension
+between $0$ and $m$.
+\end{proposition}
+\begin{proof}
+Maintain two rational $L$-invariant spaces $U\subseteq V$ in
+$\R^m$, initially $0$ and $\R^m$. Seek $x\in V\cap\Z^m$ satisfying
+a conjunction of rows
+\[
+       \sum_i a_i\exp(l_i Lx)\ \bowtie\ 0,\qquad
+       \bowtie\ \in\{>,=\},
+\]
+where the $a_i$ are real algebraic and the $l_i$ integral linear
+forms. In a reduced system each row is nonempty, its coefficients
+are nonzero, its forms vanish on $U$ and they are pairwise distinct
+on $V$. The induction parameter is $\dim V-\dim U$.
+
+\emph{Real projection.}
+Given arbitrary rows on $V$, we can require them at $Lx+y$ with
+an existential real offset $y\in U$, obtaining a finite disjunction
+of reduced systems on $(V,U)$. Choose an integral matrix $P$ mapping
+$V$ onto $\R^{\dim V-\dim U}$ with kernel $U$ there. To see the
+projection, write $\exp$ coordinatewise and set $u=\exp(PLx)$.
+Ask for $w>0$ with
+\[
+  w^r=1\quad(r\ \text{in an integral system of equations for }V),
+  \qquad w^{P_j}=u_j\quad(P_j\ \text{a row of }P)
+\]
+satisfying the prescribed rows as Laurent polynomials in $w$.
+Taking logarithms proves exactness. Clear negative powers, eliminate
+$w$ over the reals and collect polynomial signs in $u$. Use disjunctive
+normal form, split weak or negative signs, collect like monomials and
+evaluate identically zero tests. Pullback along $P$ gives the claimed
+systems since $P$ is onto on $V$. In particular projection at $U=0$
+normalizes the initial query. This part is
+\texttt{PowerSystem.reduce}.
+
+\emph{Cancellations.}
+If a nonempty subsum vanishes, take a minimal one. By (U) we obtain
+a finite list of possible equations $lLx=a$, with $l$ a difference
+of distinct forms in that row and $a$ the log of a positive real
+algebraic number. The coefficient ratios are absorbed into that
+number. For each equation compute the lattice of
+$(n,r)\in\Z\times(V\cap\Z^m)$ with $lLr=na$. This is ordinary
+multiplicative dependence of algebraic numbers together with rational
+linear constraints. Indeed valuations at the finitely many supporting
+primes first reduce to units, then unit coordinates and torsion give
+integer equations and congruences. Bézout on the first coordinates
+gives a representative $r$ with $n=1$ if one exists. In the other
+case one can discard the branch or use $r=0$, since every trial still
+requires the entire original system at the translated point.
+
+Replace $V$ by
+\[
+       V'=\operatorname{span}_{\R}
+          \{p\in V\cap\Q^m:lLp=0\}.
+\]
+The same relation computation gives $V'$. It contains $U$ and is
+proper since $LV=V$ and $l$ does not vanish there. For each generator
+$p$, the rational space $[Lp]$ lies in $V\cap\ker l$ and is
+$L$-invariant by Lemma~\ref{lem:sieve-log}. Its rational points
+belong to $V'$, so $Lp\in V'$. Thus $V'$ is $L$-invariant.
+Substitute $r+x'$ for $x$ and project on $(V',U)$. The translated
+coefficients remain algebraic. Every solution of this branch works
+in the original system since adding a member of $U$ has no effect.
+Conversely every solution giving the chosen equation is covered.
+
+\emph{Choosing directions.}
+It remains to cover a solution of least Euclidean norm when none
+of its rows has a vanishing nonempty subsum. All tests are then
+strict. Put $G(x)=1+\|x\|_1$. Find an integer $b\ge1$ as follows.
+Enclose $L$ in a rational entrywise box of radius $1/(b+1)$.
+Test every real matrix $A$ in the box and every real $x\in V$ with
+$\|x\|_\infty>b$ and
+\[
+     \|x\|_2^2\le\|x+p\|_2^2\quad
+       (p\in U\cap\Z^m,\ \|p\|_\infty\le b).
+\]
+Require some $v\in(V\setminus U)\cap\Z^m$, $\|v\|_\infty\le b$,
+such that in each row
+\begin{equation}\label{eq:sieve-margin}
+    l_i v>l_j v\ \Longrightarrow\
+    (l_i-l_j)Ax\ge G(x)/(b+1).
+\end{equation}
+This is a closed real test with rational coefficients. If every
+test fails, take counterexamples as $b\to\infty$ with
+$x/G(x)\to q$. Then $\|q\|_1=1$, $q\in V$ and $q\perp U$ by
+testing both signs of each fixed $p$. Thus $Lq\in V\setminus U$.
+Choose a rational vector there with all within-row ties and strict
+orders of $Lq$, possible by rational linear algebra, and scale to an
+integer vector $v$. Since $Ax/G(x)\to Lq$, this fixed $v$ eventually
+works, a contradiction. This is the termination argument for
+\texttt{RCF.Decision.coverNumber}.
+
+\emph{The large case.}
+For each row, (U) gives a computable $c\ge b$ such that outside the
+$c$-box, in the absence of vanishing subsums, every nonempty set $I$
+and $i\in I$ satisfy
+\[
+  \left|\sum_{j\in I}a_j\exp(l_j Lx)\right|
+    \ \ge\ \left(1+\sum_j|a_j|\right)
+          \exp\big(l_iLx-G(x)/(b+1)\big).
+\]
+Indeed take a sufficiently small $\epsilon$ in \eqref{eq:blockbound}
+using an upper bound for $\|L\|$, and absorb the constants by enlarging
+$c$. Test the common finite box directly using algebraic arithmetic.
+
+For each of the finitely many directions $v$ retain only the terms
+of greatest $l_i v$ in each row and require strict positivity there.
+Take $H=[Lv]$ and project these rows on $(V,U+H)$. This is a strict
+decrease of the induction parameter by Lemma~\ref{lem:sieve-log},
+since $v\notin U$. The space $H$ is computable by multiplicative
+relations. If a least solution was missed by the box and has no
+cancellation, use \eqref{eq:sieve-margin} with $A=L$. The sum of
+the absolute values of the discarded terms is strictly less than
+the lower bound for the retained group. Hence the projection
+succeeds with offset zero.
+
+Conversely, a successful projection gives an integer $x\in V$
+and an offset $y\in H$, dropping the component in $U$. Take $p,t$
+from Lemma~\ref{lem:sieve-log}. At $x+p$, divide each original row
+by $\exp(t\max_i l_i v)$. It converges to the retained sum at
+$Lx+y$, which is strictly positive. Thus one integer translate
+satisfies all original rows. Only systems of strict tests enter
+this branch. This proves both directions and termination, including
+the case $U=V$ for which neither recursion is possible.
+\end{proof}

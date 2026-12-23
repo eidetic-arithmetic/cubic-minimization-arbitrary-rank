@@ -1,0 +1,307 @@
+\section{Exact values and large gaps in three variables}\label{sec:hardness}
+
+This section uses none of (F), (U) and (S). It strengthens the
+fixed-orthant lower bound, and gives consequences for signed equations.
+We use Wei's local tests \cite[\S\S3--4]{wei}. We first explain the
+change from norm one to small norms and then the two reductions.
+
+\subsection{Multiples of units}
+
+Let $A,B$ be integers, $B\ge0$, $A\ge(B+2)^2$. Write
+\[
+ p(T)=T^3-AT^2-BT-1,\qquad
+ N(U,V,W)=N_{\Q(\alpha)/\Q}(U+V\alpha+W\alpha^2),
+\]
+where $\alpha\in(A,A+1)$ is a real root. The rational root test
+gives irreducibility. We have $\alpha^{-1}=\alpha^2-A\alpha-B$.
+Putting $\delta=\alpha-A$, we have
+$\delta\sqrt\alpha=(B+1/\alpha)/\sqrt\alpha<1$ and
+\[
+ p(T)=(T-\alpha)(T^2+\delta T+1/\alpha).
+\]
+The other roots are a conjugate pair $\beta,\bar\beta$ with
+$|\beta|=1/\sqrt\alpha$ and
+$|\operatorname{Im}\beta|>\sqrt{3}/(2\sqrt\alpha)$.
+Write $U_k,V_k,W_k$ for the coefficients of $\alpha^k$ in the
+power basis, for all $k\in\Z$. Multiplication by $\alpha$ gives
+\begin{equation}\label{eq:wei-rec}
+       (U_{k+1},V_{k+1},W_{k+1})
+          =(W_k,U_k+BW_k,V_k+AW_k).
+\end{equation}
+
+\begin{lemma}[Small norm gap]\label{lem:gap}
+For $u\in\Z[\alpha]$ with $0<|N(u)|\le A/256$ one has
+$u=m\alpha^k$ for some $m\in\Z\setminus\{0\}$, $k\in\Z$.
+In particular $N(u)=m^3$.
+\end{lemma}
+\begin{proof}
+We extend the normalization argument in \cite[Lemma 2.3]{wei}.
+Multiply by a power of $\alpha$ to put the absolute value at the
+real embedding in $[\alpha/4,\alpha^2/4)$. Write the resulting
+element as $v=U+V\alpha+W\alpha^2$. Its complex absolute value
+is $<1/8$, since its square is $|N(u)|/|v|$. Put
+$D=V-\delta W$ and $E=U-W/\alpha$. The complex value is $E+D\beta$.
+Taking imaginary parts gives $|D|<\sqrt\alpha/4$, then $|E|<3/8$.
+At the real embedding
+\[
+ v=W(\alpha^2+\delta\alpha+1/\alpha)+D\alpha+E.
+\]
+Thus $|W|\le 1/4+1/(4\sqrt\alpha)+3/(8\alpha^2)<1$.
+So $W=0$ and then $U=0$, as claimed.
+\end{proof}
+
+We recall exactly what is used of the local construction. For
+a positive one-in-three formula on distinct variables in each
+clause, assign distinct primes $q_i\ge37$ to the variables. At a
+separate field prime $\pi\equiv1$ modulo the product of the $q_i$
+in a clause, Wei gives residues of $A,B,a,b,r$ for which
+\[
+               W_k-aU_k-bV_k\equiv r\pmod\pi
+\]
+holds, under the promise $k\bmod q_i\in\{0,1\}$ on that clause,
+exactly when their sum is one. A separate variable test can
+enforce $k\bmod q_i\in\{0,1\}$ at a prime $\pi\equiv1\bmod q_i$.
+See \cite[Lemmas 3.2 and 3.3]{wei}. These conditions also work
+at negative $k$, since the local powers are periodic. The variable
+primes and all distinct field primes, including the additional ones
+below, can be found deterministically in polynomial time, with
+polynomial numerical size, by \cite[Lemma 4.1]{wei} using Linnik's
+theorem. Combine local tests by the Chinese remainder theorem.
+
+For use in both reductions, Boolean circuits with specified input
+and output wires can be encoded by such formulas with linear increase
+in the number of gates and wires. Use the usual gate clauses of
+length at most three. With $E$ the exactly-one relation, $E(F,F,T)$
+fixes $F=0,T=1$ and $E(x,\bar x,F)$ gives complementation. For an
+ordinary clause of three literals choose exactly one of three
+selectors $s_i$, and impose $E(s_i,\bar l_i,u_i)$ with fresh $u_i$
+for each literal $l_i$. This is possible exactly when at least one
+literal is true. Pad shorter clauses by repetition. To remove any
+repeated variable in an $E$-clause, use a fresh copy $x'$ and
+$E(x,s,t),E(x',s,t)$ with fresh $s,t$, as in \cite[\S4]{wei}.
+These transformations preserve precisely the possible assignments
+on the designated wires.
+
+\subsection{Exponential gap}
+
+\begin{theorem}\label{thm:gap}
+For an absolute $\gamma>0$ it is $\mathsf{NP}$-hard to distinguish
+\[
+    \min_{x\in\N^3} f(x)=1
+       \qquad\text{from}\qquad
+    \min_{x\in\N^3} f(x)>2^{\gamma L}
+\]
+for integral cubics positive throughout $\N^3$, with $L$ the binary
+input length. The same instances have the same gap for
+$\min_{x\in\Z^3}|f(x)|$. The reduction from three-SAT on $s$ variables
+and $O(s)$ clauses has $L=O(s\log(s+2))$.
+\end{theorem}
+\begin{proof}
+Use both variable and clause tests, with product modulus $M_0$.
+Choose $J$ the smallest power of two at least $\max(8,M_0)$
+and set $M=JM_0$. The field primes are odd. Add the conditions
+\[
+        A\equiv B\equiv0,\qquad a\equiv b\equiv -1,\qquad
+        r\equiv1\pmod J .
+\]
+Take $B,a,b,r$ in $[0,M)$ satisfying all residues and the first
+allowed $A\ge (M+2)^2+256J^3$. Use Wei's objective
+\[
+ f(x,y,z)= N(x,y,ax+by+r+M(z+1)).
+\]
+It is positive integral on $\N^3$. Even on $\Z^3$ the norm cannot
+vanish since the element reduces to one under the ring map
+$\alpha\mapsto1$ modulo $J$.
+
+For a satisfying assignment choose arbitrarily large $k$ realizing
+the prescribed Boolean residues. The additional condition modulo
+$J$ holds for every $\alpha^k$ by this same map. Formula
+\eqref{eq:wei-rec} gives nonnegative $U_k,V_k,W_k$ for $k\ge0$,
+and $W_k-aU_k-bV_k\ge r+M$ for $k\ge3$. Indeed $U_{k-1}\le W_{k-1}$
+and $W_{k-1}\ge1$ give a lower bound of
+$(A-a-b(B+1)) W_{k-1}$. Thus the point occurs on the orthant.
+
+Conversely a signed point with $|f|\le(J-2)^3$ gives $m\alpha^k$
+by Lemma~\ref{lem:gap}, with $|m|\le J-2$. Reduction modulo $J$
+gives $m\equiv1$, so $m=1$ and the local tests give a satisfying
+assignment. All expanded coefficients have $O(\log J)$ bits
+and there are at most twenty. This proves the gap after choosing
+$\gamma$ sufficiently small.
+
+For the length bound, start with a three-SAT instance with
+$s$ variables and at most a fixed constant times $s$ clauses.
+The formula conversion gives $O(s)$ tests at primes of size $s^{O(1)}$,
+so $L=O(s\log(s+2))$ by the modulus bound, as in
+\cite[equation (4.6)]{wei}. This gives the assertion.
+\end{proof}
+
+In particular even approximation from above to within a factor
+$2^{\gamma L}$ is hard on these three-variable instances. On
+the signed domain, testing $f-1=0$ is already $\mathsf{NP}$-hard
+for this family of affine cubic norm equations. It also belongs
+to $\mathsf{NP}$ when presented by the admissible parameters
+as here. A signed solution of norm one is a power of $\alpha$,
+and one can supply an exponent modulo the order of $\alpha$
+in the finite ring modulo $M$, whose size is $M^3$.
+
+\subsection{Transcript bits in the multiplier}
+
+\begin{theorem}[Value complexity on the fixed orthant]\label{thm:fixed-value}
+Even on $\N^3$ computing the minimum value is
+$\mathsf{FP}^{\mathsf{NP}}$-hard under polynomial-time metric
+reductions. The objective can be an integral affine norm as above,
+positive on the orthant. Computing the least absolute value on
+$\Z^3$ has the same hardness. With the membership assumptions
+of Theorem~\ref{thm:complexity}, exact minimum value on each fixed
+orthant of dimension at least three is
+$\mathsf{FP}^{\mathsf{NP}}$-complete.
+\end{theorem}
+
+\begin{proof}
+In the transcript argument of Theorem~\ref{thm:complexity} encode
+a yes answer by zero. Each transcript with its auxiliary witnesses
+must satisfy a Boolean circuit. Its lexicographically least feasible
+answer string is the true string. An all-no transcript is feasible.
+Pad to $s\ge1$ answers and use the positive exactly-one conversion,
+with the $s$ answer bits distinct designated variables in order.
+All other variables are auxiliary. We will encode the objective
+of this Boolean optimization using the multiplier $m$ of
+Lemma~\ref{lem:gap}.
+
+Choose the $q_i$ as before for all Boolean variables. Use the clause
+tests only, writing $M_0$ for their product modulus. For every
+variable choose an additional distinct prime $\pi_i\equiv1\bmod q_i$,
+different from every clause prime. Choose powers $Q_i=\pi_i^{h_i}$
+so large that
+\[
+ Q_i\ge 2^{s+6}(s+1)M_0\pi_i,\qquad
+ Q=\prod_i Q_i .
+\]
+Taking the least such powers keeps the bit sizes polynomial.
+For the $j$-th answer variable $i$ put
+\[
+ D_i=M_0\pi_i Q/Q_i,\qquad
+ w_i=D_i\left\lfloor \frac{Q\,2^{-j-2}}{D_i}\right\rfloor .
+\]
+For other variables put $w_i=0$. For a Boolean assignment $\xi$
+the number
+\[
+                 m(\xi)=1+\sum_i w_i\xi_i
+\]
+is in $[1,Q/3)$, is one modulo $M_0$, and is congruent to
+$1+w_i\xi_i$ modulo $Q_i$. In particular it is prime to $\pi_i$.
+The normalized sum $(m(\xi)-1)/Q$ differs from the binary fraction
+$\sum_{j=1}^s 2^{-j-2}\xi_{i(j)}$ by less than $2^{-s-6}$.
+Thus $m$ strictly orders distinct answer strings lexicographically.
+Rounding $2^{s+2}(m-1)/Q$ recovers the answer string as an integer
+with $s$ bits, allowing leading zeros.
+
+Choose an element $g_i$ of exact order $q_i$ modulo $\pi_i$ by
+enumeration, and lift it to a $q_i$-th root of unity modulo $Q_i$
+by the elementary simple-root lifting step. Arrange
+\[
+       p(T)\equiv(T-1)(T-g_i)(T-g_i^{-1})\pmod{Q_i}
+\]
+by the choice of $A,B$, consistently with the clause primes.
+All pairwise root differences are units modulo $Q_i$. Thus
+$\alpha^{q_i}\equiv1$ in the order modulo $Q_i$. Impose the two
+congruences
+\begin{equation}\label{eq:output}
+ W\equiv0,\qquad V\equiv(1+w_i)(1-U)\pmod{Q_i}
+\end{equation}
+on the three coefficients of the sought element.
+
+We verify this local device for every $m\alpha^k$, including
+signed $m,k$. The second congruence excludes $\pi_i\mid m$.
+The first implies $W_k=0$ modulo $\pi_i$. Evaluating at the three
+roots modulo $\pi_i$, with $t=g_i^k$, gives
+\[
+ U_k+V_k=1,\quad t-1=(g_i-1)V_k,\quad
+ t^{-1}-1=(g_i^{-1}-1)V_k .
+\]
+Either $t=1$ or division gives $t=g_i$. Hence $k\bmod q_i$
+is a bit $\xi_i$. Over the full ring modulo $Q_i$ the coefficient
+triple of $\alpha^k$ is now exactly that of $1$ or $\alpha$.
+Substitution in \eqref{eq:output} gives
+$m\equiv1+w_i\xi_i\bmod Q_i$ and conversely these conditions suffice.
+
+It remains to realize this collection of tests in exactly three
+nonnegative variables. Put $M=M_0 Q$, choose $2M\le B<3M$ by
+the prescribed residues, and choose the first allowed
+$A\ge(3M+2)^2+256Q^3$. Take $0\le a,b,r<M$ equal to the clause
+residues modulo $M_0$ and zero modulo $Q$. Take $0\le e,d<Q$
+with $e\equiv1+w_i\bmod Q_i$ and $d\equiv-e\bmod Q$.
+Use the integral cubic $f=N(U,V,W)$ with
+\begin{equation}\label{eq:fixed-value-map}
+ U=x,\quad V=dx+e+Qy,\quad W=aU+bV+r+M(z+1).
+\end{equation}
+On signed variables this parametrizes exactly the stipulated
+congruences. It excludes the zero element by \eqref{eq:output}.
+On the orthant it gives positive norms.
+
+For a feasible assignment pick $k\ge3$ with those residues modulo
+the $q_i$. The element $m(\xi)\alpha^k$ passes all the tests.
+It occurs on the orthant. In fact $U_k\ge1$ and $V_k\ge BU_k$
+by \eqref{eq:wei-rec}, so $V-dU\ge e$ since $B\ge 2Q$ and $d,e<Q$.
+Also $W_k-aU_k-bV_k\ge A-a-b(B+1)\ge r+M$, just as in the
+gap proof. Scaling by a positive integer preserves these inequalities.
+
+Conversely any signed point of absolute norm at most $(Q/3)^3$
+has the form $m\alpha^k$ with $|m|\le Q/3$. The local tests
+\eqref{eq:output} give a Boolean assignment and
+$m\equiv m(\xi)\bmod Q$. The size bound forces $m=m(\xi)$.
+Thus $m\equiv1\bmod M_0$ and the clause tests ensure feasibility.
+It follows that both minima in the theorem are the cube of the
+least $m(\xi)$ on feasible assignments. Taking the exact cube root
+and rounding as above recovers the true answer string. All data
+and postprocessing have polynomial bit complexity. Padding by
+unused variables gives the assertion in larger fixed dimensions.
+\end{proof}
+
+\begin{corollary}[Signed ternary affine norms]\label{cor:signednorm}
+Take as input a monic irreducible cubic polynomial over $\Z$,
+a coset $b+L\Z^3$ in its power basis with integral $b,L$ and
+$\det L\ne0$, and, for the equation, an integer $a$. For the
+resulting affine norm $f$ on $\Z^3$, testing $f=a$ is
+$\mathsf{NP}$-complete, even at $a=1$. Computing
+$\min_{\Z^3}|f|$ is $\mathsf{FP}^{\mathsf{NP}}$-complete.
+These classifications do not require (F), (U) or (S).
+\end{corollary}
+\begin{proof}
+The two hardness assertions use Theorems~\ref{thm:gap}
+and~\ref{thm:fixed-value}. To see membership, let $\mathcal O$
+be the full integer ring, $R$ the power order and $\Lambda$
+the lattice with basis matrix $L$. Take
+$q=|\det L|\cdot|\operatorname{disc}(R)|$, so
+$q\mathcal O\subseteq \Lambda$ by the order index formula.
+The zero case is ordinary lattice membership. For $a\ne0$
+the finite-place cost of a solution is bounded by $\log|a|$.
+Multiplying by squares of units congruent to one modulo
+$q\mathcal O$ preserves the coset and norm. The elementary
+Minkowski and ideal-count argument in Section~\ref{sec:certificates}
+gives a solution of log height at most exponential in the input
+length. Indeed the archimedean logs lie in a translate of the
+weighted sum-zero plane or line by a vector of size $O(\log(2|a|))$,
+and the residue ring has size $q^3$.
+
+Use just the compact verifier \eqref{eq:compact} in this cubic
+field. Supply a small order containing $R$ and check that its
+$q$-multiple is in $\Lambda$. The full integer ring works for
+completeness. Check integrality by the ideal recurrences and coset
+membership by the computed residue. For the norm equality use
+the same bounded intermediate-value check with the rational
+factors $N(b_j)$ and target $a$. No comparison of sums of units
+occurs. This proves $\mathsf{NP}$ membership. The value is bounded
+by $|f(0)|$ of polynomial bit length, and testing the existence
+of a value in an integer interval up to this bound is in
+$\mathsf{NP}$ by guessing $a$. Binary search suffices.
+\end{proof}
+
+For the fixed orthant in Theorem~\ref{thm:fixed-value} the original
+three-variable upper bound also follows without (F), (U) or (S)
+from the rank at most four threshold theorem and value-size bounds
+in \cite[Part I]{mono}. These hypotheses are used here to
+cover all larger fixed dimensions by one argument. No assertion
+in this section identifies arbitrary signed ternary cubics with
+affine norm equations.
+

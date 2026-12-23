@@ -1,0 +1,231 @@
+
+\section{Hardness relative to sums of cube roots, with two finite values}
+\label{sec:bounded-hardness}
+
+We strengthen the unrestricted lower bound of
+Section~\ref{sec:complexity}. This section uses none of
+(F), (U) and (S). The proof uses the Boolean compilation idea of
+\cite[Part IV]{adaptive}, but needs a different arithmetic
+test because the objective must remain bounded below.
+
+\begin{theorem}\label{thm:adaptive-positive}
+Let $\mathcal D=\mathsf{NP}^{\mathrm{SC}_3}$. For every language
+in $\mathcal D$ there is a polynomial-time many-one reduction to
+cubic integer threshold with the following properties.
+\begin{enumerate}
+\item The rational polyhedron has integer points, lies in a
+nonnegative orthant and the cubic is nonnegative on the real
+polyhedron. The objective is homogeneous of degree three.
+\item For a positive integer $m$ of polynomial numerical size,
+and any prescribed binary $J\ge2$ of polynomial bit length,
+the finite minimum is exactly $m$ in the yes case and $m+J$
+in the no case.
+\item All coefficients of the constraints and objective can be
+taken in a fixed finite set of integers, even for growing $J$.
+\end{enumerate}
+In particular threshold on the bounded-below class is
+$\mathcal D$-hard, also with a gap exponential in a positive
+power of the output length. Computing the finite value is
+$\mathsf{FP}^{\mathcal D}$-hard under polynomial-time metric
+reductions with the same real nonnegativity and small-coefficient
+conditions.
+\end{theorem}
+
+\subsection{A system of comparisons}
+The essential point is that a finite list of comparisons can
+share a single clock even for cube roots from different fields,
+including repetitions and arbitrary multiplicative dependencies.
+
+For a noncube positive integer $a$ put $\theta=\sqrt[3]a$ and
+\[
+ N_a(x,y,z)=x^3+a y^3+a^2 z^3-3axyz .
+\]
+This is the norm of $x+\theta y+\theta^2z$ from $\Q(\theta)$.
+It is nonnegative on the real orthant by the identity
+\[
+ N_a=\tfrac12(x+\theta y+\theta^2z)
+ ((x-\theta y)^2+(\theta y-\theta^2z)^2+(\theta^2z-x)^2).
+\]
+On positive integer coordinates it is at least one. Impose
+the lattice condition
+\[
+            x=1+JX,\qquad y=JY,\qquad z=JZ
+                         \qquad (X,Y,Z\ge0\text{ integral}).
+\]
+Then $N_a\equiv1\bmod J$. On the level $N_a=1$ we have
+\begin{equation}\label{eq:unit-read}
+                |a z-\theta x|\le 2\theta .
+\end{equation}
+Indeed the norm identity bounds $|\theta^2 z-x|$ by $\sqrt2$.
+
+For any finite list of these blocks and common $J$, there
+exist points on all the one-levels with the indicated congruences
+and positive coordinates, and integers $t\to\infty$ such that
+simultaneously
+\begin{equation}\label{eq:synchronous}
+           x_i/t\to1,\qquad y_i/t\to1/\theta_i,\qquad
+                             z_i/t\to1/\theta_i^2 .
+\end{equation}
+Take a unit of real value $\eta_i>1$ in each order
+$\Z[\theta_i]$, with norm one, congruent to one modulo $J$
+in that order. Dirichlet's unit theorem gives these, taking
+powers to be one modulo a multiple of the conductor and $J$.
+Choose $T\to\infty$ with $k_i\log\eta_i=T+o(1)$ for positive
+integers $k_i$, by simultaneous recurrence modulo the rectangular
+lattice with side lengths $\log\eta_i$. The other embeddings of
+the unit powers have size $e^{-T/2+o(1)}$. Inverting the three
+embeddings gives \eqref{eq:synchronous} with $t$ the nearest
+integer to $e^T/3$. In particular these points have
+$1\le x_i,y_i,z_i\le 2t$ eventually. This uses returns to
+zero only, with no inhomogeneous density assumption.
+
+Given signed comparisons
+\[
+      \beta_j=c_{j0}+\sum_{i\in I_j} c_{ji}\theta_i>0,
+\]
+take one block per occurrence, and an extra dummy block with
+$a=2$ so that the total $m$ is positive. Zero and perfect-cube
+radicands are evaluated directly, absorbing them into the
+rational part. Equivalently use dummy noncubes with coefficient
+zero in their positions. Clear denominators in each row. Take
+an integer
+$W\ge 1+\max_j\sum_i |c_{ji}|\theta_i$
+using any ordinary binary upper bounds for word lengths.
+Use a common integer $t\ge1$ and put
+\[
+       R_j=c_{j0}t+\sum_{i\in I_j} c_{ji}a_i z_i.
+\]
+In addition to the coordinate and lattice constraints impose
+\begin{equation}\label{eq:feedback}
+          R_j\ge8W,\qquad 4W|x_i-t|\le R_j\quad(i\in I_j).
+\end{equation}
+These are linear inequalities. If the norms are one, then
+\[
+        |R_j-t\beta_j|\le 2W+R_j/4\le R_j/2
+\]
+by \eqref{eq:unit-read}. Thus each comparison is strictly
+true. Conversely if they all hold, \eqref{eq:synchronous} gives
+$R_j/t\to\beta_j>0$, so all the inequalities eventually hold.
+The relative error permitted in the clock is paid for out of
+the actual observed sum. No separation bound for $\beta_j$
+is used. In particular the construction does not need the
+smallest nonzero sum in the input family.
+
+\subsection{Branch-dependent words}
+Use a Boolean verification circuit for an accepting computation of
+a nondeterministic machine with access to $\mathrm{SC}_3$.
+Guess the nondeterministic choices and answer transcript, and
+compute the query words along that transcript, just as in
+\cite[Part IV]{adaptive}. Every string has polynomial length.
+Malformed queries can be handled by Boolean logic. The zero
+test is exact and polynomial time: combine terms whose radicands
+have ratio a rational cube, testing by gcd and integer cube
+roots. The remaining distinct classes give linearly independent
+cube roots, by the Kummer basis over $\Q(\zeta_3)$ (a noncube
+rational cannot become a cube in a quadratic field).
+Thus for a zero comparison force a no answer and replace the
+required strict comparison by $1>0$. For a nonzero query impose
+the positive sign of the expression or its negative according
+to the guessed answer. Pad to fixed lengths and fixed numbers
+of comparisons. The circuit supplies all binary words needed
+in \eqref{eq:feedback} and in the norm blocks, including the
+products $c_{ji}a_i$ and $a_i^2$. Sign and constant terms can
+use separate positive and negative words. Include a Boolean
+fallback flag $e_0$. In this branch bypass acceptance and use
+the true comparisons $1>0$ with every radicand set to two.
+The input bounds, number of blocks and $W$ are uniform over
+all branches.
+
+Here are details ensuring that only a single cubic, real
+nonnegative on the entire polyhedron, is used. Implement Boolean
+variables $e$ by integers in $[0,1]$, using the usual linear
+constraints for gates (for AND, $v\le e,e'$ and
+$v\ge e+e'-1$). For each bit used in a word introduce $b$ with
+$0\le b\le t$, intended to be $et$. To select $u$ with
+$0\le u\le2t$, including $u=t$, introduce $U$ with
+\[
+               0\le U\le 2b,\qquad 0\le u-U\le2(t-b).
+\]
+Then $U=eu$ at $b=et$. Implement each word times a variable
+by a binary weighted sum of its selectors. Use this also in the
+cubic, writing for each block
+\[
+        \widetilde N=x^3+y^2[ay]+z^2[a^2z]-3xy[az],
+\]
+where brackets denote the linear expressions just constructed.
+
+Put $F_N=\sum\widetilde N$, and take $B_N\ge1$ bounding the
+sum of the absolute expanded coefficients of $F_N$ in the
+ordinary and selector variables. For real feasible points,
+round each $b$ to the nearer endpoint $b^*$ and each selector
+to the corresponding value $U^*$, leaving the ordinary
+coordinates fixed. We have
+$|U-U^*|\le 2|b-b^*|$. The gradient bound on the box $[0,2t]$
+in each coordinate therefore gives
+\[
+ |F_N-F_N^*|\le 24 B_N t^2\sum_b |b-b^*|,\qquad
+ D=t\sum_b b(t-b)\ge(t^2/2)\sum_b|b-b^*|.
+\]
+Here $F_N^*$ may use inconsistent rounded bits of $a,a^2$.
+To control \emph{that} case as well we need Boolean consistency
+on the $t$ scale. Use a variable $b$ for \emph{every} gate bit,
+including the flag, and impose in addition the very same linear
+gate constraints on $b$ with one replaced by $t$, including the
+acceptance constraints. If the rounded bits are invalid, an
+integral-coefficient inequality with coefficients bounded by a
+fixed constant $C$ is violated by at least $t$ there. Thus
+$\sum_b|b-b^*|\ge t/C$, and $D\ge t^3/(2C)$ while
+$|F_N^*|\le8 B_N t^3$. Choose
+$K=48B_N+2C(8B_N+1)+1$. We obtain on all real feasible points
+\[
+ F_N+K D\ \ge\
+ \begin{cases}
+       \sum N_{a_i^*}(x_i,y_i,z_i)+D,&\text{valid rounding},\\
+       t^3+D,&\text{invalid rounding}.
+ \end{cases}
+\]
+Include a fixed coordinate $s=1$. To get a homogeneous objective
+write
+\begin{equation}\label{eq:bounded-objective}
+    F=F_N+K D+J\left(D+t\sum_{e,b}
+                 (b(s-e)+(t-b)e)+e_0s^2\right).
+\end{equation}
+The second sum runs over all paired bits. It is nonnegative
+on the real polyhedron. Increase the linear clock lower bound
+to $t\ge m+1$. At integer points the first two terms together
+are at least $m$ under either rounding. Unless every $b=et$,
+the additional penalty excluding $e_0s^2$ is at least $J$.
+On exact branches the cost is the sum of the true norms plus
+$J e_0$. Every norm is positive and one modulo $J$.
+Thus cost below $m+J$ requires a nonfallback exact branch and
+all norms one. By \eqref{eq:feedback} this is possible exactly
+for truthful accepting transcripts, and then cost $m$ occurs.
+The fallback always realizes $m+J$. This proves the value gap.
+
+All large integer coefficients can be removed by linear equations
+for addition, copying and doubling of nonnegative variables.
+For example replace $K t$ and $J t$ as factors by their own
+variables and do likewise for every selected word and $J e_0$.
+Use separate copies for separate terms if needed. Differences in
+constraints can be moved to opposite sides. This preserves
+homogeneity of the objective, nonnegativity on the projected
+real domain and the integer equivalence, with polynomial size.
+The gap assertion follows for instance on taking $J=2^l$ for
+source input length $l$ and using the polynomial output size.
+
+\subsection{Computing values}
+For a polynomial-time machine with an oracle in $\mathcal D$,
+guess its answer string, with one denoting a no answer and
+zero denoting yes. Verify each claimed yes by the preceding
+nondeterministic computation with radical comparisons. No
+certificate is required for a no answer. This single verification
+again has the form used above, with a feasible all-no transcript.
+Omit the fallback. If the answer string has length $a$, put its
+binary value times $s^2$ in the objective in place of $J e_0s^2$,
+using the original bits in $[0,1]$. Take $J>2^a$.
+Every optimal point now comes from a truthful verification
+with all norms one, and minimizes the binary answer string.
+Induction on the adaptive calls gives the actual transcript by
+lexicographic minimality. Subtract $m$ and simulate once more
+to recover the machine's output. This proves the function
+hardness in Theorem~\ref{thm:adaptive-positive}.

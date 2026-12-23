@@ -1,0 +1,276 @@
+\section{Unequal growth rates and a finite test on tubes}\label{sec:frames}
+
+This section assumes hypothesis~(F), in the following form derived in
+\cite[\S\S1--2]{obs} from the short logarithmic tangent theorem and the Euler
+congruence of \cite{vojta}. For any finite list of real algebraic
+affine forms $l$ on a rational lattice space and any rational
+$\epsilon>0$, one can compute finitely many proper rational affine
+subspaces and a constant $A$ so that every lattice point $x$
+outside them has $n$ independent lattice columns $m_j$ satisfying
+\begin{equation}\label{eq:frame}
+ |l^\circ(m_j)|\le A T^\epsilon |l(x)|,\qquad
+ T=\max(2,\|x\|).
+\end{equation}
+Here $l^\circ$ denotes the linear part. We use this input also after
+a rational linear projection with rational kernel, in coordinates of
+the projected lattice. All rational lattices can first be identified
+with $\Z^n$.
+
+\subsection{The data for the finite test}
+
+Keep the hypotheses on $C,d,W$ of Section~\ref{sec:triples}. Use
+a real algebraic subspace $U\subset W$, a finite list of nonzero
+real algebraic $d_i\in U$ spanning $U$ with $H_{d_i}\ge0$ on $V$,
+and an algebraic center $a_0$. Suppose the rational polynomial $f$
+has the form
+\begin{equation}\label{eq:centered}
+ f(a_0+u+z)=H_u(z)+R(z)\qquad (u\in U,\ z\in Z)
+\end{equation}
+in an algebraic splitting $V=U\oplus Z$. The choice of complement
+does not affect this property since $B(W,W,V)=0$. We seek to cover
+lattice points admitting
+\begin{equation}\label{eq:tube}
+ x=a_0+u+e,\qquad u=\sum_i t_i d_i,\quad t_i\ge0,\qquad
+ \|e\|\le B_0,\quad H_u(e)\le B_0
+\end{equation}
+for fixed computable $B_0\ge1$, which we take rational. Below,
+a \emph{finite cover by slices} means a computable bounded box and
+finitely many computable proper rational affine subspaces. We do
+not require that every point of the cover satisfy the test.
+
+Call an orbit of blocks \emph{separated} if it has both of the following
+properties.
+\begin{enumerate}
+\item Its blocks have the trilinear decomposition of
+Theorem~\ref{thm:triples}, by the three conjugates of the real
+singular space lying over each block.
+\item Writing $P$ for the rational direct sum of this orbit and $P'$
+for the sum of all other blocks, we have
+\[
+           f(x)=C_P(x_P-p_P)+f_{P'}(x_{P'})
+\]
+with $p_P\in P$ rational and $f_{P'}$ rational.
+\end{enumerate}
+Both tests are effective. For the second, mixed terms must vanish
+and the quadratic on $P$ determines $p_P$ uniquely by linear
+equations since the radical is zero. Check the linear term as well,
+putting the constant in the remainder.
+
+Fix algebraic Euclidean norms on the real quotients $V_b/W_b$.
+For a tuple $u$ in \eqref{eq:tube} define $\mu_b(u)$ as the least
+eigenvalue of $H_{u_b}$ on this quotient. It is nonnegative.
+
+\begin{theorem}[Finite test]\label{thm:finite}
+If there is no separated orbit, the lattice points of
+\eqref{eq:tube} have a finite cover by slices.
+Independently of separation, such a cover exists when one adds
+$\mu_b(u)\le B_0$ for every block.
+In this second assertion the same computable list of affine subspaces
+can be used for every fixed $B_0$, with a computable box depending
+on $B_0$.
+\end{theorem}
+
+\subsection{A degeneration in lattice coordinates}
+
+Order the $t_i$ from largest to smallest, allowing ties. Choose a
+basis of $U$ greedily from the $d_i$ in this order. In $Z$ write each
+$H_{d_i}$ as a sum of squares of algebraic linear forms and greedily
+select independent rows, in the same order. Extend these rows to a
+coordinate system on $Z$. Use the $U$ basis coordinates and these
+$Z$ coordinates, centered at $a_0$, for the frame in~(F). There are
+only finitely many choices of order to treat. Include ordinary
+coordinate forms too.
+
+We first describe the asymptotic test, and then specify a search
+using only real algebraic conditions that implements it. Consider
+$T\to\infty$ with \eqref{eq:tube} relaxed to allow $T^{o(1)}$ in
+place of $B_0$ and with the frame inequalities allowed a factor
+$T^{o(1)}$. The nonzero $H_{d_i}$ are positive semidefinite, so by
+taking traces
+\[
+          \sum_i t_i\ll \|u\|,\qquad
+          \|u\|\asymp T .
+\]
+Indeed zero radical makes $d_i\mapsto H_{d_i}$ injective on $V$.
+Pass to a subsequence with fixed order and
+$\log\max(1,t_i)/\log T\to\alpha_i\in[0,1]$.
+The largest $\alpha_i$ is one.
+
+Assign weight $\alpha_i$ to each retained coordinate from $d_i$ in
+$U$. Assign $-\alpha_i/2$ to each retained square row from $H_{d_i}$
+on $Z$, and zero to the extra coordinates. In these coordinates
+$x-a_0$ and every frame column have entries at most $T^{w+o(1)}$
+in absolute value for their respective weights $w$.
+For $U$ this uses the greedy basis, since a discarded $d_i$ is
+a combination of earlier ones. For $Z$ it uses
+$t_i H_{d_i}(e)\le T^{o(1)}$ and the bound on $e$.
+
+Let $F(X)=f(a_0+X)$ in this basis. Every monomial has weight
+$\le0$, since the square rows used by a retained $d_i$ are
+combinations of rows selected no later. A discarded $d_i$ adds no new row. Indeed $H_{d_i}$ is
+a linear combination of the earlier retained $H_{d_j}$, so the common
+kernel of those positive semidefinite forms lies in its kernel, and its
+row space lies in the span of their rows. The part of weight zero is
+\begin{equation}\label{eq:leading}
+ F_0=R_0(X_0)+
+       \sum_{\alpha>0} H^\alpha_{u_\alpha}(y_\alpha).
+\end{equation}
+Here $X_0$ denotes all zero weight coordinates, $u_\alpha$ has
+weight $\alpha$ and $y_\alpha$ weight $-\alpha/2$.
+Each summand denotes the restriction of the corresponding pencil
+to those coordinates. With all the $u_\alpha$ entries equal to one,
+its quadratic is positive definite on $y_\alpha$. In fact the rows
+at level $\alpha$ together with previous rows are spanned by the
+square rows of the retained $d_i$ up to this level. A discarded
+matrix is a linear combination of the earlier retained matrices,
+so the common kernel of those earlier matrices is in its kernel.
+Earlier rows vanish on the pure $y_\alpha$ space and the new
+independent ones separate its vectors. This proves the assertion.
+
+There are only finitely many possible $F_0$, determined by the
+orders, equalities and zero levels of the $\alpha_i$. The following
+two arithmetic conditions on the frame matrix $M$ suffice.
+\begin{enumerate}
+\item In lattice coordinates $|\det M|\ge1$.
+\item For the coefficient vector $P$ of $f(x+M X)$, each defining
+polynomial $p$ of the affine orbit closure of each possible $F_0$
+satisfies
+\begin{equation}\label{eq:liouville}
+ p(P)=0\quad\text{or}\quad
+ |p(P)|\ge c_p(1+\|P\|)^{-D_p}.
+\end{equation}
+\end{enumerate}
+These conditions hold for integral $x,M$. The affine group acts by
+invertible affine substitutions over $\ol{\Q}$. Generate the orbit
+closure ideals by elimination, with real algebraic coefficients
+using real data. Each coefficient of $P$ lies on a fixed rational
+grid, so effective $c_p>0,D_p$ follow by clearing denominators and
+bounding the other conjugates in the field norm.
+
+Now $\|P\|\le T^{o(1)}$ by the weight bounds. Replacing $F$ by $F_0$
+in the same substitution changes the coefficients by at most
+$T^{-\eta+o(1)}$ for some $\eta>0$ if there are any negative
+terms. Since the substituted $F_0$ belongs to its affine orbit,
+\eqref{eq:liouville} puts $f$ in the orbit closure of $F_0$.
+Conversely $F_0$ is a degeneration of $F$ by scaling according to
+the weights. We can replace the positive levels by distinct positive
+even integers preserving their order and ties, so the scaling is
+algebraic. The two closures coincide. Orbits are locally closed,
+hence open in their closures, and the affine group is irreducible.
+Thus the two polynomials are affine equivalent.
+
+\subsection{Keeping the growing spaces in the equivalence}
+
+We record the triangular form of the equivalence, since an arbitrary
+change of variables could lose the growing spaces. Use the integral
+weights just described. There is a real algebraic affine map $S$
+such that
+\[
+            F(SX)=F_0(X),\qquad
+            S_i(X)=X_i+\text{terms of weight strictly below }w_i.
+\]
+A constant has weight zero. To prove this, if $F-F_0$ starts in
+weight $-j<0$, evaluate $F$ at coordinates $s^{-w_i}X_i$. The
+result is a polynomial curve starting at $F_0$ in order $j$,
+in the same orbit including at zero. Its leading difference is
+tangent to the orbit, by taking the coefficient of $s^j$ in the
+local equations. Here the orbit is locally closed and smooth, so near
+$F_0$ it is cut out by equations whose differentials define its tangent
+space, and all lower coefficients of the curve vanish. In characteristic zero the orbit is smooth and
+the differential of the action spans its tangent. Hence that
+difference is $\sum_i L_i\partial_i F_0$ for affine forms $L_i$.
+This linear system has a real algebraic solution. Retain only
+terms in $L_i$ of weight $w_i-j$ and substitute $X_i-L_i$ in
+the current polynomial. This invertible triangular change cancels
+weight $-j$ and affects only lower weights besides it. Iteration
+terminates because there are finitely many weights in degree at most
+three. Composing the changes proves the assertion.
+
+\paragraph{Relation to geometric invariant theory.}
+This subsection and the preceding one are the Hilbert--Mumford picture
+\cite[Ch.~2]{mfk} for the affine group $G$ of the substitutions.
+Let $\lambda(s)$ multiply the coordinate $X_i$ by $s^{w_i}$, and let
+$G$ act by $(g\cdot F)(X)=F(g^{-1}X)$. Then
+$(\lambda(s)\cdot F)(X)=F(s^{-w}X)$, so $F_0=\lim_{s\to0}\lambda(s)\cdot F$,
+and the argument ending the preceding subsection shows that this limit lies in the
+orbit of $F$. A map $S$ of the triangular form above satisfies
+$\lambda(s)S\lambda(s)^{-1}\to1$ as $s\to0$, since the $i$-th
+coordinate of the conjugate is
+$X_i+\sum_j c_j s^{w_i-w_j}X_j+c\,s^{w_i}$ with $w_j<w_i$ in the sum
+and $w_i>0$ when a constant occurs. Thus
+$S\in U(\lambda)=\{g:\lim_{s\to0}\lambda(s)g\lambda(s)^{-1}=1\}$, the
+unipotent radical of the parabolic subgroup attached to $\lambda$, and
+the statement is: \emph{if the $\lambda$-limit stays in the orbit, it
+is reached from $F$ by an element of $U(\lambda)$}. For reductive
+groups acting on affine varieties this is a theorem of Bate, Martin,
+R\"ohrle and Tange \cite[\S3]{bmrt}. The affine group is not
+reductive, so we cannot quote it, and the direct argument above
+is needed. In the same language, the determinant inequality used
+below says that the real weights, before they are replaced by
+integers, have nonnegative sum. That sum is the weight of the
+corresponding real one-parameter subgroup on the determinant.
+
+Write $J_0$ for the linear part of this map, identifying the chosen
+basis with vectors in $V$. The cubic part of $F_0$ has zero radical
+by the equivalence, since the cubic part of $F(SX)$ is the cubic of $f$
+composed with $J_0$. It is a direct sum with a separate summand for
+each positive level in \eqref{eq:leading}. Thus its finest blocks
+lie entirely in individual levels or the zero weight space. The
+linear map $J_0$ carries them to the original blocks. Call the images
+from positive levels active. In particular there is an active block.
+Every active block has the splitting in Theorem~\ref{thm:triples}.
+Indeed the scaling by $t^2,t^{-1}$ preserves each constituent
+block of a positive level. Its two eigenspaces on that block give
+the splitting. Positive definiteness on the transverse coordinates
+at the chosen longitudinal vector shows that the longitudinal
+space on the block is exactly its real singular space. The same
+fact follows on the full level by evaluating the singular equations
+against that vector. In particular
+\begin{equation}\label{eq:active}
+ \operatorname{span}\{d_i:\alpha_i>0\}
+     = \bigoplus_{b\ \mathrm{active}} W_b .
+\end{equation}
+Here we used that $J_0$ carries the sum of positive weight spaces
+onto itself by triangularity.
+
+The determinant inequality implies that the sum of the original
+real weights is nonnegative. Expressed by levels and blocks, it is
+\[
+       \sum_{\alpha>0}\frac{\alpha}{2}
+       \sum_{b\ \mathrm{from}\ \alpha}
+                (3\dim W_b-\dim V_b)\ \ge0 .
+\]
+Each term is nonpositive by Theorem~\ref{thm:triples}. Thus every
+active block has equality and its orbit has the asserted triples.
+Furthermore $F_0$ has no lower terms involving its positive level
+summands. The affine equivalence gives a translate of the pure
+cubic and no mixed terms with other blocks for each active block
+in $f$. Conjugate this identity by all Galois maps. The translations
+are unique from the quadratic terms, so on the full orbit they
+assemble to a rational vector. This proves separation.
+
+If the additional bounds $\mu_b(u)\le T^{o(1)}$ were imposed,
+\eqref{eq:active} gives a contradiction even when separation holds.
+On an active block the sum of $H_{d_i}$ for $\alpha_i>0$ is positive
+definite modulo $W_b$. A vector in its kernel would be killed by
+each of these positive semidefinite forms, hence by the form of
+$d_b$ by \eqref{eq:active}. But all their multipliers grow by at
+least a fixed positive power of $T$ along the subsequence.
+
+\subsection{Effective stopping}
+
+For each positive integer $k$, test over the reals for a tuple with
+$T\ge k$, replacing $B_0$ in the bounds being tested by $T^{1/k}$
+and imposing the frame inequalities with factor $T^{1/k}$, along
+with the determinant test and \eqref{eq:liouville}. Use the fixed
+finite lists of forms and orbit equations for all possible orders.
+These are real algebraic tests even for rational powers. If they
+succeeded for arbitrarily large $k$, the preceding subsequence
+argument would apply to those real tuples. Thus under either
+hypothesis of Theorem~\ref{thm:finite} one finds a failed test.
+Apply \eqref{eq:frame} with $\epsilon=1/(2k)$ for that $k$.
+Outside its affine exceptions and above a computable height, the
+integral point and its frame would pass the failed test. It suffices
+to take $T\ge\max(k,A^{2k},B_0^k)$.
+In particular the affine exceptions are independent of $B_0$.
+This proves Theorem~\ref{thm:finite}.
