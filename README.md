@@ -95,3 +95,7 @@ Part of the Eidetic Arithmetic release program.
 ## Additional research draft: nonlinear cubic readouts
 
 [Reader guide and stronger Section 20 proof](work-in-progress/paper-9/README.md#stronger-qualitative-obstruction-finite-nonlinear-bands). The archival Paper 9 proves a finite accepted set in fixed-width nonlinear polynomial bands, and a rational-line restriction for curve components, beyond the earlier polylogarithmic estimate. This is the written research draft, not a new formalization.
+
+## Related research draft — December 2026
+
+[How Infinity Makes the Rank-Three Cubic Search Finite](research-drafts/infinity-and-finite-search/README.md): original working manuscript and exact example-check artifacts, preserved separately for review. See the draft guide for scope, arithmetic assumptions, and verification boundaries.

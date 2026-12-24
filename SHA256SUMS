@@ -434,7 +434,7 @@ c2a69483b9716fb415a5ffcb6085318952a4eb82162bb8f5c1273db8b188cde3  ./Lean/CubicPa
 f50a492418060087479efff8b41f03cda3ef86b14c34556707d7abc15ea153b6  ./Lean/lake-manifest.json
 7cad44d3ab56520035381cc3901705af5c918092e0b0359fda8a5b57020be394  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-f301bee131d63fb21421a532d95d604cef3399d4ac7941cbc8c9fb4e7f99eb4f  ./README.md
+1bd9d68680d69742b1784f4973ebf727da1f246855b9e04665a712039245ef09  ./README.md
 1a77859bc13469bd106bc9cb0ad0d0ef5e39162344f31ef8ae06ac73ae8f0760  ./papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.pdf
 76b21c35604153cb94200151e468a454ed96454d5eb29439893e9f561f87e32e  ./papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
 d92128df2593cae83497312f801305de59590022cbf24b4b79ff610f1ea8ebfe  ./papers/cubic-minimization-arbitrary-rank/PROOF-AUDIT.md
@@ -491,3 +491,9 @@ ee6d6bfe78ccb5105c740d457c210b42a33a17f03966a38f1973a4e9451c05f4  ./work-in-prog
 ef293a819d5fd54deb1093ab2fe101f69a025ffa2d3bfa3f0a5767e2985ed1bb  ./work-in-progress/paper-9/cubic-flags/rigidity.tex
 d55e8dfd29b508acf9afb53a57ac807a97180e8c64440e55aaf439ed447b8b71  ./work-in-progress/paper-9/README.md
 f8ef563c8b47fc677481ecbcd9e117bd428729c15a40ba75230c9037965920db  ./work-in-progress/paper-9/cubic-flags/programs.tex
+5ea8082303cca931d74cb8d4278c7be6ddb2a843f9a8aed5a6a59e7aa19188b7  ./research-drafts/infinity-and-finite-search/Infinity-and-Finite-Search.pdf
+6438eae232405e7540529e6a799b58d502d1f4134ebe5a0af7547ef4a136060c  ./research-drafts/infinity-and-finite-search/Infinity-and-Finite-Search.tex
+08b3d484fba69b63a57c02876ccddb8207f9e12d07bea8885d07c7fc1023b131  ./research-drafts/infinity-and-finite-search/README.md
+b26ccc23286f363f84e8df2fec494ce303b4ca5ec0dd33e8689c9c82dcb6f0b4  ./research-drafts/infinity-and-finite-search/SHA256SUMS
+e4ab8e993b07ea989b14702eb86d1b0da5f5bc0f0aa4634c19c156e0be340aed  ./research-drafts/infinity-and-finite-search/SOURCE-BLOBS.tsv
+3f629b1837eb536faff211494a80997f116c1aabc8ae8771ab3131f2fb4e1a42  ./research-drafts/infinity-and-finite-search/check.py

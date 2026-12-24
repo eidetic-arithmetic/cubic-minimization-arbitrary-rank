@@ -1,0 +1,3489 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\grad}{\nabla}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries How Infinity Makes the\\Rank-Three Cubic Search Finite\\[4pt]
+\large From a single visit to the size of all minimizers}
+\author{Jason Gray\thanks{OpenAI Astra assisted with the mathematics, exact computations and exposition.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A singular direction supplies two pieces of the ternary optimizer.
+It determines a multiplication table and determines which translate of the
+lattice that multiplication must preserve. We reconstruct the proof and
+compute an example in which three successive powers of the obvious unit
+fail the lattice test.
+
+We then study a stationary end in six variables with seven conjugate
+directions. Eight quadratic parameters survive translation. One quadratic
+equation selects the classes that can have zero drift. On the signed
+septic example its signature is $(3,5)$. For this example and a Zariski
+open family of these classes, a finite list of rational polynomial moves
+of degree at most three lowering height on a whole late real level must
+contain a map constant on that level. If the level is represented on the
+ambient lattice, lattice-preserving moves must therefore already supply
+a feasible integer answer. On actual lattice points we prove a separate
+power gap between heights and a coefficient lower bound for adaptive
+integral affine moves.
+
+We change the quantity decreased. On every ordinary stationary
+septic end above the critical value, a single sufficiently high grid
+point can be confined by successive proper equations on the level. The first
+has degree at most 34, the next at most 181 on each surviving rational
+geometrically integral divisor. We prove factoriality, bound intrinsic
+orders by projective inversion and recover eleven overlaps between
+the seven local tests. This gives effective confinement to dimension
+at most three. Reduced boundary cycles of valence two or four
+on residual surfaces give an effective last height. A second count after blowing
+up reduces the complete graph to curves. This extends to simple
+edge cycles with additional components away from the marks.
+On terminal curves a third trace moment excludes constant
+differential cross ratios.
+
+We solve the septic last-height problem for every fixed algebraic
+shift. A lower bound for the log canonical height on each possible
+locus, combined with the effective truncated Vojta inequality,
+bounds every visit polynomially in the grid denominator and tube
+width. The resulting finite search computes the last visit or
+certifies emptiness.
+
+We count witnesses and bound congruent returns in every rank.
+A fixed logarithmic power describes the residual growth through
+rank nine. In rank ten we exhibit peaks of order $\log\log H$.
+\end{abstract}
+
+\section{What has to be made finite}
+
+The December 1 theorem [R3] takes a rational polyhedron $P=\{Ax\le b\}$
+and a rational polynomial $f$ of degree at most three. Put
+$r=\dim\Span\{v:Av\le0\}$. For $r\le3$ it reports an empty lattice set,
+unboundedness below, or the minimum and a point attaining it. Clearing
+denominators gives discrete objective values. This proves attainment in
+the nonempty bounded-below case but gives no stopping test. We follow the
+original proof in Sections 1--3. The source keys refer to the accompanying
+\texttt{README.md}, with exact revisions and locations.
+
+\paragraph{Where the three variables come from.}
+Clear row denominators. Test for a nonzero recession vector by rational
+feasibility with one extra inequality $\pm v_j\ge1$, trying each sign and
+index. In its absence enumerate the bounded polyhedron or report emptiness.
+Otherwise clear the vector denominators. If some row has $A_i v<0$,
+subtract $v$ until the next subtraction fails. The last point lies on
+one of the slices $b_i-A_i x=e$, $0\le e<-A_i v$, $e$ integral.
+Recurse and append the generator $v$. If $Av=0$, orient $v_j>0$, reduce
+$x_j$ modulo $v_j$, recurse on those coordinate slices, and append
+either $v$ or $-v$ in separate cells. Each slice loses a recession
+dimension and its directions are independent of the appended vector.
+We obtain a finite cover, possibly with repetitions, by
+\[
+             a+\N v_1+\cdots+\N v_k,\qquad k\le r,\quad 0\in\N ,
+\]
+with independent integral generators. Substitution and lifting preserve
+the original objective. Merge the cells by taking the least attained
+value unless a cell escapes. The planar solver of Del Pia, Hildebrand,
+Weismantel and Zemmer [Plane] handles $k\le2$ (the smaller cases also
+follow by elementary enumeration of candidates).
+
+\paragraph{Leading sign and regular zeros.}
+On $\N^3$ write $g=C+Q+L+c$ in homogeneous degrees $3,2,1,0$ and
+$s=\sum x_i$. A negative leading value on the orthant gives a negative
+rational direction and escape on multiples. The sign is decidable by real
+elimination. The original elementary test writes the simplex as
+$((1-u)w,uw,1-w)$ with $0\le u,w\le1$. For fixed $u$ test endpoints
+and derivative roots in $w$, branching at degree drops and retaining
+signs before squaring. The finitely many univariate comparison polynomials
+give a mesh. For their nonconstant square-free product part $R$, take
+$AR+BR'=1$. Between two distinct roots in $[0,1]$, Rolle's theorem
+and evaluation at the first root give
+$1\le\|B\|_1\|R''\|_1\,\Delta u$ with coefficient norms.
+Use more equal intervals than this product. Constant tests need no mesh.
+Each nonroot shares its comparison signs with an endpoint of its interval.
+Continuity covers the remaining fibers.
+
+Henceforth $C\ge0$. Normalize on $F=\{x\ge0:\|x\|_\infty=1\}$. At a
+leading zero each coordinate derivative is nonnegative, including on a
+face. The dangerous conditions are
+\begin{equation}\label{critical}
+       C(d)=0,\qquad \grad C(d)=0,\qquad Q(d)\le0 .
+\end{equation}
+In their absence, with $\mathbf1=(1,1,1)$, compactness gives an integer
+$B\ge0$ such that $Q_B=Q+B D_{\mathbf1}C$ is positive at every leading
+zero. Indeed the derivative sum is strictly positive on the compact bad
+subset $C=0,Q\le0$ and nonnegative at the other zeros. The complement
+of $B\mathbf1+\N^3$ is a finite union of binary slices. On the translate
+choose $M>0$ with $MC+sQ_B\ge\eta>0$ on $F$, again by compactness.
+For $s(x)\ge M$,
+\[
+       C(x)+Q_B(x)\ge (MC(x)+s(x)Q_B(x))/s(x)
+                      \ge(\eta/3)\|x\|_\infty^2 .
+\]
+This dominates the translated affine remainder. A derivative bound from
+the coefficients and a rational mesh certify the margin, so the
+translated origin's value gives a computable box.
+
+\paragraph{When rational subtraction still works.}
+Suppose a solution of \eqref{critical} has dependent coordinates over
+$\Q$. On a rational ray one just clears denominators. Otherwise a
+rational plane cuts out a two-generator rational cone with the zero at
+irrational interior slope. A nonzero rational binary cubic nonnegative
+there would have an irrational multiple root, hence at least four roots
+with multiplicity by conjugacy. Thus the restriction vanishes. Apply
+the same argument to the nonnegative quadratic $D_{\mathbf1}C$ on this
+cone. All three derivatives then vanish there. The binary restriction
+$Au^2+B'uv+Ev^2$ of $Q$ is nonpositive on a generator or, if $A,E>0$,
+at the positive rational minimizer $v/u=-B'/(2E)$. This produces an
+integral $v\ge0$, $v\ne0$, satisfying \eqref{critical}.
+
+If $Q(v)<0$, take multiples. If $Q(v)=0$, $g(x+tv)$ is affine in $t$
+because the quadratic coefficient is $D_xC(v)+Q(v)=0$. Its integer
+strings start on the strips $0\le x_i<v_i$. Minimize the quadratic
+difference there by the binary algorithm. A negative slope gives escape.
+Otherwise repeated subtraction decreases $s$ without increasing cost
+and it suffices to minimize on the strips.
+
+Independently, a nonzero rational kernel vector $D_v C=0$ can be made
+integral, possibly of mixed sign. Write $\Delta_v g(x)=a\cdot x+b$.
+Successive differences change by $h=a\cdot v$. For $h>0$ a minimum
+lies at an endpoint or in $0\le a\cdot x+b\le h$ by the two adjacent
+differences. This slab has recession rank at most two. For $h\le0$ a
+finite string minimizes at an endpoint. Orient any infinite string
+forward. It escapes for $h<0$, or for $h=0$ with negative slope,
+tested on its starting strips. Otherwise the endpoint suffices.
+Endpoints in either orientation fix some coordinate below $|v_i|$.
+The cell cover reduces every resulting problem to the planar solver.
+
+\section{The same isomorphism does both jobs}
+
+Any remaining dangerous $d$ has independent coordinates, hence is
+strictly positive. Rescale to $d=(1,\alpha,\beta)$. Differentiation is
+injective. The rational map
+\[
+  (v,w)\longmapsto D_vC+X_1(w\cdot X)
+       \quad\text{from }\Q^3\oplus\Q^3\text{ to ternary quadrics}
+\]
+has zero kernel. Evaluation first kills $w$ by independence, then
+injectivity kills $v$. Both dimensions are six. Put
+$V=\langle1,\alpha,\beta\rangle_\Q$. Surjectivity gives simultaneously
+\begin{equation}\label{two}
+                 V^2=V,\qquad \ker(Q\mapsto Q(d))=\{D_p C:p\in\Q^3\}.
+\end{equation}
+Here powers of a space mean spans of products. Multiplication by any
+nonzero element of $V$ is injective and hence onto. Thus $V=K$ is a
+cubic field. Reducing the three remaining quadratic monomials computes
+its multiplication table. The second equality will put the unit action
+on the correct coset.
+
+The conjugates $d_i$ are a complex basis by the trace pairing. All are
+singular by rationality. In $C(\sum t_i d_i)$ every repeated-index
+coefficient vanishes by singularity. Thus the answer is
+$\kappa t_1t_2t_3$, with $\kappa\ne0$.
+The rational isomorphism $\Phi(z)=(\Tr(z d_j^{\rm coord}))_{j=1}^3$,
+where $d_j^{\rm coord}$ denotes the $j$th entry of $d$, gives
+$C(\Phi(z))=\kappa\Nm(z)$ and $\kappa=C(\Phi(1))\in\Q$.
+Three real conjugates would put both $d+t d_2\pm t d_3$ in the
+interior for small $t>0$, with values of opposite signs. Hence there
+is one real place. Use $\kappa\Phi^{-1}$ to write
+$C=\kappa^{-2}S|T|^2$ in the real and complex embeddings. Each
+coordinate vector is a nonzero field element in this chart. Neither
+embedding vanishes on it, so $S(e_j)>0$. Thus $S>0$ throughout the
+punctured orthant and $T=0$ cuts out exactly the one exceptional ray.
+
+\paragraph{Completing the cubic.}
+A positive $Q(d)$ would give the regular bound. For negative $Q(d)$
+round $td$ with bounded error. Singularity makes the cubic $O(t)$,
+so $t^2 Q(d)$ wins. At equality \eqref{two} gives the unique rational
+$p$ with $Q=D_p C$. Taylor expansion gives
+\[
+ g(x)=C(x+p)+\ell(x)+b_0,\qquad
+ \ell(x)=L(x)-\dd C_p(x),\qquad b_0=c-C(p).
+\]
+The sign to test belongs to $\ell$, which can differ from $L$.
+
+Let $\psi=\kappa\Phi^{-1}$. Clear denominators so
+$D\psi(\Z^3+p)=z_0+\Lambda\subset\mathcal O_K$ and choose
+$m\mathcal O_K\subset\Lambda$. Dirichlet's theorem gives a norm-one
+unit whose real value is in $(0,1)$ after squaring and inversion as
+needed. A positive power is $1\bmod m\mathcal O_K$ because the residue
+unit group is finite. Both it and its inverse now preserve every residue
+class and hence the shifted lattice. Writing $a\in(0,1)$ for the new
+real value, its action in the original coordinates is
+\[
+ Ux=Bx+(B-I)p,\quad B\in{\rm GL}_3(\Z),\quad
+ (B-I)p\in\Z^3,\quad Bd=ad,\quad C(Ux+p)=C(x+p).
+\]
+
+\paragraph{Which moves are legal.}
+For $\ell(d)=0$ independence forces $\ell=0$. Apply $U$ while it stays
+feasible and strictly lowers $s$. For $\ell(d)>0$ additionally require
+$\ell(Ux)<\ell(x)$. In the first case cost is constant, in the second
+it strictly decreases. In both cases the nonnegative integer $s$
+drops by at least one. The stopping pieces are the orthant intersected
+with any one of
+\begin{equation}\label{exit}
+ (Ux)_i\le-1\ (i=1,2,3),\qquad s(Ux)\ge s(x),\qquad
+ \ell(Ux)\ge\ell(x)\quad\text{(last test only for positive drift)}.
+\end{equation}
+The integer $-1$ implements exact infeasibility. Each recession cone
+misses $d$ because $Bd=ad>0$, $a<1$, and in the last case
+$(a-1)\ell(d)<0$. With a cell $z+Vm$ of a stopping piece, independence
+gives $Vm\ne0$ on the normalized parameter orthant. Thus $C(Vm)$
+has a certified positive minimum $\delta$ there. For $R=\|m\|_\infty$
+a coefficient sum $K_0$ gives
+\[
+                g(z+Vm)\ge \delta R^3-K_0(R^2+R+1).
+\]
+For any supplied threshold $b$ enumerate up to where the right side
+stays above $b$. Zero-dimensional cells are singletons. Every witness
+descends to one of these finitely many witnesses at no greater cost.
+For minimization use $b=g(0)$. The original sublevel need never fit in
+a box.
+
+For $\ell(d)<0$ let $D_1=B^{-1}$ and $h=a^{-1}$. The complex
+multipliers of $D_1$ have modulus $h^{-1/2}$, whence
+$h^{-k}D_1^k e_j\to S(e_j)d/S(d)$. For large $k$ the matrix is
+entrywise positive and $\ell D_1^k-\ell$ is entrywise negative.
+The affine iterate $U^{-k}$ therefore maps $[H,\infty)^3$ into itself
+for large integral $H$ (each positive integral row sums to at least
+three), lowering cost by at least one. Iteration proves escape.
+
+\paragraph{What is searched.}
+The proof can use fields without requiring an oracle for fields.
+Dovetail integer directions, rational translations, integral affine maps,
+mesh refinements and bounds. Verify identities by coefficients, affine
+inequalities on translated orthants by row signs, and growth on cells
+by strict margins. The negative quadratic certificate needs care.
+Positivity of $MC-sQ$ on $F$ alone passes vacuously as a test at zeros
+if there are none. Also certify escape of $C-s$ by an expanding affine
+map, available above with $p=0,\ell=-s$. This forces a leading zero.
+At any such zero round coordinatewise into the orthant with
+$\delta_i\partial_i C(d)\le0$ (downward rounding suffices). Then
+$g(td+\delta)\le t^2Q(d)+O(t)$. This makes acceptance sound even
+without the field promises. The exhaustion of the cases proves a
+successful certificate will be found. It gives no small bound on the
+first unit, the running time, or the printed optimizer.
+
+\section{A half-integral translate with infinitely many minimizers}
+
+Put $\theta^3=2$, $\theta>0$, and $N=x^3+2y^3+4z^3-6xyz$.
+For $p=(1/2,0,0)^t$ on $\N^3$ take
+\[
+        g=8N(X+p)=8N(X)+12x^2-24yz+6x+1 .
+\]
+The entire quadratic is $D_p(8N)$ and the linear term cancels exactly.
+The norm of $(2x+1)+2y\theta+2z\theta^2$ is a positive integer, so
+$g(0)=1$ is minimal. The expanding multiplication and the legal
+contracting step are
+\[
+ M=\begin{pmatrix}1&2&2\\1&1&2\\1&1&1\end{pmatrix},
+ \qquad U X=
+ \begin{pmatrix}-7&12&-4\\-2&-7&12\\6&-2&-7\end{pmatrix}X+
+ \begin{pmatrix}-4\\-1\\3\end{pmatrix}.
+\]
+Here $M$ multiplies by $1+\theta+\theta^2$, inverse to $\theta-1$.
+For $j=1,2,3$ the first columns of $M^j$ are $(1,1,1)$, $(5,4,3)$,
+$(19,15,12)$, none congruent to $e_1$ modulo two. But $M^4\equiv I$
+and $U X=M^{-4}(X+p)-p$. Thus the least usable positive power in
+this cyclic group is four. The points $M^{4j}p-p$ are integral and
+nonnegative, with all coordinates tending to infinity. Running back,
+\[
+ (8000,6350,5040)\longmapsto(36,29,23)\longmapsto(0,0,0)
+                 \longmapsto(-4,-1,3).
+\]
+The last arrow is refused. Accepted heights are $19390,88,0$, all at
+cost one. Adding $x$ permits the same two steps with strict improvement.
+Subtracting $x$ instead gives costs tending to $-\infty$ on the forward
+orbit. The same field, coset and matrix give three different decisions.
+
+In fact the displayed orbit accounts for \emph{all} minimizers.
+Let $W=2(X+p)$ have norm one and let $\epsilon=1+\theta+\theta^2<4$
+(use $\theta<1.27$). The real embedding of $W$ is at least one.
+Choose $m\ge0$ so that the real embedding $S$ of
+$M^{-m}W$ lies in $[1,\epsilon)$. Its complex embedding has modulus
+$S^{-1/2}\le1$. Inverting the three embeddings puts each scaled
+coordinate $x',\theta y',\theta^2 z'$ between $(S-2)/3$ and
+$(S+2)/3$, since three times each scaled coordinate equals $S$
+plus two conjugate terms of modulus at most one.
+Thus the ordinary integral coordinates are all zero or one.
+Of the eight triples only $e_1$ and $(1,1,1)$ have norm one,
+and the latter has real value $\epsilon$. Hence $W=M^m e_1$.
+The parity test forces $4\mid m$. The threshold-one stopping set
+therefore contains exactly one lattice point, the origin.
+
+\section{Where the proof changes}
+
+The chronicle [History] captures the discovery but compresses the
+legality test. Its irrational ray must have \emph{independent}
+coordinates for that six-dimensional argument. Its four pieces and
+preserved polynomial describe zero residual drift. The fifth inequality
+and the inverse map matter for a general objective.
+
+In [R4, Proposition 4.3] one first uses the three mixed derivatives on
+a facet to shear away the term linear in its missing coordinate $h$.
+After the ordinary transverse case, the residual scalar cubic in $h$
+admits a signed finite difference. Its affine correction selects
+escape, slabs or a clipped regular halfspace. The ternary optimizer
+works on the resulting lower-rank cells. In [R5, Sections 3--7] a
+norm face can have two normal variables. A full-span interior node has
+degree five or nine. Theorem 6.1 bounds a shifted quintic tube using
+interpolation and logarithmic estimates. Proposition 7.1 uses the
+Perazzo model for a finite box and finitely many rational slices.
+These are already decisions. An unabsorbed quadratic by itself is
+therefore a poor test for whether optimization remains open.
+
+For a regular singular $k$-flat in $3k$ variables with distinct conjugates
+pairwise disjoint, [Flat, Theorem 71.2] recovers the three slots and a
+Hermitian pencil. In Theorem 73.1 a nontrivial axial quadratic or a
+positive completed slope can force a bounded field row and a dimension
+drop. Only in the last flat branch is there a common minimizing transverse
+center. Lemma 73.3 then uses conjugacy of the three contractions to give
+$f=C(X-e)+\gamma$ over the rationals. Units bring sublevel points into a
+box and eventual signs decide the original inequalities on each orbit.
+Proposition 74.3 has an interval of limiting directions from two fields.
+[Overlap, Theorem 75.1] balances regular overlapping slots; the box
+can lie outside the feasible polyhedron. Theorem 76.2 needs its
+two-character and comparability hypotheses to settle return.
+
+The general sieve [All, Section 21] replaces a single decreasing map by
+finite real tests. A failed stage excludes a witness. When bounded below,
+survival of \emph{every} stage implies a witness under the specified
+inputs, even though the real points can differ. One can search for a
+lattice witness and a failed stage concurrently. The uniform computability
+statement 21.17 assumes (A), the numerical Subspace Theorem input for
+frames and exponential sums, and (S), algebraic independence for
+rationally independent real logarithms of positive algebraic numbers.
+The separate escape decision is unconditional. The half-depth field
+recovery in [Tangent, Theorem 6.1] does not discharge either hypothesis.
+
+We turn to a specific gap in the method at rank six. The all-level
+cutoff [Special] already treats the published septic benchmark. The
+question here is whether an analogue of the ternary \emph{step} can
+work uniformly for the shifted family. We use the benchmark to certify
+a nonempty open family, without transferring its special cutoff to that
+family.
+
+\section{Which quadratic classes can actually persist?}\label{sec:classes}
+
+Let $d=(1,d_1,\ldots,d_{r-1})$ have independent coordinates in its
+real number field $K$. Assume $C$ rational cubic homogeneous,
+$\grad C(d)=0$, and $H=\dd^2 C_d$ positive definite on $E=\{x_0=0\}$.
+It kills $d$. These hypotheses hold at an isolated interior projective
+zero of a locally nonnegative cubic with full rational span. Indeed a
+null transverse direction would leave only an odd cubic on its line,
+forcing a line of zeros. Work in a sufficiently narrow rational cone
+about $d$ with height $t=x_0$. For $f=C+Q+L+c$, $Q(d)=0$, put
+\[
+ g_Q=\dd Q_d|_E,\quad H_0=H|_E,\quad a=-H_0^{-1}g_Q,\quad
+ b_Q=\tfrac12 g_Q^t H_0^{-1}g_Q,\qquad \rho=L(d)-b_Q .
+\]
+Use columns for covectors in this formula. Taylor expansion is exact:
+\begin{equation}\label{exp}
+ f(td+a+y)=t\{\rho+\tfrac12 H_0[y,y]\}+f(a+y),\qquad y\in E .
+\end{equation}
+For a fixed upper threshold, $y$ is bounded at large height. Indeed
+$f(a+y)\ge-K_0(1+\|y\|^3)$ and $\|y\|/t$ can be made sufficiently small
+to absorb the cubic loss. Thus $\rho>0$ closes the end and $\rho<0$
+gives escape by approximating $td+a$ within a sufficiently small fixed
+error. The flow $td$ modulo $\Z^r$ is dense by the character criterion,
+with arbitrarily late visits, and a small height error is absorbed along
+$d$. At $\rho=0$ we obtain $\|y\|\le B t^{-1/2}$. Conversely every
+sufficiently small open ball of rescaled errors is eventually inside
+any level budget $b>f(a)$. All upper bounds can be chosen effectively
+by algebraic inequalities.
+
+\begin{proposition}[The residual slope on the translation quotient]\label{quot}
+Write $V=\sum\Q d_i$ including $d_0=1$, $J(p)=D_p C$. Set
+\[
+ \mathcal D=\{Q:Q(d)=0\}/J(\Q^r),\qquad
+ \dim\mathcal D=\binom{r+1}{2}-\dim V^2-r.
+\]
+The class embeds linearly by $Q\mapsto [a]$ in
+$K^r/(\Q^r+Kd)$ as a rational vector space. The map
+$[Q]\mapsto b_Q\bmod V$ is a well-defined quadratic map to $K/V$.
+Its zero set consists exactly of classes permitting zero drift.
+For each representative the necessary rational $L$ is unique.
+\end{proposition}
+\begin{proof}
+The center equation $Ha=-\dd Q_d$ holds also on $d$, hence everywhere.
+A rational quadratic with zero gradient at $d$ is zero row by row.
+Consequently $a=p+sd$ with $p$ rational gives $Q=-J(p)$ and conversely.
+Also $J$ is injective since $Hp=0$ would put a rational $p$ on $\R d$.
+Evaluation of quadrics has image $V^2$. Replacing $Q$ by $Q+J(p)$
+adds $\dd Q_d(p)+H[p,p]/2$ to $b_Q$, which lies in $V$ by rationality
+and homogeneity. Evaluation of rational linear forms identifies them
+with $V$. This proves all assertions.
+\end{proof}
+
+For $[K:\Q]=r$ the target $K/V$ is zero, recovering [Laws,
+Proposition 10.2]. At $(r,[K:\Q])=(6,7)$, $\dim V^2=7$:
+otherwise $V^2=V$ would give a subfield of degree six. Thus there are
+\emph{eight} parameters and \emph{one} scalar quadratic condition.
+It may be calculated without finding a field unit. On the zero class
+the entire polynomial at zero drift is a rational translate of $C$
+plus a constant, by matching quadratic terms and then evaluating the
+residual linear form at $d$.
+
+\begin{lemma}[One irrational coefficient cannot carry the shift]\label{one}
+In the septic case no nonzero class has
+$a=p+\beta u+s d$ with $p,u\in\Q^6$ and $\beta,s\in K$.
+\end{lemma}
+\begin{proof}
+Translate away $p$. For $\beta\notin\Q$ its seven conjugates are
+distinct by primality. Write $d^{(i)}$ for the conjugate columns.
+Symmetry of the quadratic Hessian and the center equation give
+\[
+ (\beta_i-\beta_j)\,\dd^3 C(u,d^{(i)},d^{(j)})=0 .
+\]
+For $i=j$ the trilinear expression also vanishes by singularity.
+The columns span over the normal closure by the trace pairing.
+Thus $J(u)=0$, so $u=0$. The rational case was already covered.
+\end{proof}
+
+\paragraph{Why a fixed affine return fails.}
+We recall [Laws, Theorems 9.1 and 10.1]. If $A$ is rational and
+$Ad=\lambda d$, then $\lambda V\subset V$. Such scalars form a
+field of degree dividing both $r$ and $[K:\Q]$ by finite-dimensional
+injectivity. The matrix is unique, and $A-I$ is invertible when
+$\lambda\ne1$. A rational affine map carrying even a sequence
+$td+a+o(1)$ with $t\to\infty$ to within $o(1)$ of the same line
+must preserve the line by comparing leading and constant terms.
+For $\lambda\ne1$ the fixed point on the line is rational by inversion.
+For $\lambda=1$ we have $A=I$ and the rational displacement along $d$
+vanishes. In the septic case the multiplier field is already $\Q$,
+so every such linear part is scalar, even for a concurrent shift.
+
+\section{Two restrictions on actual lattice steps}\label{sec:gap}
+
+Here all constants are effective and depend on the fixed algebraic
+data, the width and the grid. In particular they need not be uniform in
+the coefficients of the input cubic.
+
+\begin{theorem}[Height lost in one move]\label{gap}
+Let $D=r+1\ge7$, $[K:\Q]=D$ and let $d$ have full rational span as
+above. For any fixed shift $a$ and fixed rational grid $h^{-1}\Z^r$,
+two distinct points $x,x'$ of
+\[
+     \|x-td-a\|\le B t^{-1/2},\qquad t=x_0\ge1,\quad a_0=0
+\]
+at heights $t\ge s$ satisfy, for sufficiently large $s$,
+\[
+            t-s\ \ge\ c_1 s^{(D-2)/4}.
+\]
+Consequently every strict lowering between late septic witnesses ends
+at height at most $C_1 t^{4/5}$. The same upper bound covers bounded
+targets after increasing $C_1$.
+\end{theorem}
+\begin{proof}
+The $D$ conjugate columns span by trace duality. Their one relation
+has all coefficients nonzero by transitivity, so any $r$ are independent.
+Over a normal closure choose a nonzero linear form annihilating $D-2$ of the
+columns. Put $v=x-x'=(t-s)d+O(Bs^{-1/2})$. Grid separation gives
+$t-s\gg_h1$ once $s$ is large. Some conjugate form does not annihilate
+$d$, hence does not vanish on $v$ for large $s$. Since $v$ is rational
+no conjugate vanishes. This is the only nonvanishing required.
+Clearing fixed denominators, the norm is a nonzero integer. Among the
+conjugates the fraction $(D-2)/D$ annihilating $d$ gives
+$O(s^{-1/2})$, the other $2/D$ give $O(t-s)$. Raising the resulting
+bound to $D$ divided by the normal field degree yields
+$1\ll(t-s)^2s^{-(D-2)/2}$. This is the central product argument of
+[Cycles] and [Cusps] applied to a difference, so every shift cancels.
+\end{proof}
+
+\begin{corollary}[Changing the map at every point]\label{moving}
+In the septic case suppose $x'=Ax+q$ is a lower witness, $A\ne0$
+integral, $q$ integral, and $\HH=\max(1,\|A\|_\infty,\|q\|_\infty)$
+uses entry maxima. Then $\HH\gg t^{1/7}$. If $A$ is unimodular then
+$\|A^{-1}\|_\infty\gg t^{1/5}$ whenever $\|q\|_\infty=O(t^{4/5})$.
+\end{corollary}
+\begin{proof}
+Put $\pi z=z-z_0d$. Since $x=td+O(1)$ and $\pi x'=O(1)$,
+$\|\pi A d\|\ll\HH/t$. A nonzero entry belongs to a fixed fractional
+ideal of $K$ and each of its other six conjugates is $O(\HH)$.
+The norm gives $\HH^{-6}\ll\HH/t$. Otherwise $A=kI$ for a nonzero
+integer $k$. Then $|q_0|=|s-kt|\ge t-O(t^{4/5})$ by Theorem~\ref{gap}.
+The inverse estimate follows from $x=A^{-1}(x'-q)$.
+\end{proof}
+
+These statements include points selected by arbitrary tests and maps
+chosen after seeing the point. They give a reduction to isolated
+witnesses. For instance, let $0<\epsilon<1/4$. Above a computable
+height $s$ there is no second hit up to $s^{5/4-\epsilon}$. More
+generally the number of hits up to $T$ is effectively $O(1+\log\log T)$
+for $T\ge3$, by iteration. Neither assertion bounds the first or the
+last isolated hit. An upper bound on the size of a map is an additional
+hypothesis, not an arithmetic consequence of finding the field.
+
+\section{Can a nonlinear move replace the unit?}\label{sec:nonlinear}
+
+We now address the real part of the original certificate. In rank
+three the direction is missing from the recession cones of the stops.
+Consequently even on the real horn, sufficiently late points admit
+a move (one may use the real failure test $(Ux)_i<0$). Here we allow
+an arbitrary finite list of polynomial moves, selected by any rule.
+We require only that they stay in the prescribed sublevel and lower
+height. In particular, no polynomial symmetry is assumed.
+
+Fix the stationary septic setting of Section~\ref{sec:classes} with
+$\rho=0$, $[Q]\ne0$, and a narrow closed rational polyhedral cone
+about $d$, truncated by $t\ge H_*$ for some positive integer $H_*$.
+Write $P$ for this domain. For $R=G+J+M+c'$ a rational polynomial
+of degree at most three in descending homogeneous parts define
+$\mathcal B$ by the linear conditions
+\begin{equation}\label{bounded}
+ \grad G(d)=0,\quad \dd^2G_d\,a+\grad J(d)=0,\quad
+ \tfrac12\dd^2G_d[a,a]+\dd J_d(a)+M(d)=0 .
+\end{equation}
+It is exactly the space of polynomials bounded on the solid tube
+$td+a+t^{-1/2}z$ for $z$ in a fixed open bounded ball of $E$.
+Indeed compare positive powers of $\sqrt t$ on this ball, using
+Euler's identity. The middle equation evaluated on $d$ includes
+$J(d)=0$. Both $1$ and $f$ belong to $\mathcal B$.
+
+\begin{theorem}[A finite list through degree three]\label{poly}
+Fix rational $b>f(a)$. Suppose a finite list of rational polynomial
+maps of degree at most three has the following property. For every
+sufficiently high real $x\in P$ with $f(x)=b$, some map $P_j$ gives
+\[
+            P_j(x)\in P,\qquad f(P_j(x))\le b,\qquad
+                         (P_j(x))_0<x_0 .
+\]
+Then a map used on arbitrarily high points has every coordinate
+in $\mathcal B$. If $\mathcal B=\langle1,f\rangle_\Q$, it supplies
+a single rational point of $P$ of cost at most $b$, constant on the
+entire level. If moreover the maps send $\Z^6$ into itself and
+$b=f(u)$ for \emph{any} $u\in\Z^6$, that point is integral.
+In this latter setting such a finite list exists if and only if a
+feasible integer answer at the threshold already exists.
+\end{theorem}
+
+\begin{proof}
+Write $q(z)=H_0[z,z]/2$ and let $\Sigma=\{q(z)=b-f(a)\}$ in $E$.
+It is a positive-radius ellipsoid. For each $z\in\Sigma$ there are
+points $x=td+a+t^{-1/2}z_t$ of the exact level for all sufficiently
+large $t$, with $z_t\to z$. Substitute $z_t=\lambda_t z$ in
+\eqref{exp} and use the nonzero derivative at $\lambda=1$ of
+$\lambda^2 q(z)$. The cone contains these points eventually.
+For each map take the set of limiting $z$ where it succeeds along
+some such sequence (allow arbitrary errors tending to $z$). These
+sets are closed by diagonal selection and cover $\Sigma$. One has
+relative interior. Fix that map $P_j=R$ and work on this patch.
+Polynomial identities on an open patch extend to the ellipsoid by
+real analyticity.
+
+Let $R_3,R_2,R_1$ be the symmetric multilinear tensors evaluated
+diagonally in $R$. Since outputs in $P$ have norm $O(t)$, the terms
+of orders $t^3,t^2,t^{3/2}$ in succession force
+\[
+ R_3(d,d,d)=0,\quad 3R_3(d,d,a)+R_2(d,d)=0,\quad
+ R_3(d,d,z)=0 .
+\]
+The last linear identity extends to all of $E$, hence $R_3(d,d,-)=0$
+on the whole space and $R_2(d,d)=0$. The remaining expansion is
+\begin{align*}
+ R(x)&=t m+\sqrt t\,N(z_t)+R(a)+3R_3(d,z_t,z_t)+O(t^{-1/2}),\\
+ m&=3R_3(d,a,a)+2R_2(d,a)+R_1(d),\\
+ N(z)&=6R_3(d,a,z)+2R_2(d,z).
+\end{align*}
+All lower terms are uniform on compact sets of $z_t$. If $m=N=0$
+then every coordinate is bounded on the solid tube, as desired.
+
+Otherwise restrict to a smaller patch on which the first nonzero
+coefficient never vanishes. Along successful sequences the output
+height tends to infinity. By \eqref{exp}, $\pi R(x)\to a$. Thus
+$\pi m=0$, $\pi N=0$ identically by linearity and
+\[
+                  \pi R(a)+3\pi R_3(d,z,z)=a\qquad(z\in\Sigma).
+\]
+A quadratic constant on a centered ellipsoid is a multiple of its
+defining form by homogeneity. Write $C(x)=T(x,x,x)$. By polarization
+there is a vector $w_1$ over $K$ with
+\[
+      R_3(d,v,w)-w_1 T(d,v,w)\in\C d \quad\text{for all }v,w .
+\]
+Indeed $q(z)=3T(d,z,z)$, the ratio can be read at a nonzero rational
+transverse vector, and both tensors vanish with two copies of $d$.
+
+\paragraph{The seven conjugates force one coefficient.}
+Denote the conjugate columns by $d_i$ in this paragraph. Conjugating
+gives corresponding vectors $w_i$ at all sites. For $i\ne j$ the
+functional $T(d_i,d_j,-)$ is nonzero by the Hessian kernel at $d_i$.
+Evaluating the two congruences on the same triple therefore gives
+$w_i-w_j\in\langle d_i,d_j\rangle$. The affine lines
+$w_i+\C d_i$ meet pairwise. Any three directions are independent, so
+three such lines cannot form a triangle. Their common point $w_*$ is
+unique and Galois fixed, hence rational. Now $R_3-w_* T$ at
+$(d_i,d_j,-)$ lies in both distinct directions and vanishes. It also
+vanishes for repeated indices. Spanning gives $R_3=w_*T$.
+
+Subtract $w_*(f-b)$ from the map. This preserves every value on the
+level and leaves a rational quadratic map with bilinear part $D$.
+The preceding expansion, or direct comparison of $t^2$ and $\sqrt t$
+after projecting, gives $D(d,d)=0$ and $D(d,-)\subset\C d$.
+Conjugate and use the same two-line intersection for $D(d_i,d_j)$.
+Hence $D=0$. The remaining affine map sends a sequence approaching
+the center line at infinity back to within $o(1)$ of it. Since $[Q]\ne0$,
+the affine obstruction of Section~\ref{sec:classes} makes this map the
+identity. Strict decrease on the level is impossible, a contradiction.
+
+Thus the bounded alternative holds. If the bounded space is as stated,
+$R=v+w f$ for rational vectors $v,w$. Its constant value $v+w b$
+is feasible by any success, and equals $R(u)$ whenever $f(u)=b$.
+Conversely a constant feasible integral map lowers every sufficiently
+large height.
+\end{proof}
+
+\begin{corollary}[A real tail with no such descent]\label{empty}
+Under the dimension-two hypothesis of Theorem~\ref{poly} there
+are rational truncations with a nonempty unbounded real level and
+no degree-three list of the stated lattice-preserving kind, even
+allowing moves to a strictly lower cost.
+\end{corollary}
+\begin{proof}
+Choose $b=f(u)>f(a)$ with $u$ integral, for example along multiples of
+a rational interior vector where $C>0$. Before truncation, the
+sublevel at heights $t\ge1$ has only finitely many lattice points.
+Indeed apply Schmidt's Subspace Theorem [Schmidt] to $(x,1)$ and
+the seven independent algebraic linear forms
+\[
+          x_0,\quad x_j-d_j x_0-a_j X_6\ (1\le j\le5),\quad X_6 .
+\]
+Their product is $O(t^{-3/2})$. No proper rational subspace holds
+arbitrarily late points, since division of a rational affine equation
+by $t$ would annihilate $d$ or leave an impossible constant equation.
+Take $H_*$ above the finite exceptions. The ellipsoid construction
+still supplies the whole late real level. Theorem~\ref{poly} excludes
+the list. This choice of $H_*$ is existential. No effective Subspace
+Theorem is being used.
+\end{proof}
+
+The distinction between the two tests matters. Theorem~\ref{poly}
+requires coverage of a real level, even though the moves preserve
+integrality. It does not rule out arithmetic partitions that discard
+real points first. Theorem~\ref{gap} and Corollary~\ref{moving} apply
+directly on the grid. The degree-three restriction concerns the maps,
+not the tests selecting them.
+
+\section{A nonempty family and an exact replay}\label{sec:replay}
+
+Take $r_0=\sqrt[7]2$, $d=(1,r_0,\ldots,r_0^5)$. Use the signed septic
+leading coefficients of [Data] in lexicographic nondecreasing triples
+of indices $0,\ldots,5$. To make the example unambiguous the list is
+\[
+\begin{array}{rrrrrrrrrrrrrr}
+0&16&0&-4&2&16&0&-4&-4&-24&6&0&-8&-6\\
+-4&0&4&-22&6&0&6&8&2&8&-6&4&8&6\\
+-4&-2&-4&-6&-8&8&-10&0&0&4&-6&8&14&-16\\
+-2&4&-1&-4&8&2&1&0&0&-3&4&3&0&4 .
+\end{array}
+\]
+Eisenstein gives degree seven. Direct reduction modulo $r_0^7-2$
+gives zero gradient and positive leading principal minors on $E$.
+Let $Q_i$ be the following ordered basis modulo translations:
+\begin{gather*}
+ x_1^2-x_0x_2,\quad x_1x_2-x_0x_3,\quad x_1x_3-x_0x_4,\quad
+ x_1x_4-x_0x_5,\\
+ x_2^2-x_0x_4,\quad x_2x_3-x_0x_5,\quad x_2x_4-x_1x_5,\quad
+ x_2x_5-2x_0^2 .
+\end{gather*}
+They vanish at $d$ and have joint coefficient rank fourteen with
+the six derivatives of $C$. Form $A$ with columns $\dd (Q_i)_d|_E$,
+$W=A^t H_0^{-1} A$, and take $S=[r_0^6]W$ entrywise. Thus
+$Q=\sum z_i Q_i$ admits zero drift precisely when $z^t S z=0$.
+The signs of the leading principal minors of $S$ are
+$+,+,-,+,-,-,+,-$, giving three positive and five negative pivots.
+For each such $z$ use $L$ whose coefficients are the first six power
+coefficients of $z^t W z/2$, and take $c=0$.
+
+The companion \texttt{check.py} records the five nonzero entries of
+a rational isotropic $z_*$ from [Data], with the opposite sign for
+the quadratic from the signed objective. It also checks the independent
+isotropic point
+\[
+      z'=S_{88} z_*-2(e_8^t S z_*)e_8
+\]
+in one-based parameter indices. For either point, the rational space
+of leading cubics singular at $d$ has dimension fourteen. With the
+twenty-one quadratic and six linear coefficients there are forty-one
+columns left in \eqref{bounded}, excluding constants. Reduction of the
+coefficient matrix modulo $1000003$ gives rank forty in both cases,
+with all denominators invertible. This gives a lower bound over $\Q$.
+The constructed $f$ gives the matching upper bound. Hence
+$\mathcal B=\langle1,f\rangle_\Q$ exactly. Reversing the sign
+of the quadratic and of the center gives the same dimensions via
+$x\mapsto-x$ and $f(x)\mapsto-f(-x)$, so this also covers the original
+sign convention.
+
+The entries of this matrix depend polynomially on $z$. A nonzero
+maximal rank-forty minor at $z_*$ stays nonzero on a nonempty Zariski
+open subset of the isotropic cone. Rational points are dense there in
+the Zariski sense, by taking the second intersection of lines through
+the smooth rational point $z_*$ with the quadric. This proves a family
+of obstructions. The fixed leading cubic and the two finite tests do
+not classify other septics.
+
+\paragraph{What the obstruction leaves.}
+A return inside the same shifted tube must skip a power of the starting
+height. A finite polynomial replacement through degree three on the
+whole real level would already have to know a feasible point in the
+case just exhibited. A method that first excludes real inputs using
+arithmetic information, changes the state space, or treats a single
+isolated visit directly lies outside this result. Theorem~\ref{allheight} takes the last route. It bounds even an
+isolated visit for general noncentral stationary septic data on a
+fixed supercritical level. The source map distinguishes this question
+from exact contact, the already treated special families and the
+conditional arbitrary-rank procedure.
+
+\section{When the second operation is impossible}\label{balances}
+
+After subtraction fails, does the direction tell us how to multiply?
+Does that multiplication act on the problem we have to solve?
+In three variables the same six columns settle the first question
+and remove the quadratic obstruction to the second. A further
+coincidence involves volume.
+
+\begin{proposition}[Three counts at an ordinary end]\label{counts}
+In Section~\ref{sec:classes} let $m_2=\dim_\Q(V^2/V)$ and
+$q_2=\dim_\Q\mathcal D$. Then
+\[
+ m_2+q_2=r(r-3)/2.
+\]
+At zero drift, for fixed $b>f(a)$, the real sublevel in a sufficiently
+narrow cone between heights $T$ and $2T$ has volume asymptotic to a
+positive constant times
+\[
+ T^{(3-r)/2}=T^{-(m_2+q_2)/r}.
+\]
+If a real linear $B$ preserves $C$ and $Bd=\lambda d$ with
+$\lambda>0$, then $|\det B|=\lambda^{(3-r)/2}$. Hence a unimodular
+contraction of this kind requires $r=3$.
+\end{proposition}
+\begin{proof}
+Subtract $\dim V=r$ in Proposition~\ref{quot}. For volume set
+$t=Tu$, $y=T^{-1/2}v$ in \eqref{exp}. The limiting cross sections
+$uH_0[v,v]/2\le b-f(a)$ have null boundary and positive volume.
+A uniform bound on the rescaled sections follows from the cone
+estimate. The Jacobian gives the exponent. Differentiating twice gives
+$\lambda B^t H B=H$. On the quotient by $\R d$ the induced map is
+$\lambda^{-1/2}$ times an isometry. Include the axial factor $\lambda$.
+\end{proof}
+
+For a homogeneous form of degree $k\ge3$ with the same Hessian
+hypothesis the factor in the Hessian identity is $\lambda^{k-2}$.
+Unimodularity with $0<\lambda<1$ requires $(k-2)(r-1)=2$. This leaves
+the binary quartic and ternary cubic. This necessity test neither
+produces a quartic return nor applies unchanged to higher-dimensional
+flats. Compare the contact inequality and equality recurrence in
+[Rigidity, \S5].
+
+For $(r,[K:\Q])$ equal to $(3,3)$, $(5,5)$, $(5,9)$ and $(6,7)$ the pairs
+$(m_2,q_2)$ are respectively $(0,0),(0,5),(4,1),(1,8)$.
+In the nonic case, if a nonzero functional killed $V^2$, the pairing
+$(u,v)\mapsto\ell(uv)$ on the field would be nonsingular with a
+five-dimensional totally isotropic subspace in dimension nine.
+This is impossible. Each new independent product uses one
+dimension which could otherwise have supported a nonremovable
+quadratic. Even perfect closure of products in the quintic case leaves
+five such dimensions. Even a rational center cannot repair the
+determinant in rank five.
+
+Small volume is no integer exclusion. An isolated visit can outlast
+any argument about the spacing of two visits. In [Operations,
+Theorems 4.1 and 5.1] the test is a fixed recurrence, and its
+Sections 6--7 show how two choices on a flat can avoid that test.
+In [Aligned, Theorem 3.4] several distinct pure cubic blocks share one
+coordinate. Criticality gives each block a rational origin for that
+coordinate even when the origins differ. Two comparisons then bound
+height. These examples make it important to specify which operation
+is impossible.
+
+Can a single high point give us a \emph{proper equation that the same
+point satisfies}? The integer to decrease is then the dimension of
+its possible locus. A rational polynomial tending effectively to zero
+on a fixed grid will do, provided it remains nonzero in the coordinate
+ring of the current component. Counting conditions at seven sites
+separately can fail this last test. We will use the fact that some
+of the tests are the very same linear functional. The gain survives
+passage to each divisor.
+
+\section{A single visit on the septic level}\label{result}
+
+Take the data of Section~\ref{sec:classes} with $r=6$, $[K:\Q]=7$,
+$\rho=0$. Fix $b\in\Q$, $b>f(a)$. Write $s$ for the homogenizing
+variable and
+\[
+ F=s^3(f(X/s)-b),\qquad
+ X_b=V(F)\subset\mathbb P^6,\qquad Y=V(C)\subset\mathbb P^5.
+\]
+We keep $X$ for the six spatial coordinates. Write $P_i$ for the seven
+conjugate directions at $s=0$. They form a projective frame. Indeed
+they span by trace duality, and transitivity makes every entry of
+their unique dependence nonzero. Work over an algebraic closure unless
+rationality is specified.
+
+\begin{theorem}[Confinement to dimension three]\label{third}
+For every such input there is an algorithm producing a rational
+algebraic set $Z_b\subset\{f=b\}$ of dimension at most three and a
+computable height bound beyond which every point of the level on a
+specified rational grid in the end lies in $Z_b$. More precisely, for
+every geometrically integral rational divisor $D$ of $X_b$ meeting
+the affine chart and containing the frame, a rational polynomial
+nonzero on $D$ can be computed which is $O_B(t^{-1/2})$ on its affine
+points with $\|y\|\le B t^{-1/2}$. The implied constant is effective.
+The equations are independent of the grid. For a supplied width the
+height bound can be taken polynomial in the grid denominator and
+$1+B$, with exponents depending on the fixed data.
+\end{theorem}
+
+The previous reduction [Cycles, effective reduction to curves or
+named infinity incidences] can leave a fourfold containing a frame
+secant at infinity. On actual cubic levels its test (PC5) cuts a
+principal component of degree $3M$ if the relative weighted order
+$w$ of its equation satisfies $w/M<243/112$. We prove principality
+and the bound $w/M\le9/4$. Since $9/4>243/112$, the geometry alone
+does not finish the proof. We recover the missing amount by comparing
+two sites at a time. The simultaneous monomial calculation comes from
+[Chords, Lemma 2.1]. The count below concerns all degrees on each
+divisor, including coincident transverse centers. It uses no modular
+rank hypothesis on the signed example.
+
+\paragraph{How a strict condition acts.}
+At $P_i$ write $X=U d^{(i)}+s a^{(i)}+z$ with $z$ in a transverse
+complement. In the chart $U=1$ give $s,z$ weights $2,3$ respectively.
+The weight-six initial form of $F$ is
+\[
+ q_i(z)+\delta_i s^3,\quad q_i(z)=\tfrac12 H_i[z,z],\qquad
+ \delta_i=f(a^{(i)})-b\ne0.
+\]
+All $q_i$ have rank five. Changing the transverse complement or the
+representative of the center along the axis leaves the filtration
+unchanged. On a closed subvariety at the site take the image filtration
+in its local ring. A degree $n$ homogeneous section of order $>2n$
+restricts in affine coordinates to $O_B(t^{-1/2})$ at the physical end.
+Indeed $s=1/t$ and $z=y/t=O_B(t^{-3/2})$ in this chart, and
+dehomogenizing costs $t^n$. One only needs a polynomial identity modulo
+the local equations and monomials of weight $>2n$. Inverses of local
+units can be expanded to this finite order. Thus the bound follows by
+summing finitely many absolute coefficients, with polynomial dependence
+on $1+B$. A rational polynomial with coefficient denominator $A$ has
+values in $(Ah^n)^{-1}\Z$ on $h^{-1}\Z^6$. Strict decay forces exact
+vanishing once the bound is smaller than this spacing.
+
+On $X_b$ itself there are already strict sections. The initial ring
+at each site is a domain by rank five. Its Hilbert series is
+$(1-u^6)/((1-u^2)(1-u^3)^5)$. The length through weight $2n$ is
+$(32/81)n^5/5!+O(n^4)$, while the global dimension has coefficient
+$3$ in the same units. Since $7\cdot32/81<3$, solve the seven finite
+linear systems jointly. The issue is to repeat this on \emph{every}
+four-dimensional component of the cut.
+
+\section{Every divisor and its worst possible order}\label{geo}
+
+\begin{lemma}[Factoriality from the frame]\label{factor}
+The homogeneous coordinate rings of $Y$ and $X_b$ are factorial over
+the algebraic closure.
+\end{lemma}
+\begin{proof}
+Project from a marked node. In suitable coordinates the two equations
+are
+\[
+ Uq(z)+c(z),\qquad Uq(z)+p(z,s),\qquad p(z,0)=c(z),
+\]
+where $z$ has five entries. Here $q$ is nonsingular. The first cubic
+is irreducible. In a linear times quadratic factorization a marked node
+cannot be on both factors by rank, or on the linear factor alone by
+singularity. The quadratic factor would be singular at a spanning set.
+Irreducibility of the second follows by setting $s=0$.
+
+Write $R=\overline{\Q}[z]/(q)$. This is factorial. Indeed split off
+a hyperbolic pair so $q=z_1z_2+q'(z_3,z_4,z_5)$. The element $z_1$ is
+prime by rank three, and inverting it gives a Laurent polynomial ring.
+Here and below we use the elementary localization criterion for a
+Noetherian domain. If inverting a prime element gives a factorial ring,
+the original ring is factorial. To see this, remove powers of that prime
+from representatives of irreducible factors upstairs. Divisibility by
+each such representative descends after clearing denominators and
+cancelling the prime, so each is prime downstairs. Units upstairs
+are units times powers of the inverted prime.
+
+We claim that $\bar c$ is irreducible in $R$. It is nonzero, and a
+factorization would have a homogeneous linear factor, say
+$\bar c=\bar l\,\bar g$ with $g$ quadratic. Project the other six
+nodes to the smooth projective quadric $q=0$ in $\mathbb P^4$.
+They form a frame, by projection of the original frame. They are
+ordinary double points of $c|_{q=0}=0$. Indeed near each, take $q$
+as one local coordinate on the projective base. Absorb the terms
+of $c$ divisible by that coordinate into $U$. The equation becomes
+a hyperbolic pair plus the restriction to the quadric. The rank-five
+Hessian leaves rank three on this restriction.
+
+None of these six points can lie on $l=g=0$, where the product has
+quadratic rank at most two. At most one can lie on $l=0$ alone,
+since the hyperplane would have to be tangent there. In fact we can
+exclude this last exception as follows. At each point on $g=0$ alone
+the direction is an eigenvector of the self-adjoint operator
+$q^{-1}g$ (using symmetric matrices). All six would force this
+operator to be scalar by the frame property. If there are just five,
+they give an eigenbasis consisting entirely of isotropic vectors.
+Distinct eigenspaces are orthogonal, so each eigenspace is nondegenerate.
+At an isotropic eigenvector $v$ the quadratic tangent of the restriction
+of $g$ on $q=0$ is induced by $g-\lambda q$ on
+$v^\perp/\langle v\rangle$. Rank three forces the eigenspace to have
+dimension at most two. Dimension one is impossible for a nondegenerate
+space spanned by an isotropic vector. Five cannot be partitioned into
+pairs. This proves the claim.
+
+The class of $p$ in $R[s]$ is also irreducible, since any homogeneous
+factorization specializes at $s=0$ to one of $\bar c$ with both
+positive degrees retained. Hence $q$ is prime in each cubic ring by
+reduction modulo $q$. Inverting $q$ eliminates $U$ and leaves a
+localized polynomial ring. Apply the same criterion.
+\end{proof}
+
+\begin{lemma}[Seven intrinsic orders]\label{cremona}
+Let a nonzero degree $M$ form on $Y$ have ordinary local order at least
+$j$ at all seven nodes, measured in the local rings of $Y$. Then
+$4j\le3M$.
+\end{lemma}
+\begin{proof}
+Use frame coordinates $x_1,\ldots,x_6$ with seventh point
+$\mathbf1$. The six coordinate singularities make $C$ squarefree
+in the sense that each monomial uses three distinct variables. Put
+\[
+ C'(y)=\Big(\prod_i y_i\Big) C(1/y_1,\ldots,1/y_6).
+\]
+This is again an irreducible cubic, since inversion is an isomorphism
+on the torus and $C'$ has no coordinate factor. Indeed for each $i$
+some triple misses $i$ by irreducibility of $C$. The seventh point is
+still an ordinary node. No pair $y_i=y_k=0$ lies identically on $C'$.
+Otherwise all original triples containing both $i,k$ would vanish,
+putting the $k$-th direction in the transverse Hessian kernel at $i$.
+
+For a representative $G_M$ of the given section put
+$P=(\prod y_i)^M G_M(1/y)$. In the ring of $C'$ this is divisible
+by $(\prod y_i)^j$. Here intrinsic order is essential. Invert all
+variables except $y_i$. Substitution into the $i$-th chart sends
+$x_k/x_i$ to $y_i/y_k$ for $k\ne i$. The original local equation
+vanishes after substitution. The order-$j$ condition thus gives
+divisibility by $y_i^j$, since the remaining prefactor is a unit
+and local denominators have nonzero constant term modulo $y_i$.
+Equivalently one may use the truncated chart identity modulo the
+$j$-th power of its maximal ideal. This divisibility descends before
+localization. Modulo $y_i$ each $y_k$ is a nonzero divisor by the
+pair test above and polynomial cancellation, hence also modulo
+$y_i^j$ by induction. The same cancellation combines all six factors.
+
+We obtain a nonzero section of degree $L=5M-6j$ on $C'$ of order
+at least $j$ at $\mathbf1$. At an ordinary node of any irreducible
+cubic $Uq+c$ such a section has order at most $3L/2$.
+Indeed if its order exceeds $L$, its chart polynomial of degree
+at most $L$ lies modulo terms of degree $>L$ in $(q+c)$.
+Taking homogeneous pieces puts each piece in $(q,c)$, hence after
+rehomogenization the section lies in $(q)$ on the cubic.
+The order of $q$ there is exactly three since $q=-c$ in the chart
+and $q\nmid c$. Orders add because the tangent ring is a domain.
+Divide by $q$ and induct on $L$. Thus $2j\le3(5M-6j)$, as required.
+\end{proof}
+
+Let $D$ be as in Theorem~\ref{third}. Lemma~\ref{factor} gives a
+single homogeneous generator $G$ of degree $M$ modulo $F$. It can
+be chosen rationally since the first nonzero graded piece of its
+ideal is a line defined over $\Q$. Its restriction to $Y$ is nonzero,
+as $D$ is distinct from $Y$. All weighted orders $w$ of $G$ on $X_b$
+agree by conjugacy. Setting $s=0$ leaves ordinary order at least
+$\lceil w/3\rceil$ on $Y$. Lemma~\ref{cremona} gives
+\begin{equation}\label{worst}
+                     w\le 9M/4 .
+\end{equation}
+
+\section{How much one chord saves}\label{joint}
+
+Let $H_n$ be the degree $n$ piece of the homogeneous ring of $X_b$.
+In $H_n^\vee$ let $J_i(n,l)$ annihilate sections of order $>l$ at
+$P_i$. Thus it is the span of coefficient tests through weight $l$.
+For different $i,j$ put
+\[
+ p(n,l)=\dim(J_i(n,l)\cap J_j(n,l)),
+\]
+suppressing the pair. We distinguish the case when the two center
+vectors $(a^{(i)},1),(a^{(j)},1)$ agree modulo the two point vectors
+from the case when they do not. Call the former case agreement.
+
+\begin{lemma}[Relative saving]\label{save}
+For fixed $M,w$ and $n\to\infty$,
+\[
+ p(n,2n)-p(n-M,2n-w)=
+ \gamma(2w/3-M)\frac{n^4}{4!}+O(n^3),\quad
+ \gamma=\begin{cases}
+ 1/27&\text{with agreement},\\
+ 1/36&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Take coordinate vectors along the two points, with variables $U,V$,
+and along the two centers, with variables $A,B$. Without agreement
+these four are independent. Complete by three spatial vectors with
+variables $L,R,S$. With agreement take one common center $A$ and four
+spatial vectors $L,R,S,W$. The coefficient of $UV$ in $F$ is a
+nonzero linear functional by the rank-five Hessian at the first site.
+It kills both points and both centers since the centers are in the
+respective homogeneous Hessian kernels. Choose the completion so
+that the coefficient is $L$. There are no $U^2,V^2$ terms.
+
+At the first site $U$ has weight zero, $A$ weight two and all others
+weight three. At the second site use $V$ and $B$ in these roles,
+using $A$ again in the agreement case. Indeed one can subtract the
+local center from the other center to obtain a spatial vector.
+The change from the center variable to the sum of both is triangular
+for this filtration. Every term of $F$ has both weights at least six.
+Reduction of $UVL$ lowers the sum of the exponents of $U,V$ and
+does not lower either weight. The monomials avoiding $UVL$ give a
+simultaneous basis as in [Chords]. To check the local assertion, the
+initial equation at either end also has leading monomial $UVL$ for an
+order prioritizing that exponent sum. Its quotient injects into the
+localization at the point coordinate since the initial equation has
+a nonzero pure center cube. Hence a homogeneous standard sum of lowest
+weight survives dehomogenization in the initial ring. This proves the
+assertion also for the common center.
+
+Write $N$ for the degree and $k=3N-l$. A joint test corresponds to
+a standard monomial whose exponents satisfy
+\[
+               3u+a\ge k,\qquad 3v+b'\ge k ,
+\]
+where $b'$ is the exponent of $B$, or $a$ with agreement.
+We need $k=N+O(1)$. Terms with $u=0$ or $v=0$ have all but a bounded
+number of letters equal to one center, and contribute $O(1)$.
+Otherwise $L$ is absent. Without agreement sum
+\[
+ \binom{N-\lceil(k+2a)/3\rceil-\lceil(k+2b')/3\rceil+3}{3}
+\]
+over $a,b'\ge0$, taking binomials as zero below the required degree.
+This distributes the remaining letters among $U,V,R,S$ after fixing
+the minimum exponents. With agreement the corresponding sum over
+$a\ge0$ is
+\[
+ \binom{N-a-2\lceil(k-a)/3\rceil+4}{4}.
+\]
+The harmless extension past a zero minimum changes only $O(1)$ terms
+of bounded size, since then $a$ or $b'$ is at least $N-O(1)$.
+
+For clarity we calculate through the second coefficient. Put
+$D_0=N-2k/3$. Without agreement split both exponents as $3i+e$
+with $0\le e<3$. For each residue pair the sum is the coefficient
+of $x^d$ in
+\[
+ (1-x)^{-4}(1-x^2)^{-2},\qquad
+ d=N-\lceil(k+2e)/3\rceil-\lceil(k+2e')/3\rceil .
+\]
+This coefficient is $d^5/(4\cdot5!)+c_1 d^4+O(d^3)$ with constant
+$c_1$, since the pole at $-1$ has order two. The average of $d-D_0$
+is independent of $k\bmod3$ because the three rounding errors
+permute. With agreement the series for each residue is $(1-x)^{-6}$
+at $d=N-e-2\lceil(k-e)/3\rceil$, with the same independence of the
+average shift. Thus the two answers have the form
+\[
+ \kappa D_0^5/5!+c_2 D_0^4+O(N^3),\qquad
+ \kappa=9/4\ \text{or}\ 3
+\]
+respectively, with $c_2$ fixed in each case. The two values of $D_0$
+in the claimed difference are $n/3$ and $n/3+M-2w/3$. This gives
+$\gamma=\kappa/81$.
+\end{proof}
+
+There is a small but important distinction between testing a section
+on $D$ and testing a representative on the level. Let $J_i^D$ be the
+analogous tests through $2n$ on $H_n/GH_{n-M}$, viewed inside
+$H_n^\vee$. Then
+\[
+ J_i^D=J_i(n,2n)\cap(GH_{n-M})^\perp
+ \quad\text{for }w\ge2M.
+\]
+Indeed one inclusion holds by restriction. For the other, every local
+multiple of $G$ modulo weights $>2n$ is represented by a global
+multiple of that degree if $w\ge2M$. Its multiplier needs only weights
+$\le2n-w$, hence ordinary degree $\le n-M$ in the chart, and can be
+homogenized. We will use this assertion only for $w\ge2M$.
+In this range pullback under multiplication by $G$ sends the joint
+tests to $J_i(n-M,2n-w)\cap J_j(n-M,2n-w)$ by additivity of order.
+The kernel consists of joint tests on $D$. Thus Lemma~\ref{save}
+is a lower bound for $\dim(J_i^D\cap J_j^D)$. This is why the overlap
+survives imposing the additional equation.
+
+\begin{lemma}[Eleven usable pairs]\label{edges}
+The rank of the sum of the seven $J_i^D$ is at most the sum of their
+dimensions less the sum of eleven pair intersection dimensions, up to
+an additive constant, when $w\ge2M$.
+\end{lemma}
+\begin{proof}
+First consider three sites for which the spatial trilinear polar is
+nonzero. The triple intersection of their $J_i(n,2n)$ has dimension
+at most one. Use their point coordinates $U,V,W$, any one vector with
+$s=1$, and a spatial completion. The only term of $F$ of degree three
+in $U,V,W$ is a nonzero multiple of $UVW$. Thus the quotient is
+spanned by monomials missing at least one of these three letters.
+At a missing site every spatial letter in such a monomial has weight
+three, and the remaining nonspatial letter has weight at least two.
+Here one must choose the complement at the missing site to contain
+the other spatial basis vectors. The center at that site may be
+adjusted along its point to belong to the same complement extended
+by the nonspatial letter. Consequently every monomial except possibly
+the pure nonspatial power has weight $>2n$ there. This proves the
+triple bound, also on the smaller spaces $J_i^D$.
+
+Remove vertices one at a time, keeping a nonzero polar triple for
+the last three (one exists by spanning). At each removed vertex
+choose two remaining neighbors with nonzero triple polar. This is
+possible whenever at least three remain. Their transverse directions
+include three independent isotropic vectors for the rank-five
+quadratic form, and no three-dimensional totally isotropic subspace
+exists. For the last triple use its other two vertices, then one last
+edge. Add the spaces in reverse removal order. The intersection with
+the preceding sum contains the sum of the chosen pair intersections,
+which lose at most one dimension by the triple bound at each addition.
+There are $2\cdot5+1=11$ pairs.
+\end{proof}
+
+\section{Descent of the possible locus}\label{conclude}
+
+\begin{proof}[Proof of Theorem~\ref{third}]
+In units $n^4/4!$ the leading dimension on $D$ is $3M$ by the two
+equations of degrees $3,M$. At a single site the leading cost of the
+jet tests is at most $16w/81$. Indeed, as in [Cycles, (PC3)--(PC4)],
+the initial ring of the level is a domain, so the initial ideal of the
+additional principal equation is generated by its relative initial
+form. Multiply the series in Section~\ref{result} by $1-u^w$ and sum
+through $2n$. The leading term comes from the pole at one, since at
+a primitive cube root the factor $1-u^6$ cancels one of five poles
+and leaves at most order four. Thus the remainder is $O(n^3)$.
+
+For $w<2M$ the simple subtraction already gives a positive coefficient.
+For $w\ge2M$ Lemmas~\ref{save} and~\ref{edges} give a strict space of
+dimension at least
+\[
+ \left(3M-\frac{112w}{81}
+           +\frac{11}{36}(2w/3-M)\right)\frac{n^4}{4!}-O(n^3).
+\]
+The coefficient decreases with $w$. At the worst value $9M/4$
+in \eqref{worst} it is
+\[
+                -M/9+11M/72=M/24 .
+\]
+In particular the signed example plays no role in the positivity.
+
+Search by increasing degree, taking kernels of the truncated local
+systems modulo the component equations. The simultaneous kernel
+descends to $\Q$ by conjugacy, or directly by expansion in a number
+field basis. Stop at the first nonzero class and apply the grid estimate
+of Section~\ref{result}. The asymptotic proves termination without
+requiring the algorithm to know the first successful degree. Neither
+the splitting coordinates nor the eleven edges have to be guessed by
+the solver.
+
+Start with the strict cut on $X_b$ and decompose by exact polynomial
+factorization and elimination. Discard components at infinity. If a
+rational component splits geometrically, its rational points are in
+the intersection of its conjugate components, of strictly smaller
+dimension. A component missing the physical site admits a homogeneous
+equation nonzero there, which excludes all sufficiently late points
+by the chart estimate. Otherwise a rational component contains the
+whole frame. Apply the divisor argument separately to each remaining
+fourfold, keeping all lower-dimensional pieces. This gives the claimed
+finite union and height bound.
+\end{proof}
+
+\begin{proposition}[Absolute degree bounds for both cuts]\label{finite}
+One may take degree $34$ on $X_b$ and degree $181$ on each rational
+geometrically integral fourfold still requiring a cut. In both
+statements a smaller affine degree is allowed.
+\end{proposition}
+\begin{proof}
+The following finite calculation avoids estimating the remainders.
+Put
+\[
+ H(n)=\binom{n+6}{6}-\binom{n+3}{6},\qquad
+ J(l)=\sum_{0\le i\le2,\ 2i\le l}
+               \binom{\lfloor(l-2i)/3\rfloor+5}{5}.
+\]
+The latter counts the local monomials after division by the initial
+equation in $s^3$. Denote the exact pair counts of
+Lemma~\ref{save} by $p_c(n,l)$ with $c=1$ for agreement. In the
+range $k=3n-l\ge n\ge1$ their two sums there are exact. Indeed the
+only possible zero minimum contributing to either sum is the pure
+common center at $k=n$, counted once. Equivalently enumerate the
+standard monomials directly. The eleven pairs also apply to the
+level itself by the proof of Lemma~\ref{edges}. Thus at degree $34$
+we have at least
+\[
+ H(34)-7J(68)+11\min(7651,10374)-5=7072
+\]
+strict classes. Here $7651,10374$ are $p_0(34,68),p_1(34,68)$.
+The cut has degree $3\cdot34$ counting multiplicities, so every
+divisor needing a further cut has $3M\le3\cdot34$.
+
+At $n=181$ start with
+\[
+ B(M,w)=H(n)-H(n-M)-7\{J(2n)-J(2n-w)\}.
+\]
+For $w<2M$ test just $w=2M-1$, the worst case for this bound.
+For $2M\le w\le\lfloor9M/4\rfloor$ add
+\[
+ 11\min_{c=0,1}\{p_c(n,2n)-p_c(n-M,2n-w)\}-5.
+\]
+The minimum over these $204$ tests for $1\le M\le34$ is $57138$
+at $(4,9)$. For example there the two global dimensions are
+$5131177870,4594388883$, the jet lengths $694212574,613368602$
+and the smaller pair difference $17618912-14966552$.
+The companion script computes the two sums by residues and checks
+them by subtracting the multiples of $UVL$ in each count.
+The bounds concern degree, not practical matrix size or optimality.
+\end{proof}
+
+There is also some room in the error exponent. For a section of degree
+$n$ satisfying these strict conditions, allow
+$\|y\|\le B t^{-1/2+\epsilon}$ on the same algebraic locus.
+A monomial of weight $j$ has at most $j/3$ transverse factors, so
+dehomogenization gives at most
+$O_B(t^{-1/2+(2n+1)\epsilon/3})$ for $0\le\epsilon<1/2$.
+Both tests still decay for $\epsilon<1/121$.
+This observation keeps the level equation throughout. Arbitrary
+nearby grid points with no level equation need not satisfy the tests.
+
+
+\begin{corollary}[A fixed budget]\label{budget}
+In the same stationary end the analogous confinement to dimension at
+most three holds at every fixed rational upper threshold on a fixed
+grid. In the further reduction of [Cycles] the fourfold secant
+exception can therefore be deleted for these inputs. The residual
+possibilities there are curves, threefolds with a curve in a frame
+plane at infinity, and surfaces with a curve in a frame three-space
+at infinity, besides a computable bounded prefix.
+\end{corollary}
+\begin{proof}
+On the tail the sublevel is in the half-power tube by \eqref{exp}
+and has an effective lower bound by the same expansion. The grid
+gives finitely many levels. For $f\le f(a)$, positivity gives
+$\|y\|=O(1/t)$ by absorbing the quadratic and cubic errors in
+$f(a+y)-f(a)$. The rational gradient is now bounded and takes
+finitely many computable values. Its pairing with $d$ is $q_0(y)$
+at the physical site, tending effectively to zero. Separate the
+nonzero values of those finitely many algebraic pairings. Thus $y=0$
+eventually, and the line contains at most one grid point, found or
+excluded by rational linear algebra in $K$ with the grid constraint.
+This is the discrete gradient argument of [Rigidity]. Apply
+Theorem~\ref{third} to each remaining level and the cited moving-cone
+test recursively in smaller dimensions.
+\end{proof}
+
+\paragraph{What has changed in the search.}
+In the ternary proof every successful step replaces a point. Here
+one can keep that very point, even if it is the first and only visit.
+What is replaced is the set on which an answer could still lie.
+The first strict polynomial can say nothing on a whole divisor. Hence
+the need to start over in its own ring. The shared tests between
+conjugate sites pay for that restart. The impossibility of a
+unimodular contraction does not logically imply a positive count of
+strict polynomials. The frame, the cubic equation and its ordinary
+nodes do real work in that implication here.
+
+\section{The boundary that can still survive}\label{remaining}
+
+We can sharpen both remaining incidence tests of Corollary~\ref{budget}.
+An edge means the line through two marked points. Degree at infinity
+below counts cycle multiplicities.
+
+\begin{lemma}[No frame plane]\label{planes}
+Every triple of distinct frame points has nonzero cubic polar.
+Consequently every frame plane cuts $Y$ in its three edges and
+every frame three-space cuts it in a four-node Cayley cubic surface.
+\end{lemma}
+\begin{proof}
+At the physical point the other six projected directions are isotropic
+for a definite real form. None is real. Complex conjugation therefore
+fixes just the physical label and interchanges three pairs. Each triple
+made from the physical label and one such pair has nonzero polar by
+positive definiteness applied to the Hermitian pairing.
+
+The transitive group contains a seven-cycle by Cauchy's theorem.
+Label it by addition of one modulo seven, with physical label zero.
+Here are full finite bounds for the small orbit check in
+\texttt{check.py}. Pair the least remaining nonzero label with
+each possible mate and recurse, giving $5\cdot3\cdot1=15$
+involutions $\tau$. Start with the three unordered triples
+$\{0,i,\tau i\}$, $i\ne0$, and repeatedly adjoin translates by one
+and images under $\tau$ until stable. Fourteen choices fill all
+35 triples. For $\tau i=-i$ the orbit union has size 21 and the
+complement is a single orbit of size 14.
+
+If one coefficient in this last orbit vanished they would all vanish.
+Rescale the seven direction vectors so their sum is zero and pull
+$C$ back to seven coordinates along those vectors. It has only
+squarefree triples, by singularity, and is invariant under adding
+the same scalar to all coordinates. Differentiation gives zero sum
+over the triples containing each prescribed pair. The $21$ by $21$
+pair versus retained triple incidence matrix has determinant of
+absolute value $576$ (rows all pairs, columns the 21 triples above,
+entries one for inclusion and zero otherwise). Thus the retained
+coefficients would also vanish. This contradiction proves the claim.
+In a frame three-space the four nonzero squarefree coefficients
+give the Cayley form by diagonal scaling.
+\end{proof}
+
+\begin{proposition}[Necessary edge mass]\label{mass}
+On a residual threefold of the moving-cone procedure the boundary
+must contain a full Galois orbit of edges. On a residual surface of
+degree $\delta$, edges must account for at least $\delta/6$ of the
+boundary degree. Both tests are effective.
+\end{proposition}
+\begin{proof}
+The threefold assertion follows from Lemma~\ref{planes} and the
+plane incidence in Corollary~\ref{budget}. For a surface write $W$
+for its infinity curve cycle. On an integral component $B$ of degree
+$d_B$ put $m(B)=\sum_i\operatorname{mult}_{P_i}B$. If $B$ lies in
+no frame three-space, the moving-cone inequality [Cycles, (2) with
+$d=2$, $k=3$] gives $m(B)\le7d_B/5$. This averaged form does not
+require individual multiplicities to agree.
+
+Suppose $B$ lies in a frame three-space and is not an edge. It meets
+the coordinate torus since the coordinate sections on the Cayley
+surface are triangles. Inversion $y_i=1/x_i$ maps it birationally
+to a curve of degree $k$ on the plane $\sum c_i y_i=0$ with all
+four $c_i\ne0$. On the normalization the four $y_i$ are sections
+of degree $k$, with at most two vanishing at any point. Write
+$r,s$ for the two largest local vanishing orders, allowing zero,
+and put $H=\sum\min(r,s)$ over the normalization. The four inverse
+coordinates are the triple products omitting one index. Their common
+base order is $\min(r,s)$, hence $d_B=3k-H$. The contribution to
+$m(B)$ is $|r-s|$. Indeed after removal of the base factor the
+two smallest orders are zero and $|r-s|$. In a tie the image is
+not a vertex, otherwise the latter order is the multiplicity of
+the branch, by intersection with a general hyperplane through the
+vertex. Thus
+\[
+            m(B)=4k-2H\le 4d_B/3.
+\]
+No other marked point lies in the three-space.
+
+Every edge contributes two per unit of degree. If the total edge
+degree is $E$, the common multiplicity $e$ of $W$ at the sites
+therefore satisfies
+\[
+              7e\le 2E+\tfrac75(\delta-E).
+\]
+For $E<\delta/6$ this gives $7e<3\delta/2$. The relative layer
+estimate of [Cycles, (7)] now consumes at most $7e(2/3)<\delta$
+in leading units, so a proper strict equation exists. The same
+finite linear search and grid argument apply. Cycle degrees,
+multiplicities and containment of specified lines can all be
+computed over number fields.
+\end{proof}
+
+\paragraph{Where the argument stops.}
+These edges are in a projective boundary. It would be invalid to
+put an affine witness on one of them. On a surface or threefold
+the ideal on the level need no longer be principal. Subtracting
+the overlap count of just one generator would give the wrong
+direction of estimate for the surviving joint tests. A next target
+is a bound for the dimension of their restrictions to the
+\emph{entire} component ideal.
+
+
+The equations so far confine late points to dimension at most
+three. We next examine when the boundary geometry alone finishes
+the search. Section~\ref{tree} gives a uniform stopping rule
+in every dimension for these septic ends.
+
+\section{When the edges themselves give a last height}\label{simple}
+
+There is a further operation available on some of the surfaces left
+by Proposition~\ref{mass}. Follow a first derivative from one end of
+an edge to the other. The calculation has to be made on the surface.
+The ambient cubic alone permits many such derivatives.
+
+\begin{theorem}[Reduced edge stars]\label{star}
+Let $S$ be a geometrically integral rational projective surface in
+$X_b$, meeting the affine chart. Suppose the entire infinity cycle consists of distinct frame edges
+each with multiplicity one, with at most five incident edges per mark. Then the last height of the forward grid points on $S$ is
+effective, including a test for emptiness.
+
+More precisely, either the real end of $S$ is bounded, or the center lines
+meet in a rational point and give an effective cutoff for the \emph{entire} shifted half-power
+tube on the grid. In particular this settles both a reduced
+seven-cycle and the reduced complement of a seven-cycle, with no
+smoothness assumption on the surface.
+\end{theorem}
+
+We first prove the local assertion responsible for the cutoff.
+Use a spatial transverse space at the physical point and centered
+coordinates $s,z$ as in Section~\ref{result}. The ordinary quadratic
+part of the level is $q(z)$, positive definite over the reals.
+Any two different edge directions have nonzero polar pairing by
+Lemma~\ref{planes}.
+
+\begin{lemma}[The tangent curve at a real visit]\label{localstar}
+On the normalization of $S$ take a point over the physical mark
+approached by lifts of real affine points with $z=o(s)$. If the
+incident edges downstairs are as in Theorem~\ref{star}, the
+projectivized tangent cone upstairs in the coordinates $[s:z]$ is
+a reduced union of lines from $O=[1:0]$ to the edge directions
+belonging to that point.
+\end{lemma}
+\begin{proof}
+Work geometrically, retaining the action of complex conjugation.
+The normalization is finite. Its hyperplane divisor over each edge
+has just one component, of multiplicity one and mapping with degree
+one, by pushforward of the Cartier cycle. Each such component maps
+isomorphically to the line, by finiteness and normality of the target.
+There are no contracted curves. The local boundary upstairs is
+reduced since the normal surface is Cohen--Macaulay and this divisor
+is generically reduced. The graph has valence two or four by transitivity and parity.
+At a real lift the $m$ branches occur in conjugate pairs, since no
+transverse isotropic direction is real. Thus $m=2$ or $4$ there.
+At a nonreal lift the conjugate point uses disjoint branches, so $m\le2$. Their spatial tangents are independent by the
+frame property.
+
+In the completed local ring $A$, the quotient by $s$ is the ring of
+$m$ coordinate axes. Indeed restriction embeds the reduced curve
+ring into the sum of its branch rings. Independent spatial linear
+forms can be chosen to restrict to a parameter on one line and zero
+on the others. They generate every tuple of series with equal constant
+term. Thus $s$ and these $m$ forms generate the maximal ideal
+$\mathfrak m$. They are independent modulo $\mathfrak m^2$.
+The only possible additional relation would put $s$ in
+$\mathfrak m^2$, contrary to the lifted sequence with $z=o(s)$
+(use local regular coefficients in the quadratic expression).
+In particular the indicated tangent coordinates give an embedding.
+
+Here are details ensuring that no degree is lost in taking the
+tangent cone. Take a spatial form $l$ nonzero on all axes. In the
+axes ring the square of the maximal ideal is $l$ times that ideal.
+Lifting, and using $s\notin\mathfrak m^2$, gives
+$\mathfrak m^2=(s,l)\mathfrak m$. The parameters $s,l$ are regular
+and $A/(s,l)$ has length $m$. Over the power series ring in $s,l$,
+$A$ is free with basis $1$ and $m-1$ further linear generators
+of $\mathfrak m$ (finite by completeness, free by the regular
+sequence, or by reducing a putative relation successively modulo
+powers of the parameter ideal). For $j\ge1$,
+$\mathfrak m^j=(s,l)^{j-1}\mathfrak m$. In this basis its coefficients
+are in $(s,l)^j$ on $1$ and $(s,l)^{j-1}$ on the others, with equality.
+Hence the graded ring is free over the two initial parameters with
+these same basis degrees.
+
+The resulting projective curve is connected. For instance its finite
+projection to the parameter line has direct image
+$\mathcal O\oplus\mathcal O(-1)^{m-1}$, with only constant global
+functions. Its section at $s=0$ consists of the $m$ distinct directions
+with length one each, by the graded description and the axes quotient.
+Thus it is reduced, since every component meets this section and
+there are no embedded components. It lies on $q(z)=0$ and contains
+$O$ by the real sequence.
+
+Each irreducible component of degree $j$ has $j$ distinct directions
+at infinity. If it passes through $O$, it spans a projective $j$-space
+by independence and the degree bound for a nondegenerate curve.
+It is a rational normal curve there. To recall the equality argument,
+on its normalization a degree $j$ bundle has $j+1$ independent
+sections. Removing $j-1$ distinct points leaves a pencil of degree
+at most one, giving a rational normalization and the complete
+degree $j$ series. Thus the component is smooth. For a real lift it cannot be fixed
+by conjugation, since a smooth real point would give real points
+other than $O$ on the definite cone. Its conjugate then consumes
+another $j$ directions, giving $j\le2$. At a nonreal lift this bound
+already follows from $m\le2$. Degree two is impossible.
+In the plane through $O$ and the two directions the cone is just
+two lines by the nonzero polar pairing.
+
+There is now a line through $O$, and at a real lift at least two
+conjugate ones. A further
+line meeting one away from $O$ would have a different direction
+orthogonal to the first, by substitution in $q$, which is impossible.
+This finishes the nonreal case. If two degrees remain at a real lift, a single irreducible conic off $O$ would
+be conjugation invariant. Its plane meets infinity in the line
+of its two directions. By connectedness the conic meets a line
+through $O$, hence also its conjugate. The difference of those
+two affine intersection points would belong both to the span of
+the first pair of directions and to the span of the conic's pair.
+Independence forces the difference to vanish, putting the intersections
+at $O$, a contradiction. This exhausts the degree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{star}]
+Test by real elimination whether the real end of the surface is
+bounded. If so this gives an effective bound. Otherwise lift any
+escaping real sequence to the complex normalization, using the
+isomorphism on the smooth locus when possible. Compactness gives
+a subsequence limiting over the physical mark. The tube estimate
+gives $z=o(s)$. The lift need not be real.
+
+For a lifted edge with endpoints $i,j$ let $L_{ij}$ be the spatial
+vector plane of its two rays. At the general point of the edge,
+the first displacement transverse to that plane is a vector
+$\beta_{ij}$ in the spatial quotient by $L_{ij}$. Concretely, for
+each linear form $l$ killing the plane take $(l(X)/s)|_{\rm edge}$
+by cancellation at the generic point. These are rational functions
+on the line. They are regular away from the two endpoints because distinct frame edges
+are disjoint there and $s$ cuts a single reduced smooth branch
+on the normalization.
+
+At the lifted physical endpoint these functions are regular and equal
+$l(a^{(i)})$. To see this blow up the point on the normalization.
+In the direction of the edge use a spatial parameter $u$ along it,
+and coordinates $s/u,z/u$. The exceptional curve is smooth at this
+direction by Lemma~\ref{localstar}. It meets $s/u=0$ transversely,
+so $u,s/u$ are regular parameters on the blowup there (the
+exceptional equation is Cartier). The centered transverse components
+$l(z)/u$ vanish on the strict edge $s/u=0$. Their quotients by $s/u$
+vanish at the exceptional point, since on the exceptional line
+all these components vanish identically. This proves the assertion.
+
+The graph of edges has valence two or four by transitivity and parity.
+It or its complement is a seven-cycle, since the group contains a
+seven-cycle. Its automorphisms are dihedral. Complex conjugation is
+the reflection fixing the physical vertex. Choose any incident edge
+upstairs at the chosen limit. Reflection, possibly moving the lift, gives its opposite step and
+rotation transports this pair around the graph. Thus at both ends of
+each edge of one cyclic orbit the preceding derivative calculation
+holds by conjugation. The functions are therefore constant on each such
+projective line. Hence
+\[
+             a^{(i)}-a^{(j)}\in L_{ij}
+\]
+along a whole seven-cycle.
+
+In fact the center lines are concurrent. Put
+$\ell_i=a^{(i)}+\langle d^{(i)}\rangle$ and number the vertices
+in cyclic order. Consecutive lines now intersect. Let $p_i$ be the
+intersection of $\ell_i$ and $\ell_{i+1}$. For any two labels $j,k$
+and representatives $u_j\in\ell_j,u_k\in\ell_k$, stationarity gives
+\[
+ \dd^3 C(d^{(j)},d^{(k)},u_j-u_k)=0.
+\]
+Indeed the two Hessian equations for the centers have the same
+mixed entry from the symmetric quadratic correction. Apply this to
+$j=i-1,k=i+1$ with representatives $p_{i-1},p_i$. Their difference
+is a multiple of $d^{(i)}$ and the triple polar is nonzero by
+Lemma~\ref{planes}. Thus $p_{i-1}=p_i$ for every $i$. The unique
+common point is Galois fixed. By Proposition~\ref{quot} the
+translation class vanishes.
+
+In the split presentation $\overline{\Q}^7/\langle\mathbf1\rangle$
+choose consecutive labels $i,j$ of this cycle. The reading
+$X_i-X_j$ has the same finite limit $c$ on the five other axes,
+since deleting $i,j$ leaves a connected path and this reading kills
+both directions of each step of the path. This is the five-match
+case of [Cusps, \S10]. Over a splitting field of group order $g$
+clear a fixed denominator on the specified grid and take the product
+of all conjugates of the resulting affine reading $X_i-X_j-c$.
+Two labels give growth $O(t)$, five give $O(t^{-1/2})$, each repeated
+$g/7$ times. The product is a rational integer of size
+$O(t^{-g/14})$. It cannot vanish for large $t$, since at a rational
+point vanishing would hold also for a growing conjugate. This proves
+the effective tube cutoff.
+\end{proof}
+
+\paragraph{Scope of the new stopping test.}
+For a nonzero translation class, the conclusion is an effective
+\emph{real} upper bound on these surfaces. For the zero class the
+norm argument uses the grid. The first derivative need not be
+constant if another boundary component meets the open edge. A
+multiple edge does not even give the same cancellation by $s$.
+For all twenty-one simple edges there can be six branches at a mark,
+where independence of the spatial axes fails. The argument makes
+no assertion that these cases occur. They remain to be eliminated or
+treated, as do the residual threefolds and the general one-orbit
+curve problem. Sections 16--22 continue these cases.
+
+\section{Count again after blowing up}\label{twocost}
+
+A section can be made small in two installments. The first vanishing
+is at a frame point. The second is at just one point of its exceptional
+divisor. Charging the two at their respective multiplicities gives a
+test for arbitrary boundary components and arbitrary multiplicities.
+
+Let $V$ be a geometrically integral rational projective subvariety of
+$X_b$ of dimension $d=2$ or $3$, degree $\delta$, with a real end as
+before. Write $\mu$ for its ordinary multiplicity at a marked point.
+Blow it up there and use the chart $z=s v$. The lifted points tend to
+$O=(s,v)=(0,0)$. Write $r$ for the multiplicity of the strict transform
+at $O$. All seven versions of these integers agree. The local equation
+on the blown-up level is exactly
+\[
+                q_i(v)+s(f(a^{(i)}+v)-b)=0 .
+\]
+In particular $s$ belongs to the square of the maximal ideal there.
+Both multiplicities are computed on the actual varieties, including
+all local branches. Saturate before measuring the second one.
+
+\begin{theorem}[Two multiplicities]\label{cost}
+A further proper rational equation on all sufficiently late grid
+points is effective if
+\[
+ \frac\delta7 >
+ \left(\mu^{-1/(d-1)}+(2^d r)^{-1/(d-1)}\right)^{-(d-1)} .
+\]
+In particular the surface test is $\delta/7>4r\mu/(\mu+4r)$.
+For a threefold of degree $\delta$ with $\mu\le 3\delta/7$
+and $r\le\mu/5$, the test always succeeds.
+\end{theorem}
+\begin{proof}
+Impose ordinary order at least $l$ on a degree $n$ section at each
+mark. After division by $s^l$ on the indicated chart, impose ordinary
+order at least $2(n-l)+1$ at $O$. Both are linear tests, the second
+on the kernel of the first. Indeed the first membership gives a
+regular quotient on this chart. The total number of conditions is at
+most
+\[
+ \frac7{d!}\{\mu l^d+r(2n-2l)^d\}+O(n^{d-1})
+\]
+by the two local Hilbert--Samuel functions. Minimize the coefficient
+over $l/n\in[0,1]$ and compare with $\delta n^d/d!$. This gives the
+stated inequality, with room for rational rounding. For the last
+assertion use $3/(1+\sqrt{5/8})^2<1$.
+On the tube $v=O(t^{-1/2})$. Restoring $s^l$ and dehomogenizing
+gives $O(t^{-1/2})$ as in Section~\ref{result}. The constants are
+effective by truncated identities or real elimination. Search the
+integer pairs $(n,l)$ and solve over the rationals as before.
+\end{proof}
+
+There are further useful numerical constraints. Write $e$ for the
+multiplicity at the mark of the hyperplane cycle at infinity. Then
+\begin{equation}\label{chain}
+                   2r\le\mu\le e.
+\end{equation}
+The first inequality follows because the exceptional divisor has
+degree $\mu$ in the projective tangent space and its multiplicity
+at $O$ is at least $2r$, by the order of $s$. The second is the
+ordinary hyperplane inequality. These comparisons use the elementary
+local fact that a regular element of order at least $a$ cuts a cycle
+of multiplicity at least $a$ times the original multiplicity. Indeed
+in the quotient modulo the $N$th power of the maximal ideal its
+multiples have length at most the ambient length through degree
+$N-a-1$. Subtract and compare leading terms.
+
+For a surface with edge degree $E$ Proposition~\ref{mass} gives
+$7e\le(7\delta+3E)/5$. By \eqref{chain} the new cost is at most
+$2\mu/3$, recovering the one-sixth test even in the worst case.
+For arbitrary multiple or mixed edges we can now cut whenever
+$\mu<3\delta/14$ or, for example, whenever $r<\mu/4$, since
+$7\mu\le2\delta$. This measures the price of the branch still visible
+after blowing up. No first derivative along a multiple edge was used.
+
+\section{The complete graph}\label{allpairs}
+
+\begin{theorem}[No complete graph terminal surface]\label{complete}
+If the full infinity cycle is the sum of all twenty-one edges with
+coefficient one, there is an effective reduction to curves. More
+precisely, either the end is bounded over the reals, the whole tube
+has a grid cutoff, or Theorem~\ref{cost} cuts the surface. In the
+last alternative one may take $\mu=6,r=1$ unless the numerical test
+already succeeds with $\mu\le4$.
+\end{theorem}
+\begin{proof}
+Assume a real approach. Here $\delta=21$ and $e=6$. For $\mu\le4$
+the cost is at most $8/3<3$. We analyze the remaining cases on the
+normalization of the ordinary blowup at the mark. Let $D$ be the
+pullback of the exceptional Cartier divisor. Its cycle projects to
+the projective tangent cone with degree $\mu$ counting multiplicities
+in the direction coordinates. The map on this divisor is finite.
+Write $H$ for the direction hyperplane with $s$-coordinate zero.
+Let $c$ count the degree of the reduced components of $D$ mapping into $H$,
+with mapping degrees. Then
+\begin{equation}\label{vertical}
+                         e\ge\mu+c .
+\end{equation}
+Here are details for this excess term. Pull back the original
+hyperplane $s=0$ locally. Its divisor is $D$ plus the strict boundary
+and an effective exceptional cycle $B$. Along each component mapping
+into $H$ the residual $s$ after removing the exceptional local
+generator vanishes. Thus the degree of $B$ in direction coordinates
+is at least the degree of the \emph{reduced} vertical components,
+counting their mapping degrees. For the following argument we only
+need that a nonempty vertical part costs at least one, and if the
+excess is one there is a single vertical component mapping onto a
+line. Indeed intersect with the strict transform of a general linear
+form through the mark. It meets $D$ in degree $\mu$ and $B$ in
+its direction degree, by taking the corresponding general hyperplane
+of directions. These intersections lie over the mark and the strict
+boundary is avoided there. Their sum is $e$ by projection of the
+intersection with $s=0$. This argument uses only intersections with
+Cartier divisors on a normal surface. In particular it proves
+\eqref{vertical} with $c$ taken on the reduced vertical support,
+which is the convention we use below.
+
+If $\mu=5$ there has to be a vertical component. Otherwise intersection
+with $H$ has length five yet contains six different edge directions.
+By the excess calculation the vertical image is a line. It contains
+at most one of the six directions, as it lies on $q=0$ and every
+two directions have nonzero polar. The nonvertical part has degree
+at most four and cannot supply the other five. Hence $\mu=6$.
+
+Now there is no vertical component. The direction cycle meets $H$
+in precisely the six distinct directions, simply. Every component
+therefore has multiplicity one, maps birationally onto its image and
+uses as many directions as its degree. At each of these six points
+the normalized blowup is smooth, with the exceptional equation and
+the residual $s$ as parameters, by intersection length one. The
+same cancellation as in Theorem~\ref{star} applies at an edge
+direction whenever the component there is a line through $O$.
+
+Suppose $r\ge2$. The projective tangent cycle has multiplicity
+at least four at $O$, by \eqref{chain} and its proof. A degree $j$
+component through $O$ for $j\le5$ is a rational normal curve as in
+Lemma~\ref{localstar}, since any five directions are independent.
+It contributes one. An irreducible sextic through $O$ would project
+from $O$ onto a nondegenerate curve in $\mathbb P^4$ containing the
+six directions, of degree at least four. It thus has multiplicity at
+most two at $O$, by cutting with a general hyperplane through $O$.
+So there are at least four components through $O$. Degree two is
+excluded by the polar argument. Any degree-three component through
+$O$ must have a distinct conjugate by smoothness and definiteness,
+leaving too little degree. Consequently there is a line through $O$.
+
+Take the ordered pair corresponding to this line. Its Galois orbit
+contains the reversed pair. Indeed, otherwise the directed orbit
+has outdegree at most three, and this degree is even by complex
+conjugation at the physical vertex. Hence it is two. Forgetting
+orientation gives a four-regular graph invariant under a seven-cycle,
+so its complement is a seven-cycle. Complex conjugation acts by
+reflection and reverses each cyclic step up to translation, contradicting
+the disjointness. Thus first derivatives agree at both endpoints
+of an orbit of edges. The open edges have no further boundary
+intersections. The argument of Section~\ref{simple} gives concurrency
+and the cutoff. Finally if $r=1$, the cost is $24/10<3$.
+\end{proof}
+
+\section{A terminal curve cannot have constant differential cross ratios}
+\label{tracecase}
+
+There is a different use of the level at the very last dimension.
+We exclude the rational normal tangent alternative in [Cusps,
+the differential test in arbitrary degree]. The obstruction uses
+the third moment of a moving fiber. It is important to take the
+second moment first.
+
+Suppose an integral curve defined over $\Q$, geometrically integral
+on the level, has an unbounded real branch in our end. Use its smooth
+projective normalization $Y_1$. Assume all its boundary places form
+one Galois orbit. In split coordinates the spatial space is the
+quotient of seven coordinates by the diagonal, the frame vectors
+$e_i$ sum to zero, and the affine coordinate vector is $X$.
+The seven blocks of boundary places above the directions have equal
+size $k$. At each place above $i$ a longitudinal coordinate has
+pole order $2a$ and transverse errors relative to the center vanish
+to order at least $a$, with some error of exact order $a$. Indeed at
+the physical place $tq(y)\to b-f(a_{\rm ctr})>0$ by
+\eqref{exp}, with $a_{\rm ctr}$ denoting the center to avoid conflict
+with the integer $a$. Definiteness gives the orders and conjugation
+transports them. Let $q_i$ use the actual frame scaling, so the
+coefficient of the longitudinal coordinate along $e_i$ is $q_i(y)$.
+
+\begin{theorem}[Third moment obstruction]\label{moment}
+The projective tangent direction $[\dd X]$ cannot trace a rational
+normal quintic. Equivalently in this frame at least one of the
+cross ratios of the seven entries of $\dd X$ is nonconstant.
+This holds for all $a,k$, without an arithmetic hypothesis.
+\end{theorem}
+\begin{proof}
+All pair differences of entries are nonzero differentials by their
+poles. If every cross ratio is constant, a fractional linear
+transformation over the function field takes a fixed tuple of
+distinct finite numbers $s_i$ to the seven entries after dividing
+by a common differential. This follows by normalizing three entries.
+Modulo translation and scale the resulting direction is
+\[
+                 p(t)=\sum_i\frac{e_i}{t-s_i}
+\]
+for a nonconstant function $t$ on $Y_1$. Conversely any rational
+normal quintic through the frame has this parametrization. Choose a
+coordinate finite at the seven preimages. Interpolating its six
+degree-five coordinate forms at the seven parameters gives the
+display after clearing the common denominator, since the unique
+relation of the frame is their sum. The tangent image contains the
+frame by the pole orders.
+
+Work over $\C$. For any branch over the $i$th mark, choose a local
+parameter $u$ with $t-s_i=u^m$. Write
+$P_i=\sum_{j\ne i}e_j/(s_i-s_j)$ modulo $e_i$, a nonzero transverse
+vector. The derivative of the transverse part with respect to the
+longitudinal coordinate has first term $P_i u^m$ by the displayed
+parametrization. The exact orders give $m=3a$. If the longitudinal
+leading term is $h u^{-2a}$, integration gives transverse expansion
+\[
+          a_i-2hP_i u^a+O(u^{a+1}).
+\]
+The level equation now gives
+\begin{equation}\label{noncancel}
+           4 h^3 q_i(P_i)=b-f(a_i)\ne0 .
+\end{equation}
+Centers may be moved along their axes without changing their values.
+In particular the cubes $h^3$ are the same at all $k$ branches
+over this mark, even if the chosen parameters differ.
+
+For a linear functional with values $x_i$ on $e_i$, so $\sum x_i=0$,
+let $T_j(x,t)$ be the field trace of $\langle x,X\rangle^j$ down to
+$\C(t)$. It has no poles except possibly at the $s_i$, since all
+affine coordinates are regular elsewhere. In the local trace only
+powers of $u$ divisible by $3a$ survive, multiplied by $3a$.
+At unmarked places over the same fiber there are no polar terms.
+Moreover
+\[
+           \partial_t T_j(x,t)=0
+          \quad\text{whenever}\quad \sum_i x_i/(t-s_i)=0 ,
+\]
+where differentiation is at fixed $x$, followed by evaluation on
+this hyperplane. Indeed differentiation commutes with trace in
+characteristic zero, and every sheet has the same projective tangent.
+
+The second trace has only simple poles with coefficients $b_i x_i^2$.
+Substitute $x_i=(t-s_i)y_i$ into its derivative, where
+$\sum y_i=\sum s_i y_i=0$. We obtain $\sum b_i y_i^2=0$.
+Put $g(z)=\prod_i(z-s_i)$. This five-dimensional space of $y$ is
+parametrized by $y_i=P(s_i)/g'(s_i)$ for $\deg P\le4$, by partial
+fractions. Polarizing, products of two such polynomials span all
+degrees through eight. Interpolation forces every $b_i=0$.
+
+Consequently the third trace, apart from a constant in $t$, is
+\[
+ \sum_i\left\{
+ \frac{A_i x_i^3}{(t-s_i)^2}
+ +\frac{D_i x_i^3-6 A_i x_i^2\sum_{j\ne i}x_j/(s_i-s_j)}{t-s_i}
+ \right\},\qquad A_i=3a\sum_{\text{block }i}h^3\ne0 .
+\]
+Indeed the constant transverse offset times the simple pole of the
+longitudinal square disappears by the second trace. Two transverse
+factors cannot contribute a pole. One transverse error contributes
+exactly the displayed mixed term by its order $a$. The unneeded
+longitudinal simple coefficient is denoted by $D_i$.
+
+Differentiate and make the same substitution for $x$. The result
+is a polynomial of degree at most one in $t$ which vanishes identically.
+Its mixed terms are
+\[
+      6\sum_i A_i(t-s_i)y_i^2
+                      \sum_{j\ne i}\frac{y_j}{s_i-s_j},
+\]
+up to pure cubes $y_i^3$ with affine coefficients, since
+$\sum_{j\ne i}y_j=-y_i$. The inner sum is the regular part of $P/g$
+at $s_i$, namely
+$P'(s_i)/g'(s_i)-P(s_i)g''(s_i)/(2g'(s_i)^2)$.
+Thus for each $t$ we have an identity
+\[
+ \sum_i \left\{ \frac{2 A_i(t-s_i)}{g'(s_i)^3}(P^3)'(s_i)
+                           +B_i(t)P^3(s_i)\right\}=0 .
+\]
+Polarization replaces $P^3$ by any polynomial of degree at most
+twelve. The fourteen values and first derivatives on this space
+have exactly one relation by Hermite interpolation (a kernel
+polynomial would be divisible by $g^2$). But the coefficients of
+$t$ and of $1$ in our identity give two independent relations already
+on the derivative columns, by \eqref{noncancel} and distinctness of
+the $s_i$. This is impossible.
+\end{proof}
+
+\begin{corollary}[A compulsory low-degree map]\label{gon}
+Let $B_{\rm aff}$ be the common zero divisor of the coordinate
+differentials on the affine normalization, and set
+$R=2g(Y_1)-2-\deg B_{\rm aff}+(7-a)k$. Then the geometric gonality
+is at most $2R$. A nonconstant map of that degree or less is
+computable over the splitting field.
+\end{corollary}
+\begin{proof}
+For the block divisors $E_i$ put $E=\sum E_i$. As in [Cusps], each
+$\dd(X_i-X_j)$ has divisor
+\[
+ B_{\rm aff}+(a-1)E-3a(E_i+E_j)+R_{ij}
+\]
+with $R_{ij}$ effective of degree $R$, by the pole and error orders.
+In a cross ratio all fixed terms cancel. Theorem~\ref{moment}
+guarantees a nonconstant choice among the finitely many ratios.
+\end{proof}
+
+\section{Additional boundary components and the remaining tests}
+
+\begin{theorem}[Mixed boundary away from the marks]\label{mixed}
+Suppose all frame edges occurring in the infinity cycle of the
+surface are simple and the remaining cycle misses the seven marks.
+Then a bounded prefix and a finite reduction to curves are effective.
+The remaining cycle may have arbitrary multiplicities and may meet
+the open edges.
+\end{theorem}
+\begin{proof}
+We may suppose there is an unbounded real approach. Write $m$ for
+the valence of the graph and $D$ for the degree of the remaining
+cycle. Thus $m=2,4,6$, $e=m$ and $\delta=7m/2+D$. If $D>7m/6$
+then Theorem~\ref{cost} applies since the cost is at most $2m/3$.
+Otherwise $D\le2,4,7$ respectively. In the last case $D=7$ is
+an equality and will be treated separately.
+
+Call an edge affected if it meets the residual cycle. The affected
+edges are a union of orbits under cyclic translation on seven
+labels. For $D<7$ each irreducible component of the residual cycle
+is fixed by a seven-cycle acting on the labels, in the following
+precise sense. Take a lift in the finite Galois group also acting
+on the components, and raise it to the order of its permutation
+on the components. That order is prime to seven since there are
+at most six components. The new lift still acts by a seven-cycle.
+No component lies in a hyperplane through five frame points, since
+its translates would put it in the intersection of the seven
+translated hyperplanes. In the split presentation those equations
+equate successive entries along a cycle and have empty projective
+intersection.
+
+A hyperplane through five marks contains every edge on those five.
+Each affected edge therein costs at least one of the $D$ available
+intersections, since distinct open edges are disjoint. One orbit
+therefore requires $D\ge4$ by choosing five consecutive vertices.
+Two require $D\ge7$ by averaging over all five-sets, since
+$14\binom{5}{2}/\binom{7}{2}>6$.
+
+For $D=0$ use Sections~\ref{simple} and~\ref{allpairs} directly.
+In particular the equality case $m=4,\mu=4,r=1$ needs no strict
+margin there. Assume henceforth $D>0$.
+The local argument of Section~\ref{allpairs} depends only on the
+cycle at the mark, hence still applies there. For $m=2,4$ failure
+of the numerical test forces $\mu=m$ and $r=m/2$ by
+\eqref{chain} and direct substitution (for $m=4,\mu=3$ we have
+$r\le1$). The exceptional cycle then meets the direction hyperplane
+in the $m$ distinct directions and has multiplicity at least $m$
+at $O$. It is a union of lines through $O$, since each component
+must have multiplicity equal to its degree there. For $m=6$ failure
+requires $\mu=6$ and $r\ge2$, and the proof of Theorem~\ref{complete}
+gives at least four lines through $O$: at least four components
+pass through it and none of those has degree greater than one.
+For $D<7$ there is thus an unaffected edge with such a line.
+Indeed no orbit is affected for $m=2$, and at most one orbit,
+contributing two directions per vertex, is affected otherwise.
+Use the reversal argument of Theorem~\ref{complete} on this edge.
+The derivative has no poles on it and gives the same cutoff.
+
+Finally take $m=6,D=7$. Only $\mu=6,r=3$ could fail, so all six
+directions give lines. It suffices to rule out all twenty-one edges
+being affected. If all components are invariant under a lift of a
+seven-cycle, the five-set count would give $7\ge10$. Otherwise
+take the seven-primary part of such a lift, which is still transitive
+on labels. The only possible nontrivial orbit on the components
+consists of seven lines permuted cyclically. A line missing the
+vertices and meeting three open edges forces the three intersection
+points to be collinear. Their representing vectors use at most six
+frame columns, hence these columns are independent. Every used label
+must occur twice or more in the linear dependence, so the three
+edges are a triangle. The line then lies in the frame plane, whose
+section on $Y$ is exactly that triangle by Lemma~\ref{planes}.
+This contradicts avoidance of the marks. Seven such lines affect
+at most fourteen edges, completing the proof.
+\end{proof}
+
+\paragraph{What the remaining procedures actually decide.}
+For arbitrary multiple edges or extra branches through the marks,
+compute the two local Hilbert polynomials in Section~\ref{twocost}.
+In the absence of a further cut a surface must satisfy
+\[
+  7\mu\ge 3\delta/2,\qquad
+  4r(7\mu-\delta)\ge\delta\mu .
+\]
+On threefolds the analogous necessary inequality is
+$\mu^{-1/2}+(8r)^{-1/2}\le\sqrt{7/\delta}$.
+These numerical tests do not assume any regular sequence of initial
+equations. Each successful cut is followed by decomposition and
+a restart in smaller dimension. On terminal curves the orbit and
+unit tests of [Cycles] and the projection tests of [Cusps] still
+apply. Theorem~\ref{moment} removes the constant-cross-ratio
+alternative even with many places over a mark. The forced map
+in Corollary~\ref{gon} may be defined only over a number field and
+its value on an unknown point is not supplied. Its degree alone
+does not give a last height.
+
+Thus every simple edge boundary with no other branches through the
+marks now has a reduction at least to curves. This leaves threefolds, multiple or mixed boundaries and terminal
+curves to treat. A single height calculation covers them all.
+
+\section{Which height closes the search?}\label{whichheight}
+
+We solve the last-height problem on the entire shifted septic
+tube. The earlier argument in [Observation, \S\S1--3] already
+bounds every fixed shifted tube here using the short logarithmic
+tangent theorem. We give a different deduction from the effective
+truncated Vojta inequality. The new calculation is a lower bound for
+\emph{one determinant line} on every possible locus of a visit.
+It also gives a bound uniform in the width and grid denominator.
+
+Here is how the height results enter. The optimizer height in
+[Bits] bounds a preferred answer under its stated hypotheses.
+A bound for one point does not exclude later points on the same
+level. The height counts and moment estimates of [Moments, \S39.1]
+need a scale for the first occupied shell. The denominator comparisons
+in [Spectra] concern a specified rational reading and its base
+ideal. A secant return needs a bound on its actual denominator.
+[Abelian, Theorem 1.1] really does bound the last point on a supplied
+curve once the indicated abelian rank is certified. We will use the
+height of the log canonical bundle to avoid all three choices of a
+preferred point, a return and a Mordell--Weil basis. Compare the
+logarithmic tangent height calculation in [Tangent height]. We do
+not pass to a projective bundle of directions.
+
+\paragraph{Effective truncated Vojta inequality.}
+We use OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L253-L281}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+Theorem~A (2026), in the following form.
+For a smooth projective geometrically integral rationally defined
+variety $Y$, a reduced normal crossings divisor $D$ and a big line
+bundle $A$, the rational-point case reads as follows. Given
+rational $\epsilon>0$, a fixed model, excluded primes and height
+presentations, one can compute a proper closed exceptional set and
+a constant such that outside that set
+\[
+ h_{K_Y+D}(P)\le N^{(1)}(D,P)+\epsilon h_A(P)+C .
+\]
+Here $N^{(1)}$ counts each nonexcluded prime of contact once with
+weight $\log p$. The field discriminant term is zero over $\Q$.
+
+\begin{theorem}[Effective last height on shifted septic tubes]\label{allheight}
+Let $d=(1,d_1,\ldots,d_5)$ have rationally independent coordinates
+in a septic field. Let $a=(0,a_1,\ldots,a_5)$ be any fixed real
+algebraic vector. For each rational $\epsilon>0$ there is an effective
+$C_\epsilon$ such that for $h\ge1$ integral, $B\ge1$, every
+$x\in h^{-1}\Z^6$ satisfying
+\[
+        T=x_0\ge2,\qquad
+        \|x-Td-a\|_\infty\le B T^{-1/2}
+\]
+satisfies
+\[
+          T\le C_\epsilon h^{42/5+\epsilon} B^{22/5+\epsilon}.
+\]
+In particular all the remaining threefold, multiple-edge, mixed
+boundary and terminal-curve cases have a terminating last-height
+algorithm. No equations defining those loci are needed.
+\end{theorem}
+
+The proof occupies the next two sections. A fixed width and a fixed
+grid would suffice for minimization. Allowing both to vary makes
+visible the two different contributions of the finite places.
+The exponents are sufficient, with no claim of optimality.
+
+\section{The exterior product of one tangent space}\label{exterior}
+
+Fix a geometrically integral affine locus $W/\Q$ in six-space,
+of positive dimension $j$. Use a smooth projective birational
+model $Y$ mapping to its projective closure, with $A$ the pullback
+of a hyperplane and $D$ the reduced inverse image of infinity.
+The line bundle $A$ is big by generic finiteness. Resolve so that
+$D$ is normal crossings. We give the additional chart requirements
+below. All calculations take place over the isomorphism open in
+the smooth affine locus. The discarded part is an effective proper
+closed set and will receive its own calculation.
+
+\begin{proposition}[Lower bound from conjugate tangent minors]\label{lowerheight}
+Put $H$ equal to the least positive denominator of $x$, and
+$L=K_Y+D$. On a suitable model as above, over the part of the tube
+with $B T^{-1/2}\le1$, one has, effectively,
+\[
+ h_L(P)\ \ge\
+ \frac{4j-3}{14}\log T-\frac{6j-1}{7}\log B-j\log H-O(1)
+\]
+for the lift $P$ of $x$. This holds independently of the singularities
+of the original boundary.
+\end{proposition}
+\begin{proof}
+Put $s=1/T$ and $y_i=x_i-Td_i-a_i$. On the model resolve the
+rational maps to $\mathbb P^1$ given by $s,y_i,y_i^2/s$ and their
+conjugates, omitting identically zero functions. This can be done
+over $\Q$ by closing the joint graph over a splitting field with
+the permutation descent data and resolving over $\Q$. The boundary
+in $L$ is still only the reduced inverse image of infinity. Extra
+divisors inside the affine chart would introduce unwanted finite
+contacts.
+
+Use a fixed continuous algebraic metric locally comparable to
+coordinate norms on the logarithmic cotangent bundle. On the
+specified real region and for logarithmic tangent vectors of norm
+at most one we have
+\[
+            |\dd T|\ll T,\qquad
+            |\dd y_i|\ll \max(|y_i|,\sqrt s)\le B T^{-1/2}.
+\]
+For the first estimate $\dd s/s$ is logarithmic near $s=0$ in the
+bounded $y$ charts. There $[s:1:d_{1:5}+s(a_{1:5}+y)]$
+is the morphism to the original projective space, so all zeros
+of $s$ belong to $D$. Where $y_i^2/s$ stays in the unit chart,
+$y_i^2=s\,u$ with $u$ regular. In normal crossings parameters the
+order of $y_i$ along each factor of $s$ is at least half the
+corresponding order of $s$. Factor out these rounded-up powers.
+Logarithmic differentiation preserves the factors, proving the
+$\sqrt s$ bound. In the opposite unit chart $s=y_i^2 u'$,
+so the zeros of $y_i$ lie in $D$ and $\dd y_i/y_i$ is logarithmic.
+These estimates include the closed real chart limits. Compactness
+gives uniform constants. One can find them by real elimination on
+algebraic bundle charts with bounded local frames, or by searching
+integer bounds for the displayed semialgebraic inequalities.
+
+Write the split spatial coordinates as seven entries modulo common
+translation, using the uniquely rescaled frame up to common scale
+whose sum is zero. For a set $I$ of $j+1$ labels, fix $i_0\in I$
+and form
+\[
+          \omega_I=\bigwedge_{i\in I\setminus\{i_0\}}
+                    \dd (X_i-X_{i_0}) .
+\]
+Here $X$ denotes the split affine vector. Choose the frame scaling
+in a finite normal field. Galois action permutes the labels up to
+a common scalar, which does not affect the bounds. The six
+differences from a fixed label are a basis. At least one of the
+displayed minors is nonzero on the tangent space at $P$. For that
+choice every conjugate is nonzero there since $P$ is rational.
+
+Take the product of the conjugates as a tensor power of the
+determinant line. If the group has order $g$, the fraction of
+factors involving the physical label is $(j+1)/7$. In each other
+factor every row kills the longitudinal direction. In a factor
+involving it at most one longitudinal differential survives exterior
+multiplication. Equivalently choose the base label away from the
+physical one. Writing $U=B T^{-1/2}$, the geometric mean of the
+archimedean norms is at most
+\[
+       C (U^j)^{1-(j+1)/7}(T U^{j-1})^{(j+1)/7}
+           = C T^{-(4j-3)/14}B^{(6j-1)/7}.
+\]
+In particular a single rational tangent \emph{space} suffices.
+There is no arithmetic choice of a basis at $P$.
+
+For the finite places let $w$ denote the section of $A$ cutting
+out the full hyperplane at infinity with its multiplicities.
+Each $w\,\dd x_i$ is a global logarithmic form twisted by $A$.
+Indeed locally $x_i=u_i/w$ and
+$w\,\dd x_i=\dd u_i-u_i\,\dd w/w$. Thus multiplying the product
+by $w^{jg}$ gives a global rationally defined section of
+$g(L+jA)$. Its finite norms are bounded by one at all good primes
+and by fixed constants elsewhere. At infinity the norm of $w$ is
+comparable to $1/T$. Compute the height of $g(L+jA)$ with this
+nonvanishing section at $P$, using the negative sum of logarithmic
+norms. Divide by $g$ and subtract $j h_A(P)$, where
+$h_A(P)=\log(HT)+O(1)$. This gives the inequality. There are only
+finitely many choices of minor. For explicit comparisons one may
+write $L$ as a difference of globally generated bundles by twisting
+by a sufficiently high very ample power. The quotient metrics have
+the same bounded local comparisons, by clearing denominators of
+the generating maps and their local trivializations on a finite
+cover. At infinity use compact semialgebraic comparison. This also
+puts the heights in the presentation of Theorem~A.
+\end{proof}
+
+\section{Last height on the whole tree}\label{tree}
+
+\begin{proof}[Proof of Theorem~\ref{allheight}]
+It suffices to work with $T\ge B^2$. We can then take every constant
+in Proposition~\ref{lowerheight} independently of $B$. Begin with
+affine six-space. On each positive-dimensional locus $W$ of
+dimension $j\ge2$ apply Theorem~A with the data of that proposition and
+small rational tolerance $\tau>0$. Outside a fixed finite set of
+primes, reduction to $D$ requires a prime dividing $H$, by the
+projective coordinate map. Thus
+\[
+          N^{(1)}(D,P)\le\log\operatorname{rad} H+O(1)
+                         \le\log H+O(1).
+\]
+The upper and lower estimates give
+\[
+ \left(\frac{4j-3}{14}-\tau\right)\log T
+ \le (j+1+\tau)\log H+\frac{6j-1}{7}\log B+O_\tau(1).
+\]
+At zero tolerance the two ratios are respectively
+$14(j+1)/(4j-3)$ and $2(6j-1)/(4j-3)$. Both decrease with $j$
+and at $j=2$ give $42/5$ and $22/5$. Choose $\tau$ small enough
+for the requested slack for all five dimensions.
+
+We could already finish with exponents $28+\epsilon,10+\epsilon$
+by using $j=1$ too. To retain the better bound we use a separate
+height calculation on every curve that occurs. Take the smooth
+projective normalization, with hyperplane bundle $A$ of degree
+$m$. The projective images of possible limiting places are the
+physical mark, since the transverse error is bounded. Away from
+small neighborhoods of its preimages there is an effective bound
+by real elimination. Treat one such real place $Q$ at a time.
+Its orbit divisor $D_Q$ has degree $N\ge7$ because the direction
+has degree seven. If the pole order of $T$ there is $e$, then
+$m\ge Ne$ by conjugacy, as $T$ has a numerator nonzero at the
+mark. The archimedean local height of $D_Q$ is
+$e^{-1}\log T+O(1)$ in this neighborhood.
+
+Apply Theorem~A to $D_Q$ alone. The truncated count costs at most
+$h_{D_Q}-e^{-1}\log T+O(1)$, by retaining the archimedean term
+separately and counting each good finite contact at most with its
+multiplicity. Cancel $h_{D_Q}$ to get
+\[
+          e^{-1}\log T\le -h_{K_Y}(P)+\tau h_A(P)+O_\tau(1).
+\]
+For any rational $\eta>0$,
+$-h_{K_Y}\le(2/m+\eta)h_A+O_\eta(1)$ effectively, since
+$K_Y+(2/m+\eta)A$ has positive degree even in genus zero.
+Clear denominators and find a basepoint-free multiple by
+Riemann--Roch. Hence
+\[
+ \log T\le (2/7+e(\tau+\eta))(\log T+\log H)+O_{\tau,\eta}(1).
+\]
+Taking small enough tolerances gives $T\ll_\epsilon
+H^{2/5+\epsilon}$ on these branches, with a separate bounded
+prefix. This uses neither a projection of small degree nor a
+rank calculation. It applies to one orbit, several orbits,
+arbitrary ramification and singular affine models. In positive
+genus the $2/m$ can be replaced by zero.
+
+At each use of Theorem~A the exceptional set is computed on a model
+birational to the current locus. Its closed image has smaller
+dimension. Include discarded charts and the singular locus,
+decompose, and for a rational component splitting geometrically
+keep the intersection of its conjugates for rational points.
+Reapply the argument on each new positive-dimensional component.
+In dimension zero list the points by elimination. All models,
+tolerances and exceptional sets can be chosen independently of
+$B,h$. The finite maximum of constants works since $H\mid h$.
+This proves the theorem.
+\end{proof}
+
+\paragraph{Execution for the cubic.}
+For a rational threshold $b$ in the original stationary end,
+Section~\ref{sec:classes} computes the width and a starting
+height. Round the width up to an integer at least one. Use
+Theorem~\ref{allheight} once, before splitting the possible levels,
+and enlarge the bound by the starting height. The cone and the
+height cutoff give a bounded rational search region. Enumerate the
+specified grid or coset, impose the original constraints and threshold
+exactly and retain the greatest height, or report emptiness. With
+an incumbent one may instead record the least value and a witness.
+The height bound covers all points in this end, including ties.
+
+\begin{corollary}[Moving objective budget]\label{movingbudget}
+On a fixed sufficiently narrow stationary septic cone one has
+\[
+       T\ll_\epsilon h^{42/5+\epsilon}
+                     (1+\max(0,b))^{11/5+\epsilon}
+                 \qquad(f(x)\le b).
+\]
+\end{corollary}
+\begin{proof}
+Beyond a fixed height, shrink the cone so that the cubic loss
+$O(\|y\|^3)$ in \eqref{exp} is absorbed by half the positive
+$Tq(y)$, using $f(a+y)\ge-C(1+\|y\|^3)$. This gives $f(x)\ge cT\|y\|^2-C$ independently
+of $b$. Take $B=C'\sqrt{1+\max(0,b)}$ in Theorem~\ref{allheight}.
+\end{proof}
+The algorithm needs the effective exceptional sets and constants
+in Theorem~A. A qualitative assertion that the real branch eventually
+runs out of rational points cannot implement this step.
+
+\paragraph{When a section suffices.}
+For fixed grid and width, on a given model a single nonzero section
+of a positive integral multiple of
+\[
+             \lambda A-(K_Y+D),\qquad
+             \lambda<(4j-3)/14,\quad\lambda\in\Q ,
+\]
+provides an unconditional proper cut. Outside its zeros the
+associated height is effectively bounded below, contradicting
+Proposition~\ref{lowerheight} at large $T$. Search for sections
+by linear algebra if a multiple is specified. This criterion
+does not assert that the section exists. More generally it suffices
+to provide a computable upper bound with that coefficient off a
+computable proper subset at each residual stage. In dimensions
+one through three the coefficients to beat are $1/14,5/14,9/14$.
+
+There is a useful limit on this last proposal. On an ordinary
+one-orbit curve with the notation of Section~\ref{tracecase},
+$\deg A=14ak$ and $\deg(K_Y+D)=2g(Y)-2+7k$. Their ratio is
+\[
+          \frac1{14}+
+          \frac{R+\deg B_{\rm aff}}{14ak}.
+\]
+By Corollary~\ref{gon} the second summand is strictly positive.
+Thus the proposed section has \emph{negative degree} on
+these curves. Their geometry proves why that simple height comparison
+cannot settle them. The arithmetic content of Theorem~A is the upper
+bound on the selected rational points, despite the positive degree
+on the geometric curve. The certified-rank alternative [Abelian]
+remains available independently.
+
+\paragraph{What is decided.}
+For each fixed algebraic shift the septic last-height algorithm
+covers every boundary type and every terminal curve. It bounds
+all points at the stated budget. In particular one can list every
+tie in this end. In the ternary unit case the finite search instead
+retains a representative of a possibly infinite set of ties.
+The septic argument concerns a single end. A global optimizer
+also needs control of the other recession directions.
+
+\section{A range of widths in every deficit-one degree}
+
+\begin{corollary}[Variable width in degree $D_0$]\label{degree}
+Let $D_0\ge4$ and let $d$ have $D_0-1$ rationally independent
+entries in a field of degree $D_0$, with first entry one.
+Fix an algebraic shift as before. For rational
+$\beta>3/(2D_0-3)$ and every rational $\epsilon>0$ the tube
+of width $B T^{-\beta}$ on $h^{-1}\Z^{D_0-1}$ satisfies
+\[
+ T\ll_\epsilon h^{p+\epsilon}B^{q+\epsilon},\quad
+ p=\max\left\{\frac{3D_0}{(2D_0-3)\beta-3},
+                        \frac2{D_0-2}\right\},\quad
+ q=\frac{2D_0-3}{(2D_0-3)\beta-3}.
+\]
+The constant is effective and independent of $h,B\ge1$.
+\end{corollary}
+\begin{proof}
+Write $\beta=u/v$ with positive integers. Resolve the graphs of
+$y_i^v/s^u$ in place of $y_i^2/s$. The factorization argument
+gives $|\dd y_i|\ll\max(|y_i|,s^\beta)$ on the bounded transverse
+region. Outside it $T\le B^{1/\beta}$, absorbed by the stated $q$.
+The conjugate columns are a frame by the same trace and transitivity
+proof as in Theorem~\ref{gap}. The fraction of factors using the
+physical direction is $(j+1)/D_0$. Put $b_j=j-(j+1)/D_0$.
+The exterior estimate is therefore
+\[
+ h_L(P)\ge \left(\beta b_j-\frac{j+1}{D_0}\right)\log T
+                   -b_j\log B-j\log H-O(1).
+\]
+For $j\ge2$, $(j+1)/b_j$ decreases with $j$. The strictest
+positivity requirement and the largest ratios for both exponents
+therefore occur at $j=2$. This gives the first term of $p$ and
+the stated $q$. On curves replace seven by $D_0$ in the orbit
+degree argument to obtain the second term. The same finite descent
+proves uniformity.
+\end{proof}
+
+At degree seven this permits every $\beta>3/11$, including a range
+where a single vector compared by the elementary homogeneous norm
+would not suffice. The curve calculation matters even at fixed
+denominator. Applying the exterior lower estimate down to dimension
+one would instead require $\beta>2/5$. The frame result [Observation]
+already reaches every fixed $\beta>1/5$ for this rank using its
+short logarithmic tangent theorem. The point of the present deduction is the
+specific determinant estimate, the explicit dependence on both
+parameters and the use of the effective truncated Vojta inequality.
+\section{Arbitrary rank. When the locus is already full}\label{full}
+
+A last height is a universal assertion about the points. A minimum
+requires an existential assertion. Between the two lies a question
+about a \emph{specified} point. Does it survive every attempt to
+exclude late visits because its arithmetic permits copies at all
+large scales? Can one preserve its value, the walls and its residues
+at once?
+
+Here is the obstruction to continuing Section~\ref{tree} unchanged.
+Take a complex cubic field, a lattice order in it and a positive
+infinite-order unit $u$ of norm one, larger than one at the real
+place. In the space of coefficients choose a full rational simplicial
+cone around the positive real axis in embedding coordinates, with
+real embedding strictly positive on every nonzero point of the cone.
+Such cones exist by rational approximation. Impose in addition
+a positive integral grading at least one, using a linear form
+strictly positive on the cone away from zero. The norm has minimum
+one on these lattice points. All sufficiently late $u^k$ attain it.
+
+Even after imposing $u^k\equiv1$ modulo any fixed integer, these
+points are dense in the norm-one surface in the Zariski topology.
+Indeed take a congruence power. The closure of its powers is an
+algebraic subgroup, and its identity component is a positive
+dimensional rational subtorus. The augmentation representation on
+three letters is rationally irreducible already under a three-cycle,
+so this is the whole torus. Removing a prefix leaves the closure
+unchanged. The argument takes place in the original affine coordinates.
+No finite union of proper closed subloci can contain the late hits.
+On a smooth split toric compactification the invariant logarithmic
+volume form trivializes the log canonical bundle. Its height has
+zero slope. This is the precise term whose positive slope drove
+Section~\ref{tree}. Taking products gives the obstruction in
+arbitrarily large ranks.
+
+The all-rank paper [All] already computes a minimum, describes the
+Zariski closure by cylinders and detects arbitrarily large lattice
+simplices. We ask how far one must go to realize the simplices,
+how crowded a box can be \emph{anywhere}, and whether a given
+witness itself can be continued. The degree of a variety or the
+dimension of its torus gives no such estimate. We retain the sizes
+of the integral intervals in the cylinder proof and the simultaneous
+real multipliers of its unit action.
+
+\paragraph{Conventions.}
+Let $P$ be a rational polyhedron of recession rank $r$, let $f$ be
+rational of degree at most three and bounded below on $P\cap\Z^n$,
+and fix $b\in\Q$. Write
+\[
+ X=\{x\in P\cap\Z^n:f(x)\le b\},\qquad
+ X^*=\{x\in X:D(x)\ne0\}
+\]
+for an arbitrary rational polynomial $D$, including $D=1$.
+Use the sup norm and real boxes $B(z,R)$ of radius $R$.
+Closures below are geometric Zariski closures. For nonempty $X^*$
+let $s$ be the largest dimension of an affine linear space in
+$\overline{X^*}$.
+
+\begin{theorem}[Size and recurrence of all witnesses]\label{size}
+In every recession rank there is a finite set $E\subset X$ such
+that the following holds. For each $x\in X\setminus E$ and each
+integer $M\ge1$, at every sufficiently large $H$ there is a $y\in X$
+with
+\[
+ f(y)=f(x),\qquad y\equiv x\pmod M,\qquad cH\le\|y\|\le H ,
+\]
+where $c>0$ may depend on $x,M$. The same $E$ works for every
+modulus. If $D(x)\ne0$ one can require $D(y)\ne0$ as well.
+
+For nonempty $X^*$ and all sufficiently large $H$,
+\[
+ c_1 H^s\ \le\ \#(X^*\cap B(0,H))
+ \ \le\ \sup_z\#(X^*\cap B(z,H))
+ \ \le\ c_2 H^s(1+\log H)^{\lfloor(r-s)/3\rfloor}.
+\]
+If $s>0$, the first box contains an entire lattice grid of
+side $\lfloor c_3 H\rfloor$ with $s$ fixed independent integral
+steps. Its base can vary. The grid has one objective value, and
+one may demand a single residue class modulo any fixed $M$, with
+the steps and constant adjusted. If $s=0$ and $X^*$ is infinite,
+the lower bound improves to $c_1\log H$.
+\end{theorem}
+
+In particular both ordinary and maximal local counting exponents
+are exactly $s$. The supremum over centers is taken separately at
+each radius. The conclusion about one point is stronger than the
+existence of an unbounded sequence with some unspecified value.
+
+\paragraph{Sources and effectivity.}
+The size and recurrence assertions use the classical finite test
+and Steps 1--6 of the proof of the cylinder cover in [All,
+\texttt{cover-classical.tex}], together with the normalization in
+[All, \S6.3]. We recall the needed details below. For algorithms use
+the effective finite test in [All, \texttt{frames.tex}] and the
+component and unit algorithms in [All, \texttt{structure.tex},
+\texttt{unit-signs.tex}]. These are the paper route via (F), (U),
+(S), with frames and unit estimates as in [Observation, \S\S1--2,8]
+and the real logarithm consequence of OpenAI,
+\emph{Schanuel's conjecture}, cited in [All]. The counting proof
+itself needs neither sign elimination nor logarithm independence.
+The numerical bound (A) of the separate Lean route is not used here.
+
+\section{Keeping an integral interval at its true size}\label{branches}
+
+We refine the cover before taking its algebraic closure. A piece in
+an orthant has some coordinates fixed and all others called active.
+We will prove the following assertions simultaneously. Empty pieces
+can be ignored. There are finitely many pieces, and an overlap
+only costs a fixed factor for upper bounds. Each lies in a single
+objective level.
+
+\begin{lemma}[A piece in $k$ lattice coordinates]\label{piece}
+Each piece has integers $d,m\ge0$ with $d+3m\le k$.
+It lies in an injective affine image of a product of a variety
+containing no affine line with $\mathbb A^d$. For $R\ge2$ every
+box of radius $R$ meets the piece in at most
+\[
+                     C R^d(1+\log R)^m
+\]
+points, independently of the center. Given any point of the piece
+and any modulus, for every sufficiently large $T$ the same piece
+contains a grid congruent to that point, with $d$ fixed independent
+steps and indices from zero to $\lfloor cT\rfloor$ in each direction.
+Every active coordinate on the entire grid lies between $cT$ and
+$CT$, with constants allowed to depend on the chosen data.
+A grid in dimension zero means one point. A piece without active
+coordinates is a singleton.
+\end{lemma}
+
+\begin{proof}
+Use injective integral monoid charts and induction on their dimension,
+as in [All, \S6.1]. The first charts have dimension at most $r$.
+For maps between orthants defined on the whole source orthant,
+the matrix and constant term are nonnegative. A target coordinate
+is fixed if it sees only fixed coordinates, and otherwise grows
+throughout the child grid. An injective affine map admits a fixed
+affine left inverse on its image, so the inverse image of any
+radius-$R$ box meeting the image lies in a box of radius $O(R)$.
+This also applies to charts on slices. For the first map back to
+$P$ we only use injectivity and the two norm comparisons, since its
+entries may have either sign. Points in bounded lists are singleton
+pieces with $d=m=0$.
+
+We specify exactly where [All] enters the induction. The boundary
+flags theorem applies to every sublevel point. Bounded depth or a
+proper rational envelope gives slices. In the radical, a nonzero
+slope gives slices by moving more than the budget range divided
+by the absolute slope in the decreasing direction. A zero slope
+gives the interval treated below. In zero radical the common center
+and the finite test on the nonseparated remainder again give slices
+unless all blocks separate. In the latter case normalization and
+the finite span of translates of the exceptional equations give
+slices or finitely many unit seeds. These reductions use the
+supplied threshold throughout. No preference among ties is imposed.
+They are precisely the exhaustive reductions in the cylinder proof.
+It remains to justify the two operations at which a size estimate
+could be lost.
+
+\emph{An interval.} In an invariant primitive integral direction $v$
+with some $v_i>0$, subtract the maximal number of copies while
+remaining in the orthant. One arrives at a layer $y_i<v_i$.
+After fixing the layer, choosing the controlling endpoint and
+clearing the floor by residues, the lifts in a child chart are
+\[
+ x=a+Bu+jv,\qquad 0\le j\le L(u)=l_0+l u,
+\]
+or $j\ge0$ with no upper endpoint. Here $u$ ranges over the child
+sublevel in an orthant. The map on $(u,j)$ is injective since
+row $i$ of $B$ vanishes. Both finite endpoints and $L$ are
+nonnegative integral affine functions on the whole child orthant,
+by the construction in [All, \texttt{dense.tex}, Free coordinates].
+Thus all their coefficients are nonnegative.
+
+On a child piece, a finite $L$ seeing only fixed coordinates gives
+finitely many fixed $j$. Each resulting map has nonnegative linear
+coefficients on the active coordinates, by the lower endpoint.
+Otherwise $L$ is at least $cT$ on the child grid, or is infinite.
+Increase $d$ by one. Inside any translated box the left inverse
+allows only $O(R)$ choices of $j$. The containing product gains one
+affine factor. For the grid, keep $j$ in its original residue class
+in $[c'T,2c'T]$ with $2c'T\le L/2$ for finite $L$.
+For $v_i>0$ the new coordinate grows by the lower endpoint formula.
+For $v_i<0$ use the upper endpoint plus $(L-j)|v_i|$.
+For $v_i=0$ use the child rule. With infinite endpoint $v\ge0$.
+All growing coordinates are also $O(T)$. This proves simultaneous
+growth even through nested intervals. It is essential to choose
+the middle of a long interval before passing to its parent.
+The objective is unchanged and the lifted steps together with
+$Mv$ are independent.
+
+\emph{A unit seed.} In a terminal pure chart use [All, \S6.3].
+Write the point as
+\[
+ x=p+\sum_{i=1}^m e^{z_i}a_i+e(z),\qquad
+ z\in\Lambda,\qquad
+ \|e(z)\|\le C\sum_i e^{-z_i/2}.
+\]
+Here $p$ is the rational center, $a_i$ the real projections of
+the centered seed, and $\Lambda$ the full logarithmic lattice of
+the simultaneous integral unit action. The error consists of the
+two nonreal slots per block, with their actual phases. There are
+at least three dimensions per block. We may require $z_i\ge0$
+and all coordinates of $x$ larger than a fixed $B$ exceeding
+$1+\|p\|+Cm$. Indeed the seed box was fixed at $\mu_i\ge1$,
+and the inverse multipliers are at least $c_0\mu_i$.
+Increase the original depth after fixing the box. The discarded
+shallow points are covered by slices as before. Retain on each
+seed all orbit points satisfying these two lower bounds and the
+budget. This enlargement is sound because the action preserves
+the lattice and objective and we test the original orthant.
+
+Every $a_i$ is nonzero on a required seed. In fact a missing real
+projection forces the entire block to vanish by Galois conjugacy.
+On the original deep points the longitudinal projection differs
+from $u_i$ by a bounded amount while $\mu_i(u)$ is arbitrarily
+large and at most a constant times $\|u_i\|$. Discard such seeds
+before enlarging. Distinct real slots are independent. The containing
+variety is an affine image of a product of surfaces $uvw=1$,
+one per block, by the three nonzero slot vectors on their direct
+summands. It contains no affine line since a polynomial unit on
+a line is constant. Here $d=0$.
+
+Project a translated box onto each real slot. Each $e^{z_i}$
+lies in an interval of length $O(R)$ intersected with $[1,\infty)$.
+Its logarithmic length is at most $\log(1+C'R)$ regardless of
+the left endpoint. Packing the fixed lattice proves the local
+bound. A finite kernel would cost only a fixed factor.
+
+Fix now an actual point with logarithm $z$. The vector
+$w=\sum e^{z_i}a_i$ is strictly positive in every orthant
+coordinate by the choice of $B$. Choose $\epsilon>0$ so that
+this remains true with a positive margin for all coordinatewise
+log errors of size at most $\epsilon$. Restrict the units to the
+kernel of their affine action modulo $M$, a finite-index subgroup
+with full log lattice $\Lambda_M$. For every sufficiently large
+$T$ there exist $t$ and $\lambda\in\Lambda_M$ with
+\[
+ |t-\log T|\le C_M,\qquad
+ \|\lambda-t(1,\ldots,1)\|<\epsilon.
+\]
+Indeed the closure of the diagonal real flow on
+$\R^m/\Lambda_M$ is compact. Translates of the error neighborhood
+by the flow cover this closure, hence finitely many suffice.
+Equivalently, cover the orbit by finitely many small balls centered
+at orbit times and subtract one of those times. Applying this to
+$z+\lambda$ scales the strictly positive vector, up to the chosen
+relative error, by $e^t$. The nonreal contribution is $O(e^{-t/2})$.
+Every coordinate is now comparable to $T$ and the point retains its
+residue. This proves the grid assertion with all coordinates active.
+\end{proof}
+
+\section{The last height or a family at every scale}\label{scales}
+
+\begin{proof}[Proof of Theorem~\ref{size}]
+Let $E$ be the union of singleton pieces. All steps in the
+construction preserve the objective on each piece. For a point on
+any other piece at least one coordinate grows, and injectivity of
+the final chart bounds the ambient norm above and below by fixed
+positive multiples of $T$ for large $T$. Rescale $T$ by a fixed
+constant to fit inside radius $H$. To preserve a polynomial
+disequality clear its denominators and include in the modulus a
+prime not dividing its nonzero value at the chosen point. This
+works simultaneously for every point of the new grid. In particular
+we never infer polynomial nonvanishing from a real approximation.
+
+Keep those pieces meeting $X^*$. Let $d_*$ be their maximum $d$.
+The containing products of Lemma~\ref{piece} are closed since the
+ambient affine maps are injective. An affine space in their finite
+union is contained in one of them by irreducibility, and its
+projection to the factor without lines is constant. Thus $s\le d_*$.
+Conversely take a retained piece of maximal $d$ and a point of it
+in $X^*$. The congruence argument gives entire $d_*$-grids in $X^*$.
+For a finite list of equations defining the closure, take the side
+longer than every degree. Successive polynomial interpolation on
+the grid places its whole affine span in the closure. This proves
+$s=d_*$ and the asserted lower bound with fixed steps.
+
+Sum the local bounds. Terms with $d<s$ are absorbed by $O(H^s)$
+even with their logarithms. For $d=s$ use $3m\le r-s$.
+If $s=0$ and the set is infinite, choose one point outside $E$
+and use disjoint annuli at a geometric sequence of scales, keeping
+the auxiliary prime fixed. This gives the logarithmic lower bound.
+\end{proof}
+
+\begin{corollary}[Effective alternative]\label{alternative}
+One can compute a box outside which every witness admits the
+continuations of Theorem~\ref{size}. One can compute $s$ for a
+nonempty filtered set, decide finiteness and in the finite case
+list it exactly. In the infinite case one can give a point outside
+the box and an algorithm producing continuing witnesses in any
+prescribed congruence class of that point at arbitrarily large
+scales. In particular these assertions hold for all minimizers.
+\end{corollary}
+\begin{proof}
+Use the effective reductions listed in Section~\ref{full}.
+For clarity, the finite exceptional box does not require deciding
+which unit seeds survive. In each chart bound the singleton lists,
+recurse on slices, and over singleton children include every
+finite interval. Over a nonsingleton child a fixed lift is
+injective and a variable lift already grows. The unit cutoff uses
+only the original finite seed box, the transverse norm bounds
+and the depth bound of [All, \S6.3]. Thus the finite exceptional
+box can be computed before choosing $D$ or the modulus.
+
+Alternatively, to compute $s$ take the components from [All,
+Components before projection] and discard those on which $D$
+vanishes identically. On each remaining component the original
+points off the other components are dense and remain dense after
+this open restriction. Take the largest affine factor, obtainable
+also by testing containment of affine spaces by elimination over
+the algebraic closure. No remaining component means emptiness.
+A positive dimensional component means infinitude. In that case
+enumerate to a point outside the box. Given a starting point
+outside it and a target lower height, enumeration with the exact
+value, congruence and disequality tests terminates by the theorem.
+To produce a grid at a prescribed sufficiently large scale one may
+also follow the proof of Lemma~\ref{piece} on a known branch.
+
+Here are details if numerical recurrence margins are desired.
+For fixed seed and modulus write $a=L^{-1}{\bf1}$ in lattice
+coordinates, where $L$ has a basis of $\Lambda_M$ as columns.
+The orbit closure modulo $\Z^m$ is cut out by $q\cdot x=0$
+modulo one for all $q\in\Z^m$ with $q\cdot a=0$, by Kronecker's
+theorem. Enumerate those relations. Each equality is a polynomial
+test after clearing $\det L$, reducing logarithms to a rational
+basis by multiplicative relations and using (S). Dovetail finite
+lists with finite covers by open balls centered at rational
+orbit times. In a fundamental cube the partial relation tests
+are finite unions of rational polyhedra. Strict coverage can be
+certified using rational approximations with room to spare.
+A finite basis of the relation lattice and a sufficiently fine
+cover eventually occur. This computes the time bound in the
+proof, without deciding in advance that the list of relations
+is complete. The geometric recurrence itself used only compactness.
+\end{proof}
+
+\begin{corollary}[Several objectives and several readings]\label{several}
+On one rational polyhedron take finitely many individually
+bounded-below rational cubics with prescribed upper bounds.
+The same conclusions hold for their simultaneous sublevel, with
+any finite combination of polynomial nonvanishings required
+conjunctively. Continuing points can retain the entire tuple of
+objective values.
+\end{corollary}
+\begin{proof}
+Clear denominators. Work on the sublevel of the sum with budget
+the sum of the integer budgets. Each summand ranges in a finite
+computable interval there by its own minimum and the lower bounds
+for the others. For each forbidden integer value $a$ of the
+$i$th summand include $f_i-a$ in the product defining $D$.
+For preservation, either exclude all other values in the same way
+or take the modulus larger than every interval length. The
+exceptional box for the sum works simultaneously.
+\end{proof}
+
+\paragraph{A uniform consequence for polynomial tests.}
+Fix the sublevel and a degree $e$. In a maximal grid in the
+filtered set a polynomial of degree $e$ which is nonzero on its
+affine span loses at most $e(N+1)^{s-1}$ of the $(N+1)^s$ points
+when its zero set is deleted, for $s\ge1$. This follows by
+induction on the variables using the highest nonzero coefficient
+in the last variable. The condition on the span matters. A
+polynomial may delete a complete maximal component. There is
+also a finite test independent of the coefficients of a new
+polynomial. To implement it, enumerate sublevel points until their evaluation rows
+on monomials through degree $e$ span the dual of the degree-$e$
+filtered coordinate ring of the computed closure. Density proves
+termination, and the target dimension is obtained by reduction
+modulo the ideal. This tests identity on the whole infinite set.
+
+\section{Sharpness and what the count remembers}\label{countend}
+
+\begin{proposition}[Both extremes occur]\label{sharpcount}
+For every $s,m\ge0$ there is a bounded-below cubic problem of rank
+$s+3m$ whose minimizers have count
+$\asymp H^s(1+\log H)^m$ for large $H$. In rank four there are
+also infinitely many distinct growing intervals with total count
+$\asymp H$ and $s=1$.
+\end{proposition}
+\begin{proof}
+Use $m$ independent copies of the truncated cone of
+Section~\ref{full}, sum the norms and append $s$ free nonnegative
+integer coordinates. Each norm minimum is one. Its integer
+solutions are units in the order and the unit group has rank one.
+The embedding bounds on a box place the exponent in an interval
+of length $O(\log H)$, and a whole positive tail of powers up
+to a constant times $\log H$ fits. The first assertion follows
+by multiplication. The norm-one surfaces contain no affine lines,
+so the only affine dimensions come from the free coordinates.
+
+For the second example use one copy, with the additional integer
+coordinate $0\le j\le l(x)$ where $l$ is the positive integral
+grading. On the cone this grading is comparable to the norm of
+the coefficient vector. The real embedding is also comparable by
+compactness. The upper bound follows by summing a geometric
+sequence of interval lengths over the positive real units of the
+order, and a single power of size comparable to $H$ supplies the
+lower bound. The progression length is unbounded and the norm
+surface still has no lines. This example and the independent
+product with one free coordinate have the same affine dimension
+and the same closure if the same cone is used. Indeed any polynomial
+vanishing on the intervals vanishes coefficientwise on the tail
+of powers by interpolation. Their counts differ by a logarithm.
+\end{proof}
+
+\paragraph{Two limits.}
+Without boundedness below even the polynomial exponent can change.
+On $\N^2$ the sublevel $x^2-y\le0$ has full affine closure by
+vertical interpolation but only $\asymp H^{3/2}$ points in the
+origin box. And for a bounded-below objective, requiring an arbitrary
+equation in place of a disequality already allows the full integer
+polynomial zero problem by taking the objective identically zero.
+The congruence argument preserves an open condition because a
+single prime can witness nonvanishing.
+
+
+\section{The cost of keeping the same residue}\label{price}
+
+Recurrence at arbitrarily large scales still leaves a first-return
+question. For a given witness, how expensive is one larger copy?
+It is possible to bound this without computing the closure of a
+linear flow.
+
+\begin{theorem}[One larger copy]\label{copy}
+Fix the bounded-below problem of Section~\ref{full}. For $x\in
+X\setminus E$, $M\ge1$, put $H=2+\|x\|$ and
+$R\ge H$. There is a $y\in X$ with $f(y)=f(x)$,
+$y\equiv x\pmod M$, $\|y\|>R$ and
+\[
+ \log(2+\|y\|)\le
+ C M^{r(r+1)}H^{\lfloor r/3\rfloor}\log(2MR).
+\]
+The constant is uniform in the witness, modulus and requested
+radius for the fixed problem. On pieces built from points and
+intervals alone one can take $\|y\|\le C(R+M)$.
+\end{theorem}
+\begin{proof}
+Follow $x$ down one fixed piece. All child points and all old
+interval indices are $O(H)$ by the affine left inverses. At a
+unit leaf the vector $w$ of Lemma~\ref{piece} has all coordinates
+at least one, and $e^{z_i}\|a_i\|=O(H)$ by projection. Thus
+logarithmic error $c/H$ suffices, with a fixed small $c$.
+The corresponding perturbed vector has coordinates between
+$1/2$ and $C'H$. After a further common log time $t$ the new
+leaf coordinates are between $c'e^t$ and $C''He^t$ for large $t$.
+
+Write $k$ for the dimension of the leaf chart. The index of
+$\Lambda_M$ in $\Lambda$ is at most $M^{k(k+1)}$ by counting
+affine maps modulo $M$. Use a fixed bounded half-open
+parallelepiped for $\Lambda$ and subdivide it into at most
+$C_1 H^m$ sets of diameter less than $c/H$. For a vector in
+$\R^m$ record its cell after reduction and the residue of its
+lattice part modulo $\Lambda_M$. Apply pigeonholing to the vectors
+$jL{\bf1}$ starting at $j=0$ with
+$L=\log(C_2 MR)$, stopping after one more vector than the number
+of records. Subtracting two with identical records gives an allowed
+unit displacement within $c/H$ of $t{\bf1}$, with
+\[
+ L\le t\le C_1 M^{k(k+1)}H^m L .
+\]
+The resulting point has the required old residue. At every lift
+choose the new variable index in its old class at size comparable
+to $e^t$, using the lower endpoint argument of
+Lemma~\ref{piece}. More explicitly each active lower bound is a
+fixed positive multiple of $e^t$, so an interval inside the
+allowed lower half of length a fixed multiple of $e^t$ suffices.
+Fixed indices stay fixed. Upper bounds remain $O(He^t)$ and
+the final norm is at least a fixed positive multiple of $e^t$
+minus a constant. Choose $C_2$ large enough for all the finitely
+many charts and lifts. This proves the inequality. Without a unit
+leaf choose the common interval scale directly as $C_2(R+M)$.
+\end{proof}
+
+\begin{proposition}[Exact price at powers of two]\label{priceexample}
+In the translated example of Section~3 put $A=M_0^4$, where
+$M_0$ is the multiplication matrix denoted by $M$ there, and put
+$x_j=(A^j e_1-e_1)/2$. For each $a\ge1$,
+\[
+                  x_i\equiv x_j\pmod{2^a}
+                   \quad\Longleftrightarrow\quad
+                  i\equiv j\pmod{2^a}.
+\]
+Consequently for fixed $j$ and modulus $q=2^a$ the first strictly
+larger minimizer in its class has norm $\exp(\Theta(q))$.
+\end{proposition}
+\begin{proof}
+The first column of $A-I$ is $(72,58,46)^t$, and $A\equiv I$
+modulo two. Direct squaring gives
+\[
+ A^2\equiv I+4\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}
+ \pmod8 .
+\]
+For $b\ge1$, squaring $I+2^{b+1}B$ preserves the reduction of
+$B$ modulo two after extracting $2^{b+2}$ from the difference
+with $I$. Raising such a matrix to an odd power preserves the
+first nonzero reduction, also for the initial modulus two.
+Thus the minimum valuation of the entries of $(A^h-I)e_1$
+is $1+v_2(h)$ for every $h>0$. Multiplication by a unimodular
+matrix preserves this minimum. Divide by two and use the complete
+minimizer list in Section~3. The norms increase strictly and grow
+as $(1+\theta+\theta^2)^{4j}$ up to fixed factors for $j\ge1$.
+\end{proof}
+
+The obstruction to a polynomial bound in the modulus occurs
+already for a single translated norm. It is compatible with an
+extremely short description of the required point by its exponent.
+The upper bound in Theorem~\ref{copy} leaves considerable room
+in the exponent of the modulus.
+\paragraph{The successive operations.}
+In rank three one moves a point down while preserving the relevant
+value. On the septic tube a height comparison shrinks the locus
+until a finite search suffices. In arbitrary rank a full torus of
+late points can remain. The replacement proved here keeps an
+actual residue, the available lengths of all integral intervals
+and a common time for all expanding real slots. It gives a finite
+exceptional box and measures the families outside it at every
+large scale. The affine dimension now has a metric meaning even
+in boxes arbitrarily far from the origin. The next sections show why a single
+logarithmic power cannot finish this description.
+\section{The logarithmic factor need not be a power}\label{spikes}
+
+Even with a fixed objective, an exact minimum, an ordinary origin
+box and no extra polynomial tests, there need be no $q\in\R$
+for which the count is of order $H^s(\log H)^q$. The reason is
+that two large readings can agree to unusual accuracy. This lets
+a third, smaller reading vary over an unusually long interval of
+logarithms. An integral interval attached to the first reading
+gives this event enough weight to remain visible in the count.
+
+\begin{theorem}[A fluctuating factor in rank ten]\label{osc}
+There is a bounded-below instance with $s=1$ whose minimizer
+count $N(H)$ in $B(0,H)$ satisfies
+\[
+ 0<\liminf_{H\to\infty}\frac{N(H)}H<\infty,\qquad
+ 0<\limsup_{H\to\infty}\frac{N(H)}{H\log\log H}<\infty .
+\]
+In fact $N(e^t)e^{-t}$ has bounded averages over $1\le t\le L$.
+\end{theorem}
+
+\begin{proof}
+Use the orders $\Z[\sqrt[3]d]$ for $d=2,3$, in the power basis.
+In each take the nonnegative coefficient orthant with constant
+coefficient at least one. A norm is positive there and integral
+at lattice points. Its minimum one is achieved at the identity.
+Write $U,V>1$ for the positive real generators of the two groups
+of positive units, of rank one by Dirichlet. The real embedding
+of any feasible unit is at least one. All sufficiently high powers
+are feasible since each scaled coordinate is the real embedding
+divided by three plus $O(\text{real embedding}^{-1/2})$ by Fourier
+inversion. For example positive units are
+$1+\sqrt[3]2+\sqrt[3]4$ and $4+3\sqrt[3]3+2\sqrt[3]9$.
+We do not require these to be fundamental. For these displayed
+units, at exponents $1529,816$ the walls below allow eight
+distinct exponents of the third displayed unit, as checked with
+integer arithmetic in \texttt{check.py}. The fields are distinct
+(the prime 2 ramifies in the first and does not divide the
+discriminant of the second power basis), hence intersect in $\Q$.
+Thus $\alpha=\log U/\log V$ is irrational.
+
+Take three independent triples of types $2,3,2$, with constant
+coefficients $X,Y,Z$, and one more integer $j$. Minimize the sum of
+their norms subject also to
+\[
+            |X-Y|\le Z\le X,\qquad 2Y\ge X,\qquad 0\le j\le X .
+\]
+The polyhedron has full recession rank ten by strict feasibility
+of the homogeneous inequalities. The minimum is three. The
+minimizers are exactly the admissible unit triples with their
+intervals. No line can project nontrivially to any unit surface.
+The long intervals constructed below give $s=1$.
+
+Put $a=\log U$, $b=\log V$. For powers indexed by $n,m,k$
+respectively we have
+\[
+ X=e^{an}/3+O(e^{-an/2}),\quad Y=e^{bm}/3+O(e^{-bm/2}),
+ \quad Z=e^{ak}/3+O(e^{-ak/2}).
+\]
+All coordinates of an admissible triple are $O(X)$ since
+$Y\le2X$ and $Z\le X$. The wall $2Y\ge X$ is important here. Without it $Z=X$
+would allow all small second powers and contribute an extra
+logarithm. With the wall, for fixed $n$ the index $m$ has boundedly many choices. For all large $n$ the
+linear forms in logarithms theorem of Baker--W\"ustholz gives
+$\|n\alpha\|_{\R/\Z}\gg n^{-C}$, with fixed effective $C$.
+The exponentially small errors can therefore be absorbed, giving
+\[
+ |X-Y|\gg X\|n\alpha\|_{\R/\Z},\qquad
+ \#\{(m,k)\}\ll 1+\log(1/\|n\alpha\|_{\R/\Z}).
+\]
+Summing the geometric weights $X+1$ up to $n\le(\log H)/a+O(1)$
+gives the upper bound $O(H\log\log H)$.
+
+For the average, write $b_n=1+\log(1/\|n\alpha\|_{\R/\Z})$.
+Among $1\le n\le L$, two indices with
+$\|n\alpha\|_{\R/\Z}<e^{-u}$ are separated by
+$\gg e^{u/C}$, by applying the same bound to their difference.
+There are $O(1+Le^{-u/C})$ such indices and none for
+$u>C\log L+O(1)$. Integrating proves $\sum_{n\le L}b_n=O(L)$.
+Each $n$ contributes at most $O(e^{an-t}b_n)$ to the normalized
+count, starting at $t\ge an-O(1)$. Integration proves the
+assertion about averages.
+
+Infinitely many indices satisfy $|n\alpha-m|<1/n$ by continued
+fractions. Then $|X-Y|\ll X/n$. Every $k$ with
+$C'X/n\le e^{ak}\le X$ works for large enough $C'$ and $n$.
+There are $\gg\log n$ such indices, and all $X+1$ choices of
+$j$ fit at radius $H=C''e^{an}$. This gives the lower peak.
+Finally the first two powers can be chosen with
+$|an-bm|$ small at bounded gaps in $n$, by recurrence of the
+irrational rotation. Take $k=n$. The resulting intervals give
+$N(H)\gg H$ at every sufficiently large radius.
+\end{proof}
+
+One can amplify the peaks by adjoining $l$ independent third
+triples with the same lower and upper walls. The order at the
+peaks becomes $H(\log\log H)^l$ and the lower envelope stays of
+order $H$. Indeed the same counting argument uses $b_n^l$,
+whose averages remain bounded by the exponential tail just proved.
+Even division by a fixed power of $\log\log H$ cannot give a
+two-sided law for the rank-ten example.
+
+\section{An exact formula for every coupled family}\label{formula}
+
+What can replace the missing exponent? We give a finite formula
+for the factor as a function of the radius. It retains the
+positions of the logarithmic intervals relative to the lattice.
+All statements below are for fixed input data. In particular the
+bound on the number of summands is a count of algebraic operations
+and comparisons in the indicated representation, not a bit bound
+uniform in the input.
+
+\begin{theorem}[Summing one unit direction exactly]\label{sum}
+For any $X$ of Section~\ref{full} without the optional disequality,
+and integral $H\ge2$, the exact count $N(H)$ is a sum of the
+following expressions, including ordinary piecewise polynomials
+on residue classes. For a piece with $m>0$ real slots run over
+$u\in\Z^{m-1}$ with $\|u\|\le C(1+\log H)$. At each $u$
+use a bounded number of terms
+\[
+       c(H,u)\,G(\omega,L,U),\qquad
+ G(\omega,L,U)=
+ \begin{cases}
+ U-L+1&\omega=1,\\
+ (\omega^L-\omega^{U+1})/(1-\omega)&\omega\ne1.
+ \end{cases}
+\]
+Here $L\le U$ are integers found by comparisons of real exponential
+sums with fixed positive algebraic bases. The $\omega$ are fixed
+nonzero algebraic numbers, possibly nonreal, and $c$ is a polynomial
+in $H$ and fixed algebraic characters of $u$. No search in any
+integral interval of length comparable with $H$ is required.
+The number of outer summands is
+$O((1+\log H)^{\max(0,\lfloor r/3\rfloor-1)})$.
+For the nonempty set, dividing the formula by $H^s$ gives its
+exact residual factor. For its order alone one can omit pieces
+with $d<s$ and use $\lfloor(r-s)/3\rfloor$ in place of
+$\lfloor r/3\rfloor$ in this last complexity estimate.
+\end{theorem}
+
+\begin{proof}
+We first specify how to avoid multiple counting in Lemma~\ref{piece}.
+Partition a rational polyhedral lattice domain into disjoint
+injective orthant charts. For example homogenize at height one,
+first cutting by coordinate signs to ensure pointedness. Triangulate
+the closed cones and use relative interiors of all simplicial faces,
+retaining the prescribed strict signs. In the half-open fundamental
+parallelepiped use coefficients in $(0,1]$ on present primitive
+rays. The height-one condition leaves finitely many choices on
+positive-height rays, and arbitrary nonnegative integer parts on
+height-zero rays. This gives the partition, including lower faces.
+Take the first applicable slice on each slice list, splitting the
+complement of an equality by its two signs. All partial slice
+domains are again polyhedral after partition. At an interval lift
+use the unique maximal subtraction and first controlling indices
+at both ends. Ties and residues give disjoint linear tests.
+The fixed-index branches of Lemma~\ref{piece} are disjoint as well.
+
+In a pure chart use a common unit group for all seeds. Two seeds
+in the same orbit have identical supports, and on the nonzero
+slots their scalar ratios must be the characters of one common
+group element. Test proportionality and solve these simultaneous
+multiplicative relations in the number field. Keep one seed per
+orbit and use a free log lattice basis, removing torsion by
+finite cosets if necessary. In the construction of [All, \S6.3]
+the $m$ generators have independent log columns, and every required
+seed has all real projections nonzero, so distinct lattice words
+are distinct points. Replacing seeds changes log bounds by fixed
+offsets. Outside the earlier slices require the original depth
+and a fixed sufficiently large lower bound on every log coordinate.
+The normalization in Lemma~\ref{piece} permits this by increasing
+the depth once the seeds have been fixed. The complementary
+shallow layers are assigned to the slice recursion. Keep the
+exclusions of earlier slices on the unit branch. Conversely,
+a generated point passing the original walls, depth, exclusions
+and budget is a genuine point. This proves disjointness and
+exhaustion. In particular we do not count the enlarged covers
+of Section~\ref{branches} with multiplicity.
+
+On such a path the outer point is integral affine in the terminal
+point $y$ and in the interval indices $j\in\Z^d$. The box, lift
+conditions and affine tests give integer linear inequalities in
+$(j,y,H)$ after clearing denominators. Inverse maps give
+$\|j\|,\|y\|\le C(H+1)$, so add these bounds. The number of
+indices at fixed $(y,H)$ is a polynomial in $(y,H)$ on each of
+finitely many regions specified by linear tests and congruences.
+Here is a direct proof, also valid with polynomial weights.
+Eliminate the last index by taking the largest lower and smallest
+upper bound, assigning ties by order. Split residues to clear
+all floors and any required progression. On the nonempty interval
+sum powers by finite differences. The result is polynomial in the
+remaining variables on each branch. Iterate and refine overlapping
+parameter regions by their common partition, adding their weights.
+No denominator of a slope depends on $H$. This already handles
+the paths with no units.
+
+All congruences on $y$ are periodic in the unit exponents, since
+the affine integral generators permute each finite residue space.
+Split into fixed residue classes of the exponents. Projection onto
+real slots bounds each $z_i$ above by $\log H+O(1)$ and we have a
+fixed lower bound, so the remaining integer exponent vector has
+size $O(1+\log H)$. A dyadic integer upper bound for its range
+suffices. Write it as $(u,t)$. Each coordinate of $y$ is a fixed
+sum of algebraic characters and a constant. The polynomial weights
+therefore have the form $\sum c(H,u)\omega^t$.
+
+For the linear tests there is an essential extra step. Clear each
+row to an integer test $l(y,H)\ge0$. Remove the nonreal slots and
+compare the remaining real expression strictly with $-1/2$.
+This is exact once the removed contribution has modulus below
+$1/2$. The finitely many row slopes needed here can be fixed
+before choosing the terminal depth. Indeed the interval lifts
+and charts above this node are already fixed. At the node the
+excluded slices are fixed and a depth change alters only constant
+terms in the coordinate tests. The elimination just described
+forms new slopes only from old slopes and fixed divisors.
+Do not chart the complement on the unit branch again. Retain its
+linear tests. Thus one final log cutoff suffices. The cutoff itself
+is tested on the real multipliers. We have removed phases only
+from comparisons. They remain in the weights.
+
+Each resulting comparison for fixed $H,u$ involves a fixed number
+of real exponentials of $t$ with positive bases. On a bounded
+integer range its sign intervals can be found exactly. Combine
+equal bases, divide by the smallest base to the power $t$ and
+take the forward difference. The constant disappears. Induction
+on the number of terms supplies monotone intervals for the divided
+sequence, on which binary search isolates signs, including zeros.
+All evaluations are algebraic. There are boundedly many intervals,
+with $O(1+\log(2+\log H))$ comparisons per outer index for fixed
+data. Intersect the sign partitions and sum the actual weights
+by the displayed geometric formula. Finally the discarded
+lower-$d$ pieces contribute $o(H^s)$ by Lemma~\ref{piece},
+whereas Theorem~\ref{size} gives the matching lower bound
+$\gg H^s$ on the complete count.
+\end{proof}
+
+\section{Deleting polynomial zeros without solving a recurrence}\label{delete}
+
+\begin{theorem}[The factor with a polynomial restriction]\label{filtered}
+For $X^*$ the same outer summand bound and geometric sums give
+the count up to two fixed positive factors, uniformly in $H$.
+For a restriction depending only on the terminal unit point
+one can also retain the exact uncompressed sum over $m$ indices.
+\end{theorem}
+\begin{proof}
+Two finite-dimensional observations suffice. First, for a fixed
+bounded system of integer linear inequalities in the sense of
+a bounded fibre $Aj\le b(y,H)$ with fixed matrix, and a polynomial
+$D(j,y)$ of fixed degree, the number of indices surviving deletion
+is comparable to a finite sum of nonnegative piecewise polynomial
+counts as in Section~\ref{formula}, each gated by polynomial
+nonvanishing in $(y,H)$. We prove this in the dimension of $j$.
+Process constant rows separately. Choose a fixed integer slack $K$
+large enough to round a point to its nearest lattice point and
+then add the entire grid $\{0,\ldots,e\}^d$, where $e=\deg D$.
+If the real fibre with every slack at least $2K$ is nonempty,
+take a point there. Average it with each original lattice point
+and round. The resulting grids lie inside the original fibre,
+and any lattice point is covered with bounded multiplicity,
+since the original point is recovered to bounded distance from
+any grid entry. Unless every coefficient of $D$ in $j$ vanishes,
+each grid has a surviving point by interpolation. Thus take the
+full count gated by nonvanishing of the sum of squares of the
+coefficients. The inner feasibility test is linear by projection.
+If the inner fibre is empty, every integer point has one row
+slack in $\{0,\ldots,2K-1\}$. Slice on the first such row and
+slack. Integer linear algebra, splitting residues if needed,
+gives a smaller dimensional problem with fixed matrix and
+polynomial test. Dimension zero is evaluation. This proves the
+observation. In particular we have not presumed a positive
+surviving fraction on an arbitrarily thin polytope.
+
+Second, consider a sign interval of the last exponent $t$.
+There the nonnegative weight $W(t)$ and gate $F(t)$ are finite
+sums of exponentials from fixed lists of nonzero complex bases,
+with variable coefficients. Split $t$ further into progressions
+to kill the torsion of the multiplicative group of both lists.
+One common power suffices, computable by multiplicative relations.
+In the new index the product of two nonzero sequences of this
+form is nonzero as a sequence. Indeed the generated group is
+free abelian, its group ring over $\C$ is a Laurent polynomial
+ring and distinct exponential sequences are independent by
+Vandermonde.
+
+Skip the progression if the gate is identically zero, checked
+by combining equal bases. Otherwise let $b$ bound the number of
+products of a weight base and a gate base, with $b\ge1$.
+On any $b$ consecutive indices the entries of $W$ at the positions
+where $F\ne0$ determine all entries of $W$. A difference vanishing
+at these positions has product with $F$ vanishing throughout the
+block and hence everywhere by Vandermonde. The group ring argument
+makes the difference zero. On translating a block back to zero
+only the coefficients change. Thus the linear reconstruction
+constants are bounded uniformly by considering finitely many
+subsets of a fixed block. Nonnegativity makes the full sum
+comparable to the surviving sum. Cover long intervals by such
+blocks with overlap at most two, and evaluate shorter ones
+directly. This proves the theorem. In particular there is no
+appeal to a uniform algorithm for the zeros of general linear
+recurrences.
+\end{proof}
+
+\paragraph{Interpretation.}
+For a coupled instance the logarithmic factor is supplied by
+a sum of dimension at most $\max(0,\lfloor(r-s)/3\rfloor-1)$
+for its order, with boundedly many geometric evaluations per
+index. It may fluctuate even when the closure and all coefficients
+are fixed. Theorems~\ref{sum} and~\ref{filtered} retain that
+fluctuation. They do not give a leading constant or a pure power
+asymptotic for arbitrary inputs. The latter would contradict
+Theorem~\ref{osc}.
+
+\section{The actual cost of the congruence group}\label{improve}
+
+The exponent $r(r+1)$ in Theorem~\ref{copy} charged every affine
+map of the residue space to an action coming from a commutative
+group. The power of $H$ charged the largest real slot even to
+a wall on which that slot has coefficient zero. We can eliminate
+both overestimates.
+
+\begin{theorem}[A larger congruent point, refined]\label{refined}
+One can enlarge the fixed finite exceptional set once, independently
+of the modulus and of $\epsilon$. In the notation of
+Theorem~\ref{copy}, for every $\epsilon>0$ a larger copy exists with
+\[
+ \boxed{\quad
+ \log(2+\|y\|)\ll_\epsilon
+ (MH)^\epsilon M^{2\lfloor r/3\rfloor}\log(2MR).
+ \quad}
+\]
+For moduli supported on a fixed finite set of primes the factor
+$(MH)^\epsilon M^{2\lfloor r/3\rfloor}$ can be replaced by
+$H^\epsilon M^{\lfloor r/3\rfloor}$. More precisely on a unit
+leaf of log rank $m$ a valid factor is
+$H^\epsilon[\Lambda:\Lambda_M]$, and the index satisfies
+\[
+ [\Lambda:\Lambda_M]\ll
+ M^m\operatorname{rad}(M)^m
+ \prod_{p\mid M}(1+1/p)^{2m}.
+\]
+On a single real block one may take
+$\log(2+\|y\|)\ll \log(2MR)+[\Lambda:\Lambda_M]$.
+The interval-only estimate of Theorem~\ref{copy} still applies.
+\end{theorem}
+
+\begin{proof}
+\emph{Counting residues.}
+At a good prime the linear action factors through scalar units on
+the three slots of each block with product one. We detail the
+descent because counting in a splitting field separately would
+lose the exponent. Exclude finitely many primes dividing the
+center and projector denominators, the discriminant of a finite
+normal splitting field or denominators in the integral model.
+The scalar entries are algebraic units. At a prime over $p$
+their reductions are permuted by Frobenius exactly as the slots
+are permuted. Equal reduced scalar arrays give equal affine
+actions modulo $p$ by the projector formula and rationality.
+On a Frobenius cycle of $f$ blocks the first triple determines
+the rest. With $q=p^f$, its $q$-power map permutes three entries.
+The numbers of product-one triples for the identity, transposition
+and three-cycle are respectively
+\[
+             (q-1)^2,\qquad q^2-1,\qquad q^2+q+1 .
+\]
+In the middle case choose one nonzero element of $\mathbb F_{q^2}$
+and take the inverse of its norm for the fixed slot. The last
+case is the norm kernel from $\mathbb F_{q^3}$. Multiplication over
+cycles gives at most $p^{2m}(1+1/p)^{2m}$ actions. Finitely many
+bad primes cost a fixed factor at the first level.
+
+Embed the affine action in integral matrices by adjoining a
+coordinate. A matrix congruent to the identity modulo $p$
+has $p^{a-1}$st power congruent to the identity modulo $p^a$,
+by the binomial expansion, also at two. The kernel in the word
+lattice at level $p$ is free of rank $m$, so the index grows by
+at most $p^{m(a-1)}$. Combine local bounds by the Chinese remainder
+map. This gives the displayed estimate. The product is
+$O_\epsilon(M^\epsilon)$ by absorbing each sufficiently large
+prime into $p^\epsilon$. For fixed support it and the radical
+are bounded.
+
+\emph{Removing exact cancellations.}
+Work again in the orthant chart at the unit leaf. Each nonempty
+partial sum of the real contributions to an orthant coordinate
+is an algebraic linear form in $x_{\rm leaf}-p$, obtained by
+summing the corresponding projected rows. Omit zero contributions
+on the seed. The remaining partial row is nonzero on the ambient
+space by directness of the projections. Its exact zero on rational
+points is contained in a proper rational affine slice, found by
+expanding in a rational basis. Send all these finitely many slices
+back through the original dimension induction, keeping the
+parent lifts. New unit leaves there receive the same test.
+This terminates by dimension, with only finitely many additional
+singleton exceptions. In particular no slope tolerance enters
+the choice of exceptions.
+
+\emph{The relative wall margin.}
+For a point outside those slices set $b_{ji}=(a_i)_j e^{z_i}$.
+Each nonempty row now has no nonempty vanishing subsum after
+dropping zero terms. The unit estimate [All, \texttt{unit-signs.tex},
+the subsum bound in the proof of Unit inequalities] gives for
+any $\delta>0$
+\[
+       \sum_i b_{ji}\gg_\delta H^{-\delta}\sum_i |b_{ji}|.
+\]
+Indeed the left hand side is positive by depth, the real
+multipliers are algebraic unit characters, and the word length
+is $O(1+\log H)$ by the two-sided slot bounds and invertibility
+of the log matrix. One can decrease the tolerance in the subsum
+estimate by this fixed comparison constant. There are finitely
+many rows and seeds. It follows that a log error of size
+$c_\delta H^{-\delta}$ leaves at least half the old positive
+row sum, hence a fixed positive lower bound. This uses the
+sum of the magnitudes actually present in each row.
+
+Subdivide a fundamental cell as in Theorem~\ref{copy} at this
+new resolution. At most $O_\delta(H^{m\delta})$ cells suffice.
+The same pigeonhole argument and interval lifts give
+\[
+   \log(2+\|y\|)\ll_\delta
+     H^{m\delta}[\Lambda:\Lambda_M]\log(2MR).
+\]
+Choose $m\delta\le\epsilon$. With a single slot there is no
+angular or relative log error to control. Use the first positive
+multiple of the congruence period in log coordinates above
+$\log(CMR)$. Its overshoot is at most one period. This proves
+the additive estimate.
+\end{proof}
+
+In particular for moduli $2^a$ and one block the cost in logarithmic
+height is at most linear in the modulus at fixed starting point and fixed
+requested radius. Proposition~\ref{priceexample} attains this order.
+For general moduli the local index formula retains the actual
+arithmetic of the splitting types. Optimal orders at varying
+primes and optimal dependence on the starting height in higher
+rank remain separate questions.
+
+\section{The first rank where the power law fails}\label{firstfailure}
+
+\begin{theorem}[Through rank nine]\label{nine}
+For every nonempty $X^*$ of Section~\ref{full} of recession rank
+at most nine there is an integer $q\ge0$ such that
+\[
+            \#(X^*\cap B(0,H))\asymp H^s(1+\log H)^q.
+\]
+The same holds in any rank if every contributing piece with $d=s$
+has at most two unit blocks, or three blocks and $d=0$.
+Thus ten is the least recession rank at which the conclusion
+can fail for bounded-below cubic minimization.
+\end{theorem}
+
+\begin{proof}
+Use the cover of Lemma~\ref{piece}, with the extra exact-cancellation
+slices from Theorem~\ref{refined}. Count by upper bounds and
+subfamilies, so on a unit branch we may retain every point
+satisfying the depth and multiplier bounds, even points recovered
+elsewhere. For the upper bound charge the exact cancellations to
+the slices first. For the lower bound start with an actual witness
+off those slices in the branch under consideration. A branch
+having no such witness costs nothing beyond the slices.
+Fix its residue modulo an auxiliary prime witnessing $D\ne0$.
+All lower constructions below preserve this residue, including
+those on interval lifts. They preserve every required strict
+wall by using the original orthant, as in Lemma~\ref{piece}.
+There are finitely many branches. Terms with $d<s$ are negligible,
+so consider $d=s$. Put $L=\log H$. For no units the grid bound
+already answers the question.
+
+\emph{Separated groups of slots.}
+For an ordered partition of the slots into groups from largest
+to smallest, take in each orthant row the first group with a
+nonzero coefficient. Call the order strict at a word if the
+contribution of that group is positive in every row. Moving the
+logarithms of all members of a group together preserves these
+signs. For $b$ groups, any strict witness gives $\gg L^b$
+distinct feasible unit points in the box, before interval lifts.
+Indeed prescribe the common times of the groups in disjoint
+ordered subintervals of $(L/4,3L/4)$ of lengths proportional to
+$L$. The compactness argument of Lemma~\ref{piece} applies to
+the whole $\R^b$ action by these group translations on the log
+torus modulo the congruence lattice. Finitely many bounded time
+corrections suffice to make all log errors smaller than the
+fixed strict margin. Take target times on a grid spaced more
+than twice the resulting displacement bound. The corrected words
+are distinct, the lower groups are negligible in each row and
+the points are $o(H)$. The one-group order always works.
+One may also pin the first group to size comparable with $H$
+at the cost of one logarithm. Use a single first time $L-C$,
+subtracting a sufficiently large constant to fit the full lifted
+box, and allow the other groups to vary as before.
+
+\emph{Which intervals require a large input?}
+For each path run the following test on its $d$ variable indices.
+Mark the supplied terminal coordinates and propagate marks through
+nonnegative affine maps by positive coefficients, ignoring
+constants. Fixed indices affect only constants. Give every
+infinite interval a mark. A finite variable interval must have
+a marked input with positive coefficient in its length. Stop
+at the first failure. For a successful lift mark the coordinates
+with $v_i\ne0$ and those with a marked contribution from the
+lower endpoint. Indeed for $v_i<0$ the nonnegative upper endpoint
+and the unused length give the lower bound. This is exactly the
+middle-interval construction of Lemma~\ref{piece}. Thus if the
+marked inputs are comparable with $H$ one obtains $\gg H^d$
+lifts, by using small fixed proportions of $H$ and keeping the
+required residues. The global constants can be made small enough
+for the original box by using a common scale $cH$ throughout.
+Before the first failure unmarked outputs are bounded by a fixed
+multiple of one plus the largest unmarked terminal coordinate.
+Hence at failure the total number of lifts is
+$O(H^{d-1}(1+\max_{\rm unmarked}|y_i|))$, with empty maximum zero.
+All other indices have $O(H)$ choices by the left inverse.
+
+\emph{One or two slots.}
+First run the test with no terminal marks. If it passes, all
+unit choices in the preceding strict constructions support the
+full grid. There are $O(L)$ choices for one slot, and $O(L^2)$
+for two. For two, sufficiently separated logarithms force the
+larger slot to have positive coefficient wherever it occurs and
+the smaller to be positive on the remaining rows. Thus an
+unbounded separation gives a strict two-group order. Otherwise
+packing the bounded-width diagonal strip gives $O(L)$.
+These bounds are attained by the strict constructions.
+
+If the test fails, a first bound for the lift count is
+$O(H^{d-1}e^{z_{\max}})$. For one slot or a bounded-width diagonal
+strip, summing on unit log intervals up to $L+O(1)$ gives $O(H^d)$.
+For two separated slots this bound gives $O(H^d L)$.
+Mark just the rows seeing the larger slot. If the test succeeds
+in this orientation and such separated witnesses occur, pin that
+slot and vary the other to attain $\gg H^d L$. If it fails,
+the improved bound $O(H^{d-1}e^{z_{\min}})$ sums to $O(H^d)$,
+since $\sum_{j\ge0}(1+j)e^{-j}$ converges. In all cases the
+one-group pinned construction supplies $\gg H^d$.
+
+\emph{Three slots without intervals.}
+For the remaining case $d=0$, a strict order of three singletons
+gives the full $L^3$ by packing and the lower construction. In its
+absence at least one adjacent log gap is bounded by a fixed constant.
+Indeed if both gaps exceed a sufficiently large constant, each
+first nonzero term dominates the rest of its row. We have at most
+$O(L^2)$ points. A strict two-group witness attains this order.
+Assume there is none. If only the lower pair is close and the
+upper gap is large, the single leading slot is positive wherever
+present, and every remaining row has positive sum on the lower
+pair. This would be a strict two-group witness. Bounded total
+spread costs $O(L)$. It remains to count a close upper pair
+separated from the bottom slot by a large gap $g$.
+
+Label the pair $1,2$ and let $z_3$ be the lower reading. Some
+first-group row fails strict positivity. Its sum is nonzero by
+the slicing convention and is compensated by the last slot.
+Thus for one of finitely many constants $c$ equal to logarithms
+of positive algebraic numbers,
+\[
+    0<|\phi(z)-c|\ll e^{-g},\qquad
+    \phi(z)=z_1-z_2,\qquad g=\min(z_1,z_2)-z_3.
+\]
+We record the spacing argument, since a volume estimate on a
+narrow strip alone would be insufficient. For lattice words $w$
+the Baker--W\"ustholz bound gives
+$|\phi(w)-c|\gg(2+\|w\|)^{-A}$ when nonzero, also for $c=0$,
+with a fixed common $A$. This uses that the entries of a lattice
+basis are logs of positive algebraic numbers. In particular
+$g=O(1+\log L)$. Write $K$ for the real span of
+$\Lambda\cap\ker\phi$ and $e=(1,1,1)$.
+If $e\in K$, subtract a lattice point of that kernel within
+bounded distance of $z_3 e$. The remaining word has norm
+$O(1+g)$ and unchanged discrepancy, forcing $g$ bounded.
+
+Otherwise group gaps in $G\le g<2G$ for dyadic $G$ sufficiently
+large. In a segment of the $z_3$ axis of length $e^{\rho G}$,
+all the words for one $c$ have identical $\phi$ value.
+Indeed their differences have norm $O(e^{\rho G}+G)$ and
+$\phi$ of size $O(e^{-G})$, so take $0<\rho<1/A$.
+The differences therefore lie in $K$. Since $e\notin K$ and
+$z=z_3e+O(G)$, the $z_3$ coordinates in that segment differ by
+$O(G)$. Packing gives at most $O((1+G)^3)$ points per segment.
+The sum over these dyadic gaps is bounded by
+\[
+ C\sum_{G\ll 1+\log L}(1+Le^{-\rho G})(1+G)^3=O(L).
+\]
+The one-group construction attains this last order. Taking the
+largest attained power among the contributing pieces proves the
+theorem, since $d+3m\le r$.
+\end{proof}
+
+The linear forms estimate used here and in Section~\ref{spikes}
+is the fixed-numbers case of A.~Baker and G.~W\"ustholz,
+\href{https://doi.org/10.1515/crll.1993.442.19}{\emph{Logarithmic
+forms and group varieties}}, J. reine angew. Math. 442 (1993),
+19--62. Only a polynomial lower bound in the size of the integer
+coefficients is needed.
+\end{document}

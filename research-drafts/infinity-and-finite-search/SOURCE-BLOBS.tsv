@@ -1,0 +1,4 @@
+source_commit	source_path	git_blob_sha	public_file
+5f55c4b58c4c184373ffebab660592a9c71a0adb	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/Infinity-and-Finite-Search.pdf	fc1f27ecee0b2af5e7ae703741e97e6a59688fa2	Infinity-and-Finite-Search.pdf
+5f55c4b58c4c184373ffebab660592a9c71a0adb	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/Infinity-and-Finite-Search.tex	01fdf4f5f7a46b83ca039db5cbbae59971e0fdd4	Infinity-and-Finite-Search.tex
+5f55c4b58c4c184373ffebab660592a9c71a0adb	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/check.py	fc05afbfe15bae828c92da85b84510f256fc1a89	check.py
