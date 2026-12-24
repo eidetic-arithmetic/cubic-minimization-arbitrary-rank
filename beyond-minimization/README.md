@@ -6,6 +6,8 @@ Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 [Read the paper (PDF)](papers/cubic-arithmetic-beyond-minimization/Cubic-Arithmetic-Beyond-Minimization.pdf) · [LaTeX source](papers/cubic-arithmetic-beyond-minimization/Cubic-Arithmetic-Beyond-Minimization.tex) · [Proof audit](papers/cubic-arithmetic-beyond-minimization/PROOF-AUDIT.md)
 
+> **Correction notice (23 December 2026):** [Theorem 9.4's domain and formal premise](THEOREM-9-4-NOTICE.md) require repair. The released unrestricted-real premise is false in the positive-margin range. The general integral-grid theorem and its cutoff corollaries are not established by the current interface. Original editions remain available.
+
 ## The results
 
 ### Part I: Why Degree Three Comes First (Sections 1–3)
