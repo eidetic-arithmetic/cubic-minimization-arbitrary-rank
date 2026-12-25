@@ -1,0 +1,159 @@
+
+\section{One norm term suffices}\label{sec:single}
+
+There is a version of both lower bounds with just one copy of the
+fixed cubic norm. It uses two facts. The trace of a unit close
+to one gives a square, with a scale we can compute in parallel.
+And even the exponentially long constants in the Chinese remainder
+construction can be applied to an \emph{unknown} integer by linear
+equations, using the packing lemma of the companion paper
+\cite[Theorem on linear description of multiplication]{drift}.
+We give the details because merely computing the bits of such a
+constant would not suffice.
+
+\begin{theorem}\label{thm:one}
+It is $\mathsf{NEXP}$-complete to decide whether
+\[
+                   C(x)+N(u)\le 1
+\]
+at an integer point of a rational polyhedron $P$, where $u$ is
+a triple of coordinates constrained to be nonnegative with sum
+at least one and $C$ is a rational polynomial of degree at most
+three nonnegative on the whole real $P$. The conditions on $u$
+are included among the rows of $P$. One can require $C$ to be
+a homogeneous integral cubic with a fixed finite alphabet for
+all data. Hardness holds even with a feasible lattice point
+and only two possible minima, $1,2$.
+
+Membership persists with any number $r$ of triples $u_i$,
+replacing $N(u)$ by $\sum_i N(u_i)$ and one by $r$.
+One can also prescribe separate positive integral norm levels
+in binary, requiring $C=0$. These upper bounds do not use
+any of the December arithmetic inputs.
+\end{theorem}
+
+\subsection{A trace instead of a second difference}
+
+Keep $M=2^{2^j}$, $H=4M$, $e=1+Hh$ as before.
+For $w\in R$ write
+\[
+      N(1+Tw)=1+T\operatorname{Tr}(w)+T^2 q(w)+T^3 N(w).
+\]
+In particular $q$ is an integral quadratic form.
+Let $b_0=\beta(h)$ and set
+\[
+             \lambda=q(h)b_0^{-2}\bmod M,\quad 0\le\lambda<M .
+\]
+Both $b_0$ and $q(h)$ are odd. Indeed $h\equiv\theta^2\bmod2R$
+and $q(\theta^2)=1$, by the coefficients of the minimal
+polynomial of $\theta$.
+
+\begin{lemma}\label{lem:trace}
+Given integers $X,Y$, consider the conditions
+\[
+   N(u)=1,\quad u=1+Hw,\quad
+   \beta(w)\equiv X\bmod M,\quad
+   \operatorname{Tr}(w)+H\lambda Y\equiv0\bmod HM .
+\]
+They are soluble with $w\in R$ and nonnegative coordinates for
+$u$ if and only if $Y\equiv X^2\bmod M$.
+\end{lemma}
+\begin{proof}
+For any such unit the argument of Lemma~\ref{lem:unitmod} gives
+$u\equiv e^k\bmod H^3R$, hence $w\equiv kh\bmod MR$.
+Consequently
+\[
+ \operatorname{Tr}(w)=-Hq(w)-H^2N(w)
+              \equiv -H\lambda X^2\bmod HM .
+\]
+Since $\lambda$ is odd the final congruence is equivalent to
+the required square test. Every $X$ is attained by taking
+$k\ge0$ with $k b_0\equiv X\bmod M$.
+\end{proof}
+
+\begin{lemma}
+A specified bit of $\lambda$ can be computed in space
+polynomial in $j+1$.
+\end{lemma}
+\begin{proof}
+Write $\theta^{14}=1+4h_0$ and $B=2^j$.
+To compute $h$ modulo $M$ we need
+$(1+4h_0)^M$ modulo $4M^2$. Its binomial expansion stops
+for this purpose after $i=B$, since all further terms have
+$4^{B+1}\mid 4^i$. Each
+$\binom Mi$ is accessible by balanced multiplication of
+$i$ factors $M-t$, $0\le t<i$, followed by division by $i!$.
+More explicitly remove the same power of two from both
+products, that of $i!$, and invert the remaining odd
+denominator by Newton doubling modulo $4M^2$.
+The products have $O((B+1)^2)$ bits. There are $O(B+1)$
+terms, and powering $h_0$ only uses exponents at most $B$.
+All these computations, the exact shift by $H$ after subtracting
+one, and the final quadratic and odd inverse use uniform
+Boolean circuits of polynomial depth in $j+1$ and exponential
+size. Depth-first evaluation with gate addresses of polynomial
+length proves the assertion. Direct repeated squaring to exponent
+$M$ would have too many successive squarings for this argument.
+\end{proof}
+
+\subsection{Keeping the rest of the test linear}
+
+The packing theorem of \cite{drift} says that for any
+polynomial-space indexed word $A$ of exponential bit length,
+and an unknown $y$ of bounded exponential bit length, $z=Ay$
+has a polynomial-size linear integer description with
+coefficients which are sums of polynomially many signed
+powers $2^a$, $a$ written in binary. To recall the reason,
+in each table alignment in Section~\ref{sec:hardness} one
+retains a gap larger than the bit length of $y$ as well as
+the total width of the new offsets and the carry allowance.
+The very same block then extracts $y$ times the table.
+To use one earlier multiplier $T$ on many requests, check
+$\sum_i 2^{Li} z_i=T\sum_i 2^{Li} y_i$ where all products
+and claimed outputs fit into $L$ bits. This reduces all
+uses of a previous table to one request. The parameters are
+chosen backwards, increasing their bit lengths by at most
+a polynomial at each layer. Products of known alignment
+factors times a register are applied by a sequence of linear
+rows. See \cite{drift} for the full induction.
+Each $2^a$ on an unbounded integer argument can itself be
+applied by composing Lemma~\ref{lem:scale} over the set
+bits of $a$. Ordinary signed differences are allowed.
+
+Use the Chinese remainder test of Lemma~\ref{lem:bcp}, or
+its output version in Lemma~\ref{lem:payload}. Replace
+$X^2$ by a variable $Y$ with $0\le Y\le H_0^2$. All rows
+except $Y=X^2$ are linear with polynomial-space indexed
+coefficients, including $K$ on the quotient of
+$H_0^2-Y$ by $K$. The quotients may plainly be bounded
+by integers of exponential bit length, as may $X,Y$.
+Choose $j$ polynomially large so that $M>H_0^2$ and
+use Lemma~\ref{lem:trace} for $X,Y$. Its last coefficient
+$\lambda$ multiplies only the bounded $Y$. The unbounded
+variables in that lemma, including the new congruence
+quotients, need only dyadic shifts and small constants.
+The packing theorem therefore applies to every remaining
+nondyadic coefficient. This gives exactly one norm-one
+test and otherwise linear equations, inequalities and
+nonnegative homogeneous cubic costs required to vanish.
+
+For the two possible minima use a switch $b$ as in
+Theorem~\ref{thm:bounded}, with one modification. Homogenize
+all constant terms of the linear system, but use
+$u=1+Hw$ also at $b=0$, keeping the coordinate sum at least
+one. At $b=0$ all other variables may be zero, $u=1$
+and the cost is two after adding $(1-b)^3$ using a separate
+coordinate. At $b=1$ the least possible cost is one, attained
+precisely in the yes case. The costs are integral. The finite
+alphabet conversion works as before. This proves hardness in
+Theorem~\ref{thm:one}.
+
+For the full output statement of Theorem~\ref{thm:value-hard}
+we may likewise use just one norm in addition to the scaling
+costs and the final linear reward. Use the construction without
+the two-value modification, homogenizing $u=b+Hw$ with
+coordinate sum at least $b$. Keep the original output bound
+$0\le V\le (2^p-1)b$. Increase the protecting parameter $D$
+in Lemma~\ref{lem:priced} so that it exceeds all individual
+dyadic multipliers, $2^p$ and four. Use $s=1$. The proof of
+that lemma applies verbatim to the new collection of multipliers.

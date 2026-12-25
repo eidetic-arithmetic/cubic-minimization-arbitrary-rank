@@ -1,0 +1,134 @@
+\section{One-step comparison for algebraic logarithms}\label{sec:symmetric}
+
+We give a direct symmetric polynomial construction. Its important
+feature is the \emph{polynomial degree} of each individual
+rational function in the comparison, even when the number of
+functions is large. The construction also works for arbitrary
+derivations at a point. The coefficients used to prove the local
+bound may depend on that point and place. The list of symmetric
+polynomials does not.
+
+Let $z_0=0,z_1,\ldots,z_m$ be distinct in a field of characteristic
+zero with an absolute value above an ordinary place $v$ of $\Q$.
+Write $\mathcal I=\{(i,j):0\le i,j\le m,\ i\ne j\}$,
+$N=m(m+1)$, and $d_{ij}=z_i-z_j$. Let $D_a=Z_i-Z_j$ for
+$a=(i,j)$, with $Z_0=0$. A dot denotes any velocity of the
+$z_i$, with $\dot z_0=0$, extended by the chain rule.
+Use $S_m$ fixing zero.
+
+\begin{lemma}[Symmetric logarithmic derivatives]\label{lem:symmetric}
+There is a list of integral symmetric polynomials $R$ in
+$Z_1,\ldots,Z_m$, of degree at most $N^2(2N+2)$ and coefficient
+log size $O(N^3+\log(m!))$, such that simultaneously for all
+velocities
+\begin{equation}\label{eq:symmetric}
+     \max_a\left|\frac{\dot d_a}{d_a}\right|_v
+        \le C_{m,v}\max_{R(z)\ne0}
+                         \left|\frac{\dot R(z)}{R(z)}\right|_v
+\end{equation}
+provided the derivatives of the list members with $R(z)=0$
+are zero. The constants may be taken one at every $p>m$ and
+$\sum_v\log C_{m,v}$ is polynomially bounded in $m+1$.
+The list has at most $N!(2N+2)^N$ members.
+\end{lemma}
+\begin{proof}
+For a permutation of the ranks $w_a=0,\ldots,N-1$ and integers
+$0\le b_a\le 2N+1$, include the orbit sum
+\[
+    R_{w,b}(Z)=\sum_{\sigma\in S_m}
+          \prod_{a\in\mathcal I}
+                         D_{\sigma a}^{(2N+2)w_a+b_a}.
+\]
+The degree, length and log coefficient bounds follow at once.
+At the given place order the ranks by nondecreasing $|d_a|_v$,
+breaking ties arbitrarily. Put $W=\prod_a D_a^{(2N+2)w_a}$.
+For any $b$ the rearrangement inequality gives
+\begin{equation}\label{eq:rearrange}
+        |R_{w,b}(z)|_v\le c_v |W(z)|_v\prod_a|d_a|_v^{b_a},
+ \qquad c_\infty=m!,\quad c_p=1.
+\end{equation}
+Indeed even after the perturbation by $b$, all exponents are
+in the chosen rank order.
+
+Set $\tau_\infty=1/m$ and
+$\tau_p=\min_{1\le j\le m}|j|_p$. Every $\sigma\ne1$ moves at
+least one difference by a relative amount $\ge\tau_v$. To
+see this, follow a cycle of length $k>1$ and the successive
+directed edges of that cycle. Their differences $d_1,\ldots,d_k$
+sum to zero. If all $|d_{i+1}-d_i|_v$ (indices cyclic) were
+smaller than $\tau_v\max_j|d_j|_v$, comparison with a largest
+term would contradict the sum. At infinity each term would
+differ from the largest by less than its magnitude, and at a
+finite place by less than $|k|_v$ times that magnitude. Thus
+some edge works, since $\sigma$ carries each to its successor.
+
+For any desired $a_0$ consider the following polynomial in
+the differences with \emph{frozen} coefficients at this place:
+\[
+ P(D)=\left(\frac{D_{a_0}}{d_{a_0}}-1\right)
+       \prod_{a\in\mathcal I}
+       \ \prod_{\substack{c\in\mathcal I\\
+                |d_a-d_c|_v\ge\tau_v|d_a|_v}}
+                  \left(\frac{D_a-d_c}{d_a-d_c}\right)^2 .
+\]
+It has value zero and derivative $\dot d_{a_0}/d_{a_0}$ at
+$d$, and has a double zero at each nonidentity permuted tuple,
+by the cycle argument. As a polynomial in $D_a/d_a$, the sum
+of absolute values of its coefficients is at most
+$2(1+2/\tau_\infty)^{2N^2}$ at infinity. At $p$ their maximum
+is at most $\tau_p^{-2N^2}$ by the ultrametric inequality.
+Write these coefficients as $c_b$, so that all $b_a\le2N+1$.
+Taking the derivative of the orbit sum of $W P$ now gives
+\[
+     W(z)\frac{\dot d_{a_0}}{d_{a_0}}
+         =\sum_b c_b\prod_a d_a^{-b_a}\dot R_{w,b}(z).
+\]
+Terms with zero evaluation disappear by hypothesis. Use
+\eqref{eq:rearrange} and cancel $|W(z)|_v$ to obtain the
+claim. For the sum of log constants note that
+$\sum_p\log(1/\tau_p)\le\log(m!)$.
+\end{proof}
+
+\begin{corollary}\label{cor:one-step}
+For a nonzero algebraic function $f$ of $n$ variables with
+irreducible integral equation of total degree $D\ge2$ and log
+coefficient bound $L$, there is a list of nonzero rational
+functions $r$ over $\Q$ such that, off proper algebraic
+exceptions, at each evaluation and place one has
+\[
+                  d\log f=\sum_r A_r\, d\log r .
+\]
+The bounds $\max_r|A_r|_v\le C_{D,v}'$ have polynomial sum
+of logs in $D$, with $C_{D,p}'=1$ for $p>D$. The list length
+is at most $\exp(D^{O(1)})$. The individual numerator and
+denominator degrees are at most $D^{O(1)}$, and the log
+coefficient bounds are $(1+L)\exp((n+D)^{O(1)})$.
+The individual exceptional polynomials have the same
+bounds. This holds for all choices of the branch.
+\end{corollary}
+\begin{proof}
+Use the roots as the $z_i$ in the lemma, with $f$ one root,
+and choose its difference from zero. Each orbit sum is a
+polynomial in the elementary symmetric functions, hence gives
+a rational function of $X$ by the coefficients of the equation.
+Drop identically zero functions and constants as differential
+terms. Exclude zeros of the remaining functions, leading
+and constant coefficients and discriminant. The displayed
+identity in the proof of Lemma~\ref{lem:symmetric} gives
+the coefficients $A_r$ directly, by multiplying by the
+respective $R(z)$ and dividing by $W(z)$. The pointwise
+choices work for all tangent directions at once. One may
+keep repeated functions as distinct entries.
+
+To check sizes, put $D'=N^2(2N+2)$ for $m\le D$. Expressing
+a symmetric polynomial in the elementary symmetric functions
+uses weighted degree at most $D'$. For instance eliminate
+lexicographic leading monomials in succession. At most
+$(1+D')^m$ eliminations are needed and each increases the log
+coefficient bound by at most $O(1+mD')$ by the binomial
+expansions. Substitution of ratios of coefficients of the
+original equation and clearing with the $D'$th power of
+the leading coefficient gives degree at most $DD'$ and the
+stated log coefficient bounds, also by expansion. Simple
+roots give the local formal branches used for differentiation.
+\end{proof}

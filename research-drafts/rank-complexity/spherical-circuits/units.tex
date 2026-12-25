@@ -1,0 +1,149 @@
+
+\section{Modular multiplication by a single fixed norm}\label{sec:units}
+
+Let $\theta$ be the real root of $T^3-T-1$,
+$R=\Z[\theta]$, and $N$ the field norm written in the basis
+$1,\theta,\theta^2$. This polynomial is irreducible by the rational
+root test and has discriminant $-23$. In particular there is one
+conjugate pair. Write $\beta$ for the coefficient of $\theta^2$.
+We use units of this fixed order throughout. This use of a
+positive cubic norm with congruences is related to Wei's
+construction \cite{wei}. Here the modular equations use a
+second difference at a single prime.
+
+Let $M=M_j$ and $H=4M$. For every integer $z$, introduce a
+variable $u_z\in R$ with constraints
+\begin{equation}\label{eq:uz}
+  N(u_z)=1,\qquad
+  u_z\equiv 1\bmod H R,\qquad
+  \beta(u_z)\equiv H z\bmod H^3 .
+\end{equation}
+The subscript denotes a linear expression in the original integer
+variables. Different occurrences may have independent lifts.
+
+\begin{lemma}\label{lem:unitmod}
+For every $z$ the conditions \eqref{eq:uz} are soluble with
+nonnegative coefficients in the basis above. For \emph{any}
+solutions define
+\[
+   \Delta(a,b)=u_{a+b}-u_a-u_b+1 .
+\]
+Then, coordinate by coordinate,
+\begin{equation}\label{eq:unitread}
+ \Delta(a,b)\equiv\Delta(c,1)\pmod {H^2 M R}
+                     \quad\Longleftrightarrow\quad ab\equiv c\pmod M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Modulo $2$, $T^3-T-1$ is irreducible. Direct multiplication gives
+\[
+ \theta^7=1+2(\theta+\theta^2),\qquad
+ \theta^{14}=1+4h_0,\qquad h_0\equiv\theta^2\bmod 2R .
+\]
+Squaring $1+2^s h$ for $s\ge2$ gives
+$1+2^{s+1}(h+2^{s-1}h^2)$. Thus
+\[
+        e=\theta^{14H/4}=1+Hh,\qquad h\equiv\theta^2\bmod 2R .
+\]
+All norm-one units congruent to $1$ modulo $H R$ form an infinite
+cyclic group. Indeed the unit theorem for the order gives rank one
+and the only possible nontrivial torsion is $-1$, of norm $-1$.
+The group contains $e>1$. If $e=g^d$ for a generator $g$, then
+$d$ is odd, since a square in this group is $1$ modulo $2H R$.
+The image of the group modulo $H^3 R$ has order a power of two,
+by the filtration by successive powers of two. Hence $e$ generates
+the image. In particular the argument covers every unit satisfying
+the stated conditions.
+
+We may therefore compute modulo $H^3R$ with
+\[
+        u_z\equiv e^k\equiv 1+H k h+H^2\tbinom k2 h^2 .
+\]
+Write $b_0=\beta(h)$, an odd integer, and $b_1=\beta(h^2)$.
+The required equation is
+\begin{equation}\label{eq:triangular}
+           b_0 k + H b_1\tbinom k2\equiv z\pmod {H^2}.
+\end{equation}
+The difference of the left sides for $k$ and $l$ equals
+$(k-l)(b_0+(H/2)b_1(k+l-1))$, with odd second factor. This
+is a permutation modulo $H^2$. Take $k\ge0$ to realize the
+chosen residue. Powers of $\theta$ with nonnegative exponent
+have nonnegative coefficients by $\theta^3=1+\theta$.
+This proves existence.
+
+For the readout use the integral linear map
+$L(w)=b_0 w-\beta(w)h$. It kills $h$ and
+\[
+                L(h^2)\equiv\theta\bmod 2R
+\]
+by $\theta^4=\theta^2+\theta$. Let $q$ be an inverse of $b_0$
+modulo $H$. Equation \eqref{eq:triangular} gives $k\equiv qz\bmod H/2$,
+hence $\binom k2\equiv\binom{qz}2\bmod M$.
+So modulo $H^2M R$,
+\[
+ L(\Delta(a,b))\equiv H^2 q^2 ab L(h^2).
+\]
+Also $\beta(\Delta(a,b))\equiv0\bmod H^3$, so applying $L$ here
+just multiplies by the odd scalar $b_0$ modulo $H^2M R$.
+The $\theta$-coefficient of $L(h^2)$ is odd. This gives both
+directions of \eqref{eq:unitread}.
+\end{proof}
+
+\begin{theorem}\label{thm:bounded}
+Given a system of integer linear constraints and multiplication
+gates $ab=c$ on variables of absolute value at most $M_j$, with
+$j$ in unary, one can in polynomial time construct a single cubic
+threshold instance which accepts exactly when the system is
+soluble. The integer objective is bounded below and the polyhedron
+can be required nonempty on the lattice. The cubic can be
+homogeneous and nonnegative on the whole real polyhedron.
+All coefficients and right sides can be taken in a fixed finite
+set. The original bounded variables can be retained by linear
+readout.
+\end{theorem}
+
+\begin{proof}
+Use $M=M_{j+2}$ for the modular gates, so
+$M=M_j^4>M_j^2+M_j$. Linear bounds with $M_j$ use
+Lemma~\ref{lem:scale} on a variable fixed to one. Each congruence
+in \eqref{eq:uz} and \eqref{eq:unitread} is linear with
+coefficients supplied by the same lemma. Use nonnegative
+coordinates for $u_z$, with their sum at least one.
+Their real embedding is positive and the norm is nonnegative
+on the real cone. For integral coordinates the element is
+nonzero, so the norm is a positive integer. With $s$ occurrences
+use objective
+\[
+                \sum_{\rm occurrences} N(u_z)
+                          + \sum_{\rm rows}\text{scaling cost}
+\]
+and threshold $s$. The two lemmas and $|ab-c|<M$ prove the
+equivalence. This proof gives the exact projected relation.
+
+For a lattice point even on inconsistent inputs homogenize the
+linear system in an integral bit $0\le b\le1$. Here homogenize
+the original linear rows, their bounds and occurrences of one,
+including the constants in the congruences. Require the
+coordinate sums of the unit variables at least $b$. Use the
+same homogeneous objective and add $(s+1)(1-b)^3$, using a
+variable for $1-b$. All zeros in the homogeneous system work
+at $b=0$, with value $s+1$, and no such point is accepted.
+At $b=1$ the construction is unchanged. The two possible
+minima are $s$ and $s+1$. One can pin the original variables
+to zero when $b=0$ by scaling their bounds by $b$.
+
+Signed unconstrained variables may be split as differences of
+nonnegative variables. Compute every binary coefficient times
+one coordinate by linear addition and doubling, using fresh
+copies. This applies also to the first factor of each monomial
+of the objective. Duplicate coordinates to avoid collecting
+equal monomials, and use a single variable pinned to one for
+constant data. These equations preserve the costs exactly,
+including on real feasible points.
+\end{proof}
+
+The use of a doubly exponential \emph{bound} is essential here.
+For fixed $j$ the product readout is a congruence, and imposes an
+exact product only after the range restriction. Thus this does
+not produce a fixed unbounded squaring graph.

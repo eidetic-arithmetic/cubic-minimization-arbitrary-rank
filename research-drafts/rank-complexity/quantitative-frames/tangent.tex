@@ -1,0 +1,245 @@
+\section{An integral tangent lattice from logarithmic Jacobians}\label{sec:tangent}
+
+Call a rational tuple $x$ \emph{independent at $(D,P)$} when
+no nonzero polynomial over $\Z$ of total degree $\le D$ with
+log maximum coefficient $\le P$ vanishes on $x$.
+For a nonzero algebraic function $f$ of $d$ variables $X$ we
+use as bounds the total degree and log maximum coefficient of a
+primitive irreducible equation over $\Z[X]$ for $f$. The extensions
+of $\Q(X)$ can contain algebraic constants. Write
+\[
+ J_f=\det\bigl((\partial f_i/\partial X_j)/f_i\bigr)
+\]
+for a tuple of $d$ nonzero functions. A chart is such a tuple
+with nonzero determinant in the function field. We evaluate using
+one branch at $x$ for each chart, and can take arbitrary extensions
+of the absolute values, normalized over $\Q$. One precise
+interpretation of a branch sufficing here is a tuple of algebraic
+power series in $X-x$ over $\ol\Q$ with the specified equations,
+evaluated at their centers. We use only evaluations away from
+the discriminants and poles of the functions in use.
+Write $s(S)=\sum_{p\in S,\ p<\infty}\log p$.
+
+\begin{proposition}[Finite switching estimate]\label{prop:switch}
+Suppose $a\ge2$, $1\le d\le a$, $Q\ge2$. There are positive
+integer bounds $D=D(d,a)$ elementary in $a$ and
+$R=R(d,a,Q)$ elementary in $a+Q$ with the following property.
+Suppose
+$H>R(1+L)$, $L\ge1$, and $x\in\Q^d$ is independent at
+$(D,H/Q)$ with $h(x_i)\le aH$. Suppose $S$ contains
+$\infty$ and all primes where $x$ is nonintegral, and
+$s(S)\le aH$. For a nonempty list $\calF$ of at most $a$
+charts with degree bounds $a$ and log coefficient bounds $L$,
+\begin{equation}\label{eq:switch}
+       \sum_{v\in S}\log\max_{f\in\calF}|J_f(x)|_v
+                         \le s(S)+H/a .
+\end{equation}
+\end{proposition}
+
+The next three sections justify the quantitative assertions in this
+proposition using \cite{V}. In particular it is essential here
+that the degree $D$ does not depend on $Q$.
+
+\subsection{Height bookkeeping for algebraic functions}
+
+We record elementary bounds used in applying the proposition.
+If the dimension, degrees, list lengths and initial operation
+counts are bounded by $b\ge2$ and the initial log coefficients by
+$P\ge1$, the following operations use degree at most $E(b)$ and
+log coefficients at most $E(b)(1+P)$, with $E$ elementary.
+\begin{itemize}
+\item One can adjoin roots successively of at most $b$ polynomial
+equations of these sizes in earlier quantities, each equation
+nonzero as a polynomial over the current field. One can perform
+arithmetic and implicit differentiation on the resulting functions
+through any prescribed list of at most $b$ operations. A zero
+test on a denominator always means nonzero in the function field.
+\item If $Y=(Y_1,\ldots,Y_d)$ among the resulting functions is
+independent over $\Q$, one can bound an equation for any
+resulting nonzero function over $\Q(Y)$ with nonzero constant
+and leading terms.
+\item For a finite collection of these constructions one can
+ensure nonvanishing upon specialization of any indicated nonzero
+functions and denominators, as well as separability of the
+individual equations, by excluding zeros of nonzero integral
+polynomials of the same bounds in $X$. The assertion concerns
+every branch.
+\end{itemize}
+Here are details to specify the growth rates. Use a separate
+irreducible equation for each algebraic input over $\Q(X)$.
+To adjoin a root of a polynomial in $t$ whose coefficients
+are expressions in such inputs, replace all input roots
+independently by all their possible conjugates. Take the product
+of $z$ plus the polynomial in $t$ over these choices and extract
+the lowest nonzero coefficient in $z$. This omits any identically
+zero factors from inconsistent choices. Clearing denominators
+gives a nonzero annihilator. This calculation can use successive
+resultants with the separate equations. For arithmetic one can
+use $t-f-g$, $t-fg$ or $tg-1$ and for differentiation the
+implicit formula applied to the irreducible equation.
+At each adjoining step a list of at most $b$ equations of
+degree $\le D_0$ produces degree and log-height multiplier
+at most $(2bD_0)^{(2b)^{O(b)}}$, by the determinant expansion,
+including denominator clearing and coefficient counts.
+Factoring costs only a further such multiplier. For example
+encode the variables as powers of a single variable in base
+one larger than the total degree, and use the univariate
+factor bound. Gauss's lemma allows primitive integral factors.
+Iterating these size updates $b$ times is still elementary,
+including differentiation by the implicit formula as a single
+root expression. A nonzero function's constant and leading
+coefficients and the discriminant of its equation suffice for
+the stated open conditions. For additional nonzero rational
+functions one clears denominators as usual. At such a point
+each simple root lifts uniquely in formal power series by the
+implicit function theorem, so further algebraic extensions
+needed for identities may be specialized on compatible branches.
+Equivalently extend the embedding into an algebraic closure of
+the fraction field of the power series ring. All roots of each
+required equation are already power series there.
+
+For the second assertion one can avoid a change of primitive
+element. Reduce monomials of total degree $\le t$ in $Y$ and
+the extra function using their separate monic equations. Clear
+common denominators by the $t$th powers of their leading
+coefficients. This expresses the monomials in a fixed box of
+powers times polynomials in $X$ of degree $\le C_0(t+1)$, the
+box size and $C_0$ elementary in $b$. For $t$ elementary in $b$
+the number $\binom{t+d+1}{d+1}$ exceeds the resulting
+$C_1(t+1)^d$ rows. Minors yield a nonzero integral dependence
+at the asserted cost. Drop any common power of the nonzero
+extra function. Independence ensures nonzero leading and
+constant coefficients. This also justifies the change of
+parameters when that function is algebraic over the constants.
+
+\subsection{The finite places pay for the integral index}
+
+\begin{proof}[Proof of Proposition~\ref{prop:det} from
+Proposition~\ref{prop:switch}]
+Use $H=h_0$. We first give the argument with $d$ independent
+coordinates $x$ selected from $w$ and the remaining coordinates
+given successively by polynomial equations with nonzero partial
+derivatives in the new variables at the point. The degrees of the
+equations are at most $b\ge a$, their log coefficients at most
+$P\ge L$. By the formal implicit function theorem we have a
+tuple $W(X)$ of algebraic germs with $W(x)=w$ and
+\[
+           G=\partial W/\partial X,\qquad G(x)\in\Q^{M\times d}.
+\]
+It has an identity minor. If $d=0$, the elementary estimates
+give $H\le E(b)(1+P)$, which we exclude. For $d>0$ let $U$
+be the column space of $G(x)$.
+
+We give conditions on $(b,P)$ and the necessary independence.
+All degree and height multipliers in the next construction are
+bounded by an elementary function of $b$ before invoking
+Proposition~\ref{prop:switch}. Indeed the initial algebraic
+coefficients have defining equations with log coefficients
+$\le a(L+\log 2)$, and the preceding bookkeeping applies.
+Lists of minors and derivatives can be handled individually
+and their lengths are elementary. Whenever a nonzero expression
+is used, impose the open conditions just described, including
+nonvanishing of all nonzero minors and logarithmic Jacobians.
+If $U\subseteq\Q w$, all minors of order two in $[W,G]$
+vanish at $x$ and hence identically. All ratios to a fixed
+nonzero entry of $W$ are then constants, algebraic over $\Q$
+by characteristic zero. Their heights are $\le E(b)(1+P)$,
+as is seen by taking a nonzero coefficient in $X$ of each
+equation for the ratio. Primitivity of $w$ gives
+$H\le M E(b)(1+P)$, since projective height is at most
+the sum of the heights of the ratios. Exclude this too.
+
+Write $I$ for a $d$-row set and $G_I$ for the resulting minor
+matrix. Put
+\[
+       m_p=\max_I|\det G_I(x)|_p\ge1,\qquad
+       m=\prod_p m_p .
+\]
+In the $x$ coordinates the lattice of $U$ is the image under
+$G(x)$ of a sublattice of $\Z^d$ of index $m$. This follows
+prime by prime by Smith form, since projection to the identity
+minor gives a left inverse integral at every $p$. Also
+$\log m\le E(b)H$ if $1+P\le H$, by the elementary evaluation
+height bounds for the minors (or by implicit differentiation
+at the integral point). Let $S$ consist of infinity and the
+primes with $m_p>1$.
+
+For each $I$ with nonzero determinant put $Y=W_I$. This tuple
+is algebraically independent, by its Jacobian. Take an integral
+polynomial equation for $\eta_I=1/\det G_I$ over $\Q(Y)$ with
+nonzero constant term $g_I(Y)$, by the second bookkeeping
+assertion. At a prime where $I$ realizes $m_p>1$, all
+coefficients after evaluation are integral there. Hence
+$p\mid g_I(w_I)$. Include the following charts in the list.
+First take $Y$ itself for every such $I$. Next take $Y$ with
+one coordinate replaced by any partial derivative $g$ of $g_I$
+(including order zero) for which the derivative in that
+coordinate is nonzero. These functions are nonzero and have
+nonzero evaluations by independence and the open conditions.
+For each $I$ choose one nonzero constant derivative of $g_I$
+of top total order. Except at primes dividing this constant
+we can follow derivatives from $g_I$ up to it and find a
+$g$ with
+\[
+            p\mid g(w_I),\qquad p\nmid\partial_jg(w_I)
+\]
+for some $j$. The corresponding Jacobian has $p$-adic norm
+at least $p m_p$, since all other entries $w_i$ are integral.
+Even at the excluded primes the first chart gives at least
+$m_p$. The union of excluded primes costs at most
+$E(b)(1+P)$ in log weight.
+
+Finally include as charts all tuples $(\ell_i(W))_{i=1}^d$
+with no identically zero entry and with nonzero logarithmic
+Jacobian. If an entry vanishes at $x$ it vanishes identically
+so that its entire derivative row is zero. Zero Jacobians
+also need no estimate. For the other tuples, using the
+specified complex embedding at infinity gives
+\[
+ \log m+\log|J_{(\ell_i(W))}(x)|_\infty
+          \le H/a' + E(b)(1+P)
+\]
+by \eqref{eq:switch}, taking $a'\ge 2a$ sufficiently large,
+elementary in $b$, to accommodate the chart bounds and $s(S)$.
+Here the $\log p$ gains have canceled $s(S)$. Multiply back
+by the absolute values of the entries at $w$ and use the
+index $m$ to get \eqref{eq:det}, provided $H$ is sufficiently
+large compared with $1+P$.
+
+\subsection*{Arranging the independent coordinates}
+For clarity, a sufficient condition in the preceding argument
+is independence at $(D_*(d,b),H/Q)$ and
+$H>R_*(d,b,Q)(1+P)$. The first function is elementary in $b$, the second is
+elementary in $b+Q$. These include the
+open conditions by taking $R_*\ge Q E(b)$, and include the
+constant and zero-dimensional cases. They are monotone majorants.
+
+Start with all $M$ coordinates. Preassign degree budgets
+$b_0=a$, $b_{j+1}\ge D_*(M-j,b_j)$ by forward recursion, also
+keeping $b_{j+1}\ge b_j$. Assign the height budgets backwards.
+At stage $j=M$ allow earlier equations of log coefficient
+at most $H/q_M$ with $q_M$ more than four times the multiplier
+in the zero-dimensional case. At a stage $j<M$ use $Q=2q_{j+1}$
+and take
+\[
+           q_j>4R_*(M-j,b_j,2q_{j+1}),\qquad q_j\ge q_{j+1}.
+\]
+At each choice use the least integer meeting the displayed
+bounds for the chosen majorants. Assume $H>4q_0(1+L)$.
+If independence holds, apply the argument with $P=H/q_j$.
+Otherwise use a violation to eliminate one variable.
+The factor two in $Q$ allows for coefficient growth under
+differentiation. From a violating polynomial follow a chain of ordinary
+partial derivatives up to a nonzero constant. The last derivative
+on the chain vanishing at the point has a nonzero partial
+derivative there. Use this equation to eliminate the corresponding
+coordinate. Its log coefficient is at most
+$H/(2q_{j+1})+\log(b_{j+1}!)\le H/q_{j+1}$, increasing the
+initial lower bound on $H$ accordingly. Earlier eliminations
+are still triangular when reconstructed in reverse order.
+After at most $M$ eliminations the case $d=0$ is impossible.
+The forward and backward bounds compose $O(M)$ towers each of
+height $O(1)$. The elementary costs and factorials can be
+absorbed by increasing the absolute exponent in
+$\tw(C(M+1),a^C)$. This proves the proposition.
+\end{proof}

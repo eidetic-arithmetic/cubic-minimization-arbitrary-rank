@@ -1,0 +1,2945 @@
+{
+  "bridges": {
+    "fields": {
+      "common_degree": 531441,
+      "cube_class_pivots": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "independent_prime_radicands": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37
+      ],
+      "shared_degrees": [
+        3,
+        3,
+        3
+      ]
+    },
+    "ghost": {
+      "calibration": [
+        1,
+        6,
+        10,
+        12,
+        15,
+        30
+      ],
+      "jumps": [
+        0,
+        1
+      ],
+      "rank": 6,
+      "relations": 177,
+      "values": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          15,
+          2,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          30,
+          5,
+          3,
+          2,
+          1,
+          2
+        ]
+      ]
+    },
+    "smith": {
+      "2": {
+        "A": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "B": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "sum": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "3": {
+        "A": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "sum": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "tensor": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    "tensor": {
+      "joint": 136,
+      "paired_arrays": 200,
+      "pure": 160
+    }
+  },
+  "navigation": {
+    "blocks": {
+      "brackets": [
+        {
+          "N": 3,
+          "pair": [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "runs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "N": 4,
+          "pair": [
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "runs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "N": 25,
+          "pair": [
+            [
+              5,
+              4
+            ],
+            [
+              29,
+              23
+            ]
+          ],
+          "runs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "N": 100,
+          "pair": [
+            [
+              97,
+              77
+            ],
+            [
+              63,
+              50
+            ]
+          ],
+          "runs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "N": 256,
+          "pair": [
+            [
+              286,
+              227
+            ],
+            [
+              63,
+              50
+            ]
+          ],
+          "runs": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "exhaustive_orders": 256,
+      "synthetic_denominator_bits": 1421,
+      "synthetic_run": 2048
+    },
+    "boundaries": [
+      [
+        "-2",
+        0,
+        [
+          false,
+          false
+        ]
+      ],
+      [
+        "-1",
+        0,
+        [
+          false,
+          false
+        ]
+      ],
+      [
+        "-3/4",
+        1,
+        [
+          true,
+          true
+        ]
+      ],
+      [
+        "-1/3",
+        2,
+        [
+          true,
+          true
+        ]
+      ],
+      [
+        "0",
+        0,
+        [
+          false,
+          false
+        ]
+      ],
+      [
+        "1/3",
+        2,
+        [
+          true,
+          true
+        ]
+      ],
+      [
+        "3/4",
+        1,
+        [
+          true,
+          true
+        ]
+      ],
+      [
+        "99/100",
+        1,
+        [
+          false,
+          false
+        ]
+      ],
+      [
+        "1",
+        0,
+        [
+          false,
+          false
+        ]
+      ],
+      [
+        "2",
+        0,
+        [
+          false,
+          false
+        ]
+      ]
+    ],
+    "ellipse": {
+      "closed tangent": {
+        "branch": "vertical",
+        "point": [
+          5,
+          0
+        ]
+      },
+      "native singleton": {
+        "branch": "point-ellipse",
+        "point": [
+          3,
+          -1
+        ]
+      },
+      "open tangent": {
+        "branch": "empty-real",
+        "point": null
+      },
+      "rational coefficients": {
+        "branch": "wall-slice",
+        "point": [
+          3,
+          -3
+        ]
+      },
+      "shared wall cap": {
+        "branch": "wall-slice",
+        "point": [
+          3,
+          -4
+        ]
+      },
+      "strict halfplane": {
+        "branch": "empty-real",
+        "point": null
+      },
+      "thick translated disk": {
+        "branch": "thick",
+        "point": [
+          101,
+          904
+        ]
+      },
+      "thin translated diagonal": {
+        "branch": "thin-empty",
+        "point": null
+      },
+      "tilted fractional line": {
+        "branch": "wall-line",
+        "point": null
+      },
+      "tilted integer line": {
+        "branch": "wall-line",
+        "point": [
+          4,
+          -2
+        ]
+      },
+      "vertical noninteger": {
+        "branch": "vertical",
+        "point": null
+      }
+    },
+    "grammar": {
+      "inferred": {
+        "a": 2,
+        "b": 1,
+        "c": 5,
+        "d": 4,
+        "e": 8
+      },
+      "order100": [
+        [
+          97,
+          77
+        ],
+        [
+          63,
+          50
+        ]
+      ],
+      "order42813": [
+        [
+          6064,
+          4813
+        ],
+        [
+          53941,
+          42813
+        ]
+      ],
+      "rejected": 2
+    },
+    "line_clips": 9,
+    "pencils": {
+      "by_branch": {
+        "thick": 1,
+        "thin": 11
+      },
+      "no": 4,
+      "quadratic_end_tests": [
+        [
+          169,
+          4,
+          10,
+          "thin"
+        ],
+        [
+          169,
+          8,
+          10,
+          "thin"
+        ],
+        [
+          985,
+          4,
+          25,
+          "thin"
+        ],
+        [
+          985,
+          8,
+          25,
+          "thin"
+        ],
+        [
+          985,
+          16,
+          25,
+          "thin"
+        ],
+        [
+          985,
+          32,
+          25,
+          "thin"
+        ],
+        [
+          985,
+          64,
+          25,
+          "thin"
+        ],
+        [
+          5741,
+          4,
+          61,
+          "thick"
+        ],
+        [
+          5741,
+          8,
+          61,
+          "thin"
+        ],
+        [
+          5741,
+          16,
+          61,
+          "thin"
+        ],
+        [
+          5741,
+          32,
+          61,
+          "thin"
+        ],
+        [
+          5741,
+          64,
+          60,
+          "thin"
+        ]
+      ],
+      "rational_axes": [
+        [
+          1,
+          -2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "yes": 68
+    },
+    "reduced_bases": 604,
+    "separation": {
+      "alternating": {
+        "denominator": 2681770291200,
+        "inverse_gap_bound": 1766724780297712435200000,
+        "numerator": [
+          2681770291200
+        ],
+        "order": 0,
+        "scaled_primitive": [
+          "2681770291200"
+        ],
+        "sign": 1
+      },
+      "first_rescaling": 32,
+      "prime_rank": 8,
+      "primitive": {
+        "denominator": 10,
+        "inverse_gap_bound": 345600,
+        "numerator": [
+          12,
+          -40,
+          30
+        ],
+        "order": 1,
+        "scaled_primitive": [
+          "12",
+          "-20",
+          "10"
+        ],
+        "sign": 1
+      },
+      "rescaled": {
+        "denominator": 9568,
+        "inverse_gap_bound": 19312662553746831360,
+        "numerator": [
+          -4750979765895168,
+          -178704291584,
+          -1272544
+        ],
+        "order": 0,
+        "scaled_primitive": [
+          "-4750979765895168",
+          "-178704291584",
+          "-1272544"
+        ],
+        "sign": -1
+      }
+    },
+    "tangency": {
+      "boundary_degrees": [
+        6,
+        12
+      ],
+      "duplication_gcd_divides": 9,
+      "mod_two_squares": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "mod_two_twist": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "mordell_constant": -16,
+      "possible_index_primes": [
+        2,
+        3
+      ],
+      "real_extension_tangency": [
+        5,
+        4
+      ],
+      "square_class_norms": [
+        48,
+        3385,
+        6217
+      ]
+    },
+    "windows": {
+      "boundary_core_table": [
+        [
+          90,
+          46
+        ],
+        [
+          155,
+          69
+        ]
+      ],
+      "embedded_windows": 1854,
+      "embedded_yes": 1059,
+      "floor_sums": 9520,
+      "largest_shift_modulus_bits": 1028,
+      "one_shift_stages": 4,
+      "seam_example": [
+        [
+          797,
+          1024,
+          5,
+          882,
+          1023
+        ],
+        [
+          797,
+          1024,
+          5,
+          0,
+          142
+        ]
+      ],
+      "split_windows": 3002,
+      "strip_cases": 22968,
+      "wall_cases": 360
+    }
+  },
+  "rank_six": {
+    "arbitrary_sextic": {
+      "discriminant_product": 4417,
+      "mixed_powers": 49,
+      "periods": [
+        156,
+        624
+      ]
+    },
+    "centroid": {
+      "centroid_generator_square": 2,
+      "polar_equation_ranks": [
+        34,
+        34
+      ],
+      "rejected_split_field": true,
+      "relative_polynomial_E_coefficients": [
+        [
+          -3,
+          -2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sheared_centroid_rank": 34,
+      "tensor_entries": 216
+    },
+    "coupled_norms": {
+      "distinct_norm_seeds": {
+        "2": 32,
+        "3": 37
+      },
+      "hyperplanes_escaped": 5,
+      "interior_crossing": [
+        4,
+        2,
+        [
+          73,
+          58,
+          46
+        ],
+        [
+          52,
+          36,
+          25
+        ]
+      ],
+      "open_wall_return": [
+        25,
+        13,
+        [
+          141854275761481,
+          112589813284981,
+          89362594024741
+        ],
+        [
+          59813109335308,
+          41472093711603,
+          28755143745866
+        ]
+      ],
+      "seed_roundtrips": 96,
+      "separated_walls": {
+        "accepted": [
+          [
+            0,
+            0,
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "all_norm_one_seeds": {
+          "2": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "3": [
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "strict_height_wall_feasible": false,
+        "upper_exponents": [
+          4,
+          1
+        ]
+      },
+      "verified_periods": 120
+    },
+    "curvature": {
+      "curvature_bound": 1800,
+      "curvature_reading": 198,
+      "determinant_points": 729,
+      "minimizer": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "penalized_points": 15625
+    },
+    "fibers": {
+      "integer_fiber_minima": 15376,
+      "interior_ties": 122,
+      "native_double_contacts": 622,
+      "nonnative_double_contacts": 88,
+      "square_band_points": 23936
+    },
+    "flags": {
+      "analytic_plane_and_line": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "empty_cells": [],
+      "first_scale_only": [
+        0,
+        1
+      ],
+      "five_ray_minimum": 3,
+      "five_ray_rows": [
+        [
+          0,
+          -4,
+          1
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          6,
+          -5,
+          1
+        ]
+      ],
+      "irrational_line_has_cover": false,
+      "parabola_has_cover": false
+    },
+    "perturbations": {
+      "interpolation_nodes_per_identity": 84,
+      "m_one_ratio_one": {
+        "G": 2,
+        "affine_at_one": 0,
+        "in_scaled_coset": false,
+        "stationary_affine_bracket": [
+          [
+            69,
+            40
+          ],
+          [
+            28,
+            15
+          ]
+        ]
+      },
+      "native_grid_pairs_checked": 289,
+      "original_trace_rows": [
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          -8
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          -4,
+          0
+        ],
+        [
+          0,
+          -24,
+          -4,
+          0,
+          18,
+          40
+        ]
+      ],
+      "quadratic_models": {
+        "double": {
+          "affine_row": [
+            [
+              0,
+              1
+            ],
+            [
+              -24,
+              1
+            ],
+            [
+              -4,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              18,
+              1
+            ],
+            [
+              40,
+              1
+            ]
+          ],
+          "constant": [
+            -4369,
+            28
+          ],
+          "mixed_coefficient": -192
+        },
+        "simple": {
+          "affine_row": [
+            [
+              51,
+              1
+            ],
+            [
+              -63,
+              1
+            ],
+            [
+              -57,
+              1
+            ],
+            [
+              -70,
+              1
+            ],
+            [
+              -61,
+              2
+            ],
+            [
+              51,
+              1
+            ]
+          ],
+          "constant": [
+            101,
+            14
+          ],
+          "mixed_coefficient": 72
+        }
+      },
+      "scaled_coset_mod_6": [
+        3,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "scaled_shared_wall": [
+        -12,
+        -4
+      ],
+      "shared_wall_rank": 5,
+      "stationary_coefficients_at_one": {
+        "double": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "simple": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "translation_twice": [
+        1,
+        -1,
+        2,
+        1,
+        -1,
+        1
+      ]
+    },
+    "quadratic_transport": {
+      "compatible_sign_masks": 32,
+      "cross_pairs": 9,
+      "rectangle_orbit_size": 9,
+      "sextic_derivative_rank": 6,
+      "sign_masks_tested": 512
+    },
+    "reducible_level": {
+      "cubic_norm_determinants": 1331,
+      "factor_tail_tests": 31857,
+      "native_minimizer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "native_minimum": -9,
+      "six_coordinate_points": 8192
+    },
+    "septic_contact": {
+      "cone_scale": 16384,
+      "degree": 7,
+      "minors": 5,
+      "monomials": 20
+    },
+    "septic_cover": {
+      "W0_second_reading": "1/4",
+      "bezout_numerator_coefficients": [
+        [
+          "256",
+          "-568",
+          "56",
+          "-132",
+          "368/3",
+          "1823/3",
+          "-972",
+          "544/3",
+          "-952/3",
+          "3107/6",
+          "-2120/3",
+          "-343",
+          "-4403/12",
+          "55",
+          "491/3",
+          "-1819/3",
+          "925/24",
+          "955/12",
+          "-152/3",
+          "-293/6",
+          "13/3",
+          "0"
+        ],
+        [
+          "-40/3",
+          "384",
+          "-88",
+          "629/3",
+          "-1720/3",
+          "332/3",
+          "-20",
+          "-46/3",
+          "-770/3",
+          "-343",
+          "677/4",
+          "-130",
+          "356/3",
+          "-937/3",
+          "64",
+          "159/2",
+          "-332/3",
+          "2/3",
+          "-4"
+        ],
+        [
+          "-256",
+          "0",
+          "-256",
+          "440",
+          "8",
+          "-124",
+          "-176",
+          "1825/3",
+          "36",
+          "-196",
+          "76",
+          "271/2",
+          "2",
+          "-97",
+          "185/4",
+          "3",
+          "0",
+          "-12",
+          "97/8",
+          "-1/12",
+          "2",
+          "1"
+        ],
+        [
+          "0",
+          "128",
+          "40/3",
+          "-128",
+          "88",
+          "139/3",
+          "16/3",
+          "-196",
+          "176",
+          "18",
+          "0",
+          "-49",
+          "283/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-2"
+        ]
+      ],
+      "boundary_degree": 7,
+      "complete_native_points": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "genus": 2,
+      "leading_residue": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          "8"
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "16"
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "8"
+        ]
+      ],
+      "leading_residue_root": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "2"
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "2"
+        ]
+      ],
+      "old_infinity_second_reading": "1",
+      "orders_at_old_infinity": [
+        2,
+        1
+      ],
+      "rational_roots": [
+        [
+          -1,
+          "0"
+        ],
+        [
+          1,
+          "0"
+        ]
+      ],
+      "upstairs_degrees": [
+        7,
+        7
+      ]
+    },
+    "sextic": {
+      "candidate_box_size": 166375,
+      "normalized_norm_one_seeds": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "perturbed_nonzero_exponents": [
+        0,
+        1
+      ],
+      "seed_count": 1,
+      "unit_steps": 24
+    },
+    "shared_field": 4612,
+    "split_centroid": {
+      "accepted_at_one": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "centroid_rank": 34,
+      "lower_drift_quadratic_coefficient": -6,
+      "projector_dimensions": [
+        3,
+        3
+      ],
+      "tested_box_points": 4096
+    },
+    "synchronized_perturbations": {
+      "synchronized_double": {
+        "idempotent_verified": true,
+        "native_trace_row": [
+          3,
+          0,
+          0,
+          0,
+          -3,
+          0
+        ],
+        "root_direction_k_basis": [
+          "1/t",
+          "1"
+        ],
+        "stationary_rank": 1
+      },
+      "zero_plane": {
+        "accepted": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "box_points": 12376,
+        "box_sum_cap": 11,
+        "separate_quadratic_drift": -12,
+        "threshold": 0
+      }
+    }
+  },
+  "real": {
+    "box": 2,
+    "labels": [
+      "negative real escape",
+      "bounded real sublevel",
+      "bounded below with unbounded real sublevel",
+      "bounded real sublevel"
+    ]
+  },
+  "residual": [
+    {
+      "beta": [
+        "1/4"
+      ],
+      "record": {
+        "pair": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "residues": [
+          4259,
+          12777
+        ],
+        "scale": [
+          3,
+          16384,
+          20643
+        ],
+        "signs": [
+          1,
+          1
+        ],
+        "strict": false
+      }
+    },
+    {
+      "beta": [
+        "1/5"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "residues": [
+          5204,
+          102207
+        ],
+        "scale": [
+          4,
+          131072,
+          165141
+        ],
+        "signs": [
+          -1,
+          1
+        ],
+        "strict": true
+      }
+    },
+    {
+      "beta": [
+        "1/7"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "residues": [
+          5204,
+          102207
+        ],
+        "scale": [
+          6,
+          131072,
+          165141
+        ],
+        "signs": [
+          -1,
+          1
+        ],
+        "strict": true
+      }
+    },
+    {
+      "beta": [
+        "1/13"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            14,
+            11
+          ]
+        ],
+        "residues": [
+          41612,
+          900865
+        ],
+        "scale": [
+          12,
+          1048576,
+          1321123
+        ],
+        "signs": [
+          -1,
+          1
+        ],
+        "strict": true
+      }
+    },
+    {
+      "beta": [
+        "1/25"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            29,
+            23
+          ]
+        ],
+        "residues": [
+          332892,
+          8205585
+        ],
+        "scale": [
+          24,
+          8388608,
+          10568983
+        ],
+        "signs": [
+          1,
+          1
+        ],
+        "strict": false
+      }
+    },
+    {
+      "beta": [
+        "1/26"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            29,
+            23
+          ]
+        ],
+        "residues": [
+          332892,
+          8205585
+        ],
+        "scale": [
+          25,
+          8388608,
+          10568983
+        ],
+        "signs": [
+          1,
+          1
+        ],
+        "strict": false
+      }
+    },
+    {
+      "beta": [
+        "1/27"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            29,
+            23
+          ]
+        ],
+        "residues": [
+          332892,
+          8205585
+        ],
+        "scale": [
+          26,
+          8388608,
+          10568983
+        ],
+        "signs": [
+          1,
+          1
+        ],
+        "strict": false
+      }
+    },
+    {
+      "beta": [
+        "1/30"
+      ],
+      "record": {
+        "pair": [
+          [
+            34,
+            27
+          ],
+          [
+            29,
+            23
+          ]
+        ],
+        "residues": [
+          149869,
+          8205585
+        ],
+        "scale": [
+          29,
+          8388608,
+          10568983
+        ],
+        "signs": [
+          1,
+          1
+        ],
+        "strict": false
+      }
+    },
+    {
+      "beta": [
+        "1/64"
+      ],
+      "record": {
+        "pair": [
+          [
+            34,
+            27
+          ],
+          [
+            63,
+            50
+          ]
+        ],
+        "residues": [
+          1199141,
+          66843982
+        ],
+        "scale": [
+          63,
+          67108864,
+          84551871
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "strict": true
+      }
+    },
+    {
+      "beta": [
+        "1/97"
+      ],
+      "record": {
+        "pair": [
+          [
+            97,
+            77
+          ],
+          [
+            63,
+            50
+          ]
+        ],
+        "residues": [
+          7473687,
+          534751606
+        ],
+        "scale": [
+          96,
+          536870912,
+          676414963
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "strict": true
+      }
+    },
+    {
+      "beta": [
+        "1/131"
+      ],
+      "record": {
+        "pair": [
+          [
+            160,
+            127
+          ],
+          [
+            63,
+            50
+          ]
+        ],
+        "residues": [
+          42835175,
+          4278012898
+        ],
+        "scale": [
+          130,
+          4294967296,
+          5411319705
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "strict": true
+      }
+    },
+    {
+      "beta": [
+        "-19/20",
+        "19/20"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "residues": [
+          5204,
+          102207
+        ],
+        "scale": [
+          4,
+          131072,
+          165141
+        ],
+        "signs": [
+          1,
+          1
+        ],
+        "strict": false
+      }
+    },
+    {
+      "beta": [
+        "-9/10",
+        "9/10"
+      ],
+      "record": {
+        "pair": [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "residues": [
+          5204,
+          102207
+        ],
+        "scale": [
+          4,
+          131072,
+          165141
+        ],
+        "signs": [
+          -1,
+          1
+        ],
+        "strict": true
+      }
+    }
+  ],
+  "rounding": {
+    "a1": "676414963/536870912",
+    "a2": "426114725/268435456",
+    "box": 4,
+    "delta": "1/67108864",
+    "eta": "1/32768",
+    "sign_counts": [
+      13,
+      2,
+      66
+    ]
+  },
+  "threshold": {
+    "box": {
+      "B": 2,
+      "proofs": [
+        [
+          [
+            [
+              0
+            ],
+            "1/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [],
+                "-2"
+              ],
+              [
+                [
+                  0
+                ],
+                "-1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [
+                  1
+                ],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            "4/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0
+            ],
+            "1/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [],
+                "-2"
+              ],
+              [
+                [
+                  0
+                ],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [
+                  1
+                ],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            "4/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0
+            ],
+            "1/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [],
+                "-2"
+              ],
+              [
+                [
+                  1
+                ],
+                "-1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [
+                  0
+                ],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            "4/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0
+            ],
+            "1/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [],
+                "-2"
+              ],
+              [
+                [
+                  1
+                ],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [],
+            "1/3",
+            [
+              [
+                [
+                  0
+                ],
+                "1"
+              ]
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            "4/3",
+            [
+              [
+                [],
+                "1"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "witness": [
+        -1,
+        0
+      ]
+    },
+    "end": {
+      "fiber": "y=0",
+      "positive_y_bound": "floor(t)",
+      "radical": null
+    },
+    "norm": {
+      "cover": [
+        [
+          [
+            5
+          ],
+          "1",
+          [
+            [
+              [],
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          "1/4",
+          [
+            [
+              [],
+              "2"
+            ],
+            [
+              [
+                0
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              "-1"
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              "-1"
+            ],
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "2"
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              "2"
+            ]
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          "1/4",
+          [
+            [
+              [
+                0
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              "-1"
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              "-1"
+            ],
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "2"
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              "2"
+            ]
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          "1/4",
+          [
+            [
+              [],
+              "1"
+            ],
+            [
+              [
+                0,
+                0,
+                1
+              ],
+              "2"
+            ],
+            [
+              [
+                1
+              ],
+              "-2"
+            ],
+            [
+              [
+                1,
+                1,
+                1
+              ],
+              "-4"
+            ]
+          ]
+        ],
+        [
+          [
+            3
+          ],
+          "1/4",
+          [
+            [
+              [],
+              "-1"
+            ],
+            [
+              [
+                0,
+                0,
+                1
+              ],
+              "2"
+            ],
+            [
+              [
+                1
+              ],
+              "-2"
+            ],
+            [
+              [
+                1,
+                1,
+                1
+              ],
+              "-4"
+            ]
+          ]
+        ]
+      ],
+      "global_witness": [
+        1,
+        0
+      ],
+      "no": [
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": 1,
+          "first": null,
+          "period": 6,
+          "seed": [
+            -1,
+            0
+          ],
+          "tail_signs": [
+            -1,
+            -1
+          ],
+          "tail_start": 4
+        },
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": -1,
+          "first": null,
+          "period": 6,
+          "seed": [
+            -1,
+            0
+          ],
+          "tail_signs": [
+            -1,
+            1
+          ],
+          "tail_start": 4
+        },
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": 1,
+          "first": null,
+          "period": 6,
+          "seed": [
+            1,
+            0
+          ],
+          "tail_signs": [
+            1,
+            1
+          ],
+          "tail_start": 4
+        },
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": -1,
+          "first": null,
+          "period": 6,
+          "seed": [
+            1,
+            0
+          ],
+          "tail_signs": [
+            1,
+            -1
+          ],
+          "tail_start": 4
+        }
+      ],
+      "yes": [
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": 1,
+          "first": null,
+          "period": 6,
+          "seed": [
+            -1,
+            0
+          ],
+          "tail_signs": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "tail_start": 4
+        },
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": -1,
+          "first": null,
+          "period": 6,
+          "seed": [
+            -1,
+            0
+          ],
+          "tail_signs": [
+            -1,
+            1,
+            0,
+            0
+          ],
+          "tail_start": 4
+        },
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": 1,
+          "first": [
+            7,
+            [
+              114243,
+              80782
+            ]
+          ],
+          "period": 6,
+          "seed": [
+            1,
+            0
+          ],
+          "tail_signs": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "tail_start": 4
+        },
+        {
+          "cauchy": [
+            "1",
+            "200"
+          ],
+          "direction": -1,
+          "first": null,
+          "period": 6,
+          "seed": [
+            1,
+            0
+          ],
+          "tail_signs": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "tail_start": 4
+        }
+      ]
+    },
+    "radical": {
+      "slices": 2,
+      "step": [
+        -3,
+        -2
+      ],
+      "transversals": 1,
+      "witness": [
+        0,
+        0
+      ]
+    },
+    "spectral": {
+      "bound": 42,
+      "first": [
+        6,
+        [
+          64,
+          6,
+          4096
+        ]
+      ],
+      "tail_signs": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "tail_start": 16
+    },
+    "split": {
+      "basis": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "below": null,
+      "cosets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "witness": [
+        1,
+        0
+      ]
+    }
+  },
+  "trace": {
+    "embeddings": {
+      "cubic": [
+        [
+          -2,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "rational": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          "0"
+        ]
+      ]
+    },
+    "field": [
+      [
+        -2,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ledger": [
+      [
+        "input",
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        "schur",
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        "affine",
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        "input",
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        "product",
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        "sum",
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        "project",
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        "project",
+        1,
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        "input",
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "steps": [
+      {
+        "kinds": [
+          "Z",
+          "R"
+        ],
+        "op": "input",
+        "result": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              "-2"
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              "1"
+            ]
+          ]
+        ],
+        "scores": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              "-2"
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              "1"
+            ]
+          ]
+        ],
+        "source": "cubic",
+        "walls": [
+          [
+            [
+              [
+                0
+              ],
+              "1"
+            ]
+          ]
+        ]
+      },
+      {
+        "center": [
+          [
+            [
+              [
+                0,
+                1
+              ],
+              "1"
+            ]
+          ]
+        ],
+        "eliminate": 1,
+        "op": "schur",
+        "parents": [
+          0
+        ],
+        "residual": [
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ]
+        ],
+        "result": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              "1"
+            ]
+          ]
+        ],
+        "squares": [
+          [
+            [
+              "1"
+            ],
+            [
+              [
+                "1"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "kinds": [
+          "Z"
+        ],
+        "map": [
+          [
+            [
+              [
+                0
+              ],
+              "1/2"
+            ]
+          ]
+        ],
+        "op": "affine",
+        "parents": [
+          1
+        ],
+        "result": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              "1/4"
+            ]
+          ]
+        ]
+      },
+      {
+        "kinds": [
+          "Z"
+        ],
+        "op": "input",
+        "result": [
+          [
+            [
+              [],
+              "1"
+            ],
+            [
+              [
+                0
+              ],
+              "-2"
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              "1"
+            ]
+          ]
+        ],
+        "scores": [
+          [
+            [
+              [],
+              "1"
+            ],
+            [
+              [
+                0
+              ],
+              "-2"
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              "1"
+            ]
+          ]
+        ],
+        "source": "rational",
+        "walls": [
+          [
+            [
+              [
+                0
+              ],
+              "1"
+            ]
+          ]
+        ]
+      },
+      {
+        "op": "product",
+        "parents": [
+          2,
+          3
+        ],
+        "result": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              "1/4"
+            ]
+          ],
+          [
+            [
+              [],
+              "1"
+            ],
+            [
+              [
+                1
+              ],
+              "-2"
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              "1"
+            ]
+          ]
+        ]
+      },
+      {
+        "op": "sum",
+        "parents": [
+          4
+        ],
+        "result": [
+          [
+            [
+              [],
+              "1"
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              "1/4"
+            ],
+            [
+              [
+                1
+              ],
+              "-2"
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              "1"
+            ]
+          ]
+        ]
+      },
+      {
+        "hide": 1,
+        "level": "1",
+        "mode": "witness",
+        "op": "project",
+        "parents": [
+          5
+        ],
+        "point": [
+          "2",
+          "1"
+        ],
+        "relation": "<=",
+        "visible": [
+          "2"
+        ]
+      },
+      {
+        "hide": 1,
+        "mode": "oracle",
+        "op": "project",
+        "parents": [
+          5
+        ]
+      },
+      {
+        "circuit_scores": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ],
+            [
+              [
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        "gates": [
+          [
+            "rat",
+            "2"
+          ],
+          [
+            "cbrt",
+            0,
+            [
+              "0",
+              "1"
+            ]
+          ],
+          [
+            "div",
+            1,
+            1,
+            [
+              "1"
+            ]
+          ]
+        ],
+        "kinds": [
+          "Z"
+        ],
+        "op": "input",
+        "result": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              "1"
+            ]
+          ]
+        ],
+        "source": "compact",
+        "walls": []
+      }
+    ]
+  },
+  "version": 5
+}

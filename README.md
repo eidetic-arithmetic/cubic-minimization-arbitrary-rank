@@ -99,3 +99,11 @@ Part of the Eidetic Arithmetic release program.
 ## Related research draft — December 2026
 
 [How Infinity Makes the Rank-Three Cubic Search Finite](research-drafts/infinity-and-finite-search/README.md): original working manuscript and exact example-check artifacts, preserved separately for review. See the draft guide for scope, arithmetic assumptions, and verification boundaries.
+
+## Additional dated cubic frontiers — research drafts
+
+Public archival drafts added 25 December 2026; the dated manuscripts and formal source snapshots are unchanged. These supplements do not modify the released Paper 15 argument or its Lean library.
+
+- [Rank-six stationary returns](research-drafts/rank-six-stationary-returns/README.md): December 5 written unconditional decision for the recognized sextic field-norm-trace class with arbitrary lower terms and shared walls under the stated hypotheses. The unrestricted rank-six problem remains open.
+- [Integer-grid shifted-tube implication](research-drafts/integer-grid-shifted-tubes/README.md): December 17 theorem and December 21 conditional Lean reduction from finite transverse rational-row cover. The missing effective number-field construction is separate; no unrestricted-real premise or full formal repair is claimed.
+- [Rank and zero-flat complexity](research-drafts/rank-complexity/README.md): December 13 written transition theorems for small arithmetic gap, bounded arithmetic constructions, and conditional quantitative frame/TOWER upper bound. The unrestricted classification remains open.

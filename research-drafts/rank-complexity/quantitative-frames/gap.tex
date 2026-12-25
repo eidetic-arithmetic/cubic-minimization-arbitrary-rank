@@ -1,0 +1,190 @@
+\section{A single gap supplies the exceptional space}\label{sec:gap}
+
+Write $\tw(0,t)=t$ and $\tw(j+1,t)=2^{\tw(j,t)}$. Say a bound
+is elementary in a parameter $a\ge2$ if it is at most
+$\tw(c,a^c)$ for an absolute integer $c$. A tower bound allows
+$\tw(E(a),E(a))$ for an elementary function $E$. An upper bound
+can always be increased to one of these monotone expressions.
+The distinction between the number of exponentials and their top
+argument will be important. Heights are logarithmic. For an
+algebraic number we use the absolute Weil height $h$. For a
+rational subspace we use the log maximum norm of its primitive
+integral Pl\"ucker vector.
+
+We will prove the following determinant estimate in
+Section~\ref{sec:tangent}. For the moment take it as an input.
+
+\begin{proposition}[Restricted determinants]\label{prop:det}
+Let $a\ge2$ be an integer. Let $M$, the number of linear forms
+$\ell$ on $\C^M$, and the degree of a number field containing all
+their coefficients be at most $a$. Let their coefficient heights
+be at most $L\ge1$. There is a bound $B=B(M,a)$ such that
+for a primitive $w\in\Z^M$ with
+$h_0=\log\|w\|_\infty>B(L+1)$ the following holds.
+There is a rational subspace $U$ of dimension $r\ge1$,
+not contained in $\Q w$, with the following property. In a
+lattice basis $u_1,\ldots,u_r$ of $U\cap\Z^M$, for any $r$
+members of the list,
+\begin{equation}\label{eq:det}
+ \left|\det(\ell_i(u_j))\right|
+       \ \le\ \exp(h_0/a)\prod_{i=1}^r|\ell_i(w)|.
+\end{equation}
+In particular this includes zero right sides. The bound may be
+taken of the form $\tw(C(M+1),a^C)$ with $C$ absolute.
+\end{proposition}
+
+\begin{theorem}[Gap bound]\label{thm:gap}
+Take $N\le a$, and at most $a$ complex linear forms $l_i$ as
+above, of heights $\le L$ in a number field of degree $\le a$.
+Suppose positive real numbers $b_i$ give a norm on $\R^N$
+\[
+       \|v\|=\max_i |l_i(v)|/b_i,\qquad
+       \|v\|_\infty\le e^{H}\|v\|.
+\]
+Let $H\ge1$ and let $\lambda_j$ be the successive minima of
+$\Z^N$ for this norm. Suppose
+$\lambda_1\le1$ and $\lambda_N>\exp(H/a)$.
+For $H>B_1(a)(1+L)$ there is $1\le k<N$ with
+\[
+ \lambda_k\le e^{H/a},\qquad
+ \lambda_{k+1}>\max(1,\lambda_k)\exp(H/(2aN))
+\]
+such that the span $W$ of the first $k$ minimum vectors has
+height at most $B_1(a)(1+L)$. It contains every integral vector
+in the unit ball. Here $B_1(a)$ has a tower bound, with number
+of exponentials at most $2^{O(a)}$.
+\end{theorem}
+\begin{proof}
+Clip the logarithms of the minima to $[0,H/a]$ and take a largest
+gap. Choose independent $v_i\in\Z^N$ realizing the successive
+minima in order. Put $W=\langle v_1,\ldots,v_k\rangle_\Q$.
+Let $w$ be its primitive Pl\"ucker vector in dimension
+$M=\binom Nk$. By the bound on the coordinates,
+\[
+       h_0\le\log(k!)+k(H+H/a)\le 4a^2 H.
+\]
+On $\bigwedge^k\R^N$ put the norm
+\[
+ \|z\|_*=\max_{|I|=k}|\ell_I(z)|/b_I,\qquad
+ \ell_I=\bigwedge_{i\in I}l_i,\qquad b_I=\prod_{i\in I}b_i .
+\]
+Here and below first include the conjugate of every row, with
+the same denominator. This leaves the original norm unchanged
+and ensures complex rank $N$. We have
+$\|w\|_*\le k!\prod_{i\le k}\lambda_i$ since the wedge of the
+chosen vectors is an integral multiple of $w$.
+
+For clarity all purely dimensional factors in this proof denoted
+by $C_a$ can be bounded by $\exp(2^{O(a^2)})$. We claim that
+\begin{equation}\label{eq:wedgemin}
+ z\in\textstyle\bigwedge^k\Z^N,\quad z\notin\R w
+ \quad\Longrightarrow\quad
+ \|z\|_*\ge C_a^{-1}(\lambda_{k+1}/\lambda_k)\|w\|_* .
+\end{equation}
+Take the matrix with rows $l_i/b_i$, and let $D$ be the
+maximum absolute value of its $N$-rowed minors. The volume of
+the unit ball is comparable to $1/D$. Indeed the Euclidean
+norm of the vector of row values differs from the maximum by
+a factor at most $\sqrt{2a}$, and the Gram matrix is real by
+conjugation. Its determinant is the sum of squared absolute
+minors. Thus Minkowski's second theorem gives
+$D\asymp_a\prod_i\lambda_i$. In the wedge expansion of $z$
+in the basis $v_i$ choose a nonzero component other than
+$[1,k]$. Wedging with the $v_j$ in its complementary set $J$
+gives a nonzero integral top vector. Evaluate it on rows
+realizing $D$ and expand the determinant along the first $k$
+slots. This yields
+\[
+ D\le N!\,\|z\|_*\prod_{j\in J}\lambda_j .
+\]
+The omitted indices have product at least
+$\lambda_1\cdots\lambda_{k-1}\lambda_{k+1}$. This proves the
+claim.
+
+Apply Proposition~\ref{prop:det} to the unscaled exterior rows.
+Their number, the dimension $M$, field degree after adjoining
+complex conjugates and the multiplier on $L+1$ for their
+heights are all $\le \exp(O(a^2))$ (one can use the determinant
+expansion). Take the parameter $a'$ this large and also
+$\ge 100a^4$. If $h_0>B(M,a')(1+L')$ with $L'$ the new
+height bound, the resulting lattice of rank $r$ has, on
+dividing each row by $b_I$, all $r$-rowed minors bounded by
+\[
+              \exp(h_0/a')\|w\|_*^r .
+\]
+Use the same Gram and volume argument on this lattice in its
+integral coordinates. The product of its successive minima is
+at most $C_a\exp(h_0/a')\|w\|_*^r$. Every nonzero vector on
+$\R w$ is an integer multiple of $w$ if integral.
+By \eqref{eq:wedgemin} every other vector costs at least
+$C_a^{-1}\exp(H/(2aN))\|w\|_*$. For large enough $H$ this is
+larger than $\|w\|_*$, and at least one such vector is required.
+This contradicts $h_0/a'\le H/(25a^2)$, proving the asserted
+height bound. The clipping and the definition of $\lambda_{k+1}$
+give the assertion for the whole unit ball.
+\end{proof}
+
+\begin{corollary}[Affine and number field frames]\label{cor:frames}
+With a change of the function $B_1$ within tower bounds the
+following conclusions hold. Dimensions, list lengths and field
+degrees are bounded by $a$. Put $H=\log T$.
+\begin{enumerate}
+\item For algebraic affine forms $f_i$ of coefficient heights
+$\le L$ and $x\in\Z^n$, let $T=\max(2,\|x\|_\infty)$.
+If $H>B_1(a)(1+L)$, either $x$ lies in a rational affine
+hyperplane of height $\le B_1(a)(1+L)$ or there are $n$
+independent $m_j\in\Z^n$ with
+\[
+               |f_i^\circ(m_j)|\le T^{1/a}|f_i(x)| ,
+\]
+where $f_i^\circ$ is the linear part.
+\item Suppose $F$ has degree $\le a$,
+$\log|\operatorname{disc}F|\le L$, and $x\in\calO_F^n$ is
+nonzero. Take linear forms $l_i$ over $F$ with heights
+$\le L$ and $T=\max(2,\max_{\sigma,j}|\sigma x_j|)$ over
+the embeddings. Under the same size condition either $x$ lies
+in a proper $F$-linear hyperplane given by coefficients of heights
+$\le B_1(a)(1+L)$ or there are $n$ independent $m_j\in\calO_F^n$
+over $F$ with
+\[
+         |\sigma l_i(m_j)|\le T^{1/a}|\sigma l_i(x)|
+            \qquad\text{at every embedding}.
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For the first assertion use the homogenized forms with bounds
+$|f_i(x)|$ on the vector $(x,1)$, and the coordinates with bounds
+$T,\ldots,T,1$. Omit identically zero forms. A zero evaluation
+gives a small rational equation by taking field coordinates or
+a trace pairing. In the frame case take loss $1/(2a)$ in
+Theorem~\ref{thm:gap} and project each column $(u,t)$ to
+$u-tx$. Their images span and cost a factor at most two in
+addition. A proper small rational subspace gives a small
+hyperplane by the Pl\"ucker coordinates.
+
+For the second assertion take an integral basis with archimedean
+sizes at most $\exp(C_a(1+L))$. Indeed the first minimum for
+the maximum of all embedding sizes is at least one by the norm.
+Use Minkowski's second theorem and the discriminant, then a
+lattice basis of lengths $\le C_a$ times the last minimum.
+For the latter elementary step one can triangulate in coordinates
+of the independent vectors, reducing entries above the diagonal.
+The inverse embedding matrix has the same size bound by the
+discriminant. Use rational lattice coordinates and the linear
+rows at all embeddings with the indicated bounds, including the
+original coordinates at each embedding with bound $T$.
+A zero evaluation of a nontrivial row already gives the desired
+relation. Now $\|v\|_\infty\le\exp(2H)\|v\|$ in lattice
+coordinates when $H$ is large, and the rows have bounded
+degree and heights $\le C_a(1+L)$ in a normal closure.
+Use scale $2H$ with a suitably increased parameter. A full
+rational frame spans over $F$. Otherwise $W$ in the gap theorem
+is invariant under each integral basis multiplier, as the norm
+cost is $\le\exp(C_a(1+L))$ and the gap is larger. Hence it is
+an $F$-subspace. A small rational basis in integral coordinates
+is given by Pl\"ucker ratios. Return to $F$ and take minors
+to find the asserted annihilator. All $C_a$ here are elementary
+in $a$, and the gap parameter can be chosen elementary in $a$
+since the normal closure has degree at most $a!$.
+\end{proof}

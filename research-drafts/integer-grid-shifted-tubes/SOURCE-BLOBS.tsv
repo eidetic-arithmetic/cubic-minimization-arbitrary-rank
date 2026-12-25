@@ -1,0 +1,3 @@
+source_commit	source_path	git_blob_sha	public_path
+49737cfcbdce6d7fd47eccb8bec64cf1b7472223	ops/repo-map-2026-12/literature-and-priority/GridTube.lean	8c1eebba5e845b3d0dc6d67d15e37da004d17a13	GridTube.lean
+49737cfcbdce6d7fd47eccb8bec64cf1b7472223	ops/repo-map-2026-12/literature-and-priority/evidence/grid-tube.txt	955fab1a2c9a2702dded7b3d0ed298764dc27a82	grid-tube.txt

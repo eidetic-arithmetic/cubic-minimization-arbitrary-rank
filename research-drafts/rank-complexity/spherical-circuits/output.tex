@@ -1,0 +1,63 @@
+
+\section{Bit lengths of outputs}\label{sec:output}
+
+In the following families the index $j$ is in unary. All
+coordinate sizes are measured in ordinary binary, without
+power notation or straight-line programs.
+
+\begin{theorem}\label{thm:length}
+There are inputs of size polynomial in $j+1$ with the
+following properties, respectively.
+\begin{enumerate}
+\item A finite integer minimum has at least $2^j$ bits.
+\item The minimum is one, the homogeneous cubic is nonnegative
+on the real polyhedron, and every minimizer has a coordinate
+of bit length $\Omega(2^{2^j})$.
+\end{enumerate}
+These bounds also hold with a fixed finite coefficient alphabet.
+\end{theorem}
+
+\begin{proof}
+For the first assertion use the cost in Lemma~\ref{lem:scale},
+fix $X=1$, and subtract $t=Y$. At $t=M_j$ the value is
+$-M_j$. For finiteness, normalize by $t$ as there. On the
+compact normalized set with $(u_j)_1\le 1/(2M_j)$, the cubic
+cost at scale one has a strictly positive lower bound whenever
+that set is nonempty, since its zero requires $(u_j)_1=1/M_j$.
+Therefore for $t\ge 2M_j$ the cost dominates the subtracted
+term as $t$ tends to infinity. There are only finitely many
+input vectors in the remaining bounded boxes.
+
+For the second assertion let $M=M_j$, $H=4M$ and apply
+\eqref{eq:uz} to $z=M/2$ using a row $2z=M$ and the
+constructions in the proof of Theorem~\ref{thm:bounded}.
+Keep this one unit with coordinate sum at least one and use no
+fallback. The minimum is one. Write a fundamental generator of
+the norm-one units of $R$ as $\gamma>1$. It is independent of
+$j$. In the notation of Lemma~\ref{lem:unitmod}, let
+$e=\gamma^b$ with $b>0$. For any minimizing unit
+$u=\gamma^a$ choose $k$ with $u\equiv e^k\bmod H^3R$.
+Then
+\[
+    k\equiv q M/2\bmod 2M,\qquad a\equiv b k
+           \pmod{\operatorname{ord}_{H^3}(\gamma)} ,
+\]
+where $q$ is odd. The first congruence gives
+$\operatorname{ord}_2(k)=\log_2 M-1$. By successive squaring
+$e$ has order exactly $H^2$ modulo $H^3 R$: the coefficient
+of $\theta^2$ in $(e^{2^l}-1)/(2^lH)$ remains odd.
+Consequently the $2$-part of the order of $\gamma$ modulo
+$H^3 R$ is $2^{\operatorname{ord}_2(b)} H^2$.
+Thus $a$ has the same $2$-adic valuation as $b k$ and
+$|a|\ge M/2$. Some embedding of $\gamma^a$ has absolute
+value at least $\gamma^{|a|/2}$, using norm one. This proves
+the asserted bit length in the fixed integral basis.
+The coefficient substitutions preserve all the displayed
+coordinates or use only a difference of two nonnegative ones.
+\end{proof}
+
+The second assertion rules out a single-exponential time bound
+for printing an arbitrary ordinary minimizer. It is compatible
+with compressed certificates. The first assertion concerns
+the value itself and uses no conjecture on separation of
+algebraic numbers.

@@ -1,0 +1,82 @@
+
+\section{A doubly exponential linear coefficient at cubic cost}\label{sec:scaling}
+
+All input data below are explicit. An integer in a linear row of
+the construction has to be written in binary, unless we supply a
+separate construction of that row. All auxiliary variables in the
+optimization problem are integral.
+
+\begin{lemma}\label{lem:scale}
+For $j\ge0$ let $M_j=2^{2^j}$. In time polynomial in $j+1$ one can
+give a rational polyhedral cone and an integral homogeneous cubic
+nonnegative on it, with distinguished nonnegative coordinates $X,Y$,
+such that
+\[
+ \{(X,Y): \text{an integral lift of cost zero exists}\}
+            =\{(x,M_jx):x\in\Z_{\ge0}\}.
+\]
+On the real cone the zero set is a ray, including its endpoint.
+\end{lemma}
+\begin{proof}
+Write a Euclidean vector as $u=(a,r)$, and pad the second
+summand with a final zero if necessary to make it even-dimensional.
+Let $J$ act on that summand by $(s,t)\mapsto(-t,s)$ on consecutive
+pairs. Use the quadratic map
+\[
+           D(u)=(a^2,\|r\|^2,a(r+Jr)).
+\]
+Our two identities are
+\[
+            D(u)_1=a^2,\qquad \|D(u)\|^2=\|u\|^4.
+\]
+Here the subscript $1$ means the first coordinate.
+The second identity follows from $r\perp Jr$ and $\|Jr\|=\|r\|$.
+After $j$ steps the dimension is at most $4+2j$.
+
+Use $t=Y$, vectors $v_0,\ldots,v_j$ in the successive dimensions,
+the rows $2v_0=t(1,1,1,1)$, $X=(v_j)_1$, and
+$|(v_i)_l|\le t$ on all entries. At step $i$ from $v=v_{i-1}$
+to $w=v_i$ use the cubic
+\begin{equation}\label{eq:gate}
+        P_i=t\|w\|^2-2\langle w,D(v)\rangle
+                         +2t\|v\|^2-t^3.
+\end{equation}
+For $t>0$ write $u_i=v_i/t$, $d_i=\|u_i\|^2-1$ and
+$e_i=\|u_i-D(u_{i-1})\|$. Exactly
+\[
+                  P_i/t^3=e_i^2-d_{i-1}^2.
+\]
+The omitted quartic in completing the square has become the
+\emph{square} of a previous norm error. In particular a linear
+error with an uncontrolled sign does not occur.
+
+Set $B=4(5+2j)$ and $K=8B^2$. The boxes give
+$|d_i|\le B(e_i+|d_{i-1}|)$, by subtracting $\|D(u_{i-1})\|^2$
+and using the identity for $D$. Since $d_0=0$,
+\[
+ \sum_{i=1}^j K^{-i}d_i^2
+    \le 2B^2\sum_{i=1}^j K^{-i}e_i^2
+           +\tfrac14\sum_{i=1}^j K^{-i}d_i^2.
+\]
+Consequently $\sum_i K^{-i}d_{i-1}^2\le\frac13\sum_i K^{-i}e_i^2$.
+Use cost $\sum_{i=1}^j K^{j-i}P_i$.
+It is nonnegative, with equality precisely for the exact sequence.
+At $t=0$ the boxes force zero.
+
+In the exact sequence all $u_i$ have norm one,
+$(u_i)_1=1/M_i$ and $M_i u_i$ is integral by the
+homogeneous integral formulas. Thus every multiple of $M_j$
+works as $t$, and integrality of $X$ forces that multiple.
+For $j=0$ the rows alone give the claim, with empty sum.
+There are polynomially many entries and monomials, and the
+coefficients have $O((1+j)\log(2+j))$ bits.
+\end{proof}
+
+In particular we can impose $Y=M_j X$ for signed integers by a
+difference of two copies. A sum of nonnegative costs at threshold
+zero imposes all such rows simultaneously. Fixed powers of $M_j$
+and constant multiples use concatenation and ordinary rows.
+For example a congruence $Z\equiv Z'\bmod 4M_j^3$ uses an
+unrestricted signed quotient variable and these rows. The
+auxiliary costs are homogeneous even though other rows may be
+affine. No minimization of one variable before the others is used.

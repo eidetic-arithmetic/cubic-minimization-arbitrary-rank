@@ -1,0 +1,40 @@
+\begin{abstract}
+We give a quantitative reduction from integral frames to the
+finite arithmetic obstruction in OpenAI's December 2026 paper
+on Vojta's conjecture. The new step is to apply a determinant
+inequality to a single primitive exterior vector. Its restricted
+tangent lattice must contain a direction off the line, contradicting
+a large gap of successive minima unless the exterior vector has
+small height. The finite parameters for the determinant inequality
+are extracted from the joint count and chart changes in that
+paper. The frame losses and exceptional log heights are then
+controlled by a tower with elementary height in the format.
+In conjunction with the companion proof of cubic minimization and
+the real logarithm consequence of Schanuel's conjecture this
+gives an unrestricted $\mathsf{TOWER}$ time upper bound for
+threshold and exact value, including the rank dependence in
+the nondeterministic certificate bound.
+\end{abstract}
+
+\paragraph{Scope.}
+These are paper arguments for review, conditional on the cited
+arithmetic results. They do not use the effective proof search
+in \cite{V}. The arithmetic input from that source consists
+of its ordinary finite obstruction with explicit thresholds and
+the algebraic and local constructions identified below. The
+cost extraction for the application also relies on the
+geometric and verifier arguments of \cite{CF}. No modulus of
+inhomogeneous density is claimed. The unrestricted lower
+bounds in \cite{CF} and this upper bound leave a gap.
+
+\paragraph{Order of proof.}
+Section~\ref{sec:gap} gives the exterior-power step, assuming
+Proposition~\ref{prop:det}. Section~\ref{sec:tangent} proves
+that proposition from Proposition~\ref{prop:switch} by paying
+for the integral index prime by prime. Section~\ref{sec:symmetric} proves a polynomial-degree
+comparison for logarithmic derivatives by symmetric functions.
+Section~\ref{sec:switch} uses it to prove the switching estimate from Proposition~\ref{prop:marks}.
+Section~\ref{sec:count} proves the finite marked-line assertion
+using \cite{V}. Section~\ref{sec:application} applies the two
+frame conclusions to optimization. The main cost statement
+is Theorem~\ref{thm:cost}.

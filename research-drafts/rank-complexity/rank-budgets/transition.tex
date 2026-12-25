@@ -1,0 +1,128 @@
+\section{The parameter and the transition}
+
+Consider a rational polynomial $f=C+Q+L+c$ of degree at most
+three, with homogeneous parts in descending order, on the
+integer points of a rational polyhedron $P$. Write $K=\rec P$.
+As usual emptiness and unboundedness below are separate statuses.
+We can restrict attention to nonempty lattice sets with $C\ge0$
+on $K$. The excluded status tests take deterministic exponential
+time by integer linear programming and real elimination, since
+a negative leading value gives a negative integral recession
+direction by density and scaling. One may assign parameter zero
+to these easy cases.
+
+For each face $F$ of $K$, including $K$ itself, on which $C$
+has a zero in $\ri F$, put
+\[
+ W_F=\lin_\R\{x\in\ri F:C(x)=0\},\qquad
+ E_F=\env_\Q(W_F),\qquad
+ q=\max_F(\dim E_F-\dim W_F).
+\]
+Here $\env_\Q$ means the smallest real subspace defined over
+the rationals that contains the indicated space. Use maximum
+zero for an empty list. For instance if the only nonzero zeros
+in a pointed cone form one ray, $q$ is the rational dimension
+of the span of the entries of any generator, minus one.
+
+\begin{theorem}\label{thm:transition}
+Use arbitrary binary inputs and arbitrary ambient dimension
+and recession rank.
+\begin{enumerate}
+\item At $q\le1$ the status, finite minimum and an attaining
+point can be computed in deterministic exponential time.
+Threshold is $\mathsf{PSPACE}$-hard already at $q=0$.
+\item At $q\le 2$ or $q\le3$ threshold is $\Nx$-complete.
+Parity of the finite integral minimum is $\Ep$-complete.
+The value with status takes deterministic exponential time
+with an $\mathsf{NP}$ oracle, and every $\Op$ function is
+exactly the negative of such a finite minimum after a
+polynomial-time transformation. A finite value has at most
+exponentially many bits, but every attaining point may
+require doubly exponentially many bits.
+\item Assuming the uniform arithmetic inputs of \cite{flags},
+the conclusions in part 2 hold for every fixed bound on $q$
+of at least two. The threshold upper bound in this case
+takes nondeterministic time $g(q)2^{(s+1)^c}$ for a computable
+$g$, an absolute constant $c$ and input length $s$.
+\end{enumerate}
+All decision hardness uses polynomial-time many-one reductions.
+In part 2 threshold hardness requires only two possible finite
+minima, $1$ and $2$. Both that reduction and the exact-output
+reduction can use the full nonnegative orthant with integer
+coefficients from an absolute finite set and precisely one zero
+ray of $C$.
+\end{theorem}
+
+The two time bounds on either side of the transition do not
+assert $\Ex\ne\Nx$. The distinction in ordinary witness lengths
+is unconditional. We use $\Op$ for maximum nonnegative binary
+output of a nondeterministic exponential-time machine over
+its accepting branches, with zero also an option.
+
+\begin{lemma}\label{lem:face}
+Within $\lin F$ the real singular locus of $C|_{\lin F}$ is
+$W_F$, and the zeros in $\ri F$ are exactly $W_F\cap\ri F$.
+The parameter is computable in deterministic exponential time.
+\end{lemma}
+\begin{proof}
+Take a zero $d\in\ri F$ and write $C(x)=B(x,x,x)$ by symmetric
+polarization on $\lin F$. The first derivative vanishes at $d$
+and $H_d=3B(d,-,-)$ is positive semidefinite. If $H_d(w,w)=0$,
+the two signs of $C(d+t w)$ for small signed $t$ give $C(w)=0$.
+Hence $d+t w$ stays a zero locally and the gradient along that
+line vanishes identically. In particular $B(w,w,-)=0$.
+Conversely any such singular vector belongs to the kernel by
+testing against $d$. The claim follows since a neighborhood
+of $d$ in the kernel consists of zeros in $\ri F$.
+
+Enumerate tight row subsets to obtain the faces, identifying
+their spans by linear programming. For each face the zero test
+and a sample $d$ use existential real algebraic sampling of
+degree at most three with polynomially many variables.
+The field degree and bit lengths are at most singly exponential
+by \cite{bpr}. Compute the kernel over this field. Rational
+annihilators are found by expanding each equation in the power
+basis and doing rational linear algebra. All the stated costs
+are singly exponential.
+\end{proof}
+
+
+\begin{proposition}[Gaps in the parameter]\label{prop:gaps}
+No face contributes one or three to the maximum. For a face
+contributing two the restricted cubic on $E_F$, modulo its
+rational translation radical, is a scalar multiple of a
+ternary cubic field norm of signature $(1,1)$.
+\end{proposition}
+\begin{proof}
+Restrict to $E_F$ and divide by the radical of this restriction,
+a rational subspace contained in $W_F$ by the kernel description.
+Write $k,m$ for the resulting dimensions of $E_F,W_F$.
+Their difference is unchanged. In this quotient $W$ has full
+rational envelope and is the kernel of a positive semidefinite
+polar form, since restriction of a positive semidefinite form
+intersects the kernel. Also $B(W,W,-)=0$. For $k-m>0$ we have
+$m>0$, so $k\ge3m$ by \cite[\texttt{intrinsic.tex}]{flags}.
+This excludes one. For two we have $k=3$ and $m=1$, with a
+triple of conjugate lines by the equality statement. The
+dual coordinates on them can be chosen conjugate over $\Q$,
+so their product is a cubic norm. The scalar is rational and
+the signature follows from the action of complex conjugation.
+
+For three we would have $k=4$ and $m=1$. The conjugate lines
+span the four-space and each gives an ordinary double point
+in projective space, since its nonzero polar has kernel just
+the line. There are an odd number of lines since complex
+conjugation fixes just one. Indeed any fixed line has a real
+singular point which must lie in $W$. Choose four independent
+lines for coordinate axes. Singularity on those axes forces
+all cubic monomials to be squarefree. Each of the four
+coefficients is nonzero, since the polar on the other three
+coordinates at an axis has rank three, with zero diagonal.
+Such a cubic has no other singular point. On the torus
+divide by the product of the four coordinates and invert
+the coordinates, obtaining a smooth hyperplane. At a point
+with just two nonzero coordinates a third partial is nonzero,
+and with three nonzero coordinates the cubic is nonzero.
+This contradicts odd cardinality.
+\end{proof}
+

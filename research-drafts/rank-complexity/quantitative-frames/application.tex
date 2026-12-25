@@ -1,0 +1,407 @@
+\section{The rank dependence in cubic minimization}\label{sec:application}
+
+We first record explicitly what changes in the arithmetic steps
+of \cite{CF}. The number of small exceptions now depends on
+coefficient height. Their individual heights suffice.
+
+\begin{lemma}[Finite-place cost]\label{lem:sums}
+Suppose $[F:\Q]\le a$, $\log|\operatorname{disc}F|\le L$,
+and $u=(u_1,\ldots,u_k)$ is a tuple of nonzero members of $F$
+with $k\le a$ and
+\[
+     \sum_{v\nmid\infty} n_v\sum_i |\log |u_i|_v|\le L ,
+\]
+using local degrees $n_v$. There is a tower bound $B_2(a)$
+such that the following hold.
+\begin{enumerate}
+\item If $\sum u_i=0$ with no proper nonempty vanishing subsum,
+then $h([u])\le B_2(a)(1+L)$.
+\item If no nonempty subsum vanishes, at any one embedding
+\[
+           \log\frac{\max_i|u_i|}{|\sum u_i|}
+                  \le h([u])/a+B_2(a)(1+L).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+This is the induction of the uniform sums lemma in \cite{CF}
+with variable exceptional coefficients. Normalize by one entry
+and clear finite denominators with a positive rational integer
+of log size $\le C_a L$, where $C_a$ throughout denotes an
+elementary factor. For the integral tuple we have
+$\log T\le C_a(h([u])+L+1)$ including all embeddings, and
+the summed log absolute values of each entry over the embeddings
+are $O(C_a L)$ by the norm. In case (1) work on the sum
+hyperplane parametrized by all but one entry. At every embedding
+use the entries omitting a largest one as independent forms.
+The total log product at the point is at most
+$-[F:\Q]h([u])+C_a L$ after increasing $C_a$.
+In case (2) work in all coordinates and replace a largest
+entry by the sum at the specified archimedean place.
+The log product is at most
+\[
+             C_a L+n_v\log(|\textstyle\sum u_i|/\max_i|u_i|).
+\]
+Take the union of the forms for all choices. A full integral
+$F$-frame from Corollary~\ref{cor:frames} bounds either log
+product below by $-C_a-\epsilon a^2\log T$ by expanding
+determinants and taking the nonzero integral norm. Indeed the
+independent form systems used at different embeddings have
+determinant $\pm1$. Choose $\epsilon$ with elementary reciprocal
+small enough to give the desired conclusions, using (1) first.
+If $\log T$ is below the frame threshold, both conclusions
+follow by ordinary height bounds, including for the nonzero sum.
+
+On the exceptional hyperplane there is a new relation over
+$F$ with coefficient heights $\le B(1+L)$ for a tower bound
+$B=B(a)$. In case (1) its support has size at most $k-1$.
+Take a minimal vanishing block in it. Case (1) at that length
+for the products of entries and coefficients bounds a ratio of
+two entries, since the coefficients add at most $C_a B(1+L)$
+to the finite cost. In case (2) use the already obtained (1)
+at length up to $k$. A block has at least two terms. Merge
+the chosen entries in the original sum. The case $k=2$ of
+(1) and length one are immediate. In all other applications
+the merged entry is nonzero, and neither the change of projective
+height, the change of the log maximum at one place, nor the
+added finite cost exceeds an elementary multiple of one plus
+the ratio height. Indeed the multiplying factor is $1+u_i/u_j$.
+Induct on the shorter list. These recurrences keep the same
+field and tolerances and only multiply and add height factors.
+For example a common multiplier after one length increase
+can be bounded by $(C_a(1+B)(1+B_{\rm old}))^{10}$, increasing
+$C_a$ if needed. Iterating $a$ times preserves a tower bound.
+\end{proof}
+
+\begin{theorem}[Unrestricted threshold and value]\label{thm:cost}
+Use the arithmetic inputs of this paper, the real logarithm
+consequence of \cite{S}, and the geometric and algorithmic results
+of \cite{CF} as specified below. Write $L$ for binary input length
+and $r$ for recession rank of the rational polyhedron.
+There is an absolute $c$ and a function $F$ bounded by
+$\tw(E(r+2),E(r+2))$ for an elementary $E$, with the following
+properties for rational objectives of degree at most three.
+\begin{enumerate}
+\item Threshold can be decided in nondeterministic bit time
+$F(r)(1+L)^c$.
+\item The value with codes for emptiness and unboundedness
+can be computed deterministically with an $\mathsf{NP}$ oracle
+in that time, after increasing $F,c$ if necessary.
+\item In particular both problems have deterministic time
+in $\mathsf{TOWER}$ when $r$ is part of the input, where
+this denotes a tower of twos of elementary height in the input
+length. For the value problem the time bound is for the value,
+not the expanded coordinates of an attaining point.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We use the chart, geometric, unit and certificate arguments
+in \cite{CF}, replacing both the tangent theorem and the
+uniform arithmetic lemmas there by the results here. We give
+the size audit because iterating unspecified computable or even
+tower functions in variable rank would not imply this theorem.
+
+Call a format elementary when bounded by an elementary function
+of $r+2$, independent of $L$. We keep separate a common bound
+$L'$ on log heights. Throughout, factors called elementary may
+increase within this convention. A tower multiplier on $1+L'$
+must never enter the next \emph{format}. In particular we
+do not construct all the small exceptions or feed their
+equations into real elimination.
+
+\paragraph{Orthants and algebraic data.}
+By the input determinant bounds in \cite{CF}, Sections on bit
+complexity and parameter dependence, the first selected chart
+has description length at most an elementary factor times
+$(1+L)^{c_0}$ with an absolute $c_0$, and at most $r$ variables.
+For the unboundedness case in the chart use
+\cite[finite-direction criterion and small strict quadratic
+witness theorem]{UB}. Direction samples have elementary
+degree $D$ by real algebraic sampling in chart dimension, with
+description length $L_1$ at most an elementary multiple of
+$(1+L)^{c_1}$. The strict quadratic witness in that theorem
+has bit length at most
+$(1+L_1)^{c_2}(r+D+2)^{c_2(r+1)^4}$ with absolute $c_2$.
+A certificate gives the chart, the algebraic direction and
+when necessary that integer base. The signs of the ray
+coefficients can be checked directly, including the required
+gradient zeros on the support. Thus the unboundedness part
+uses only elementary rank factors.
+
+In a single orthant the boundary disjunction of \cite{CF}
+is a real closed field statement in elementary format. To bound
+its cutoff eliminate once with the cutoff free, and take a
+point beyond the last positive endpoint. Degrees and log height
+multipliers are elementary by cylindrical algebraic decomposition
+and root bounds. One may select an interior direction and the
+required subspaces by algebraic sampling. With zero translation
+radical, the centroid and idempotent equations, generators of
+cones by minors, positive semidefinite square decompositions
+and the centers are all obtained by a fixed number of rounds
+of elementary real or complex algebraic operations.
+The composita and normal closures can be taken of elementary
+degree by multiplying degrees and then taking a factorial.
+Integral primitive elements of height at most an elementary
+multiple of $1+L'$ follow by clearing denominators and avoiding
+coincident conjugates on a finite grid. This also bounds log
+discriminants, bases, rational annihilators and nonzero
+absolute values from below on a logarithmic scale. These
+estimates apply to the projected lattices in rational
+coordinates as well.
+
+For the degeneration test the affine orbit equations can be
+taken in elementary degree. For example use the graph ideal
+of the affine substitution with coefficient variables for
+the group and an inverse to the determinant. Elimination
+by a degree bound for Gr\"obner bases (e.g.\ Dub\'e's bound,
+with homogenization for elimination) and linear algebra on
+multiples gives elementary degree and log height multipliers.
+Equivalently one can use the degree bound on the image closure
+and low degree separating equations obtained by generic
+projection. The field-norm exponents in the lower bounds on
+nonzero orbit equation values are then elementary. No
+quantitative orbit classification enters the argument.
+
+The compact cover for choosing the frame slack in the
+small-slice proposition of \cite{CF} can be made with
+elementary reciprocal margins. For each order record the
+linear level tests used there, including monomial weights,
+level differences, levels and all possible determinant
+weight sums. Normalize the largest level to one on the
+compact ordered simplex. At a center require every nonzero
+test to have absolute value at least $\mu$ and each variation
+to be less than $\mu/C$ for a sufficiently large elementary
+$C$ multiplying the orbit degrees, norm exponents and
+dimension factors. Zero tests at the center may vary within
+the same tolerance. At each point use itself as center with
+some $\mu>0$. By taking a finite subcover there is a uniform
+positive lower bound on the allowed \emph{center margins}.
+For precision, one may require the variation to be below
+$1/C$ times the \emph{actual least nonzero absolute value}
+at the center and this least value to be at least a common
+$\mu_0>0$. Include the constant test one. This formulation
+is a finite Boolean linear statement with quantifiers over
+points and centers. Linear elimination or real quantifier
+elimination gives a possible $\mu_0$ of elementary reciprocal.
+Take all other losses smaller than $\mu_0/(10 C)$, increasing
+$C$ as necessary. This supplies a frame tolerance with
+elementary reciprocal. The comparison of the actual scale
+to the largest log coefficient of a generator in the tube
+costs an elementary multiple of $1+L'+\log B_0$ by the trace
+argument there. Thus outside the frame exceptions the log
+box bound is at most
+\[
+        B(1+L') + C'(1+\log B_0)
+\]
+with $B$ a tower bound in $r+2$ and $C'$ elementary.
+The affine exceptional height bound is $B(1+L')$ and is
+independent of the tube constant $B_0$. This follows using
+the first part of Corollary~\ref{cor:frames} in the chosen
+algebraic coordinates. All cases of the degeneration argument
+are then those of \cite{CF}.
+
+\paragraph{Many exceptional hyperplanes.}
+At normalization take as $P_0$ in the small representative
+argument of \cite{CF} the product of all primitive affine
+equations of height at most $B(1+L')$ in the relevant lattice
+coordinates. The log of its degree is at most
+$(r+1)(B(1+L')+\log 3)$, up to an elementary additive term.
+This product is used only to prove existence. If the initial
+point lies on an exception, use its single small equation
+and descend. Otherwise the polynomial grid argument for
+$\alpha=q\theta^2$ in the product of the block fields works
+with more than $2\deg P_0$ plus the sum of degrees of the
+field norms many values per coefficient. The extra log size
+of the chosen coefficients is again bounded by a tower
+multiplier times $1+L'$. Neither the degree of the block
+fields nor the dimension changes. In particular this step
+bounds the new tube constant \emph{after} fixing the affine
+height cutoff. This is why using the larger collection of
+exceptions causes no circular dependence.
+The argument gives the same bounds for the log sizes of
+the integral representative, the triple products, the
+modulus, the multiplier cutoff used to discard wall errors
+and the depth cut paying for that cutoff. Every individual
+slice has rational log height at most a tower multiple of
+$1+L'$. The integer normal form and chart conversion on it
+use minors with elementary dimension factors. There are at
+most $r$ dimension drops. They restart in rational orthants
+of smaller dimension, so the height factors are multiplied
+while the format can always be reset to that for rank $r$.
+
+\paragraph{Format in the sign induction.}
+We give more detail here because an arbitrary iteration of real
+elimination bounds for $r$ steps would not suffice. Work with the
+certificate construction of \cite{CF}. Use one normal field $D$
+for the equivariant array, of elementary degree. This field
+stays fixed throughout the induction. Every new monomial
+prescription on the array can be required to have its right side
+in $D$, since this is necessary in a genuine solution. When
+a positive ratio $u$ is guessed one can impose $u^m=a\in D$
+for the cleared exponent and check its sign. Extra algebraic
+numbers in the sign calculations need not be added to $D$.
+
+There are at most $r$ slots and at most $r$ dimension drops
+in the sign test. At each step retain one desired sign pattern
+of the current rows compatible with the current Boolean formula,
+as in \cite{CF}. In a branch imposing a vanishing-block ratio
+one can instead keep the whole current test, since the new
+equation strictly reduces the observable dimension. In a
+leading-group branch make the real elimination on just the
+strict leading signs. Write the coordinates of $z$ divided by
+a common integer denominator as logarithms of at most $r$
+free positive variables for this elimination. The shift in
+the projected subspace uses at most $r$ more positive variables
+after choosing a rational basis. Thus there are at most $2r$
+variables in elimination, regardless of the number of terms.
+Clear negative powers by positive monomials.
+
+For an explicit growth check let $D_i\ge2$ bound the number
+of rows and terms, magnitudes of integer exponent entries
+and common denominators of the rational characters and bases
+so far, and the size of the Boolean test. Include also the
+fixed elementary data for the permutation action. Rational
+linear algebra in dimension $\le r$ uses minors of at most
+$r$ independent rows. For a weak order or level gap use
+linear inequalities in this dimension, normalizing one
+maximal coordinate to $\pm1$. A feasible strict order has
+a rational representative of numerator and denominator at
+most $D_i^{p(r)}$ for a polynomial $p$, by maximizing a
+common gap up to one and taking a vertex. For a uniform
+margin, the maximum over realizable orders of their minimum
+required strict difference is a positive piecewise linear
+function on the unit sphere in the maximum norm (include
+the constant one in each minimum). It is positive because
+one may take the order at each point. Its minimum occurs at
+a vertex after subdivision by all comparisons of differences.
+This gives the same reciprocal bound. Take $D_i$ to include
+$r+2$. The $G$-span of a representative needs only $r$
+generating columns. Row reductions, projections, averages
+over conjugation, and restrictions to the shift space have
+common denominators bounded by $D_i^{p'(r)}$. A single
+independent row basis and one common denominator can be used
+for all characters in a given projection. In particular this
+step does not require multiplying a separate denominator
+for each of the terms.
+
+The resulting Laurent polynomials after clearing have degrees
+and list lengths bounded by $D_i^{p''(r)}$. Use one-block
+quantifier elimination in the real closed field, e.g.\
+\cite[Theorem 14.16]{BPR}. For at most $2r$ variables the
+degrees, number of output sign atoms and arithmetic operation
+count are bounded by a power of the input degree and list size
+with exponent at most $2^{p_0(r)}$ for an absolute polynomial
+$p_0$. This bound can also accommodate expansion in at most
+$2r$ variables. The output coefficients belong to the ordered
+field generated by the input coefficients. Interpret the
+output monomials in the free variables as the next characters.
+Including the finite group action, integer rows and projections
+we may therefore use a recurrence
+\[
+                  D_{i+1}\le (D_i+2)^{2^{p_1(r)}}
+\]
+for some absolute polynomial $p_1$, with elementary starting
+data enlarged if necessary. Its $r$-fold iterate is elementary.
+The induction does not require enumerating the Boolean table
+of all sign patterns inside an elimination.
+
+To check field degrees, combining equal restricted characters
+uses positive roots of absolute values of known monomials:
+the difference rows, after averaging over conjugation, are in
+the span of the prescribed rows. Coefficients in this span
+can use one independent row basis and minors as above. Thus
+all added roots in this operation are of elementary orders
+of elements of $D$ or their absolute values. Their total count
+over all steps of a branch is elementary. Starting from the
+small initial coefficient field, multiplication of these degree
+bounds is elementary. Similarly the actual values of all
+characters needed for any one use of Lemma~\ref{lem:sums}
+are roots of elementary orders of monomials in $D$. This
+follows from averaging over conjugation and positivity at
+the real slots. No height bound on the unit part of a
+solution has yet been assumed. For the discriminant bound,
+clear finite denominators in each radicand by an integer
+raised to the root order. The relative discriminant divides
+that of the monic binomial order or its irreducible factor.
+The log norm of this discriminant is bounded using the root
+order and the finite-place cost, since the discriminant of
+$X^e-a$ is up to sign $e^e a^{e-1}$. In a factorization over
+the field all monic factors are integral and the discriminant
+product formula applies. The log discriminant under these
+extensions and the total finite-place cost remain at most
+an elementary multiple of the current $1+L'$. The initial
+finite cost for the integral array follows from the triple
+products. These checks justify the hypotheses for the sums
+even for character values of arbitrarily large height.
+
+The real algebraic elimination costs at most an elementary
+factor on $1+L'$ by the operation count, using additive
+height bounds for each field operation. For a character
+killing the discarded subspace, all conjugate rows kill it
+as well. The height estimate of \cite{CF} for an observed
+character is thus at most $C(1+L'+Z)$ with $C$ elementary
+and $Z$ the maximum norm of the current observable projection.
+Use Lemma~\ref{lem:sums} with reciprocal tolerance sufficiently
+large compared with this $C$ and the reciprocal order margin,
+hence still elementary in $r$. This gives height at most a
+tower multiple of $1+L'$ for each small guessed ratio. It
+also allows the leading group to decide the sign once $Z$
+exceeds such a multiple, by the strict order gap and the
+lower bound for nonvanishing subsums. In the bounded $Z$
+branch this gives the same height bound for the observed
+values. Only an additive error bounded by a tower multiple
+of $1+L'$ is used here. The density argument of \cite{CF},
+using \cite{S}, is an existence assertion for all specified
+strict signs. It enters neither the format nor the height
+recursion. Applying the tower multiplier at most $r+1$ times
+by multiplication keeps the asserted bound.
+
+\paragraph{Bit verification.}
+The remaining monomial and residue verifier in \cite{CF}
+uses a normal field of elementary degree, an order basis,
+ideal lattices, small equality states, and repeated squaring
+with small factors. Its logarithmic size estimates have
+elementary factors in the final format. In particular in its
+unit height argument the number of ideals of index at most
+$X$ in degree $d$ is at most $(X+1)^{O(d^2)}$ by Hermite
+forms. Taking logs of the resulting bound on the unit
+\emph{heights} costs an elementary multiple of $1+L'$.
+A basis of directions in the weighted sum-zero space with
+controlled angles can be obtained by subtracting coordinate
+vectors with their archimedean weights. Averaging over $G$,
+clearing torsion (a root of unity of order $m$ has
+$\varphi(m)\ge\sqrt{m/2}$), and the finite residue ring
+power have the same log bound. Thus the compact product
+needs at most an elementary multiple of $1+L'$ stages.
+Minkowski rounding in the proof there uses only degree,
+discriminant and residue-size bounds at each stage. The
+intermediate equality check uses the geometric contraction
+of log height by a factor two. These give the same estimate
+per stage for all bit lengths.
+
+All verification is polynomial in these lengths with absolute
+exponent and elementary format factors, by explicit field
+arithmetic, polynomial factorization over $\Q$, univariate
+real root isolation, and integer lattice normal forms. Real
+elimination uses the format-only operation bounds just
+discussed. Field and chart guesses need not verify a search
+through all geometric alternatives. The Laurent identity,
+lattice residues, wall estimates, signs and exact equations
+are sufficient by the verifier in \cite{CF}. All tower bounds
+above are majorized by a single function of the stated form:
+only elementary data are fed to the frame and sum multipliers,
+and the products and powers of their outputs use at most
+elementary exponents. One may use an ordinary tower time
+bound to limit the nondeterministic computation. This gives
+(1), with an absolute polynomial exponent in the original
+input length. The finite value length has the same bound
+by using a chart origin as incumbent and the small rational
+value expression on representatives. Encode the bounded
+computations by ordinary Boolean tableaux, with oracle calls
+also for integer feasibility and unboundedness. For binary
+search, thresholds have bit lengths at most a tower factor
+times an absolute power of the original input length and
+rank is unchanged. This proves (2). Deterministic enumeration
+adds at most one further exponential, proving (3).
+\end{proof}

@@ -1,0 +1,191 @@
+
+\section{A verified reduction with minimum zero or one}\label{sec:formal}
+
+Here we give a second construction for the lower bound. It has
+especially simple integer proofs. In particular it uses neither the
+unit theorem nor a search for generators. We give the details since
+this is the version implemented in Lean.
+
+\begin{theorem}\label{thm:verified}
+Take $a$ signed integer variables, $g$ multiplication constraints
+between them and $m$ affine inequalities. Require all variables to
+have absolute value at most $M_j=2^{2^j}$. Write $2^b$ for an upper
+bound on the sum of absolute coefficients of any one affine row,
+including its constant. Set
+\[
+ d=j+1,\quad V_d=2((d+1)(d+2)+1),\quad
+ W_d=2(5+2(d+1)(d+2))+4.
+\]
+In polynomial time, with $j$ in unary, one can construct an integer
+cubic on a rational polyhedron with
+\begin{align*}
+ \#\text{variables}&\le a+2+49g+(31g+1)V_d,\\
+ \#\text{inequalities}&\le 2+2a+m+24g+(31g+1)W_d.
+\end{align*}
+Every coefficient of the dense unsymmetrized cubic array and every
+row entry, including offsets, has absolute value at most
+\[
+               2^{b+4+134g+10(j+2)^2}.
+\]
+The feasible lattice set is nonempty and all its costs are
+nonnegative. Its minimum is zero if the given system is soluble
+and one otherwise. Projection of its zero-cost lattice points onto
+$a$ distinct designated coordinates gives exactly the solution set.
+\end{theorem}
+
+\paragraph{One coordinate per squaring.}
+Use an integral weighted sum of squares $E_i$ in $i+2$ variables.
+Begin with weights $(1,3)$ and, from weights $(1,w)$, pass to
+$(1,1,2w)$, doubling each entry of the tail. Write
+$E_i(a,r)=a^2+T_i(r)$, and use
+\[
+       D_i(a,r)=(a^2,T_i(r),ar),\qquad
+       E_{i+1}(D_i v)=E_i(v)^2 .
+\]
+The total weight is $B_i=4\cdot2^i$. For a variable $t\ge0$ use
+the boxes $|v_{i,k}|\le t$ and $2v_0=(t,t)$. Write
+$\langle\ ,\ \rangle_i$ for the weighted inner product. With
+$v=v_i,w=v_{i+1}$ put
+\[
+ P_i=tE_{i+1}(w)-2\langle w,D_i v\rangle_{i+1}
+                      +2tE_i(v)-t^3,\qquad
+ \delta_i=E_i(v)-t^2,\quad e_i=E_{i+1}(tw-D_i v).
+\]
+Then $tP_i=e_i-\delta_i^2$. Put $K_0=1$,
+$K_{i+1}=16(B_i+1)^2$, $C_0=0$, $C_{i+1}=K_i C_i+P_i$.
+For $t>0$ the estimates in the formal proof are
+\begin{equation}\label{eq:formgap}
+  2\delta_{i+1}^2\le K_{i+1}(e_i+\delta_i^2),\qquad
+  2\delta_i^2\le K_i t C_i.
+\end{equation}
+Indeed
+\[
+ t^2\delta_{i+1}
+ =\langle tw-D_i v,tw+D_i v\rangle_{i+1}
+       +\delta_i(E_i(v)+t^2).
+\]
+The squared norm of $tw+D_i v$ is at most
+$2(B_{i+1}+B_i^2)t^4\le 2(B_i+1)^2t^4$. Apply Cauchy--Schwarz
+and square the two summands with a factor two. This proves the
+first estimate with room to spare. The second follows by induction
+since $\delta_0=0$ and $tC_{i+1}\ge e_i+\delta_i^2$.
+Thus costs are nonnegative. Equality forces $tw=D_i v$ at every
+step by backwards induction. At $t=0$ all coordinates vanish.
+As in Lemma~\ref{lem:scale}, the first coordinate at level $k$
+realizes $t/M_k$ exactly. To lift $t=M_k x$, $x\ge0$, start at
+$(1,1)$, iterate the $D_i$ on integers and multiply the vector at
+level $i$ by $t/M_i$. The boxes follow from its energy $t^2$.
+
+Two copies, taking differences of both input and output, impose
+$Y=M_k X$ for signed affine expressions $X,Y$. Each copy uses
+one coordinate for $t$ and $\sum_{i=0}^k(i+2)$ vector coordinates.
+It uses one row for $t$, four for the initial equalities and twice
+the number of vector coordinates for the boxes. The differences
+use four more inequalities. This proves the bounds $V_d,W_d$
+for any $k\le d$. The sum of absolute coefficients before
+collection in $P_i$ is $10B_i-3$. It follows by induction that
+for $C_k$ this sum is at most $L_k=2^{10(k+1)^2}$, using
+$(K_i+10B_i)L_i\le L_{i+1}$.
+
+\paragraph{A descent and a trace.}
+Write triples as $a+b\theta+c\theta^2$ as in Section~\ref{sec:units}.
+For nonnegative integers $a,b,c$ with nonzero sum, the norm
+\[
+ N=a^3+2a^2c-ab^2-3abc+ac^2+b^3-bc^2+c^3
+\]
+is at least one, with equality precisely on nonnegative powers
+of $\theta$. Indeed if $a>b$, substitute $a=b+1+q$. After
+subtracting $1+b+c+q$ and $b^3-b^2c+c^3$ the remaining
+coefficients are nonnegative. The second subtracted polynomial
+is nonnegative by considering $b\le c$ and $c\le b$ separately.
+Equality $N=1$ thus forces $(1,0,0)$. If $a\le b$, pass to
+$(b-a,c,a)$, dividing by $\theta$ and preserving the norm.
+The positive integer $3a+4b+5c$ decreases strictly. Conversely
+multiplication by $\theta$ sends $(a,b,c)$ to $(c,a+c,b)$.
+
+Use $H=4M_{j+1}=4M_j^2$. More generally for $H=4\cdot2^r$,
+the exact period of $\theta$ modulo $H$ is $p=14\cdot2^r$
+and $\theta^p=1+Hh$ with $h\equiv\theta^2\bmod 2$.
+The base case is a check of the fourteen residues, and squaring
+preserves the displayed parity. A power equal to one modulo $2H$
+must have exponent $kp$ by induction. Its reduction modulo $2H$
+is $1+kHh$, so $k$ must be even.
+
+For each integer expression $z$ take eight variables
+$(U,w,q,T)$ with $U,w$ triples. Use the rows
+\[
+ U\ge0,\quad \textstyle\sum U_i\ge1,\qquad
+ U=1+Hw,\quad w_c=z+Hq,\quad -\operatorname{Tr}(w)=HT ,
+\]
+and cost $N(U)-1$. Here $\operatorname{Tr}(w)=3w_a+2w_c$
+and the one in the triple equation means $(1,0,0)$.
+Only the first four inequalities are imposed directly. The five
+equations with $H$ are signed scaling requests of depth $j+1$
+with the factor four on the input. Hence on \emph{every} feasible
+lattice point, even when scaling costs are positive, $N(U)-1$
+is nonnegative.
+
+When all costs vanish, $U=(1+Hh)^k$ with $k\ge0$, so
+$w\equiv kh\bmod H$. In
+\[
+ N(1+Hw)=1+H\operatorname{Tr}(w)+H^2 Q(w)+H^3N(w)
+\]
+the quadratic is $Q(a,b,c)=3a^2+4ac-b^2-3bc+c^2$.
+Consequently
+\[
+                   h_c^2 T\equiv Q(h) z^2\pmod H
+\]
+with both multipliers odd, independent of the occurrence of $z$.
+Conversely any $z$ can be used. Choose $k\ge0$ solving
+$kh_c\equiv z\bmod H$ and take the indicated power. The norm
+identity supplies the divisibility needed for $T$.
+
+\paragraph{Assembly.}
+Take an integral switch $0\le s\le1$, put $R=M_j s$ by one
+scaling request, impose the bounds $-R\le x_i\le R$ and
+multiply the constants of the original affine rows by $s$.
+For $xy=z$ use the preceding construction for
+\[
+                x+y,\ x,\ y,\ z+s,\ z,\ s .
+\]
+Require the corresponding $T$'s with signs $(+,-,-,-,+,+)$
+to sum to $H$ times a new integer. This is one more scaling
+request. At $s=1$ the condition is equivalent, at zero cost, to
+$H\mid 2(xy-z)$, hence to $xy=z$ since
+$2(M_j^2+M_j)<4M_j^2$. At $s=0$ take all original variables
+zero, all $U=1$ and all other local variables zero.
+The total objective is $1-s$ plus the norm costs and the scaling
+costs. This proves the assertions on feasibility, minima and
+projection, including systems with no variables or no gates.
+
+Per multiplication there are $6\cdot8+1$ local variables,
+$24$ direct inequalities and $6\cdot5+1$ requests. Direct costs
+have total coefficient mass $2+72g$, and the scaling costs have
+mass at most $2(31g+1)L_d$. Their sum is bounded by
+$(4+134g)L_d$. Each new linear row has mass at most eight, and
+homogenizing an old row preserves its mass. These give all stated
+bounds. Enumerate the variables in any fixed order and expand
+each cost by accumulating coefficients in the array with one
+constant coordinate. There are polynomially many terms before
+collection. The recursion for $C_i$ uses its predecessor once,
+with a multiplier of $O(i+1)$ bits. All row and array operations
+therefore take polynomial bit time.
+\hfill$\square$
+
+\paragraph{Scope of the verification.}
+Lean checks the reduction on the optimizer's own input type,
+\texttt{CubicMin.Input}. The main declaration in
+\texttt{CubicHardReduction.lean} is
+\begin{center}
+\texttt{CubicMin.Hard.Program.reduction}.
+\end{center}
+It verifies the size bounds, the exact projection, attainment and
+the gap. It works for every
+numbering of the constructed variables. The Lean proof uses finite
+sums and arbitrary finite enumerations. The polynomial running time
+of writing out the arrays, the complexity of the source problem in
+Lemma~\ref{lem:bcp}, and the stronger promises about real
+nonnegativity, homogeneity and the orthant in other sections are
+paper arguments. The reduction of this section alone, combined
+with Lemma~\ref{lem:bcp}, gives unconditional $\mathsf{NEXP}$
+hardness at threshold zero.

@@ -1,0 +1,142 @@
+
+\subsection{Membership for arbitrary real zero sets of cubics}
+
+We prove the upper bound in Theorem~\ref{thm:one}.
+For the sum at threshold $r$ every norm is a positive
+integer and $C\ge0$, so the problem is the simultaneous
+real zero test for $C$ and the prescribed levels $N(u_i)=1$,
+with all coordinates integral. We handle levels $n_i\ge1$.
+The hypothesis on $C$ can be checked by the existential
+theory of the reals applied to $C<0$ on $P$. Throughout,
+an exponential size is one bounded by $2^{\mathrm{poly}(l)}$
+where $l$ is input length.
+
+\paragraph{A real zero gives a rational linear system on the lattice.}
+Guess which rows of $P$ are tight, keeping the others strict.
+Let $F$ be the affine space of the tight rows, with translation
+space $V$, and let $U$ be the indicated relatively open part of
+$F$. Find a real algebraic point $a\in U$ with $C(a)=0$, rejecting
+this choice if none exists. The usual singly exponential
+sampling algorithm for semialgebraic sets \cite{bpr} supplies
+such a point in exponential time with a common univariate
+description of exponential size. One can equivalently guess
+and verify such a description.
+On $U$ the zeros are exactly
+\[
+                 U\cap (a+\ker (D^2 C(a)|_{V\times V})).
+\]
+Indeed the first derivative on $V$ vanishes and the Hessian
+there is positive semidefinite. Along a null direction the
+cubic coefficient must vanish by two-sided nonnegativity.
+Conversely two distinct zeros give two double roots on the
+line joining them, so the restriction vanishes identically.
+This proves the equality also in degrees below three.
+
+Expand these linear equations over $\Q$ in a power basis
+of the real algebraic point's field and clear denominators.
+Use a rational basis of $V$ in the displayed formula. Standard
+univariate factorization, root isolation and linear algebra
+on the expanded sizes take exponential time. The resulting
+rational equations are equivalent on all rational points.
+For lattice points remove the strict inequalities by clearing
+denominators and moving by one integer step. We have thus
+reduced to an ordinary integer linear system with exponential
+description size and the indicated norm levels.
+
+\paragraph{Projecting to the norm arguments.}
+Use nonnegative slack variables and sign splitting to write
+the ordinary system as
+\[
+             A z = d+\sum_i B_i u_i,\qquad z\in\Z_{\ge0}^s .
+\]
+Include the nonnegativity and coordinate sum rows on the
+$u_i$ on this same footing. The right side may be too large
+to expand. We record the certificate detail.
+
+For any fixed integral right side, if the system is soluble
+it has a solution in which columns with coefficients at least
+$D$ are linearly independent, for a single $D$ with exponential
+bit length computable from $A$. In fact take $D$ strictly
+larger than all absolute minors including one, using Hadamard.
+Choose a lexicographically first nonnegative integral solution.
+A dependence among the indicated columns yields, by a minimal
+dependence and minors, an integral relation with all coefficients
+of magnitude below $D$. Subtract it with its first nonzero
+coefficient positive, contradicting the choice.
+
+Guess an independent subset of columns and the coefficients
+below $D$ on all other columns. Subtract the latter contribution.
+Choose a nonsingular maximal square row submatrix of the
+independent columns, of determinant of absolute value $\Delta$
+(take one for the empty set). By Cramer's rule the remaining
+conditions are signs, equalities and congruences modulo $\Delta$
+of integral affine linear forms in all $u_i$. Consistency
+on the other rows uses equalities after multiplying by
+$\Delta$. All coefficients and the modulus have exponential
+bit length and can be computed in exponential time. It
+suffices to check nonnegativity on the chosen columns.
+
+\paragraph{Cutting the gaps between exponents.}
+For the fixed order, every permitted $u_i$ can be written
+\[
+        u_i=\theta^{k_i}v_i,\quad k_i\ge0,\quad
+        v_i\in R,\quad 1\le v_i<\theta
+                 \ \text{in the real embedding}.
+\]
+Indeed the real value of $u_i$ is at least one and $\theta$
+is a unit. The two other absolute values of $v_i$ are at most
+$\sqrt{n_i}$, so its coordinates are $O(1+\sqrt{n_i})$ by
+a fixed linear transformation. Guess these coordinates and
+check the real condition and norm. We will guess the $k_i$
+in binary.
+
+Writing coordinates by a trace-dual basis, each sign or zero
+test, after a fixed positive denominator is cleared, has the form
+\[
+                     \sum_{i=0}^r \operatorname{Tr}(a_i\theta^{k_i}),
+             \qquad a_i\in R,\quad k_0=0 .
+\]
+This includes the constant by multiplying by three if necessary.
+Bound all conjugates of all $a_i$ by $H\ge1$ of exponential
+bit length. Write $W=(r+1)H$ and choose an integer $L$ with
+$\theta^L>6W^3$, of \emph{value} at most exponential. Sort
+the exponents in nonincreasing order and put a cut at every
+successive gap greater than $L$.
+
+Within any group with smallest exponent $m$ form
+\[
+                         \gamma=\sum_{i\text{ in group}}
+                                      a_i\theta^{k_i-m}.
+\]
+It has exponential bit length since $k_i-m\le rL$. If zero
+it contributes exactly zero, in all embeddings. Otherwise
+the two nonreal conjugates are bounded by $W$ because
+$|\theta'|=\theta^{-1/2}<1$. Thus $|\gamma|\ge W^{-2}$
+at the real place by the integral norm. If this is the
+first nonzero group and a lower group follows, the real
+term $\gamma\theta^m$ decides the sign. Indeed the conjugate
+errors from this group and all terms from later groups
+together have magnitude at most $5W\theta^{m-L}$ since
+$m>L$. If this is the last group it contains exponent zero,
+so simply evaluate its trace exactly. When every group
+vanishes the result is zero. All these tests use exponential
+time, including signs in the fixed real field.
+
+In particular the signs and equalities are invariant under
+any change in the large gaps keeping them larger than $L$.
+The order of $\theta$ modulo $\Delta R$ is some positive
+integer $q\le\Delta^3$, with $q=1$ for $\Delta=1$.
+Replace each large gap by an integer in $[L+1,L+q]$ in the
+same class modulo $q$, keeping the final zero. This preserves
+all the congruences too. Hence exponents of at most exponential
+\emph{bit length} suffice. The verifier need not compute $q$.
+It checks residues by modular powering, and all other tests
+as above. Conversely passing the tests reconstructs a genuine
+integral solution by Cramer's rule. This proves membership.
+\hfill$\square$
+
+The upper bound here uses exact vanishing of the real
+nonnegative summand, and the common fixed base for the
+integer recurrences. It does not assert a gap bound for a
+positive sublevel of an arbitrary cubic, or for sums of
+powers with multiplicatively independent real bases.

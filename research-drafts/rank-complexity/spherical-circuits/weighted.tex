@@ -1,0 +1,218 @@
+
+\section{Exact values, including exponentially long answer strings}
+\label{sec:weighted}
+
+An output of exponential bit length cannot be protected by a
+larger binary coefficient written directly in a polynomial-time
+reduction. Moreover, the construction of a large coefficient in
+Lemma~\ref{lem:scale} only guarantees correctness at cost zero.
+We first address both issues. This will allow a single instance
+to compute a complete answer transcript with exponentially many
+adaptive oracle calls.
+
+\begin{lemma}[Exact optimization of bounded arithmetic]
+\label{lem:priced}
+Take any system of Theorem~\ref{thm:bounded} with a designated
+nonnegative integral variable $V$. There is a polynomial-time
+construction of an integer cubic objective on a rational
+polyhedron with minimum exactly
+\[
+   -\max\big(\{0\}\cup\{V:\text{the system has a solution
+                                      with this value of }V\}\big).
+\]
+The polyhedron has an integral point, and the minimum is finite.
+The objective may be homogeneous and all coefficients may come
+from a fixed finite set.
+\end{lemma}
+\begin{proof}
+First, for a copy of the scaling construction with input $X$,
+output $t$, and multiplier $M=M_j$, use sixteen times its
+original cost. Call this cost $P$. Then
+\begin{equation}\label{eq:price}
+                     P\ \ge\ 8t(X-t/M)^2 .
+\end{equation}
+At each step the first component of a unit-scale vector
+differs from its ideal entry by at most $e_i$ plus twice
+the previous error, since squaring is $2$-Lipschitz on $[-1,1]$.
+Thus the square of the last error is at most
+\[
+       \left(\sum_{i=1}^j(4/K)^{j-i}\right)
+                             \sum_{i=1}^j K^{j-i}e_i^2
+       \ \le\ \tfrac43\sum_{i=1}^j K^{j-i}e_i^2 .
+\]
+Use the factor $2/3$ from the proof of Lemma~\ref{lem:scale}.
+This also covers a zero scale and $j=0$ by the rows alone.
+
+Put $D=M_{j+2}$, $A=D^4=M_{j+4}$. Use the linear constraints
+and congruences of the bounded arithmetic construction with
+modulus $D$. Use the switch $b\in\{0,1\}$ and homogenize
+all constant data in these constraints by $b$, including
+the bounds and the sum lower bounds on the norm arguments.
+All large multipliers will use copies of \eqref{eq:price}
+with $M\le D$, repeating them to form powers.
+For each of the $s$ norm arguments $u$ introduce a
+nonnegative vector $u'$ with the intended linear relation
+$u'=D u$. Keep $u$ itself nonnegative as well. Introduce
+nonnegative $Z,R$ and the intended relations
+\[
+                   Z=D^3 b,\qquad R=s Z+V .
+\]
+The second row is imposed directly. Introduce a separate copy
+of \eqref{eq:price} with input $R$, multiplier $A$, output $t$,
+and cost $P_*$. In particular $t\ge R$.
+
+For \emph{every other} multiplication by a large constant $M$
+realize $Y=MX$ by
+\[
+ X=X^+-X^-,\qquad Y=Y^+-Y^-,\qquad
+ X^\pm\ge t,\qquad Y^\pm\ge X^\pm .
+\]
+Use two copies with input $X^\pm$ and output $Y^\pm$.
+Exact lifts are still possible for every $t$ by adding the same
+sufficiently large number to $X^+$ and $X^-$. This freedom is
+available even for computing the bounds in the original system
+or the multiple $D^3 b$. Use objective
+\begin{equation}\label{eq:largeobjective}
+                 P_*+\sum P+\sum_u N(u')-R .
+\end{equation}
+All terms before $-R$ are nonnegative. The all-zero solution
+with $b=0$ gives zero. With $b=1$ an actual solution with
+value $V$ has a lift of cost $-V$. Use norm-one lifts as before,
+set $t=A R$ and perform all the multiplications exactly.
+
+Conversely let the objective be negative at an integral point.
+Then $R\ge1$ and $P_*<R$. As $t\ge R$, \eqref{eq:price}
+gives $|R-t/A|<1/2$, so $t>AR/2$. If one of the other
+multiplications were inexact on either copy, its cost would
+be at least $8t/D^2>R$ by the integrality of that copy
+and its output being at least $t$. Thus all those multiplications
+are exact. In particular $b=0$ is impossible, since it would
+give $Z=V=0$. With $b=1$ the norm arguments $u$ are
+nonzero, and
+\[
+           \sum N(u')=D^3\sum N(u),\qquad
+           R=sD^3+V,\qquad 0\le V\le M_j<D^3 .
+\]
+Negativity forces every $N(u)=1$. The unit argument recovers
+a genuine bounded solution, and the cost is at least $-V$.
+This proves the exact value assertion. Use a coordinate pinned
+to one for homogenizing the linear term of the objective,
+and the earlier coefficient substitutions. The proof requires
+no division by an unknown integral coordinate.
+\end{proof}
+
+\subsection{Recovering an arbitrary block of witness bits}
+
+For clarity define $\mathsf{OptEXP}$ as the functions on binary
+strings obtained by taking the largest nonnegative integer
+written on any accepting branch of a nondeterministic
+$2^{n^{O(1)}}$-time machine, including zero among the choices.
+Leading zeros are permitted.
+
+\begin{lemma}\label{lem:payload}
+Given a fixed such machine there is a polynomial-time map
+on an input word $w$ to a system as in Lemma~\ref{lem:priced}
+whose feasible $V$ are precisely the accepting branch outputs.
+\end{lemma}
+\begin{proof}
+Pad the output cell range to a prescribed length $p\ge1$
+at most exponential in the input size, with polynomial-bit
+binary description. The computation tableau gives a system
+of Boolean variables $b_i$, $0\le i<\ell$, with equations
+\[
+              \sum_i d_{ik} b_i=C_k\qquad(0\le k<m)
+\]
+where $m,\ell\ge1$ are at most exponential and the magnitudes
+of the right sides and the sums $\sum_i|d_{ik}|$ are bounded
+by an absolute constant for the fixed verifier. The first $p$
+bits are the output, least significant first. Every satisfying
+assignment records an accepting branch, and every such branch
+extends to an assignment. The counts and entries admit
+polynomial-space access by binary index, uniformly in $w$.
+Indeed use a padded rectangular time and tape grid of powers
+of two, recording one of the finitely many local states per
+cell, including the transition choice at a head. Forbid each
+incorrect local pattern by a bounded clause, impose the
+initial and accepting configurations and read the specified
+output cells. The machine can arrange its final result on a
+fixed track and wait in an accepting state. A clause is an
+inequality on a bounded sum of signed bits. Binary slack
+bits of constant count turn it into an equation. Addresses,
+neighbors, and boundary tests use polynomially many bits.
+
+In the proof of Lemma~\ref{lem:bcp} make the following changes.
+Set $a_i=2b_i-1$ and $C'_k=2C_k-\sum_i d_{ik}$.
+Choose a fixed power of two $B$ exceeding twice the largest
+possible absolute residual $|\sum_i d_{ik}a_i-C'_k|$
+and at least four. Write
+\[
+ L=B^m,\quad D=2^{p+2}L,\quad
+ c_i=\sum_{k<m}d_{ik}B^k+
+            \begin{cases}2^i L&i<p,\\0&i\ge p.\end{cases}
+\]
+The required congruence is
+\begin{equation}\label{eq:payload}
+    \sum_i a_i c_i\equiv
+          \sum_{k<m} C'_k B^k + L(2V-(2^p-1))\pmod D,
+                       \qquad 0\le V<2^p .
+\end{equation}
+Reducing first modulo $L$ and stripping digits starting at
+the low end makes every residual zero. Dividing the remaining
+congruence by $L$, the size bound on both signed strings
+forces equality. Thus $V=\sum_{i<p}2^i b_i$ exactly.
+
+Take $e=\log_2 D+\ell+4$, so $4\ell D<3^e$.
+Use $K,P_i,t_i,w_i,H_0$ as in that proof with these new
+constants. In the three tests on $X$ replace $X=DU$
+by equality of $X$ to the displayed right side of
+\eqref{eq:payload} plus $DU$. The bounds and square
+congruence still say exactly $X=\sum_i a_i w_i$ for
+some signs, so they preserve the entire set of possibilities
+for $V$. The indexed bit and table calculations are unchanged
+in complexity. In particular the constants with signed
+terms can be computed by separate sums of positive and
+negative parts and subtraction at sufficient precision.
+All exponent and address lengths remain polynomial. Choose
+$j$ large enough by the bit estimates in Lemma~\ref{lem:bcp}.
+\end{proof}
+
+\begin{theorem}\label{thm:value-hard}
+For every $g\in\mathsf{OptEXP}$ a polynomial-time map gives
+a feasible cubic integer program of finite minimum
+\[
+                                 -g(w).
+\]
+In particular even the parity of a finite minimum is
+$\mathsf{EXP}^{\mathsf{NP}}$-hard under polynomial-time
+many-one reductions. The objective may be homogeneous and the
+data may have a fixed finite coefficient alphabet.
+\end{theorem}
+\begin{proof}
+Compose Lemmas~\ref{lem:payload} and \ref{lem:priced}.
+For the last hardness assertion take a deterministic
+exponential-time machine with a satisfiability oracle.
+Simulate it by guessing the answers and requiring, at
+each yes, a satisfying assignment checked in full. A no
+answer is left unverified. Pad the answer transcript to a
+fixed exponential length with zeros and append the result bit
+at the low end. All work, even writing witnesses for all
+yes answers, fits exponential time. The largest resulting
+binary word has the truthful transcript by induction on the
+first disagreement. Indeed a false yes cannot be certified and
+a true yes followed by truthful responses is always possible.
+The parity gives the result bit.
+\end{proof}
+
+The same construction with a padded output block in place of
+the result bit puts any string function of
+$\mathsf{FEXP}^{\mathsf{NP}}$ in the low bits of the
+absolute minimum, using a length field when needed.
+With polynomially many adaptive $\mathsf{NEXP}$ queries and
+polynomial output length the transcript and result together
+have polynomial length. Each yes witness can be checked
+nondeterministically in exponential time. This gives
+$\mathsf{FP}^{\mathsf{NEXP}}$-hardness of the value under
+polynomial-time metric reductions even with a polynomial-bit
+answer. These function statements distinguish the complexity
+of producing the value from the threshold question.
+

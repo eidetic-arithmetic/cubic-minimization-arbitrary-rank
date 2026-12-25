@@ -1,0 +1,135 @@
+\section{One reduction in unrestricted dimension}
+
+\begin{proposition}\label{prop:reduction}
+Let $s$ be the input length. If a finite minimum exists, some
+minimum is attained in an integral chart
+\[
+                     x=x_0+Vy,\qquad y\in\N^k
+\]
+whose entire image is feasible, whose entries have at most
+$2^{(s+1)^{O(1)}}$ bits, and whose dimension satisfies
+$k\le\lfloor3q/2\rfloor$. Unless $k=0$, its cubic has zero
+radical, an interior zero of its leading form and a singular
+space $W$ with full rational envelope, of dimension $m\ge1$.
+In particular $k\ge3$. In the case $k=3$ one can require
+a translated cubic norm as described below.
+\end{proposition}
+
+\begin{proof}
+We give the details of the dimension and size accounting, using
+the boundary theorem and the intrinsic dimension theorem of
+\cite{flags}. Begin with the integer monoid cover of a rational
+polyhedron. Write the polyhedron as a bounded polytope plus its
+recession cone with integral generators, using both signs on a
+lineality basis. A representation in independent generators
+exists by conic Carath\'eodory, and subtracting integral parts
+leaves the feasible lattice anchor $x_0$ bounded by the size of
+the polytope plus the sum of the generator lengths. All these
+data have polynomial bit length by determinants. Thus one may
+choose a monoid containing a minimum. Repeat this rule for any
+polyhedron arising in the descent.
+
+On the current orthant take as incumbent its origin and select
+a minimizer by first minimizing the coordinate sum and then
+lexicographic order among minimizers. Use local notation
+$f=C+Q+L+c$ in those coordinates. Write $B,A$ for the symmetric
+forms of $C,Q$. By the boundary theorem
+\cite[\texttt{boundary.tex}]{flags}, either a coordinate of the
+chosen point $y$ is bounded, or it lies at bounded distance from
+\[
+ U=\lin_\R\{d>0:B(d,d,-)=0,\ Q(d)=0\}.
+\]
+The second option requires a nonempty displayed generating set.
+Here and below the bit cost of the bounds is specified at the
+end of the proof. In the first option fix the coordinate.
+In the second, if $U$ has a proper rational envelope, an
+integral annihilator of $U$ takes a bounded value at $y$.
+Slice at that value. Each such slice is taken in the whole
+orthant by solving one integral linear equation, and then using
+the chart rule in fewer lattice coordinates. The slice contains
+a minimum, so the new incumbent may be taken anew.
+
+Otherwise take $d>0$ in that set and $W=\ker H_d$ for
+$H_d=3B(d,-,-)$. By Lemma~\ref{lem:face} in the chart,
+$U\subset W$. The form $Q$ on $W$ is nonnegative near its
+zero $d$, by lattice recurrence and boundedness as in
+\cite[\texttt{boundary.tex}]{flags}. Thus $Q|_W$ is positive
+semidefinite and $U$ its kernel. If $C$ has a nonzero radical,
+take a nonzero integral $r$ therein. Then $r\in W$ and the
+rational form $A(r,-)$ kills $U$, so vanishes. The objective
+is affine along $r$. When all coordinates are at least
+$\|r\|_\infty$, one of $y\pm r$ is preferable to $y$, using
+the tie rules. Hence again we can fix a bounded coordinate.
+
+In the remaining case let the chart have dimension $k$ and
+let $D$ be the column space of the composed chart in the
+original variables. The direction map identifies $\R^k$ with
+$D$, which is rational. The positive orthant maps into the
+relative interior of a single face $F$ of the original $K$:
+a homogeneous recession inequality vanishes on a positive
+sum precisely when it vanishes on every generator. Hence
+under this identification
+\[
+               W=D\cap W_F,\qquad D\subseteq E_F .
+\]
+The first equality follows by intersecting near the chosen
+interior zero and the second by full rational envelope of $U$.
+This comparison concerns only the leading form and is unaffected
+by all translations made on the way to the chart. Consequently
+\[
+      k-m\le\dim E_F-\dim W_F\le q.
+\]
+Positivity of $H_d$ off $W$, total singularity of $W$,
+full rational envelope and zero radical give $3m\le k$ by
+\cite[Theorem on dimension before splitting,
+\texttt{intrinsic.tex}]{flags}. Combining yields
+$k\le 3q/2$. An extra possible cut in dimension three is
+given in Lemma~\ref{lem:three} below.
+
+\paragraph{Size accounting.}
+Let $b\ge1$ be an upper bound for all current rational bit
+lengths. A step costs at most a factor $2^{(s+1)^{O(1)}}$
+on $b$. We justify linear dependence on $b$ since repeated
+polynomial powers on bit lengths would be problematic.
+A chart or a restriction to a slice uses minors in polynomial
+size matrices, the integral solution and kernel of one equation,
+and degree-three substitution. For the equation one can use
+successive extended gcd steps, each combining the gcd so far
+with one new coefficient by a unimodular two-column change of
+bit size $O(b+1)$, then multiply the resulting matrices.
+All of these cost at most a polynomial factor in $s$ on $b$.
+After an initial chart the polyhedron for recharting is always
+an affine slice of a single orthant. The number of walls in
+one step stays polynomial in $s$.
+
+For the boundary bound one can work entirely over the original
+rational data of the current chart. State that there exists a
+number $B\ge1$ such that each point of the real relaxation
+in \cite[\texttt{boundary.tex}]{flags} has a coordinate at
+most $B$ or is within $B$ of a linear combination of at most $k$
+of the displayed positive directions defining $U$. Require
+at least one direction in the second alternative, allowing
+repetitions. The relaxation has just a universal test on
+return directions in addition to polynomial inequalities.
+Thus the formula with $B$ free has bounded degree, polynomial
+size in the number of variables and rows, and an absolute
+constant number of quantifier blocks. Fixed-block real
+elimination \cite{bpr} bounds univariate degrees and coefficient
+bits by $2^{(s+1)^{O(1)}}$ and $2^{(s+1)^{O(1)}} b$, respectively.
+A root bound and monotonicity suffice for an integral $B$.
+Likewise a sample $d$ gives $W,U$ by kernels over one
+field of degree at most $2^{(s+1)^{O(1)}}$ with the same
+bit budget. Solving for an annihilator over $\Q$ by the
+method of Lemma~\ref{lem:face} and taking an integral
+radical vector when needed respect these bounds by minors.
+So does bounding the selected right side of a slice.
+All height estimates count a polynomial number of arithmetic
+operations of bounded depth or direct determinant bounds,
+also for kernels in an explicit power basis.
+
+There are at most $s$ dimension drops, so the combined factor
+is still singly exponential. Composing all chart matrices
+respects this bound. The dimension-three step below uses
+only a polynomial number of bits in the then current bit
+length, and occurs at most once. This proves the proposition.
+\end{proof}

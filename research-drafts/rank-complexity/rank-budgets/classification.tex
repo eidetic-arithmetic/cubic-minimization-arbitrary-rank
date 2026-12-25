@@ -1,0 +1,89 @@
+\section{Proof of the transition theorem}
+
+Unboundedness can be decided in deterministic exponential time
+by \cite{cx,drift}, using the bounded quadratic integer
+optimization algorithm of \cite{ari}. A yes answer implies
+threshold for any finite threshold. In the remaining case use
+Proposition~\ref{prop:reduction}.
+
+When $q\le1$ the terminal chart has no variable and hence gives
+an ordinary point of at most singly exponential bit length.
+Use the resulting box in the original input coordinates and
+the bounded cubic optimization algorithm of
+\cite[Theorem~1.2]{ari}. Its bit bound is
+$2^{O(n\log(n+1))}$ times the constraint length plus one
+raised to $O(n)$ and a polynomial in total length. Even after
+adding the box this is deterministic exponential time.
+A point can also be recovered by coordinate binary searches
+in the box. The hardness follows from the full-orthant
+unboundedness equivalence of \cite{drift} by testing at $-1$.
+
+For $q\le3$, Proposition~\ref{prop:gaps} gives $q\le2$.
+The only nontrivial terminal dimension is three.
+Nondeterministically guess a chart of the asserted bit size.
+Check the anchor in the original polyhedron and all columns
+in the recession cone, and run the polynomial certificate
+of Lemma~\ref{lem:three} or give a point explicitly. In
+particular the verifier checks the norm identity by substitution
+and the positive axis by real algebraic comparisons. It need
+not verify the entire history of the cuts. Completeness uses
+a chart containing a minimizer. Soundness requires just the
+existence of an orthant point on the proposed chart of value
+at most the threshold. This proves membership in $\Nx$.
+For general $q$ use instead the parameterized certificate
+of \cite[\texttt{parameter.tex}]{flags}, under its inputs,
+with parameter bounded by $\lfloor3q/2\rfloor$. The time
+is $g(q)2^{(s+1)^{O(1)}}$ after replacing $g$ by a computable
+nondecreasing majorant. If desired, in all cases the parameter
+promise can be checked by Lemma~\ref{lem:face}.
+
+The existential chart also bounds the finite value length by
+Lemma~\ref{lem:three} or the fixed-rank value bound in
+\cite{flags}. Clear rational denominators first. For each
+fixed parameter bound in part 2 or 3 we have a singly
+exponential bit bound. Use binary search with the threshold
+verifier converted by a computation tableau into exponentially
+long satisfiability queries. The number of successive calls
+is at most exponential, giving the value and parity upper
+bounds.
+
+For the lower bounds use the last theorem of
+\cite[\texttt{orthant.tex}]{cir}. Its single ray gives $q=2$
+by the definition, since on any face with an interior nonzero
+zero the zero span is that line. This gives both threshold
+hardness and the exact $\Op$ result. To recall the parity
+argument, a deterministic exponential-time machine with a
+satisfiability oracle can guess its transcript, requiring a
+satisfying assignment for every yes answer, and append the
+result bit after the padded transcript. The maximum accepting
+word, read as an unsigned binary integer, has all answers
+truthful by induction, since false yes answers are excluded.
+It is an $\Op$ function. The same construction can put an
+arbitrary exponential-length output block after the transcript.
+Conversely when the value is known to be nonpositive and
+integral, its negative is itself in $\Op$ by guessing a
+nonnegative number within the bit bound and verifying the
+corresponding threshold. This gives exact universality for
+the restricted optimization function.
+
+Finally, the bit-length example of \cite[\texttt{output.tex}]{cir}
+can be taken on the same one ray. Use the threshold construction
+with just the unit $u=1+Hw$, $H=4M$, $M=2^{2^j}$, and
+$\beta(w)\equiv M/2\bmod M$ at switch one. The right side
+is produced by the dyadic construction. Keep the nonnegative
+quotient and take arbitrarily large unit lifts, as in
+\cite[\texttt{orthant.tex}]{cir}. Every minimizer has cost one
+and gives a unit with this residue. Write $\gamma>1$ for the
+fixed generator of the norm-one units in that order.
+For $e=\theta^{14M}=\gamma^b$, $u=\gamma^a$, we have
+$u\equiv e^l\bmod H^3$ for some integer $l$, and
+$l\equiv M/2\bmod M$ by the odd last coefficient of
+$(e-1)/H$. The order of $e$ modulo $H^3$ is $H^2$ by
+successive squaring. Therefore
+$\operatorname{ord}_2(a)=\operatorname{ord}_2(b)+\log_2 M-1$,
+by reducing $a-bl$ modulo the order of $\gamma$. In
+particular $|a|\ge M/2$. Some embedding grows at least as
+$\gamma^{|a|/2}$, forcing $\Omega(M)$ bits in a coordinate.
+The input has length polynomial in $j+1$. This completes
+the proof of Theorem~\ref{thm:transition}.
+\hfill$\square$

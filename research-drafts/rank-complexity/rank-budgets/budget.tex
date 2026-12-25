@@ -1,0 +1,59 @@
+\input{preamble}
+\newcommand{\Nx}{\mathsf{NEXP}}
+\newcommand{\Ex}{\mathsf{EXP}}
+\newcommand{\Op}{\mathsf{OptEXP}}
+\newcommand{\Ep}{\mathsf{EXP}^{\mathsf{NP}}}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\lin}{span}
+\DeclareMathOperator{\env}{env}
+\DeclareMathOperator{\rec}{rec}
+\DeclareMathOperator{\ri}{relint}
+\title{Complexity of cubic integer minimization\\
+\large A sharp transition on the zero directions at infinity}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit a parameter of the leading form on the recession cone
+for which arbitrary-dimensional threshold is $\Nx$-complete even
+at parameter two. The parameter counts the extra dimensions
+needed to put each real zero flat in a rational subspace. At
+zero or one, a finite optimum has an ordinary minimizer of
+at most exponentially many bits and deterministic exponential
+time suffices. At two the negative minimum already realizes
+every $\Op$ function, its parity is $\Ep$-complete, and a
+minimizer can require doubly exponentially many bits.
+All these conclusions are independent of the December
+arithmetic inputs. With the arithmetic
+inputs of \cite{flags} the matching upper bounds persist at
+every fixed value of the parameter. We give a single reduction
+proving the upper bounds. It separates the cost of the geometry
+from the cost of the arithmetic in the unrestricted problem.
+\end{abstract}
+\input{transition}
+\input{reduction}
+\input{norm}
+\input{classification}
+\begin{thebibliography}{9}
+\bibitem{ari} C.~Ari and R.~Hildebrand,
+\emph{Hidden convexity via symmetric displacement covers:
+Mixed-integer quadratic programming and integer cubic programming
+in fixed dimension},
+\href{https://arxiv.org/abs/2609.18266v2}{arXiv:2609.18266v2}.
+\bibitem{bpr} S.~Basu, R.~Pollack and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\bibitem{cx} J.~Gray, \emph{Complexity and certificates for
+cubic integer unboundedness}, in \emph{The Definitive Cubic
+Monograph}, Part I, December 2026.
+\bibitem{flags} OpenAI Codex for J.~Gray,
+\emph{Cubic integer minimization in arbitrary rank},
+companion paper in \texttt{../cubic-flags/}.
+\bibitem{cir} OpenAI Codex for J.~Gray,
+\emph{Bounded arithmetic in cubic integer minimization},
+companion paper in \texttt{../spherical-circuits/}.
+\bibitem{drift} OpenAI Codex for J.~Gray,
+\emph{Cubic integer unboundedness and succinct quadratic inequalities},
+companion paper in \texttt{../cubic-drift/}.
+\end{thebibliography}
+\end{document}

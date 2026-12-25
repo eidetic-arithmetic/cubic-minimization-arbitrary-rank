@@ -1,0 +1,337 @@
+\section{Finite budgets for changing charts}\label{sec:switch}
+
+We extract a size version of the argument of \cite[\S8]{V},
+using the following finite form of its joint count. This is
+the only number-theoretic input needed in this section.
+We justify its bounds separately in Section~\ref{sec:count}.
+
+\begin{proposition}[Split marks]\label{prop:marks}
+Take $b,Q\ge2$. On each of $r\le b$ projective lines let
+$\mathcal M_i$ be a set of $2\le d_i\le b$ rational marks of
+height $\le L$, $L\ge1$. Suppose $y\in\Q^r$, $h(y_i)\le bH$.
+Let $R_0$ count $\log p$ once whenever some $y_i$ and a mark
+on its line coincide modulo $p$, using primitive coordinates.
+There are elementary bounds $D_0(b),R_1(b,Q)$ such that if
+$H>R_1(b,Q)(1+L)$ and $y$ is independent at
+$(D_0(b),H/Q)$ then
+\[
+             \sum_i(d_i-2)h(y_i)\le R_0+H/b .
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:switch} given
+Proposition~\ref{prop:marks}]
+We use the algebraic identities and local inequalities of
+\cite{V}, lines 4317--4751. We detail which generic evaluations
+are needed, the growth of the resulting lists, and how to make
+all choices at finite height. There are three successive
+reductions. An elementary bound at a reduction means one
+elementary function of the incoming format, uniform in $L,H,Q$.
+The format includes numbers of entries, degrees, dimensions,
+word lengths where applicable, an upper bound for $h(x_i)/H$
+and $s(S)/H$, and a requested reciprocal error in units of $H$.
+A controlled coefficient has log height at most an elementary
+multiple of $1+L$. Denominator and nonvanishing tests are
+included as polynomial tests after clearing denominators.
+
+\paragraph{Separated rational charts.}
+Suppose the $i$th functions depend on $X_i$ alone.
+Make the union of their zeros and poles and infinity on each
+line a reduced divisor $D_i$, of degree $d_i$. Its finite part
+has primitive squarefree integral equation $F_i$. At each
+place $v$, the logarithm of the maximum of the Jacobians
+is bounded above by
+\[
+       U_v+c_v,\quad
+       U_v=\sum_i\big((d_i-2)\log^+|x_i|_v-\log|F_i(x_i)|_v\big)
+\]
+where $c_v\ge0$ and $\sum_v c_v\le C(1+L)$, with $C$ elementary
+in format. Indeed $F_i f'_i/f_i$ is a polynomial of degree
+at most $d_i-2$ with controlled coefficients. The sum of $U_v$
+over all places is $\sum_i(d_i-2)h(x_i)$. Outside $S$,
+$U_p\ge0$ and $U_p\ge\log p$ on contact with a finite mark.
+Thus a joint count, with a smaller requested error to allow
+for the coefficient terms, gives the assertion.
+
+For nonsplit divisors use the polynomial step of Belyi's
+construction as in \cite{V}, lines 4324--4351.
+At each step the monic equation of the nonsplit marks takes
+them to zero. Add branch values and retain the images of
+the old marks. The number of nonsplit marks falls, since there
+are at most one fewer finite critical values than the degree.
+All maps are over $\Q$ and include infinity among the marks.
+The resulting polynomial $P_i$ and split set $S_i$ have
+elementary sizes and controlled coefficients. Indeed the
+number of marks grows by at most a factor two per step, there
+are at most the initial $d_i$ steps, and each requires only
+composition, factors and univariate resultants at these degrees.
+For $E_i=(P_i^*S_i)_{\rm red}$ one has
+$\deg E_i-2=\deg P_i(\# S_i-2)$ by Riemann--Hurwitz.
+The height comparison for $P_i(x_i)$ has error
+$\le C(1+L)$ by homogenization and the resultant identity.
+Outside primes dividing coefficients, leading coefficients,
+denominators or resultants needed for the identities and good
+reduction, a contact on the image comes from $D_i$ or a zero
+of the remaining pullback factor. Such an exclusion always
+uses only nonzero integers and has weight $\le C(1+L)$.
+The extra factors cost at most
+$\sum_i(\deg E_i-d_i)h(x_i)+C(1+L)$ by evaluation of their
+homogeneous equations on primitive coordinates. This cancels
+the extra heights. Independence ensures nonzero evaluations.
+For the marks on the images use Proposition~\ref{prop:marks}
+with an elementary change of format. Pulling back its test
+polynomials under the product map preserves nonzeroness by
+dominance. Total degrees grow by an elementary factor and log
+coefficients by at most
+\[
+                  C(P+1+L)                                      \tag{1}
+\]
+for incoming log coefficient bound $P$. Thus an independence
+test at $(D,H/Q)$ on the original tuple suffices, with $D$
+elementary in format, if one uses $Q'\ge 2CQ$ on the images
+and $H\ge 2CQ(1+L)$. Constants can be increased to handle the
+other open conditions. This proves the separated assertion
+with degree independent of $Q$ and an elementary height threshold
+in format and $Q$.
+
+\paragraph{Words of rational changes of variables.}
+We use the generators of \cite{V}, lines 4379--4399.
+Level one consists of the homotheties of a coordinate about
+a rational center and the changes of chart
+$(X_1,\ldots,X_m)\mapsto(1/X_1,X_2/X_1,\ldots,X_m/X_1)$
+on selected coordinates. Level $d'\ge2$ replaces a slot $U$
+by a monic polynomial $F(U)$ of degree $d'$ in it with
+polynomial coefficients in the other variables. The charts
+in this reduction are separated rational charts precomposed
+with words in these generators. Polynomial shears use only
+level one. For each monomial, conjugate a translation by
+multiplications or divisions by other coordinates.
+Two reflections give a translation.
+
+Here are the local inputs used from the interpolation lemma
+of \cite{V}, lines 4417--4561. For a first generator $b_*$ of
+level $d'$ in a word, use $b_0=\mathrm{id}, b_1=b_*$ and
+choose $a_0=0,1$. There is a dominant rational change
+$(X,t)\mapsto(g_t(X),t)$ with $g_0=b_0,g_1=b_1$ and
+$g_\infty=b_{a_0}$. Write $\Delta=\det D_Xg_t$.
+For each good prime at which $x,t$ are integral, if
+$y=g_t(x)$ is nonintegral or $\Delta(x,t)$ is a nonunit then
+\begin{equation}\label{eq:interpolation}
+           \max_\psi|\Delta(x,t)J_\psi(y,t)|_p\ge p
+\end{equation}
+with auxiliary words using only lower levels.
+The proof there is local on the indicated open sets, so it
+applies at ordinary rational points. More explicitly, it uses
+$\lambda=4t/(1+t)^2$ or $t^2/(2-t)^2$. Homotheties interpolate
+their ratio, and the changes of chart use the linear
+fractional interpolation there. Both have separated auxiliary
+charts. For a monic generator the new coordinate is
+$G(U)=(1-\lambda)U+\lambda F(U)$. The nontrivial auxiliary
+terms use logarithmic derivatives in the new slot of the
+successive derivatives of
+\[
+                 \prod_{G'(\xi)=0}(V-G(\xi)).
+\]
+The proof of \eqref{eq:interpolation} uses formal factorization
+at the place and Taylor's formula about a nearest critical
+point. The required nonvanishings are of nonzero rational
+functions, including the derivatives of this polynomial on
+the new variables, and their pullbacks by the dominant map.
+The excluded primes divide the nonzero constants for good
+reduction in these formulas, including discriminants of
+distinct univariate factors in $t$, or are at most
+$\max(2,d')$.
+
+We spell out the length bound behind iteration of this
+construction. It avoids invoking an unbounded lexicographic
+recursion as a size bound.
+\begin{itemize}
+\item Each monic generator creates at most $d'$ monic
+generators of level at least two, each in a new word and each
+of strictly smaller level. Clearing denominators of the
+critical-value polynomial uses only level one since the
+zeros and poles of $\lambda$ split. Its monic normalization
+in degree one uses a shear. No level-one removal generates
+more generators.
+\item Along any line of descent of a monic generator, all
+total degrees and coefficient multipliers are elementary in
+the original format. For example the critical-value product
+is given by a resultant of matrices of size $\le 2d'+1$,
+with a power of the leading coefficient divided out. With
+total degree bound $D'$ at the parent, the new degrees after
+clearing the split denominators and rescaling the moving slot
+are at most $(10 D')^{10}$, or one may take
+$(10D')^{10d'}$. The number of active variables increases
+by only one along this line. A generator carried along in a
+different word is unchanged, with all new slots ignored.
+Coefficient log heights obey the determinant and composition
+bounds at these degrees. There are at most the initial maximum
+level many descents in any line. The tree size for monic
+generators is bounded by the initial count times
+$(2+\max d')^{1+\max d'}$.
+\item The level-one words just used have elementary length
+by monomial expansion at the above degree and variable
+bounds. Appending a last separated function does not change
+the remaining words. Thus the total number $J$ of removals,
+the final dimension, and the number of charts, including an
+extra identity at every step, all have elementary upper
+bounds in the original format. These bounds are uniform
+in the choices at infinity. Composing along words of these
+lengths keeps the degrees elementary (multiply the degrees
+of projective presentations) and the coefficient heights
+controlled by (1) with an elementary multiplier. All
+exceptional prime sets above therefore cost at most
+$C(1+L)$ even summed over the steps.
+\end{itemize}
+
+At a step write the current charts as
+$\theta_j\circ b_{\tau_j}$, with $\tau_j=1$ just for the word
+being shortened. Include the identity with $\tau=0$.
+It has logarithmic Jacobian of norm at least one at integral
+finite places. Thus we may add the bad primes for both choices
+and $2$ at the cost just bounded. Choose a maximizing index
+$j(v)$ for each place now in $S$, and take
+$a_0=\tau_{j(\infty)}$. At a place where chart $j$ is used we
+want
+\[
+        I_j(t)=\Delta(x,t)J_{\theta_j}(g_t(x))
+\]
+to have the norm at $t=\tau_j$, allowing a factor two at
+infinity. In the expansions of numerator and denominator in
+$t-\tau_j$ divide coefficients by the nonzero constant terms.
+At infinity use $1/t$ for the selected chart. All coefficients
+so normalized have height at most $C(A+1)H$ if the current
+point heights and $s(S)$ are bounded by $AH$ and $1+L\le H$.
+The constant $C$ is elementary in the initial word format
+independently of $A$. The equalities of endpoint values and
+nonvanishing are ensured by including the corresponding
+open tests at the current point.
+
+At $p$ take $m_p\log p$ to be the least positive multiple
+strictly exceeding all $\log^+|c|_p$ for those coefficients
+of the chosen chart. Then $t\equiv\tau_{j(p)}\pmod{p^{m_p}}$
+suffices. Their combined modulus $M_0$ has log at most
+$s(S)+\sum_c h(c)$, using all coefficients in the sum.
+Increase the exponent of $2$ if necessary so that $t\ge M_0$
+also suffices at infinity. Still $\log M_0\le C'(A+1)H$.
+For a rational $\eta>0$ use representatives in
+$[M_0,M_0\exp(\eta H)]$. Below we choose one preserving
+the required tests. The new tuple $(y,t)=(g_t(x),t)$ and
+the enlarged set $S'$ obtained by adding all primes of
+nonintegrality of $y$ or nonunit $\Delta$ have bounds
+$C''(A+1)H$ for the same reasons. Thus after $J$ updates
+the height and mass multipliers remain elementary.
+
+Use the shortened charts $(\theta_j(Y),t-\tau_j)$ and the
+auxiliary charts for \eqref{eq:interpolation}. Multiplication
+by $\Delta(x,t)$ does not change the sum of the new log
+maxima over $S'$ by the product formula. The primes in
+$S'\setminus S$ contribute at least $s(S')-s(S)$.
+The last slots on the old places gain at least
+$\log M_0-\log t\ge-\eta H$ in total. Thus passing back to
+the previous sum loses at most $\eta H+\log2$, besides the
+bad primes. For requested error $H/b_0$ take
+$\eta=1/(8b_0(J+1))$ with $J$ an upper bound. Ask for error
+$H/(4b_0)$ at the final separated stage and allow for all
+fixed and coefficient errors by increasing $H/(1+L)$.
+
+Here is the finite substitute for transcendental choice.
+Pull degree tests back from the separated stage in reverse
+order through each dominant map. Include at each step all
+open conditions above, treating $t$ as a variable. If a
+nonzero polynomial in $(X,t)$ is to remain nonzero as a
+polynomial in $t$ at $x$, it suffices to preserve a nonzero
+coefficient. This determines degree tests for $x$. Degrees
+are multiplied by bounded map degrees plus the cost of clearing
+denominators. Thus there is one elementary degree bound for
+all steps, independent of $Q$. Use a common elementary $C$
+in (1) at those degrees. Starting with $Q_0=Q$, choose
+$Q_{i+1}\ge 4 C Q_i$ and $Q_{i+1}\ge 16 N/\eta$ where $N$
+bounds the monomial count at any step. Take the least integers
+meeting these bounds. For $H$ sufficiently large, with an
+elementary threshold times $1+L$, log coefficients after
+pullback from $H/Q_{i+1}$ are at most $H/Q_i$, by (1).
+The progression contains at least $\exp(\eta H)/2$
+representatives. With $D'$ a common enlarged degree bound,
+the number excluded by all next tests is at most
+\[
+             D'(3\exp(H/Q_{i+1}))^N
+\]
+because each nonzero test in the next variables has nonzero
+pullback and becomes a nonzero univariate polynomial after
+specializing $x$. Include the extra open tests on $(x,t)$
+in this count by using the enlarged degree bound and
+$H/Q_{i+1}$ also for these fixed tests. This is possible
+by increasing $H/(1+L)$. The displayed bound is smaller than
+the available count. This induction produces all choices.
+The final $Q_i$ is at most an elementary multiple of $Q+1$.
+This proves the assertion for words.
+
+\paragraph{From algebraic charts to words.}
+Here we strengthen the bound to one elementary function of
+the incoming format across \emph{all} dimension steps.
+First apply Corollary~\ref{cor:one-step} to each $d\log f$
+in each chart. Expand the wedge and discard identically
+zero terms. This yields a list of rational charts dominating
+the original one. The loss comes from the local constants and,
+at infinity, the number of summands. We use the same one-step
+comparison after each drop of dimension.
+
+For rational charts choose the last direction avoiding all
+top homogeneous parts of nonconstant numerators and denominators
+by a finite integral grid. Complete to a linear change by
+coordinate vectors. Up to constants the polynomials are now
+monic in the last variable $U$. Factor them over the algebraic
+closure of the function field of the remaining variables $u$.
+Arnol'd's identity applied to $s=U-\alpha,t=U-\beta$ gives
+\[
+       d\log s\wedge d\log t
+             =(d\log s-d\log t)\wedge d\log(t-s).
+\]
+Thus the nonzero wedge terms involve one factor $1/(U-\alpha)$
+and an algebraic chart on the base with entries differences of
+roots. The former is bounded by a local constant times
+\[\max_j|P^{(j+1)}(U)/P^{(j)}(U)|_v\] for the original monic
+polynomial containing this root. This is the logarithmic
+derivative lemma of \cite{V}, lines 4417--4438, with local
+loss at most $2$ at infinity and $\max_{j\le\deg P}|1/j!|_p$
+at $p$. Such a quotient is realized by one monic generator
+or a shear, followed by the word on the base. The linear
+change is generated by level one. The number of choices,
+sizes and degrees after this step are elementary, by the
+two-root arithmetic and expansion of at most $d$ factors.
+Use the comparison recursively on the base, stopping with
+separated rational charts in dimension one.
+
+Here is a bound uniform through all $d$ dimension steps.
+Let $D_i\ge2$ bound total degrees of the individual algebraic
+equations on entry to a step (enlarge initially to include $d$).
+The one-step comparison gives individual degree $D_i^{O(1)}$.
+Choose the linear change separately for each rational chart,
+using a grid of size at most twice the sum of its degrees plus
+one. Taking a difference of two roots requires a resultant of
+two monic equations in $U$, of degree at most twice the product
+of their total degrees. Passing to an irreducible factor does
+not increase total degree. Thus $D_{i+1}\le D_i^{C_1}$ for
+an absolute $C_1$. In particular $D_i\le a^{C_1^d}$ after
+enlarging $C_1$. At one step the number of descendants per
+chart, the word length added per descendant, and the
+log-height multipliers are bounded by $\exp(D_i^{O(1)})$
+by the one-step comparison, expansion of a wedge of $\le d$
+terms, monomial shears, resultants and the separate-equation
+factor bounds. Hence products of these quantities over $d$
+steps are elementary in $a$, as are the comparison losses.
+At each stage include nonzero discriminants,
+leading coefficients, denominators, nonzero arguments and
+nonzero Jacobians as in Section~\ref{sec:tangent}. Base tests
+pull back by projections after invertible changes, with the
+same bounds. At any permitted rational point all the roots
+used in the identities specialize compatibly, including with
+the prescribed chart branch. The available rational charts
+include every local choice. Summing the log comparison costs
+only a bounded term absorbed by increasing the height threshold.
+Apply the word assertion with half the requested error.
+An elementary bound on the resulting format and $Q$ is still
+elementary in $a+Q$. The degree remains elementary in $a$
+alone. This proves Proposition~\ref{prop:switch}.
+\end{proof}

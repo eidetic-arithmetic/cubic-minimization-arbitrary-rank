@@ -1,0 +1,381 @@
+\section{A finite joint count on marked lines}\label{sec:count}
+
+\begin{proof}[Proof of Proposition~\ref{prop:marks}]
+We use the ordinary obstruction for one target of
+\cite{V}, lines 1346--1409, with the sufficient bounds at lines
+2788--2819. The rest of this proof is an extraction of finite
+parameters from lines 2958--4273 of that paper. To make clear
+what is imported, we rely on the polynomial constructions and
+their algebraic identities there, including the Witt derivative
+ideal, the two representatives and the certificate pairing.
+The extra issue is quantitative genericity. In particular the
+certificate primes need no upper bound. They are quantified
+\emph{after} the integer data in the obstruction. No rate
+of proof search or compactness argument is used.
+
+In this proof $C_b$ denotes possibly different elementary
+functions of $b$. We use $C_{b,Q}$ only after fixing the degree
+tests, for elementary functions of $b,Q$. A request for large
+$H$ will mean $H>C_{b,Q}(1+L)$. We give the parameter order
+in detail. The $\log$ of the size of any integer $u$ means
+$\log\max(1,|u|)$ and its weight $w_u$ is exactly this divided
+by $H$. We will use the auxiliary degree $A$ and the digit
+parameter $K$ of \cite{V}. We denote the separate power of two
+in the obstruction by $Q_{\rm obs}$.
+
+\paragraph{The contact excess.}
+Suppose the proposed inequality fails, with excess $>H/b$.
+Let $h_i=h(y_i)$ and use primitive coordinates and primitive
+integral marked forms. Set $l_i$ to the least log absolute
+form value at the $i$th pair. No form vanishes by the linear
+tests. All other log values differ from $h_i$ by at most
+$C_b(1+L)$, by inverting two distinct marked forms with
+nonzero integral determinant. Use the minimizing form as
+first coordinate, completing to a unimodular pair by B\'ezout.
+Write $\widetilde x$ for the resulting $m=2r$ coordinates,
+so the sum of their log sizes is at most
+$\sum_i(h_i+l_i)+C_b(1+L)$. Both coordinates are nonzero
+by the linear tests.
+
+Keep only the largest contact order $v_i(p)$ on each factor
+at each counted prime. Discarded orders cost at most the
+sum of logs of the nonzero pairwise determinants, by primitivity.
+With $S_0=\sum_{p,i}v_i(p)\log p$ we obtain, for large $H$,
+\[
+      S_0\le C_b H,\qquad
+      S_0-R_0\ge\sum_i(h_i+l_i)+H/(2b).
+\]
+Take $E$ so large that $(r+1)S_0/E\le H/(8b)$, using the
+uniform upper bound. At a counted $p$ use
+$a_p=\max(1,\lfloor\max_i v_i(p)/E\rfloor)$ and
+$e_i=\lfloor v_i(p)/a_p\rfloor\le 2E$. A pattern $\nu$ records
+the maximizing forms $M_{\nu i}$ in the new coordinates
+and the exponents. Put $g_\nu=\prod_{p\text{ of pattern }\nu}
+p^{a_p}$ and $d_\nu^*=\sum_i e_{\nu i}$. There are at most
+$[b(2E+1)]^r$ patterns. The $g_\nu$ are pairwise coprime and
+$\sum_\nu\log g_\nu\le S_0$.
+The rounding inequality at lines 3055--3077 of \cite{V}
+loses at most $(r+1)S_0/E$, by bounding the loss at one
+prime with $a_p>1$ by $(r+1)a_p\log p$.
+
+Take $\eta=1/(32br)$ and allow each transformed pair to be
+multiplied by an integer between $1$ and $\exp(\eta H)$.
+Write $x$ for the resulting $m$ entries. For \emph{every}
+such choice, for large $H$,
+\begin{align}
+ g_\nu^{e_{\nu i}}&\mid M_{\nu i}(x),\nonumber\\
+ \sum_\nu(d_\nu^*-1)w_{g_\nu}
+     &\ge\sum_j w_{x_j}+1/(4b),\qquad
+ \sum_j w_{x_j}+\sum_\nu w_{g_\nu}\le C_b .
+                                                     \label{eq:excess}
+\end{align}
+We keep the multipliers free until a degree has been determined.
+
+\paragraph{Degree for the test.}
+Choose a small positive rational $\eps$ with
+$2\eps(C_b+1)<1/(8b)$ for the last $C_b$, then $A\ge 1/\eps$
+subject to the following lower bounds. For
+$b_\nu=\max(0,\lfloor(d_\nu^*-1-\eps)A\rfloor)$, put
+$D_d=\sum_\nu b_\nu w_{g_\nu}$. Thus
+\begin{equation}\label{eq:digitgap}
+          D_d\ge (1+\eps)A\sum_j w_{x_j}+A/(8b).
+\end{equation}
+The simultaneous divisibility construction of \cite{V},
+lines 3206--3383, uses a small $\tau>0$ satisfying
+$m\tau\le\eps$ and
+$\tau \max_\nu d_\nu^*+\tau/(4m)<\eps/2$. These choices
+allow $\eps^{-1},\tau^{-1}\le C_b$.
+To specify sizes for the length $s$ and then $A$, write
+$C_0=(2E+1)(m+1)$ and let $N_0$ bound the number of patterns.
+It suffices that the fraction of atypical positive parts
+in that construction be less than
+\[
+         \gamma_0=\frac{(\tau/(2m))^m}
+                       {4(1+2N_0)(C_0+1)^m}.
+\]
+Indeed this leaves more unknowns than conditions by its
+displayed dimension estimate. With $u=\sum_{j=1}^{s-1}1/j$
+take $s$ large enough that
+$4m(8m/\tau)^2/u^2<\gamma_0$, possible with $s\le C_b$
+since $u\ge\log s$. With $\Lambda=(m(s-1)+1)/u$ and
+$\delta_0=m(s-1)^2/A$, impose
+\[
+       2\delta_0<\tau/(8m),\quad
+       m(s-1)\delta_0/\Lambda<1/2,\quad
+       (2E+s)(2ms+1)<\eps A/2.
+\]
+This bounds the volume multiplier in the grid argument by
+two and covers its loss on translating increments. All these
+conditions hold for $A\le C_b$ with the earlier lower bound.
+
+For all sufficiently large certificate primes $p$ we thus
+have the nonzero Witt polynomial $f$ of the simultaneous
+divisibility lemma, with total degree $\le(m+1)AP$ and
+individual degrees $\le(1+\eps)AP$, where $P=p^{s-1}$.
+Use the derivative ideal identity of \cite{V}, lines 3394--3415.
+Set $a_0=(m+1)A$, $a_{j+1}=a_j(1+a_j)$,
+$J_1=m(s-1)$ and $D_B=a_{J_1}$. It produces
+\[
+ B_{\rm el}(X_0^P)=\sum_{\mathrm{wt}(\alpha)\le 2msP}
+       R_\alpha(X)\partial^{[\alpha]} f(X),\qquad
+ B_{\rm el}\ne0,\qquad\deg B_{\rm el}\le D_B
+\]
+with $\deg R_\alpha\le (J_1+\sum_{j=1}^{J_1}a_j)P$.
+In particular $D_B\le(2a_0)^{2^{J_1}}$ and all degree factors
+are elementary in $b$ alone. Up to this point neither $Q$
+nor any height multiplier depending on $Q$ entered the choices.
+
+\paragraph{Scaled pairs and transference.}
+We may take $D_0(b)$ to majorize $\max(D_B,1)$ at these
+choices. Let $l=\binom{D_B+m}{m}$, and choose a rational
+$c\in(0,1)$ with $1/c\le C_{b,Q}$ and
+\[
+                    2c\le 1/(4Q),\qquad 4cl<\eta/2 .
+\]
+We claim that $x$ can be taken independent at $(D_B,2cH)$.
+Indeed for a proposed integral relation group terms by the
+multidegree in the pairs. Substitution of the multipliers as
+variables gives a nonzero polynomial in them. Otherwise any
+nonzero multihomogeneous part would vanish at all transformed
+pairs. Undoing the linear changes and dehomogenizing yields
+a nonzero equation on $y$, of degree $\le D_B$ and log
+coefficients $\le 2cH+C_b(1+L)\le H/Q$. The dehomogenization
+is injective in each fixed multidegree. This contradicts the
+hypothesis. There are at most $(3\exp(2cH))^l$ proposed
+relations. Each loses at most a fraction
+$D_B/\lfloor\exp(\eta H)\rfloor$ of the grid by the polynomial
+zero bound. Their product is less than one for large $H$,
+as claimed.
+
+Let $a=(x^\beta)_{|\beta|\le D_B}$ and take $M\le C_b$ an
+integer at least three larger than a uniform upper bound on
+$\log\|a\|_2/H$. For any integer $t\ge\exp(MH)$ a nonzero
+integer vector of Euclidean norm $<\exp(2cH)$ cannot pair
+with $a$ to a multiple of $t$. Apply transference as in
+\cite{V}, lines 3566--3621, to $\Z a+t\Z^l$. By Minkowski's
+second theorem on this lattice and its dual, it has $l$
+independent integral rows with
+\[
+        v_\beta=u x^\beta+t w'_\beta,\quad
+        0\le u<t,\qquad
+        |v_\beta|\le l^l t e^{-2cH}\le t e^{-cH}.
+\]
+The last inequality requires only $cH\ge l\log l$.
+All this is uniform in the subsequent choice of $K$.
+
+\paragraph{Digit bounds and the gap between representatives.}
+Write $\theta=\lceil\exp(H/K)\rceil$, $t=\theta^{KM}$ as in
+\cite{V}, lines 3640--3715. We will impose
+\[
+     H\ge K,\qquad KM\log2\le cH/4 .
+\]
+Thus $MH\le\log t\le(M+c/4)H$.
+Record $x,g_\nu$, the quotients in \eqref{eq:excess}, the
+B\'ezout coefficients giving one as a combination of
+$\prod_{\mu\ne\nu} g_\mu^{b_\mu}$, and all the rows
+$v_\beta,u,w'_\beta$. The number of entries and all their
+weights are bounded by $C_{b,Q}$ independently of $K$.
+For this use successive two-term B\'ezout identities and
+$|w'_\beta|\le 1+|x^\beta|$. Each $v_\beta$ has weight
+$\le M-3c/4$. Encode each entry $z$ by its own signed digits
+in base $\theta$, using $\le K w_z+2$ slots. Treat the base
+and all digits as independent variables $Z$. Their target
+values are $z_*$. As in the source, labels must satisfy the
+quotient, B\'ezout and row equations exactly.
+
+Let $d(Z)=\prod_\nu g_\nu(Z)^{b_\nu}$,
+$m_0(Z)=t(Z)d(Z)$ and $D_*=M+D_d$. The symbol $D_*$ here
+denotes a real size parameter, not the target difference
+matrix in the obstruction. Then
+\[
+ \deg m_0\le KD_*+2\sum_\nu b_\nu,\qquad
+ \log|m_0(z_*)|\ge D_*H .
+\]
+The degree estimate holds over every residue field with the
+same degree, since the digit variables are distinct and have
+unit leading coefficients.
+
+We check the constants needed for the two representatives at
+lines 3749--3914 of \cite{V}. For every large enough $p$ there
+are two polynomials $F_a,F_b$ over $\ol{\mathbb F}_p$ in the
+Witt slots of $Z$ with the following bounds. Here $U=Z_0^P$.
+\begin{align}
+ F_a&\equiv F_b\text{ through weight }P/2\text{ at all labels},
+       & F_a(z_*)&=F_b(z_*)\ne0,\nonumber\\
+ \deg F_a&\le K(D_*-\delta)P,& m_0(U)&\mid F_b ,
+                                                  \label{eq:two}\\
+ \deg F_a,\deg F_b&\le CKP,&
+  \text{both energies}&\le CP .\nonumber
+\end{align}
+One may take $\delta>0$ and an integer $C>D_*+2$ with
+$C,\delta^{-1}\le C_{b,Q}$, for every $K\ge C'_{b,Q}$,
+with these bounds fixed before choosing $K$.
+Here is the verification of this uniformity.
+\begin{enumerate}
+\item Each substituted derivative $f_\alpha$ has degree at most
+$(1+\eps)AP\sum_j(Kw_{x_j}+2)$. By \eqref{eq:digitgap} this
+is at most $K(D_d-A/(16b))P$ once $K$ exceeds an elementary
+threshold. Its congruent expression $d(U)L_\alpha$ uses
+division by the base slot powers before substituting and the
+B\'ezout equation at $U$. The retained terms before substitution
+have degree at most an elementary multiple of $P$ by linear
+change and powers of degree $\le 2E$. Each substituted ring
+polynomial has degree $\le C_{b,Q} K$. Thus the degrees are
+$\le C_{b,Q} KP$ and energies $\le C_{b,Q}P$, by the slot
+rules at lines 3151--3168 of \cite{V}. Division by powers of
+base slots does not increase energy.
+\item If a derivative has nonzero target value use $t(U)f_\alpha$
+and $m_0(U)L_\alpha$. Otherwise the base equation pairs
+nontrivially with one row since their determinant is nonzero
+modulo every sufficiently large $p$. The polynomial $V(U)$
+given by this pairing has degree at most
+$(K(M-3c/4)+2)P$. In the correction formula at lines
+3856--3909 the remainder of the multiplier of $f_\alpha$
+below the exponent $KMP$ of the base slot of $\theta$ has
+degree $\le KMP+C_{b,Q}P$. Indeed the positive slots cost
+at most the energy and each digit substitution for $x$
+is linear in the digits when the base is held fixed.
+Use the displayed bound for the degrees of $R_\alpha$ and
+add $(1+\sum b_\nu)P$ for the digit degrees of $d(U)u(U)$.
+The other terms have the earlier general degree and energy
+bounds by products. Sums take maxima of the bounds even though
+their lengths can depend on $p$.
+\end{enumerate}
+Thus one can use, for example, $\delta=\min(c/4,A/(64b),1/4)$
+and absorb all additive multiples of $P$ by a lower bound
+on $K$ elementary in $b,Q$. This proves \eqref{eq:two} with
+the cited identities.
+
+\paragraph{The obstruction parameters.}
+We finish the extraction, retaining room in all height
+inequalities. Take rational $d_a$ with
+$\delta/4<D_*-d_a<\delta/2$ and denominator $\le 16/\delta$.
+Write $\Delta=D_*-d_a$, $d_b=C$, and $C_*=C+4$.
+We can use fixed positive rationals $\rho,\zeta$ for every
+allowed $D_*$ such that
+\[
+ \rho<1/4,\quad 2\rho C<\delta/4,\quad
+ 3\rho C<\delta/32,\qquad (C+1)\zeta<\delta/32 .
+\]
+All reciprocals are still $\le C_{b,Q}$. Use the threshold
+lemma of \cite{V}, lines 2788--2819. Its $M_{\rm thr}$ has an
+elementary upper bound by the constants at lines 1540--1564
+and 1896--1898. In particular the mask factor is at most
+$r_0(\kappa+1)/\lambda$ there, and $U_s=3s^3 2^s$.
+Take an integer $B>M_{\rm thr}^{1000}$ and then $K>2^{B^4}$
+large enough for all the earlier lower bounds, $1/K<\delta/32$
+and $\deg m_0\le K(C-1)$. They can still be chosen elementary.
+The label length $f$ is at most $1+C_{b,Q}(K+2)$ by the digit
+bounds. Choose $Q_{\rm obs}$ a power of two dominating two and
+this bound. All choices so far can be made with uniform upper
+bounds independent of $H$ and of the particular contacts.
+The parameter $n$ below is a multiple of $Q_{\rm obs}^2$
+larger than $K$, and $X=nB$. We require
+\[
+      H_{\rm obs}=(C+1)H>2^{X^2},\quad
+      T=\lceil H_{\rm obs}\rceil,\quad
+      J=\lfloor\rho T\rfloor,\quad j_0=\lfloor J/2\rfloor .
+\]
+In particular $T>f$ and $j_0\ge\rho T/3$ on increasing
+the height threshold.
+
+Use the full row blocks of \cite{V}, lines 3944--3984,
+of Taylor coefficients of order at most $J$ of
+$h_\bullet(Z)Z^I$ at a label. Here
+\[
+ h_a=1,\quad h_b=m_0^{T-2J},\qquad
+ |I|\le \lceil Kd_\bullet T\rceil+J-\deg h_\bullet.
+\]
+At the target restrict to columns of order at most $j_0$.
+The target ranks follow from translation of monomials and
+$m_0(z_*)\ne0$. With the two blocks on disjoint rows, the
+ratio of the row count to the restricted column count is
+at most $2(1+3(KC+1)/\rho)^f$ by the binomial products.
+Take $n$ larger than its logarithm. The log row count is at
+most $\log 2+f\log(f+T(KC+1))\le H_{\rm obs}$ for large $H$.
+
+For either full block at a label $z$ the bound on log
+matrix size is at most
+\[
+   T(Kd_\bullet+1)\log^+\|z\|_\infty+C'_{b,Q}T .
+\]
+Indeed translation costs the degree times
+$\log(1+\|z\|_\infty)$ and the log coefficient sum of $m_0$
+is bounded by $\sum b_\nu\log n_{g_\nu}$, where $n_{g_\nu}$
+is the corresponding digit length. In this and the next
+estimates $C'_{b,Q}$ is elementary and independent of $n$.
+The target label has log size at most $H/K+\log 2$, giving
+the required upper sizes. Every entry in the second restricted
+block is divisible by $m_0(z_*)^{T-3J}$. Thus the normalized
+sum of local minima of log sizes, divided by $T H_{\rm obs}$,
+is at most
+\[
+     \frac{d_a+1/K-(1-3\rho)D_*}{C+1}+\frac{C'_{b,Q}}H
+                         <-\zeta
+\]
+for large $H$, by the specified margins.
+
+\paragraph{Helpers and the last threshold.}
+In the interval $[e^{-400X}H_{\rm obs},e^{-399X}H_{\rm obs}]$
+for $\log\ell$, choose $\lceil e^{901X}\rceil$ primes avoiding
+the $g_\nu$. At most $C_b e^{400X}$ are excluded and one
+prime per successive interval of ratio two is supplied by
+Bertrand's postulate. It suffices that the interval length
+in log exceed
+$2(\lceil e^{901X}\rceil+C_b e^{400X}+2)$, an elementary
+additional threshold for $H$. Require the coefficient log
+heights of all transformed marked forms to be at most
+$e^{-400X}H_{\rm obs}$. This costs only $H>C_{b,Q}(1+L)$
+once $n$ has been selected as below.
+
+Use one helper for each $\ell$. The exact label lift of
+\cite{V}, lines 4044--4086, congruent modulo $\ell^s$,
+satisfies $\log^+\|z_\ell\|_\infty\le C'_{b,Q}\log\ell$.
+To see the size dependence, lifting each $g_\nu$ to be
+one modulo the product of its predecessors gives a bound
+$s\log\ell$ plus the sum of earlier log sizes. Lifting $x$
+to multiples of the product of these lifts to power $2E$
+costs at most $s\log\ell$ plus $2E$ times that sum.
+The quotient equations now use the marked coefficient
+bound. The B\'ezout correction uses successive two-term
+identities, and the row equations use only exponents
+$\le\max(KM,D_B)$. The final correction of a units digit
+uses a power of at most the corresponding digit length.
+All counts and powers are elementary independently of $n$,
+so multiplication of all these log-size factors is still
+elementary.
+
+Translate the full block difference at the helper into the
+restricted target orders using least residues of the translation
+matrix modulo $\ell^{\lfloor e^{-10X}T\rfloor}$, as at lines
+4087--4119 of \cite{V}. Terms above order $J$ do not affect
+the congruence since $s(J+1-j_0)>e^{-10X}T$ for $e^{-10X}<\rho/4$.
+The helper probe has log size $\le C'_{b,Q}T\log\ell$ by the
+matrix bound, the translation modulus and the number
+$\binom{f+J}{f}$ of terms. It thus suffices to increase $n$
+until the last condition on $e^{-10X}$ and
+$C'_{b,Q}<e^{9X}$ hold. This ensures both the $e^{-390X}$
+and $e^{-150X}$ size requirements in the obstruction.
+The choice is elementary, so all thresholds on $H$ imposed
+so far have the asserted form.
+
+Finally apply the amplification, separation and coefficient
+pairing of \cite{V}, lines 4122--4273, to \eqref{eq:two}.
+For clarity the truncation of the expansion of $F_b^T$
+about $F_a$ through order $\lfloor 2\rho T\rfloor$ gives
+agreement through Witt weight $\rho TP$, and degree at most
+$Kd_a TP$ in the first block by
+$D_*-\delta+2\rho C<d_a$. The second block retains
+$m_0(U)^T$. After separation the ordinary degrees are
+$\le Kd_\bullet T$, with $m_0^{T-2J}$ retained in the
+second block and Witt degrees $\le(C+2)TP$ by the energy
+bound and $f<T$. Pairing with the Taylor columns gives
+degree $\le(C+2+\rho)TP<C_*TP$ and the required identities
+also on the helper column combinations. Solvability of the
+coefficient system descends to the prime field by linear
+algebra. This works for arbitrarily large $p\equiv1\bmod 4$
+with the integer data fixed. It contradicts the obstruction.
+The only independence degrees required were the linear tests
+and the scaled-pair test, both fixed before $c$. This proves
+Proposition~\ref{prop:marks}.
+\end{proof}

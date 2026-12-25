@@ -1,0 +1,53 @@
+\input{preamble}
+\title{Bounded arithmetic in cubic integer minimization\\[4pt]
+\large Iterated norm identities and second differences of cubic units}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove $\mathsf{NEXP}$-hardness of unrestricted cubic integer
+threshold, even with two possible finite minima.
+A polynomial-size cubic objective can enforce a multiplier of
+$2^{2^j}$ at cost zero with $j$ in unary. A second difference of
+points on a fixed cubic norm level then implements modular
+multiplication. This allows entire systems of integer quadratic
+equations on exponentially many bits per variable to be imposed by
+one cubic minimization. The negative of a finite minimum can realize
+every function in $\mathsf{OptEXP}$. Even its parity is
+$\mathsf{EXP}^{\mathsf{NP}}$-hard.
+Even a single copy of one fixed cubic norm added to
+an arbitrary real nonnegative cubic on a polyhedron gives
+an $\mathsf{NEXP}$-complete problem at threshold one, with
+the norm argument constrained to a nonzero nonnegative triple.
+Both hardness results hold on the full nonnegative orthant\linebreak[0] with
+bounded integer coefficients, with a unique zero ray of the cubic part spanning three dimensions over $\Q$. The lower bounds are unconditional. We give a second reduction\linebreak[0]
+with an exact zero-or-one gap and explicit size bounds verified in Lean.
+\end{abstract}
+\input{scaling}
+\input{units}
+\input{hardness}
+\input{weighted}
+\input{output}
+\input{single}
+\input{perron}
+\input{orthant}
+\input{formal}
+\begin{thebibliography}{9}
+\bibitem{rays} J.~Gray with AI assistance, \emph{Useful tools on cubic},
+\href{https://github.com/Jason1649/Math/commit/0abaa3b}{revision 0abaa3b},
+\texttt{raycompiler.tex}, December 2026.
+\bibitem{drift} OpenAI Codex for J.~Gray, \emph{Cubic integer
+unboundedness and succinct quadratic inequalities},
+companion paper in \texttt{../cubic-drift/}, Section~3.
+\bibitem{bpr} S.~Basu, R.~Pollack and M.-F.~Roy, \emph{Algorithms
+in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\bibitem{bcp} I.~Barros, M.~Cadilhac and G.~A.~P\'erez,
+\emph{NEXP-completeness of existential Presburger arithmetic with divisibility},
+\href{https://arxiv.org/abs/2606.14167v4}{arXiv:2606.14167v4},
+17 September 2026.
+\bibitem{wei} L.~Wei, \emph{Cubic optimization over three nonnegative
+integers is NP-hard}, \href{https://arxiv.org/abs/2611.07269}{arXiv:2611.07269},
+November 2026.
+\end{thebibliography}
+\end{document}

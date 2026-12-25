@@ -1,0 +1,134 @@
+\section{Closing the first irrational case without a frame}
+
+\begin{lemma}\label{lem:three}
+In the $k=3$ terminal case of Proposition~\ref{prop:reduction},
+one may take another bounded coordinate slice, or the entire
+chart objective is
+\[
+                   f(y)=c_0+\lambda N_{K/\Q}(\ell(y-p)),
+       \qquad p\in\Q^3,\quad c_0,\lambda\in\Q,\quad\lambda>0 ,
+\]
+where $K$ is a cubic field with one real embedding and
+$\ell:\Q^3\to K$ is a rational vector space isomorphism.
+The real embedding axis in the indicated coordinates points
+strictly into the orthant. For this case a threshold witness
+has a polynomial-bit certificate verifiable in polynomial time
+in the chart length including the threshold. The finite
+minimum has polynomial bit length in the chart length.
+\end{lemma}
+
+\begin{proof}
+Here $U=W$ is an interior line in the sense that it contains a
+positive $d$. As in Proposition~\ref{prop:gaps}, the cubic is
+a scalar times the product of three conjugate linear coordinates
+$(z_0,z_+,z_-)$, with $z_0=\ell$ at the real embedding.
+Choose the sign of $\ell$ so that $\ell(d)>0$.
+More explicitly a linear functional vanishing on the other two
+lines can be normalized to have first nonzero coefficient one.
+It is then defined over the fixed field of the stabilizer of
+the chosen axis, of degree three. Its conjugates are independent,
+so its values on the rational basis span that field. Since
+$H_d$ is positive off the axis, $\lambda>0$.
+
+The quadratic vanishes on all three axes by conjugacy, so its
+only terms are multiples of $z_i z_j$ with $i\ne j$. Each is
+the quadratic contribution from translating the remaining
+factor in the triple product. The translating vector $p$ is
+unique and rational by conjugacy. We have thus obtained
+\[
+           f(p+y)=c_0+\lambda N(\ell(y))+L_0(y)
+\]
+for a rational linear form $L_0$. In fact $L_0(d)\ge0$.
+The return inequality at $d$ on the feasible lattice says
+$H_d(y-p,y-p)+L_0(d)\ge0$. As the line through $d$ has full
+rational envelope, its forward multiples are dense modulo
+$\Z^3$ by Kronecker's theorem. Thus there are orthant lattice
+points arbitrarily close to the translated line in its positive
+direction, proving the assertion.
+
+If $L_0(d)>0$, a point at bounded distance from $U$ has
+$y=t d+v$, $v$ bounded and $t$ bounded below. For large $t$
+\[
+     f(y)=t\big(H_d(v-p,v-p)+L_0(d)\big)+f(v)
+\]
+exceeds the incumbent. This gives a bounded coordinate, as
+allowed in the proposition. If $L_0(d)=0$, full rational
+envelope gives $L_0=0$. All these norm and translation data
+have polynomial bit size in the chart length. For example
+compute the three axes by a zero-dimensional projective
+system on the standard affine opens, normalize as above,
+and solve the rational translation equations. Use fixed-degree
+root bounds for a lower bound on $L_0(d)$ if positive,
+with $d$ normalized by coordinate sum one.
+
+For large points of the remaining tube the real embedding
+of $\ell(y-p)$ is positive. The other points have all
+coordinates of bounded bit length by the same estimates as
+above. For a minimizer of the first kind the value is at
+least $c_0$ and at most the incumbent. A fixed denominator
+cleared in the original polynomial shows that the value has
+polynomially many bits. For the certificate of such a point
+clear denominators with an integer $D>0$ so that
+$\alpha=D\ell(y-p)$ belongs to $\mathcal O_K$ for integral
+$y$. Guess the positive integer norm
+\[
+                         N(\alpha)=a
+\]
+in the given range and require $c_0+\lambda a/D^3$ at most
+the threshold. Require also positive real embedding and a
+residue class for $\alpha$ modulo $h\mathcal O_K$ such that
+$p+\ell^{-1}(\alpha/D)$ is integral. One can take $h$ of
+polynomial bit size by clearing the denominators of the
+inverse linear map on a small integral basis. A residue
+representative in that basis suffices to check the condition.
+Conversely any such $\alpha$ gives an admissible point after
+multiplication by a sufficiently large positive unit congruent
+to one modulo $h$. Indeed the unit theorem gives such units
+of norm one expanding at the real embedding and contracting
+at both complex embeddings. The positive axis lies in the
+open orthant. Thus no comparison of large sums of units
+occurs.
+
+We recall why the last certificate is unconditional. The
+bounded-height and elementary compact verifier subsections
+of \cite[\texttt{certificates.tex}]{flags} apply directly to
+this one norm, one residue and one real sign. For clarity
+let $b$ bound the chart and small arithmetic data lengths,
+including log discriminant. A unit $>1$ of norm one congruent
+to one modulo $h$ exists of log size at most $\exp(O(b))$.
+Indeed in the Minkowski embedding use boxes with the real
+radius $\exp(t)$ and complex radius $\exp(-t/2)$, dilated by
+$\exp(O(b))$ from the discriminant. The nonzero integers
+obtained have log sizes within $O(b)$ of these targets by
+their norms. Their principal ideals have index $\exp(O(b))$
+at most, so two among $\exp(O(b))$ suitably spaced targets
+have the same ideal. Divide, square and take a residue-killing
+power at most the size of the finite unit group. Reducing
+a solution by this unit gives log sizes at most $\exp(O(b))$
+in magnitude.
+
+There are $O(b)$ stages of repeated squaring with small
+multipliers $b_i$ representing such a solution, by
+$\alpha_i=b_i\alpha_{i+1}^2$, $\alpha_0=\alpha$, ending
+at one. In fact round in $1+h\mathcal O_K$ at each intermediate
+stage to approximate the embedding log sizes divided by $2^i$
+to within $O(b)$. Minkowski's second theorem gives independent
+vectors within a dilation $\exp(O(b))$ of the corresponding
+box, since its volume lies between constants and $\exp(O(b))$
+and the first minimum is $\ge\exp(-O(b))$ by norm. Round with
+these independent vectors multiplied by $h$, moving by one
+if zero. The lower bounds again follow by norm. Each
+$b_i$ now has small height and denominator prime to $h$.
+Verify the recurrences of the integral principal ideal
+lattices by ideal products, of the residues by modular
+arithmetic, and of the norms by rational arithmetic. The
+intermediate norm lengths are small by the recurrence run
+backwards from $a$ for any true equality. Positivity is read
+from the final multiplier applied. As in \cite{flags}, the
+verifier may use any supplied small order, checking containment
+of one and multiplication closure, and taking the full ring
+for completeness. An actual product of factors satisfying
+these checks is an integral solution in that order. There
+is no need to certify that the order is maximal. This proves
+the polynomial verification assertion.
+\end{proof}

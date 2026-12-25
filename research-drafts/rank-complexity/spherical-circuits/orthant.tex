@@ -1,0 +1,270 @@
+
+\section{No side constraints and a fixed finite alphabet}\label{sec:orthant}
+
+\begin{theorem}\label{thm:orthant}
+On the full nonnegative integer orthant, with an absolute bound
+on all integer coefficients, the following hold.
+\begin{enumerate}
+\item It is $\mathsf{NEXP}$-complete to test at threshold one
+\[
+               C(x)+N(1+x_1+x_2\theta+x_3\theta^2),
+            \qquad C\ge0\ \text{on the real orthant},
+                 \quad\deg C\le3 .
+\]
+Hardness holds with only two possible minima, one and two.
+\item The negative of a finite cubic minimum can compute any
+$\mathsf{OptEXP}$ function by a polynomial-time change of input,
+with the parity hardness of Theorem~\ref{thm:value-hard}.
+\end{enumerate}
+\end{theorem}
+
+The issue is to keep the coefficient bound after removing the
+linear constraints. For example simply imposing the box equations
+of Lemma~\ref{lem:scale} by a penalty leaves exponentially large
+coefficients. We replace the geometric cost weights by variables
+for successively smaller scales. We use an $\ell^1$ constraint
+per layer. The idea of using the coordinate sum to penalize
+failure of a cubic's box constraints occurs also in
+\cite[Section on computing on a ray]{rays}.
+
+\subsection{A local price for a binary exponent}
+
+Take an integer $a\ge1$ in binary and let $M=2^a$.
+We implement $Y=MX$. Write $a_0=1$ and successively
+$a_i=2a_{i-1}+\delta_i$ from the remaining bits of $a$,
+ending at $a_j=a$. Starting with $u_0=(1,1,1,1)/2$, form
+$u_i=D_i(u_{i-1})$. Use the same $D$ as in
+Lemma~\ref{lem:scale} for $\delta_i=0$. For $\delta_i=1$
+replace its first output $z$ by four copies of $z/2$.
+Thus $\|D_i(v)\|=\|v\|^2$, each $u_i$ is a unit vector
+and $(u_i)_1=2^{-a_i}$. Moreover $2^{a_i}u_i$ is integral.
+We have $\|u_i\|_1\le4$ independently of $i$. Indeed, for a
+unit input $(c,r)$, the output sum of absolute values is at
+most $1+c^2+2|c|\|r\|_1$. At the first step this is
+at most $11/4$, and afterwards $|c|\le1/4$ suffices for
+induction. Also $\|D_i'(u_i')\|\le2$ for any unit input
+$u_i'$, by polarizing the norm identity with two unit vectors.
+
+Introduce nonnegative scales $t_0,\ldots,t_j$ and signed
+vectors $v_i=p_i-q_i$ using two nonnegative vectors.
+Write $L=64$ and use the following linear residuals with
+additional nonnegative $z_i$:
+\[
+   h_i=\sum_k(p_{ik}+q_{ik})+z_i-4t_i,\qquad
+   g_i=t_{i-1}-Lt_i\quad(i\ge1),\qquad
+   e_0=2v_0-t_0(1,1,1,1).
+\]
+Use all $h_i$, including $h_0$. The output is $Y=t_j$ and
+use the row $X=(v_j)_1$ for the input. The residual of this
+last row will be treated with the other external rows.
+Let $S$ be the sum of all nonnegative variables, including
+any variables of other constructions. Set
+\[
+ \begin{split}
+  P_i={}&L^2t_i\|v_i\|^2-2\langle v_i,D_i(v_{i-1})\rangle
+                    +2t_i\|v_{i-1}\|^2-L^2t_i^3,\\
+  E={}&\|e_0\|^2+\sum_i h_i^2+\sum_{i\ge1}g_i^2,\qquad
+  P=\sum_{i=1}^j P_i+10^7 S E .
+ \end{split}
+\]
+All coefficients are integral, including the mixed term at a
+step with $\delta_i=1$.
+
+\begin{lemma}\label{lem:localprice}
+On the full real orthant
+\[
+       P\ \ge\ 8\sum_{i=0}^j t_i\|v_i-t_i u_i\|^2
+                                  +S E .
+\]
+In particular, with the input row exact,
+$P\ge 8Y(X-Y/M)^2$. For every nonnegative integer $X$
+there is an integral lift of cost zero with $Y=MX$,
+independently of the value of the other variables in $S$.
+\end{lemma}
+\begin{proof}
+Write $A_i=\|v_i-t_i u_i\|$. Then $A_i\le5t_i+|h_i|$.
+At step $i$ let $t=t_i$, $w=v_i-t u_i$ and
+$b=v_{i-1}-Lt u_{i-1}$. In the exact expansion of $P_i$
+the constant and linear terms vanish. The part
+$2t(\|b\|^2-\langle u_i,D_i(b)\rangle)$ is nonnegative.
+The mixed quadratic is bounded below by
+$-4Lt A_i\|b\|$ and the cubic by $-2A_i\|b\|^2$.
+Thus
+\[
+   P_i\ge \tfrac12 L^2 t_i A_i^2
+          -(18t_i+2|h_i|)(A_{i-1}+|g_i|)^2 .
+\]
+Here are explicit loose constants for absorption. Put
+$q=t_{i-1}$ and $A=A_{i-1}$. Since $t_i\le(q+|g_i|)/64$,
+$|h_i|\le5S$, the subtracted term is at most
+\[
+           (q+|g_i|+4|h_i|) A^2+56Sg_i^2 .
+\]
+For $z=g_i,h_i$ we have $|z|\le65 S$ and
+\[
+       |z| A^2\le q A^2+4000 S(z^2+h_{i-1}^2).
+\]
+Indeed for $|z|>q$ use $A\le5|z|+|h_{i-1}|$.
+It follows that the loss is at most
+$6q A^2+10^5 S(g_i^2+h_i^2+h_{i-1}^2)$.
+Sum and use $t_0 A_0^2\le S\|e_0\|^2/4$. This proves
+the bound including $j=0$.
+
+For exact lifts take $t_i=L^{j-i}Y$, $v_i=t_i u_i$,
+and use the positive and negative parts for $p_i,q_i$.
+The integrality and $\ell^1$ estimates above provide integral
+coordinates and nonnegative integral slacks. All residuals
+and all $P_i$ vanish.
+\end{proof}
+
+\subsection{Removing all other rows}
+
+For any given collection of homogeneous linear constraints
+convert inequalities to equations with slacks and use signed
+differences if needed. Write binary integer multiples by
+addition and doubling with new variables. Use chains of
+equalities between copies for variables used many times,
+including every scale used in other rows. Thus each variable
+occurs in at most a constant number of linear rows with
+absolutely bounded coefficients. Large constants in these
+constructions multiply a designated homogenizing variable,
+which also admits such copies. If $E'$ is the sum of the
+squares of these residuals, each coefficient of $S E'$ is
+absolutely bounded. Indeed each pair in a square occurs only
+a bounded number of times, and a cubic monomial has at most
+three choices of the factor contributed by $S$. The same
+holds for the sum of the internal prices of all the disjoint
+scaling constructions, since the $P_i$ use adjacent layers
+only. One extra affine row with an absolutely bounded number
+of bounded terms is harmless as well. These conversions have
+polynomial size, including after expansion.
+
+For the first assertion of Theorem~\ref{thm:orthant}, in
+Section~\ref{sec:single} write $u=1+v$ for a nonnegative
+triple $v$ and impose $v=Hw$ with the scaling prices above.
+This loses no required unit. Homogenize the rest of the
+ordinary linear rows with a nonnegative variable $b$,
+including the binary bounds, using $v$ in place of $u-1$.
+At $b=0$ the all-zero assignment gives $u=1$.
+Use
+\[
+                C=(1-b)^2+(1+S)E'+\sum P.
+\]
+It is nonnegative on the orthant. Cost at threshold one
+requires $b=1$ and all rows and multiplications exact, since
+the norm is at least one on the lattice and vanishing of
+the cubic price forces the exact lift. For this last claim,
+if $S=0$ all variables vanish, and otherwise $E=0$ fixes
+all scales, so zero scale at the end forces $v_j=0$ by
+$h_j=0$. The converse uses the exact lifts of
+Lemma~\ref{lem:localprice}. The origin has total cost two.
+Membership follows from Theorem~\ref{thm:one} by one affine
+change in the norm coordinates.
+
+For the second assertion take the one-norm version of
+Lemma~\ref{lem:priced} with the switched homogeneous system.
+The only required affine row is $b+\bar b=1$.
+Retain all its comparison rows, including $t\ge R$,
+and use the new prices with $(1+S)E'$ added to the
+objective. At an integral point of negative cost $E'=0$,
+since $S\ge R$. Hence every input row is exact. The lower
+bound of Lemma~\ref{lem:localprice} now supplies precisely
+\eqref{eq:price}, even with the internal rows relaxed.
+The proof of Lemma~\ref{lem:priced} gives the same optimal
+value and every required lift still exists. This proves the
+theorem.
+\hfill$\square$
+
+
+\subsection{Just one zero direction at infinity}
+\label{sec:one-ray}
+
+\begin{theorem}\label{thm:one-ray}
+In both hardness assertions of Theorem~\ref{thm:orthant} we
+can require the cubic part to be nonnegative on the real
+orthant and to vanish there, away from the origin, on
+exactly one ray. The smallest rational space containing
+the ray has dimension three. It is the graph over a fixed
+cubic field direction of rational linear functions. The
+coefficient bound and the gaps or exact output are unchanged.
+\end{theorem}
+\begin{proof}
+In the threshold construction use $(1+S)(1-b)^2$ in place
+of $(1-b)^2$. The origin still has cost two and every point
+of cost one still requires $b=1$. In the output construction
+the penalty for $b+\bar b=1$ supplies the corresponding
+leading term. In both constructions a nonzero zero of the
+cubic part has $S>0$. All its homogeneous costs, including
+the leading norm, must vanish. Thus $b=0$ at such a point.
+
+Here are details of how to make every other coordinate
+determined at $b=0$. They also deal with possible freedom
+from slack variables and signed representations.
+\begin{enumerate}
+\item Use explicit nonnegative variables for $w$ and the
+two quotients $r,r'$ in
+\[
+       \beta(w)=X+Mr,\qquad
+       \operatorname{Tr}(w)+H\lambda Y=HM r' .
+\]
+These restrictions lose no required lift. In
+Lemma~\ref{lem:trace} increase $k$ through its class modulo
+$M$. All three coefficients of $e^k$ tend to positive
+infinity, since multiplication by $\theta$ in the power
+basis is a primitive nonnegative matrix and $e$ is a
+positive power of $\theta$. Equivalently use the real
+embedding and the contracting complex conjugates. Thus
+$w,r,r'$ are eventually positive. Use $v=Hw$ in the
+threshold construction and $u=b+Hw$ in the output
+construction, with $b$ in the constant coordinate.
+\item The packed linear test can use only bounded variables
+besides the ones just specified and their dyadic multiples.
+In particular it computes $\lambda Y$ on the bounded input
+$Y$. Impose explicit bounds by a common $2^a b$ on all
+these bounded variables, including their signed parts if
+used. A sufficient $a$ has polynomial binary length and
+can be fixed from the bit bounds of the packing construction.
+Obtain $2^a b$ by the same scaling construction. In arranging
+these rows put all signed terms on their respective sides,
+so every input to a dyadic multiplier is nonnegative.
+Compute comparisons with new slacks, and take all partial
+sums, doublings and variable copies to be determined by
+their inputs.
+\item In the output construction $V$ keeps its bound by
+a multiple of $b$. At zero leading cost each multiplication
+is exact, since a zero terminal scale forces both signed
+parts and the input to vanish, by the budget and input
+rows. Hence $Z=D^3b$, $R=Z+V$ and $t=AR$ all vanish there.
+Use $X^+=X+t$, $X^-=t$ for every protected multiplication
+on a nonnegative input $X$, with $Y$ its nonnegative
+output. This is allowed in Lemma~\ref{lem:priced} and
+removes the choice of offset.
+\item In every scaling construction add $S\sum_{i,k}p_{ik}q_{ik}$
+to the objective. This nonnegative term preserves all
+canonical lifts and forces the two parts to be the actual
+positive and negative parts at zero leading cost. The
+coefficient bound persists. The clocks, both parts of
+each vector, and the slacks are thus unique rational
+multiples of the terminal scale, since all the $u_i$ are
+rational and the scale is nonnegative.
+\end{enumerate}
+
+Now the vanishing norm is $N(v)=0$ in the threshold construction.
+In the output construction $N(u')=0$ gives the same condition
+with $v=Hw$ since $u'=D u$ and $b=0$. For nonnegative $v$
+this means either zero or a positive multiple of the real
+embedding axis, given by annihilation of the complex embedding.
+The latter ray lies in the positive orthant of the three
+coordinates. For instance a generator is
+$(1/\theta,\theta,1)$, using $\theta^3=\theta+1$.
+Its three entries are independent over $\Q$. All bounded
+variables are zero. Each of $w,r,r'$ and all remaining
+variables is forced to be a rational linear function of
+$v$, by the displayed rows and the preceding choices.
+Conversely these values extend the whole ray. The trace
+and the last coefficient are positive there, and all
+comparison slacks in the lifted multiplications are
+nonnegative. With $v=0$ the only such point is the origin.
+Projection back to $v$ proves the dimension claim.
+\end{proof}
+
