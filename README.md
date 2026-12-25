@@ -4,7 +4,7 @@ A self-contained paper and Lean 4.36.0 formalization proving that minimizing an 
 
 Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
-[Read the paper (PDF)](papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.pdf) · [LaTeX source](papers/cubic-minimization-arbitrary-rank/Cubic-Integer-Minimization-in-Arbitrary-Rank.tex) · [Proof audit](papers/cubic-minimization-arbitrary-rank/PROOF-AUDIT.md)
+[Read the paper (PDF)](papers/cubic-minimization-arbitrary-rank/Decidability-of-Rational-Cubic-Integer-Minimization-in-Arbitrary-Rank.pdf) · [LaTeX source](papers/cubic-minimization-arbitrary-rank/Decidability-of-Rational-Cubic-Integer-Minimization-in-Arbitrary-Rank.tex) · [Proof audit](papers/cubic-minimization-arbitrary-rank/PROOF-AUDIT.md)
 
 ## The results
 
@@ -57,9 +57,9 @@ To build the manuscript:
 
 ```sh
 cd papers/cubic-minimization-arbitrary-rank
-pdflatex -interaction=nonstopmode -halt-on-error Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
-pdflatex -interaction=nonstopmode -halt-on-error Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
-pdflatex -interaction=nonstopmode -halt-on-error Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
+pdflatex -interaction=nonstopmode -halt-on-error Decidability-of-Rational-Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
+pdflatex -interaction=nonstopmode -halt-on-error Decidability-of-Rational-Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
+pdflatex -interaction=nonstopmode -halt-on-error Decidability-of-Rational-Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
 ```
 
 ## Recession rank three, four, and five
