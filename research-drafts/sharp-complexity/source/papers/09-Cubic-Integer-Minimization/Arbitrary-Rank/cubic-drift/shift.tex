@@ -1,0 +1,201 @@
+\section{One use of a bare shift has the full difficulty}\label{sec:bare-shift}
+
+Section 4.12 of \cite{chain} gives a uniform reduction to three
+layers by putting an arbitrary word in the low part of a large
+multiplier. We answer the question there about a bare binary
+shift. Even its address can be fixed as a function of the
+shorter address. The device is to read the quotient of the
+large exponent by many small primes on different moduli.
+The remainders are short shifts of the smaller radix.
+We recover all the required scales by simultaneous congruences,
+including when the numbers being shifted are unknown.
+
+\begin{theorem}\label{fixedshifts}
+Cubic integer unboundedness is polynomial-time many-one
+equivalent to the following strict test. Given $n$ in unary put
+\[
+           K=2^n,\qquad S=2^{K^2},\qquad T=S^K=2^{K^3}.
+\]
+Use nonnegative integer variables of two kinds, bounded strictly
+by $S$ or by $T^2$. Decide whether
+\[
+           S^3\sum_j R_j^2 + \sum_i \sigma_i x_i y_i < 0 .
+\]
+Here $\sigma_i=\pm1$, the products use disjoint pairs of
+small variables, and the rows $R_j$ have constant term
+$0,1$ or $-1$ and at most three variables. Their nonzero
+coefficients are $\pm1,\pm S$, with just one special row
+$U-TY$. Each variable occurs in at most three rows and
+products combined. One may require fewer than $S$ terms in
+the second sum.
+\end{theorem}
+
+In particular the quadratic matrix has only the weights
+$1,S^3,S^4,S^5,S^3T,S^3T^2$ with bounded ordinary coefficients
+(after doubling). The top layer has rank one, the middle layer
+in $T$ couples just one pair, and the number of neighbors of
+each variable is bounded. This is an equivalence for ordinary
+finite inputs. It gives neither a space lower bound beyond
+$\mathsf{PSPACE}$-hardness nor a polynomial-space algorithm.
+
+\subsection{Reading many powers from one exponent}
+\begin{lemma}\label{smallprimes}
+For $0\le e<K$ take any list of distinct primes $p_i$ with
+$P=\prod_i p_i>K$. Put $k_i=\lfloor K/p_i\rfloor$.
+In polynomial time in $n+\sum p_i$ one can write
+\[
+    e=c_0 K+\sum_i c_i k_i+d,\qquad
+    0\le c_i<p_i,\quad |c_0|\le \#\{i\},\quad
+    0\le d\le 1+\sum_i p_i .
+\]
+\end{lemma}
+\begin{proof}
+Set $a=\lfloor eP/K\rfloor$. Choose $c_i$ modulo $p_i$ so
+$c_i P/p_i\equiv a\pmod {p_i}$. Then
+$a/P=c_0+\sum_i c_i/p_i$ with an integer $c_0$ in the stated
+range. The omitted part $e-Ka/P$ is in $[0,1)$, and replacing
+each quotient by its floor loses at most $\sum_i c_i$ more.
+\end{proof}
+
+Give each request $z=2^e x$ its own list of $n+1$ primes,
+disjoint across requests. The first polynomially many primes
+suffice, of polynomial magnitude by the prime number theorem.
+Include the auxiliary index $p=1$ once for the entire construction.
+Choose a power of two $L$ greater than four times both the
+largest prime and the total number of requested elementary
+multiplications counted with the multiplicities $c_i,|c_0|$
+in the lemma. A polynomial upper bound for this count suffices.
+Take $n$ large enough that $L\mid K$.
+
+Use
+\[
+       b_p=L\lfloor K/(Lp)\rfloor,\qquad
+       r_p=K\bmod Lp,\qquad D_p=S^{Lp}-2^L .
+\]
+In the lemma replace $k_i$ by $b_{p_i}$ and increase $d$
+by $\sum_i c_i(k_i-b_{p_i})$, still polynomially bounded.
+Since $c_0\le0$ and $b_1=K$, start from $x$ and multiply
+$c_i$ times by $2^{b_{p_i}}$ for each $i$, then double $d$
+times. Start from $z$ and multiply $-c_0$ times by $2^{b_1}$.
+Equating the results gives precisely $z=2^e x$. All intermediate
+values are bounded by $2^{O(nK)}$ for $x,z<2^{2K}$ on a
+correct request, since each list has $n+1$ primes and
+$c_i b_{p_i}\le K$. Thus these intermediates fit below $S$
+for large $n$. We next impose all elementary multiplications
+at once.
+
+\subsection{One multiplication and a bound on lost factors}
+For each index $p$ combine its pairs $(x_{pj},z_{pj})$,
+numbered from zero, in
+\[
+    X_p=\sum_j S^{2j}x_{pj},\qquad
+    Z_p=\sum_j S^{2j}z_{pj}.
+\]
+Both entries in every pair have the small box bound $S$.
+Let $M=\prod_p D_p$, $M_p=\prod_{q\ne p}D_q$. Impose
+\[
+       Y=\sum_p M_p X_p,\qquad
+       U=TY,\qquad U=\sum_p M_p S^{r_p} Z_p+ M V
+       \quad (V\ge0).
+\]
+Indeed $T\equiv 2^{b_p} S^{r_p}\pmod {D_p}$. If all pairs
+are correct the difference defining $MV$ is a sum of
+nonnegative multiples of $M$, even when the moduli share
+factors.
+
+Conversely, reducing the last equality modulo $D_p$ shows
+\[
+   D_p\mid M_p S^{r_p}(2^{b_p}X_p-Z_p).
+\]
+Since $S$ is a power of two, $\gcd(D_p,S^{r_p})\le 2^L$.
+For distinct indices $p,q$ their common divisor divides
+$2^{Lq}-2^{Lp}$ by comparing $(S^{Lp})^q$ and $(S^{Lq})^p$.
+Thus
+\[
+  \gcd(D_p,M_p S^{r_p})\le
+        2^{L+L\sum_{q\ne p}\max(p,q)}< S .
+\]
+All exponents in this bound are polynomial in $n$ when the
+description being reduced has length at most $n$. The remaining
+divisor exceeds $S^{Lp-2}$. But both $2^{b_p}X_p$ and $Z_p$
+are below $S^{L/2}$ since each shifted entry is below $S^2$
+and there are fewer than $L/4$ entries. The difference is
+therefore zero, and reading base $S^2$ gives every requested
+equality separately. This is why a single $T$ works for
+repeated requests as well as for different exponents.
+
+\subsection{From sparse threshold to the stated rows}
+\begin{proof}[Proof of Theorem~\ref{fixedshifts}]
+Use the sparse boxed problem at the end of
+Section~\ref{sec:identity}. Choose $n$ at least its input
+length plus a sufficiently large fixed constant. All original
+bound exponents and shift exponents are below $K$.
+Use a variable fixed to one, form each individual shifted
+factor by the preceding construction and attach the sign to
+its product. Linear and constant terms use the same fixed
+one as necessary. Impose each original bound $x<2^B$ by
+$x+s+1=2^B$ with nonnegative slack and a shift of one.
+All these factors and slacks have fewer than $2K+1$ bits on
+correct inputs. Use small boxes for these and the elementary
+multiplications, including the doubling chains.
+
+Compute all other sums and products in the displayed packing
+by linear rows. A factor $D_p$ on a variable is implemented
+by $Lp$ shifts by $S$, $L$ doublings and a subtraction,
+with nonnegative output. There is no row multiplying two
+unknowns. Use large boxes for this arithmetic, the quotient
+$V$ and the single special row. On correct inputs all packed
+sums before multiplication by $T$ and all products $M,M_p$
+are below $S^{\mathrm{poly}(n)}$. Also $V\le TY$, so every
+intermediate, including in the calculation of $MV$, is below
+$T S^{\mathrm{poly}(n)}<T^2$ for sufficiently large $n$.
+All size conditions used here hold with polynomial padding:
+the prime list has $O(n^2)$ terms, its largest member is
+$O(n^3)$, and one may take $L=O(n^5)$ with a sufficiently
+large constant. One can also increase $n$ until the elementary
+integer size inequalities hold, comparing exponents.
+
+Use fresh copies for every occurrence of a variable and link
+its copies in a chain by equality rows. In particular doubling
+uses two distinct copies. This gives the stated incidence
+bounds. A failed row costs at least $S^3$ while the sum of
+signed products has modulus strictly below $S^3$ on the
+entire box. A witness
+with strictly negative value thus requires every row to vanish.
+Conversely every successful original assignment extends with
+all rows zero. All lists are of polynomial size. In the
+reverse direction expansion gives sparse binary powers with
+binary addresses, so Theorem~\ref{thm:equivalent} applies.
+\end{proof}
+
+\begin{corollary}\label{barelinear}
+Feasibility of boxed linear systems with sparse binary powers
+and power-of-two box bounds reduces to the same row format
+with no signed products and test $\sum R_j^2=0$. It also
+reduces to positive definite threshold with the same six
+weights, a rank-one top and a single coupled pair in the
+middle layer in $T$.
+\end{corollary}
+\begin{proof}
+Use the shift requests on every term of a linear row. Split
+the signs into two sums and equate them. Partial sums still
+fit in the small box. Inequalities use a nonnegative slack
+on the smaller side, bounded by the sum on the larger side.
+For positive definiteness use
+\[
+     S^3\sum_j R_j^2+\sum_{x\ \mathrm{small}}x^2<S^3 ,
+\]
+choosing $n$ large enough that the number of small variables
+including copies is below $S$. Over the reals a kernel
+vector vanishes on all small variables. Hence all forward
+computations from them vanish in the homogeneous system,
+including $Y,U$ and the sum involving the $Z_p$. This
+forces $MV=0$, hence $V=0$ and all intermediate coordinates
+for its product vanish as well. Copy equalities leave no
+extra directions.
+\end{proof}
+
+The script \texttt{check\_shift.py} verifies the exponent
+decomposition and tests the simultaneous divisibility and
+loss bounds with shared factors. It also checks that corrupting
+individual packed outputs destroys divisibility.

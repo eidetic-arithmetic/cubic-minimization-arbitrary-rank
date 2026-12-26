@@ -1,0 +1,187 @@
+\section{Separated quadratic coefficients}
+\label{sec:digits}
+We now solve a case of the space problem with arbitrary signs and
+arbitrarily singular leading matrices. The method uses the same
+digit presentation for the variables and the quadratic coefficients.
+The key is that restricting a symmetric form to a changing subspace
+does not recursively multiply the bit lengths of the subspace
+coordinates.
+
+\begin{theorem}\label{digits}
+Let $T=2^s$ with $s\ge1$ given in binary. In the boxed problem
+of Theorem~\ref{thm:equivalent}, suppose each variable has at
+most $k$ base-$T$ digits, with $k$ given in unary, and
+\[
+                   Q=\sum_{j=0}^h T^j A_j
+\]
+with explicitly listed ordinary binary symmetric integer matrices
+$A_j$. Linear and constant terms and box endpoints may still be
+arbitrary words accessed by polynomial-space bit predicates.
+Then threshold is in $\mathsf{PSPACE}$. If these remaining data
+are also given by explicit integer polynomials in $T$, with
+ordinary binary coefficients and explicit degree bounds, threshold
+is $\mathsf{NP}$-complete.
+\end{theorem}
+
+Thus one may have exponentially long digits and a different
+indefinite form at every power. Sparse exponents within polynomial
+distance of the multiples of $s$ also work when their quotients
+are polynomially bounded. Multiply the objective by a common
+small power of two to make all offsets nonnegative.
+We first prove the height estimate.
+
+\begin{lemma}\label{radheight}
+For $V\subseteq\Q^d$ let $H(V)$ be the maximum absolute
+primitive Pl\"ucker coordinate, with $H(0)=1$. For symmetric
+integral $A$ of entry bound $C\ge1$ put
+\[
+       W=\{x\in V:z^tAx=0\text{ for all }z\in V\}.
+\]
+Then $H(W)\le (2dC)^{2d}H(V)$ for $d\ge1$.
+Intersecting with a coordinate hyperplane never increases $H$.
+\end{lemma}
+\begin{proof}
+Take a lattice basis matrix $B$ for $V\cap\Z^d$ with $r$
+columns. Its maximal minors are primitive by saturation.
+Let $q=\dim W$. For each set $I$ of $q$ coordinates write
+$P_I$ for the coordinate projection. Consider the bordered
+determinant
+\[
+       \det\begin{pmatrix}
+           B^tAB & B^t P_I^t\\ P_I B & 0
+       \end{pmatrix}.
+\]
+Change the integral basis unimodularly so the last $q$ columns
+are a lattice basis $U$ of $W$, possible again by saturation.
+The determinant is $(-1)^q\det(A')\det(P_I U)^2$ where
+$A'$ is the nonsingular remaining block of the restricted
+form, with empty determinant one. On the other hand factor
+the bordered matrix through $\operatorname{diag}(B,1_q)$
+and its transpose, with middle block matrix
+$\left(\begin{smallmatrix}A&P_I^t\\P_I&0\end{smallmatrix}\right)$.
+Cauchy--Binet twice bounds its determinant by
+$4^d H(V)^2(2d)! C^{2d}$. Take square roots using
+$|\det(A')|\ge1$. For a proper coordinate cut the new
+coordinates are obtained by contracting the exterior product
+with that coordinate row and removing a common divisor.
+\end{proof}
+
+\subsection{Peeling a sequence of symmetric forms}
+We give the algorithm in a more general setting. In dimension
+$d$ let $0\le x_i\le U_i<T$ be integers and minimize
+\[
+    x^t M x+2\ell^t x+c,\qquad M=\sum_{j=0}^h w_j A_j ,
+       \qquad w_0\ge1,\quad w_{j+1}\ge T w_j .
+\]
+The positive integer weights may themselves have polynomial-space
+bit access. As before the bit lengths of long words have polynomial
+length addresses. Let $C\ge1$ bound all entries of the $A_j$.
+Choose a lexicographically first minimizer $x_*$. Maintain
+short linear equations through it, initially none, and let $V$
+be their common homogeneous kernel. For this argument short
+means polynomially many bits in the ordinary description, including
+$\log s$, independently of the length of a digit. We allow long right sides with bit access. For polynomial data
+we will use only $aT+b$ with $a,b$ short integers.
+
+If $V\ne0$, take a spanning list of integral $z$ in $V$ with
+$\|z\|_\infty\le H(V)$ by using a nonzero coordinate minor
+as a chart and clearing the primitive common denominator.
+Write $H=H(V)$. If a coordinate of $x_*$ is within distance
+$H$ of a wall and varies on $V$, guess the coordinate, wall and
+distance, and impose this equality. For general word endpoints
+we also allow a right side $U_i-b$ in this step. Otherwise
+both moves by every listed $z$ are feasible, so
+\[
+       2|z^t(Mx_*+\ell)|\le z^t Mz,\qquad z^t Mz>0
+\]
+for each nonzero listed vector. There is therefore a highest
+index $j$ with nonzero restriction of $A_j$ to $V\times V$.
+
+Take any rational solution $x_0$ of the equations already imposed.
+For $i>j$, $z^tA_i x_*=z^tA_i x_0$ exactly. Consequently
+\[
+ \left| z^t A_j x_*+
+      \frac{z^t\ell+\sum_{i>j}w_i z^t A_i x_0}{w_j}\right|
+              \le d^2 C (H^2+2H).
+\]
+Indeed $\sum_{i\le j}w_i\le 2w_j$ and
+$\sum_{i<j}w_i\le 2w_j/T$, and the latter factor cancels
+the digit size in the lower gradients. The unknown integer
+$z^t A_j x_*$ also has absolute value at most $d^2 C H T$.
+For general long data retain the floor of the negative fraction
+plus a guessed short offset as the right side. For polynomial
+data we justify the short representation below.
+
+Impose these rows for the \emph{whole} spanning list in one
+step. The kernel becomes exactly $W$ in Lemma~\ref{radheight}
+for $A=A_j$. Either kind of step decreases dimension. In
+particular $\log H\le 2d^2\log(2dC)$ throughout, even if
+every restriction is singular. One can compute the listed
+vectors by ordinary elimination on the short left sides and
+primitive normalization of the minors. The height estimate
+applies after a whole step, so no estimate for the intermediate
+kernels of a partial list is needed.
+
+At dimension zero solve the equations, check integrality, the box
+and the original threshold. This check alone ensures soundness.
+For space, $x_0$ comes from a nonsingular short minor with free
+coordinates zero. Right sides can be read recursively using
+previous right sides, balanced arithmetic and bit division as
+in Section~\ref{sec:linear}. The stack has at most $d$ levels,
+each doing only explicit arithmetic with an earlier bit callback.
+For example the bit length of a new right side is at most the
+maximum preceding bit length plus the input word length bound
+and a polynomial in the short data sizes, by the minor formula
+and the positive integer divisor. No recursively invoked
+feasibility machine occurs. Enumerate the short guesses and
+discard malformed paths, inconsistent equations or failed final
+checks. This proves the polynomial space assertion for the
+separated weights.
+
+\subsection{Digit substitution and ordinary certificates}
+For Theorem~\ref{digits}, substitute
+$x_i=\sum_{a<k}T^a x_{ia}$. The new quadratic coefficient
+between digits $a,b$ is shifted by $a+b$, preserving the
+explicit form of the matrices. Arbitrary interval bounds are
+handled by guessing the first digit from the top differing from
+each endpoint, or equality, and imposing the corresponding digit
+intervals. Translating digit intervals to start at zero preserves
+the quadratic part. For polynomial endpoints, their digits
+can be computed by signed carries from the bottom. Each carry
+is short and the remainder is of the form $aT+b$ with short
+$a,b$. Thus translated linear terms remain explicit polynomials.
+Double the objective if necessary for integral linear coefficients
+in the convention above.
+
+In this power case one need not evaluate the fraction in the
+algorithm to obtain short right sides. After division by $T^j$
+every higher gradient is an integral multiple of $T$ at $x_*$.
+Write $\ell=\sum_i T^i\ell_i$ with short entries, extending
+by zeros. The terms of lower index in $z^t\ell/T^j$ have
+absolute sum at most $2dH\max_i\|\ell_i\|_\infty$.
+It follows directly from the same bound that
+\[
+            z^t A_j x_*=-z^t\ell_j+aT+b
+\]
+with $|b|\le d^2 C(H^2+2H)+2dH\max_i\|\ell_i\|_\infty$
+and $a$ short by the digit bound. Guess these two short
+integers. At the end Cramer's rule writes each coordinate
+as $(aT+b)/q$ with short integers and $q>0$. Check integrality
+by modular powering with binary exponent $s$. After clearing
+denominators, all comparisons are signs of explicit polynomials
+in $T$ with short coefficients. If $s$ exceeds the bit size
+of twice the coefficient sum, the leading nonzero term decides
+the sign. Otherwise evaluate directly in polynomial time.
+This gives an ordinary polynomial certificate, including for
+a minimizer satisfying threshold. Hardness follows already
+on Boolean boxes by encoding independent set with a penalty
+$1+d$ per selected edge and reward one per selected vertex.
+This proves Theorem~\ref{digits}.
+
+Arbitrary sparse binary exponents need not admit such a short
+digit presentation. In particular choosing $s=1$ would make
+the number of variables after substitution exponential.
+For instance take bit bound $2^{2r}$ and an exponent $2^r$.
+Polynomially many digits require $s\ge 2^{2r}/\mathrm{poly}(r)$,
+leaving $2^r$ farther than polynomial distance from every
+multiple of $s$ for large $r$.

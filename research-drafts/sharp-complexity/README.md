@@ -21,3 +21,9 @@ Source snapshot [14d4cf83792073c86fa94f1c0b28b3d5bb182447](https://github.com/Ja
 
 - [check_sharp.py](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/complexity-next/arithmetic/check_sharp.py)
 - [check_intervals.py](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/complexity-next/space/check_intervals.py)
+
+## December 26, 2026 UTC — signed windows and several stationary powers
+
+[Signed quadratic costs](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/complexity-next/drift26/windows.md) give polynomial-space threshold, feasibility and bit access to optimizer/objective for the listed sparse signed-power encoding when the combined equation/interaction graph has at most one cycle per component. Individual shift lengths need no common radix; tree components admit arbitrary ordinary multipliers under stated conditions. The dense matrix version has a separate short-polynomial hypothesis. [Several powers](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/complexity-next/drift26/layers.md) gives PSPACE for the stated stationarity determinant and short remainder condition, including monic primitive determinants with roots in the closed unit disk, and an explicit unconditional subclass. It does not settle general cubic integer unboundedness PSPACE. Exact supporting cubic-drift sections (identity, flags, radix, twoscales and shift) are reproduced at the original relative paths; earlier complete [Paper 9 drift draft](../../work-in-progress/paper-9/cubic-drift/drift.pdf) remains unchanged. No private Paper 15 repair changes.
+
+Source checkpoint 489fe4e77f (09:34 UTC); latest snapshot 7d33ba0673d4e027c8ffe1d0657c0d049c215332. Fresh original check_windows.py passed exact derivative cases (29,220,12), 36 constrained minima, (416,591) determinants/dense scalings, 45 eliminations and 320 remainder systems. No independent full proof or Lean audit, no new PDF existed.

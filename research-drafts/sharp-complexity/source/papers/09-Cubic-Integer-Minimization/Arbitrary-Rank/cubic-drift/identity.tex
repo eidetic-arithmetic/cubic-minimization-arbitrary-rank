@@ -1,0 +1,295 @@
+
+\section{The reverse reduction}
+\label{sec:identity}
+
+We now give a polynomial-time many-one equivalence. In particular
+the exponential algebraic field of a direction does not have to
+appear as advice, or as a new type of circuit operation.
+
+\begin{theorem}\label{thm:equivalent}
+The following problems are polynomial-time many-one equivalent.
+\begin{enumerate}
+\item Unboundedness below of a degree-at-most-three rational
+polynomial on the integer lattice in a rational polyhedron.
+\item $\mathcal Q$, one strict quadratic inequality on
+nonnegative integers with straight-line program coefficients.
+\item A quadratic integer threshold on a box, with the
+coefficients given bit by bit by Boolean circuits on binary
+addresses and the bit lengths and power-of-two bound exponents
+given in binary.
+\end{enumerate}
+One may further allow polynomial-space bit predicates in (3),
+using a machine with a unary space bound. The bit predicate can
+also depend on a common existentially chosen polynomial-length
+Boolean word. Use the input length to bound the word length,
+or specify it in unary.
+\end{theorem}
+
+Here and below padding to an exponential power-of-two bit
+length is implicit. An input to (3) lists the coefficients,
+or their indices in a common bit predicate, and the variables
+explicitly. It does not specify the \emph{number of variables}
+in compressed form. Signed coefficients can be encoded as
+differences of two nonnegative words. We may use boxes
+$0\le y_i<2^B$, padding and translating other boxes with
+slack variables as necessary. We use strict negativity after
+subtracting an integer cutoff with the appropriate shift.
+
+\subsection{From indexed words to one quadratic}
+
+Given the extended version of (3), use Theorem~\ref{thm:packed}
+for every product of a coefficient word with one variable
+or with one. Thus a quadratic term becomes the product of
+a new register and the remaining variable, a linear term
+becomes a register, and the same holds for a constant.
+Write $Q_0$ for the resulting explicit quadratic, with
+signs for subtraction, and $A x=d$ for the linear equations
+on all the registers, slacks, bits, inputs and intermediate
+variables. Here the matrix entries and right sides have
+straight-line programs. The constraints include the bounds on
+the original variables, and the new registers in $Q_0$ also
+have known bounds, by Theorem~\ref{thm:packed}.
+For each variable in $Q_0$ include a bound equation
+$x_i+s_i=U$ with a fresh nonnegative integer slack, using a
+common $U$ of the form $2^{2^{p}}$ large enough, $p$ polynomial
+in input length. Include the constant one for size estimates.
+
+Put $E=\|Ax-d\|^2$. For every assignment of nonnegative
+integers, each variable of $Q_0$ has size at most $U+\sqrt E$.
+Thus if $C\ge1$ bounds the coefficient sum in absolute value
+of $Q_0$, on an assignment with $E\ne0$,
+\[
+                 |Q_0|\le C(U+1)^2 E .
+\]
+Use $Q_0+(C(U+1)^2+1)E$ as the single quadratic in (2).
+This preserves the negative answers as well as the positive
+ones. Its expanded coefficients have polynomial-size programs.
+
+Conversely (2) reduces to (3) without using polynomial-space
+bit predicates. Indeed the coefficient bit lengths are at most
+$2^{O(s)}$ for program length $s$ by elementary induction.
+The strict witness bound of \cite[Small strict quadratic witnesses]{cx}
+in degree one bounds the bits of a needed solution by
+$2^{\mathrm{poly}(s+n)}$. For accessibility by ordinary Boolean
+circuits we clarify this implication. The bits of the outputs
+of a straight-line program are computable in polynomial space
+by the usual uniform parallel arithmetic or by computing carries
+recursively. This gives the \emph{extended} problem (3) directly.
+For ordinary Boolean circuits on addresses a further reduction
+is needed. We give it below. The other direction (2) to (1)
+is Theorem~\ref{thm:drift}.
+
+\subsection{A singleton in polynomial space}
+
+In giving the reduction from (1) there is a distinction between
+deciding a real formula and reading exponentially many bits of
+a particular solution in polynomial space. We record the
+detail explicitly.
+
+\begin{lemma}\label{lem:singleton}
+Suppose a polynomial-size list of rational quadratic equations
+and strict linear inequalities on polynomially many variables
+has a unique real solution $u$. An individual bit of a dyadic
+approximation to any coordinate of $u$, with error at most
+$2^{-M}$, is computable in polynomial space for any
+$M\le 2^{\mathrm{poly}(l)}$, where $l$ is input length.
+The assertion allows affine equations.
+\end{lemma}
+\begin{proof}
+Use the usual exponential sizes below with polynomial-bit
+addresses. Clear denominators and let $W$ be the sum of the
+squares of the left sides of the equations. Since the
+inequalities are strict there is a compact ball about $u$
+with $W>0$ on its boundary and no other zero inside. As
+$\tau\downarrow0$, a minimum of $W+\tau\sum X_i^6$
+on the ball lies in the interior and tends to $u$. The
+gradient equations for $\tau\ne0$ give the reductions
+\[
+               X_i^5=-(\partial_i W)/(6\tau).
+\]
+Over $\Q(\tau)$ their leading monomials in graded order
+are pairwise relatively prime. The quotient has the standard
+monomials of individual exponents below five as basis.
+The same is true for each nonzero specialization.
+
+Build the matrix for multiplication by $X_i$ in this basis.
+Each entry is a polynomial in $\tau^{-1}$ with rational
+coefficients. Reduction takes just $O(n)$ steps on each path
+for $n$ variables, since every step decreases total degree.
+Coefficients have polynomial bit length by the product and
+path counts. They can be produced in polynomial space. Form
+the characteristic polynomial, multiply by the lowest power
+of $\tau$ clearing its poles and then set $\tau=0$. The
+result is a nonzero integer polynomial after clearing
+constant denominators. It vanishes at $u_i$ by continuity
+along the critical points above.
+
+Its degrees and coefficient bit lengths are singly exponential
+and its individual bits are computable in polynomial space.
+For example use the division-free parallel determinant
+algorithm \cite{berkowitz} over the bivariate polynomial ring.
+One can work first with the scaled multiplication matrix
+over integers, tracking the common denominator and powers
+of $\tau$ symbolically. Dense polynomial operations have
+polylogarithmic depth in the expanded sizes by parallel
+convolution. Intermediate degrees and bit lengths stay singly
+exponential by the polynomial depth of the arithmetic circuit
+in the original input length, with binary operations. A scan
+of the coefficient addresses determines the extreme nonzero
+power. Evaluating a specified output bit of a uniform circuit
+of polynomial depth and exponential size by recursion uses
+polynomial space.
+
+Use specified-precision parallel univariate root approximation
+\cite{neff} on the expanded polynomials. This gives the same
+indexed-bit access to lists of approximations to all roots.
+We need only absolute approximation, allowing repeated roots.
+The root bound and requested precision in the expanded
+calculation have singly exponential lengths in unary.
+The uniform circuit computation can again be evaluated by
+recursion, reading input bits as needed.
+
+To select the tuple, first take precision much greater than
+the requested precision and all the following separation
+exponents. Roots have degree and logarithmic height at most
+singly exponential by the coefficient bounds. Any tuple of
+one root per polynomial, including conjugates if needed, lies
+in a common field of degree at most the product of polynomially
+many singly exponential bounds, still singly exponential.
+Every nonzero imaginary part, equation residual or linear
+inequality value at a real tuple is at least $2^{-2^{p(l)}}$
+in modulus for an effective polynomial $p$. Indeed clear
+denominators using the leading coefficients and take a field
+norm, bounding the other conjugates by the ordinary root
+bound. Choose precision so that the errors in these tests are
+at most one fourth of this gap. This is still singly exponential,
+by the derivative bounds on the root boxes.
+Enumerate tuples of root \emph{indices} with polynomially
+many bits. Test reality, equations and strict signs with half
+the gap as tolerance, using parallel arithmetic on demand.
+Some tuple passes and every passing tuple represents $u$.
+Extra guard bits allow final dyadic rounding. This proves
+the assertion.
+\end{proof}
+
+\subsection{Reading a directional test}
+
+We recall precisely the results used from \cite{cx}. Under a
+polynomial-bit choice of a feasible integer anchor and independent
+integral recession generators, one obtains a chart with
+coordinates in $\Z_{\ge0}^k$. An unbounded instance has an
+unbounded such chart, and validity of the chart suffices
+for the reverse implication. Write its objective as
+$C+Q_2+\ell+c_0$ by homogeneous degree.
+On $u\ge0$, $\sum u_i=1$, preliminary tests are $C(u)<0$
+and $C(u)=0,\ Q_2(u)<0$. Either positive test suffices.
+If both fail the remaining criterion is that for some
+$\varnothing\ne S\subseteq T\subseteq\{1,\ldots,k\}$
+the set
+\[
+     \operatorname{supp}(u)=S,\qquad
+     C(u)=Q_2(u)=0,\qquad \partial_j C(u)=0\quad(j\in T)
+\]
+with the preceding simplex conditions is a singleton $\{u\}$
+and $df(y)[u]<0$ for some nonnegative integer $y$ supported
+in $T$. Here $f$ denotes the pulled back objective.
+The cubic equation is redundant by Euler's identity.
+Coordinates off $S$ are fixed to zero, so all remaining
+coordinate inequalities are strict. The case $k=0$ is negative.
+
+Put the chart choice and the two supports in the auxiliary word
+of (3). The preliminary tests and the validity of the singleton
+claim are decidable in polynomial space by the existential
+theory of the reals \cite{canny}, testing both nonemptiness
+and the existence of two different points. Invalid choices
+can return a fixed false inequality, and a successful
+preliminary test a fixed true one.
+
+For a singleton the strict witness bound in \cite{cx} gives
+an a priori bit bound $B\le2^{\mathrm{poly}(l)}$ for $y$,
+using the singly exponential real algebraic description of
+the direction. This bound need only be known from the input
+length. To see the description bound also from
+Lemma~\ref{lem:singleton}, take a primitive element for the
+finitely many roots with small integral combining coefficients
+by avoiding collisions among embeddings. A grid larger than
+the square of the field degree suffices. Its minimal polynomial,
+an isolating interval and the expressions of all the roots
+in its power basis still have singly exponential lengths
+by the ordinary conjugate bounds, separation and inversion
+of a Vandermonde matrix. No field construction is needed in
+the reduction.
+
+On the entire box of $B$ bits per coordinate, the same norm
+estimate as in Lemma~\ref{lem:singleton} gives a common
+$\eta=2^{-2^{p(l)}}$ bounding every nonzero $|df(y)[u]|$
+from below. Choose an effective polynomial large enough
+uniformly over the choices. Use that lemma and ordinary
+parallel arithmetic to form dyadic coefficients of a
+quadratic $\widehat Q$ within total evaluation error
+$\eta/8$ on the box. Then
+\[
+               \widehat Q(y)+\eta/2<0
+                 \quad\Longleftrightarrow\quad df(y)[u]<0 .
+\]
+Clear the dyadic denominator. The resulting signed words
+have exponential bit length and their bits are computable
+in polynomial space, as required for extended (3).
+
+\subsection{Removing the bit predicates entirely}
+
+In fact the equivalence holds with a more restricted third
+problem. One can require that \emph{each coefficient is a
+sum of polynomially many signed powers of two with binary
+exponents}. Here polynomial means in the size of the
+reduction input. This is an explicit sparse encoding.
+
+Inspect Theorem~\ref{thm:packed}. Each occurrence of a product
+of factors $2^i+2^j$ times a variable can be replaced by
+successive linear equations $v'=2^i v+2^j v$. The literal
+tables and complements admit the same replacement.
+All the remaining coefficients are sums of polynomially many
+signed powers of two already. Constant products may start
+from a variable fixed to one. These replacements give the
+same projected system without expanding a large product.
+In the penalty used above take for $C$ a power of two,
+and take a power of two strictly greater than $C(U+1)^2$
+as penalty coefficient. Expansion of the squares of linear
+rows uses only polynomials of degree two in the listed
+coefficients, so the same sparse description survives.
+Use the strict witness bound for $\mathcal Q$ to supply an
+exponential bit box for \emph{all} variables of this new
+instance. Restricting to it preserves feasibility.
+
+Finally the bits of the positive and negative parts given by
+separate sums can be supplied by polynomial-size Boolean
+circuits. To add a polynomial number of powers of two, sort
+the exponents, propagate carries through consecutive positions
+and skip gaps by shifting the carry. A nonzero carry has only
+logarithmically many bits. Equivalently repeatedly replace
+two equal powers by the next power until no duplicates remain.
+This ends within the original number of terms and leaves a
+polynomial-size list. Address equality now suffices.
+Thus every extended problem (3), including that obtained
+from (1), reduces to ordinary (3). Together with the previous
+directions this proves Theorem~\ref{thm:equivalent}.
+\hfill$\square$
+
+\begin{corollary}
+Cubic integer unboundedness and the equivalent quadratic
+problems are $\mathsf{PSPACE}$-hard and belong to
+$\mathsf{EXPTIME}$. The lower bound is unconditional. The
+upper bound uses the bounded integer quadratic programming
+algorithm cited in \cite{cx}. Even a polynomial-space bound
+on the sparse quadratic problem above would establish
+$\mathsf{PSPACE}$-completeness of all three problems.
+\end{corollary}
+
+The quadratic in this theorem permits one strict test.
+Imposing several unrelated quadratic equalities would change
+the problem. The sphere computation in Section~\ref{sec:sphere}
+takes its input from an integer straight-line program whose
+values are fixed before the lattice variables are chosen.
+The packing in Section~\ref{sec:packing} preserves this distinction
+by using the same multiplier on each request.
+

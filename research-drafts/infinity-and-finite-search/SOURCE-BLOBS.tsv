@@ -2,3 +2,8 @@ source_commit	source_path	git_blob_sha	public_file
 5f55c4b58c4c184373ffebab660592a9c71a0adb	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/Infinity-and-Finite-Search.pdf	fc1f27ecee0b2af5e7ae703741e97e6a59688fa2	Infinity-and-Finite-Search.pdf
 5f55c4b58c4c184373ffebab660592a9c71a0adb	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/Infinity-and-Finite-Search.tex	01fdf4f5f7a46b83ca039db5cbbae59971e0fdd4	Infinity-and-Finite-Search.tex
 5f55c4b58c4c184373ffebab660592a9c71a0adb	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/check.py	fc05afbfe15bae828c92da85b84510f256fc1a89	check.py
+7d33ba0673d4e027c8ffe1d0657c0d049c215332	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/peaks.md	b78352e5af9f494cc60b560c3f3c4b88f322eded	peaks.md
+7d33ba0673d4e027c8ffe1d0657c0d049c215332	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/check_peaks.py	08c7bb53b65f7ed6d493fb51ae2d0525ec7feb85	check_peaks.py
+7d33ba0673d4e027c8ffe1d0657c0d049c215332	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/joint/README.md	d74b95cb140829646a779e0c3e5fa7281d829b1d	joint/README.md
+7d33ba0673d4e027c8ffe1d0657c0d049c215332	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/joint/dependent-tail.md	60f6531c6f41bd490ff243dfba3b686f660acab9	joint/dependent-tail.md
+7d33ba0673d4e027c8ffe1d0657c0d049c215332	papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/joint/check_joint_peaks.py	97f2a96079557ac45dbfefd7a6b2f7ff6931595a	joint/check_joint_peaks.py

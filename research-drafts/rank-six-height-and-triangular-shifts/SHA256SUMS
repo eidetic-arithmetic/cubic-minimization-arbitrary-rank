@@ -2,5 +2,13 @@ c685891a9b2ab756b1388b6a8f274c955bd77dd891b1fa1f1ae74169ac8d2d91  source/papers/
 661836efd7eb3d55e49f0c9b786c1996a565e5216dfad678d5f0de890549ffd6  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/general/check_triangle.py
 bcd51b56a296fcc91daf31d4f789c330ef0e050303d543cebfceb9b8fae80dd4  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/general/four.md
 2a7146758734f9722eb0252019bf38cabb58bdce7467e60ff04e1c70948e739d  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/general/triangle.md
-cc0c9ecf6a58b1f178111700f9b4b0fde8441b4d00e187eed15621128a870a62  README.md
-fc1c8fbf159c759f7139cb4ca6d422a903d304152c3ae5db09032b3170f26a76  SOURCE-BLOBS.tsv
+7811833b8a27cf7f890dadda484b98bdde76f7192d4b4177b0f2cf0caa6d4e94  README.md
+c772048979868617c31f1765be9801e6d155d19d46de17d689e702ff3101b577  SOURCE-BLOBS.tsv
+ea0be4e4750294b290937483276b1fb707af2cd5745323d7f3e6b21b85e863e4  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/grid.md
+fcb84aea509e99e461966506492362d6885f7f3b05c96a0ccbd1d344d910e196  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/last-visit.md
+283b7ec52ff5c0f984c225bc6ba4446bd6eb3fc15c8a0cbb86da8f5eccc4da2f  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/typical.md
+e6d58c834306dd93db0c943770f2f96632f6caf5ecf7f8282063528d6b358e7a  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/residue.md
+9e47c952ba83328e3c2ace48eb5a8e15b1a0f153f4c7543e5a3d19745aa92217  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_grid.py
+f593df4942a23f484946d2f3ce528c7a85e7a97b9b6d423a5749d22c0e5372c2  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_last_visit.py
+554396317e14b60140a2b057aeb39218e26477d2503b26c71a6fb957d966fce2  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_typical.py
+5618a41ade8ca65665451da6dfe4d5a121cecec4daf7f8e0a6855c4e7cfd9907  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_residue.py

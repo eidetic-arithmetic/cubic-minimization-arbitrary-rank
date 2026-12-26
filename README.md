@@ -116,3 +116,11 @@ Public archival drafts added 25 December 2026; the dated manuscripts and formal 
 
 - [Rank-six height inputs and triangular shifts](research-drafts/rank-six-height-and-triangular-shifts/README.md) — exact original proof drafts, research dates and computational scope.
 - [Sharp complexity of integer cubic threshold and value](research-drafts/sharp-complexity/README.md) — exact original proof drafts, research dates and computational scope.
+
+## December 26, 2026 UTC — latest cubic counting and complexity drafts
+
+- [Variable-grid return scales, last visits and typical heights](research-drafts/rank-six-height-and-triangular-shifts/README.md)
+- [Polynomial-space signed windows and stationarity layers](research-drafts/sharp-complexity/README.md)
+- [Single and simultaneous witness peak laws](research-drafts/infinity-and-finite-search/README.md)
+
+All exact source proofs, dated provenance and freshly replayed finite checks. See each guide for hypotheses and remaining limitations.
