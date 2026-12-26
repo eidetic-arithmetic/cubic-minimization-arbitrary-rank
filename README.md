@@ -107,3 +107,7 @@ Public archival drafts added 25 December 2026; the dated manuscripts and formal 
 - [Rank-six stationary returns](research-drafts/rank-six-stationary-returns/README.md): December 5 written unconditional decision for the recognized sextic field-norm-trace class with arbitrary lower terms and shared walls under the stated hypotheses. The unrestricted rank-six problem remains open.
 - [Integer-grid shifted-tube implication](research-drafts/integer-grid-shifted-tubes/README.md): December 17 theorem and December 21 conditional Lean reduction from finite transverse rational-row cover. The missing effective number-field construction is separate; no unrestricted-real premise or full formal repair is claimed.
 - [Rank and zero-flat complexity](research-drafts/rank-complexity/README.md): December 13 written transition theorems for small arithmetic gap, bounded arithmetic constructions, and conditional quantitative frame/TOWER upper bound. The unrestricted classification remains open.
+
+## December 26, 2026 — dated research-draft continuation
+
+- [Computable transverse integer-row cover](research-drafts/computable-transverse-row-cover/README.md) — original dated source, exact proof notes, finite verification and scope limits.

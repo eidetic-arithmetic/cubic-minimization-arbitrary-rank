@@ -1,0 +1,14 @@
+Public relative path	Source path	Git blob SHA
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/2026-12-25-transverse-rows.md	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/2026-12-25-transverse-rows.md	f7ba6803a7466ae7b17359e4b9158b95665d1f8b
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowBudget.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowBudget.lean	0f12c4aba051e348005b3f5c27f4f2cdcb65344e
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowCover.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowCover.lean	20ff325505307af143f5cb8692bf3359b8c21bde
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowFormHeight.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowFormHeight.lean	cf1d74d0f60823a524a1b87676aab0c7637c98aa
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowFrames.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowFrames.lean	6fbc553fec033ca8d61e115092458c98e55e8d9e
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowNorm.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowNorm.lean	ca538158915af246962e0a0e520a94bddb125ce9
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowSubspace.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowSubspace.lean	6424c1728da6d99e0864c957b85560b41377b07f
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowTheorem.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowTheorem.lean	289a2cd290438898493ca9c9ef0d90314c845678
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowTrace.lean	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowTrace.lean	96dd34fe3f3d89ddc6d9e4141985f5518db52bd5
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/check-lean.sh	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/check-lean.sh	aa4f02990ccc59c4d3c945dd0c89c7131a196e70
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/test_transverse_rows.py	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/test_transverse_rows.py	8a914a6fa85fb7a8c8a5c63b650026e1c1910eaf
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/transverse_rows.py	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/transverse_rows.py	a917da451865fff47b21298786dc943c2ca41418
+source/ops/repo-map-2026-12/literature-and-priority/GridTube.lean	ops/repo-map-2026-12/literature-and-priority/GridTube.lean	8c1eebba5e845b3d0dc6d67d15e37da004d17a13
