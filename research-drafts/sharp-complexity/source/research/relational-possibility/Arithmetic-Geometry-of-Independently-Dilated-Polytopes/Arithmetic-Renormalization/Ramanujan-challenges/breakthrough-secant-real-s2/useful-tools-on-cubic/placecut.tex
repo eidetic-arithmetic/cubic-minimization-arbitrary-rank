@@ -1,0 +1,177 @@
+\tools{A short equation independent of the normalization radius}
+\label{sec:placecut}
+
+In \eqref{eq:placebox} replace $e^b$ in the
+inequalities by $e^c$, $c\ge b$, keeping the former
+budget $b$ on the rows and the test field.
+We separate the new radius from the equation size.
+This matters for a normalized unit orbit where
+the radius can depend on the list of equations
+to be avoided.
+
+\begin{theorem}[Place test, under A]\label{thm:placecut}
+Let $n\ge2$, $0<\delta\le1$ and $\mu\ge\delta$.
+Let $k=\dim P_*$ and
+\[
+ L=(2^n Dd)^{O(1)} b,\qquad
+ W_*=\begin{cases}
+  1& k=1,\\
+  W(k,kd,d,\lceil4/\delta\rceil)&k\ge2
+ \end{cases}
+\]
+using \eqref{eq:singlebound}. The absolute effective
+exponent in $L$ can be chosen so that either
+\begin{equation}\label{eq:placeheight}
+                   \log H\le 8(c+L)/\delta
+\end{equation}
+or there exists a nonzero $y\in\Z^n$ with
+\begin{equation}\label{eq:placecut}
+               yx=0,\qquad
+               \log(2+\|y\|_\infty)\le W_* L .
+\end{equation}
+If $k=1$ this is unconditional. One may also
+use any $k$-space of mean saving at least $\delta$
+per coordinate with a basis satisfying
+\eqref{eq:placebit}, adjusting the exponent in
+$L$ to that bound.
+\end{theorem}
+\begin{proof}
+Take the projection $P$ as a matrix with
+integral entries over $K$ by clearing denominators
+in Theorem~\ref{thm:placeexterior}. This has
+cost at most the stated type of $L$, since the
+logarithm of each leading coefficient is at most
+$d$ times the absolute height. Put $z=Px$.
+If $z=0$ use any row and descend as below.
+
+Otherwise $h(z)\le\log H+L$ for the absolute
+projective height. For each embedding use the
+basis of Proposition~\ref{prop:placegain}, given
+by rows $M_{\sigma j}$ on $K^k$. We have
+\[
+ \prod_\sigma\prod_{j=1}^k
+          |\sigma(M_{\sigma j}z)|
+          \le\exp\{kd(c+L-\delta\log H)\}.
+\]
+Indeed expansion in the $B$ basis uses the inverse
+over $F$ and entries over $\sigma K$, costing
+degree at most $Dd$ for individual size bounds.
+The rows $M_{\sigma j}$ themselves have affine
+heights at most $L$. Choose identical rows at the
+members of a complex pair. If \eqref{eq:placeheight}
+fails, the right side is at most
+$\exp(-d\,h(z)/\lceil4/\delta\rceil)$ and strictly
+below one. For $k=1$ this contradicts integrality.
+For $k\ge2$ divide by the product of the local
+sup norms to the $k$th power. Since $z$ is
+integral these norms contribute at least
+$\exp(kd\,h(z))$ to the denominator. This gives
+the input inequality of A over $K$ itself.
+
+Either A supplies a nonzero relation on $z$ of
+projective height at most $4^k(k+1)^2(1+L)$, or
+$h(z)\le W_*(1+L+\log|\operatorname{disc}K|)$.
+In the second case take a relation from two
+coordinates including a nonzero one. Multiplying
+the relation into $P$ gives a nonzero $K$-row.
+Normalize by one entry and take traces. The chosen
+entry has trace $d$, and the heights of all traces
+are at most $d$ times the respective heights plus
+$\log d$. Clear rational denominators. Increasing
+the absolute exponent in $L$ absorbs all these
+factors, also in the zero case. The radius $c$
+has disappeared from \eqref{eq:placecut}.
+\end{proof}
+
+\subsection{Putting the test before the unit choice}
+
+For Theorem~\ref{thm:constantproduct} record
+$\log s_i/\log H$ as the widths of the axial
+readings on this logarithmic scale. Record
+$-\tfrac12\log s_i/\log H$ with the indicated
+multiplicities for the polar readings, and zero
+for bounded readings and time. Use the negatives
+of these widths as savings. One may clamp every
+$\log s_i$ to $\log H$ from above. Indeed
+$s_i\ll H$ by the positive trace comparison
+following \eqref{eq:proj}. On the normalized
+blocks of Theorem~\ref{thm:hermitianproduct} do
+the same and set the tail from the first full
+prefix to zero, by the least eigenvalue bound.
+The implied costs, including the comparison
+$s_i\ll H$ on the blocks by the positive traces
+of the generators, enter $c$. The sorted savings
+lie in $[-1,1]$. The columns at the top scale
+need only be comparable to $H$ up to the same
+log costs. If necessary raise the largest clock
+to $H$ at that cost. In the case of wholly
+bounded clocks one has the small height alternative
+directly.
+
+\begin{corollary}[A smaller arithmetic cost on tested charts]
+\label{cor:placecut}
+Suppose all the ordered boxes at the first test
+in Corollary~\ref{cor:quarter} admit a test field
+and projection as above, possibly different for
+different orderings and ratios. In dimension at
+most $r$ require $d,\delta^{-1}\le\mathcal B_1$
+and charge at most $\mathcal B_1 b_0$ to $b$ for
+incoming chart bits $b_0$. Then at that test the
+cost of the cut under A is at most
+$\mathcal B_2 b_0$. The second, normalized test
+always has this latter cost for the equation,
+with a small-height alternative linear in $c$.
+If the first condition persists for all charts
+used in the proof, Theorem~\ref{thm:threecost}
+holds with $E_2$ in place of $E_3$, under A and S.
+\end{corollary}
+\begin{proof}
+The degree $D$ of the original rows is at most
+$\mathcal B_1$ by Lemma~\ref{lem:oneframe}.
+For the second test take the normal field of the
+slot projectors, of degree at most $r!$ up to
+increasing $r$ by one. Their absolute heights here
+cost at most $\mathcal B_1 b_0$. Indeed a real slot
+is computed by projecting the sampled $W$ to its
+absolute block. Take bases there by minors, transport
+their entries by conjugation, and invert the matrix
+of all slot bases. Heights are preserved by conjugation
+and the last minors use only polynomially many entries.
+A power basis or the monomial discriminant estimate
+of Section~\ref{sec:expshape} in the projector field
+now gives the same log discriminant budget.
+In the translated chart the
+singular space is the sum of the real slots. Its
+generators in the rational orthant can be taken by
+minors there. Their projections and the polar rows
+are over that same field. One may use complex rows
+with their conjugates in pairs, or adjoin $i$ to
+take real and imaginary parts. For a normal field
+containing the rows all weights are available at
+every place. The full projection thus suffices,
+with total saving at least one by the telescoping
+argument and the convention on the largest clock.
+
+In both tests $W_*\le\mathcal B_2$ and $L\le
+\mathcal B_1 b_0$. Take the list of all integral
+rows up to \eqref{eq:placecut} \emph{before}
+choosing the avoiding multiplier. The list works
+simultaneously for every choice of projection and
+field satisfying the bounds. Its logarithmic size
+is at most $\mathcal B_2 b_0$, so \eqref{eq:placeheight}
+after grid avoidance has the same budget by the
+proof of Corollary~\ref{cor:quarter}. Only actual
+boxes in that proof need to pass, not arbitrary
+points satisfying the product inequality. The
+remaining cost calculation is unchanged.
+\end{proof}
+
+For a single exponential the same substitution
+works if at both tests
+$(k+1)\log(2+kd)=O(\log(r+2))$ and
+$\delta^{-1},d\le(r+2)^{O(1)}$, with the indicated
+bounds on $D,b$. The field condition for the first
+test of the corollary has not been established in
+general. In particular, positive saving for the
+original real rows does not imply it by linear
+algebra alone.

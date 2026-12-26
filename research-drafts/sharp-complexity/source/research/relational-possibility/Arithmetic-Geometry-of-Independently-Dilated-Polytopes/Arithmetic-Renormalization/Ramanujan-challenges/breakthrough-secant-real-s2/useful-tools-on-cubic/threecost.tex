@@ -1,0 +1,263 @@
+\tools{A three-exponential upper bound and a precise remaining test}
+\label{sec:threecost}
+
+\begin{theorem}[The cost of a frame]\label{thm:threecost}
+Assume S and the frame bound of Lemma~\ref{lem:oneframe}
+with a constructible majorant $D$. Let $L$ be the total
+input length and $r$ the recession rank. Put $k=r$ in
+general. On the promise that the leading cubic is nonnegative
+on the recession cone use the sharper
+$k=\min(r,\lfloor3q/2\rfloor)$, where $q$ is the parameter
+of Section~\ref{sec:mergedmap} (zero if the lattice set is
+empty). For an absolute $C$
+a nondeterministic time bound for cubic integer threshold is
+\begin{equation}\label{eq:onetower}
+         2^{(r+2)^C} D(k)^{(k+2)^C}(L+2)^C.
+\end{equation}
+One may always use $r$ in place of $k$. The value with
+statuses takes deterministic time of the same form with
+an ordinary $\mathsf{NP}$ oracle. Under A and S we can
+take the time to be
+\[
+       2^{(r+2)^C} E_3((k+2)^C) (L+2)^C,\qquad
+                    E_3(t)=2^{2^{2^t}} .
+\]
+\end{theorem}
+
+\begin{proof}
+A point, a whole chart or an array on a chart suffice.
+First consider bounded-below instances with a lattice point.
+Clear denominators. Enter a chart of dimension at most
+$r$ by Theorem~\ref{thm:NP5}. Run the reduction to
+dimension at most $k$ of \cite[One reduction in unrestricted
+dimension]{newbudget}, stopping before the extra
+three-dimensional step. This is an existence argument
+for a short chart containing a minimizer. In its size proof
+use dimension $r$ after the first chart and keep the
+original ambient coordinate map for composition at the end.
+The initial cost is polynomial in $L$ and every subsequent
+operation is a minor calculation, degree-three substitution
+or fixed-block real elimination on at most polynomially many
+variables and inequalities in $r$. The coefficient bit
+cost multiplies by $\mathcal B_1$ at most polynomially
+many times in $r$, as in Section~\ref{sec:oneframe}.
+Thus the new chart has budget $\mathcal B_1(L+2)^{O(1)}$.
+The parameter does not have to be computed to verify
+any certificate. If its value is wanted for the time
+cutoff, see below.
+
+Now apply Lemma~\ref{lem:oneframe} in dimension $\le k$,
+taking $D(0)\ge2$. With room for absolute powers let
+\[
+              b_*=\mathcal B_1 D(k)^{(k+2)^{O(1)}}
+                                      (L+2)^{O(1)} .
+\]
+Composition into the original ambient space stays within
+this budget. Guess a feasible lattice point directly or
+a chart with integral anchor and columns, verifying the
+anchor against the original inequalities and the columns
+against the recession inequalities. In the latter case
+allow a constant chart with no slots by direct evaluation,
+and otherwise use the following checks in chart coordinates.
+
+\begin{enumerate}
+\item Guess the field $K$ of degree $d\le (k+1)!$,
+a stable order $R$, an embedding, the group action and
+the data of \eqref{eq:onearray} apart from the actual
+$\alpha$'s. Check the presentation as in
+Theorem~\ref{thm:globalcost}. The maximal order always
+has a basis in the budget, by using the trace dual of
+a power order, so that all the $\alpha$'s can be taken
+in $R$. The action on the triples is a guessed finite
+permutation action. Check the properties used in
+Lemma~\ref{lem:orbitexpand} and the equivariance of
+the coefficients. In particular the real slot columns
+are indeed real. There are at most $k$ slots.
+
+\item With independent variables on the slots and each
+product prescribed, check that the substituted objective
+is constant of rational value at most the threshold.
+Eliminate one variable per triple by the product relation
+and compare Laurent coefficients. There are polynomially
+many terms in the expanded cubic. For the lattice
+condition replace each inverse by the product of the other
+two entries divided by $c_b$ and check a common positive
+integer denominator $M$ placing the coefficients of
+$MX$ in $R$. On the proposed residues of the entries
+modulo $MR$, check $MX\equiv0\bmod MR$. Equivariance
+and $R\cap\Q=\Z$ suffice. These checks do not require
+the geometric origin of the presentation.
+
+\item Guess the groups, references and ratios from
+Theorem~\ref{thm:classreturn}. The ratio height overhead
+there is at most $\mathcal B_1$, so their field coordinates
+fit the budget by the trace pairing. Check
+\eqref{eq:layerwalls} directly. Scale all required
+strict lower bounds to one, translate them, split
+free variables and add slacks. A feasible system
+has a basic solution on independent columns, obtained
+by minimizing the number of positive entries.
+It has coordinates in the same field of bits within
+$b_*$ by determinants. Guess the bases and check
+the inequalities by real algebraic arithmetic.
+No elimination over a field of logarithms is needed.
+
+\item Verify existence of integral nonzero entries in
+$R$, their equivariance, positive real signs, residues,
+products and exact reference ratios. These are the
+monomial and sign requirements of Section~\ref{sec:chains}.
+We include the size bound when the degree varies.
+The absolute norms cost at most $b_*$ bits, since the
+product of the absolute norms in a triple equals
+$|N_{K/\Q} c_b|$ and each factor is a nonzero integer.
+The exact identities use exponents bounded by three
+in absolute value. Equivariance is an identity between
+one conjugate and one entry. Use one variable per slot.
+\end{enumerate}
+
+For the last check, the proof of Lemma~\ref{lem:balance}
+produces a solution with all conjugate log magnitudes
+at most $\exp(b_*)$, allowing the changes of constants
+in $b_*$. Indeed the log covolume, log norms of the
+Minkowski choices and log number of ideals to compare
+are polynomial in $d,k$ and the bit budget, using the
+Hermite count $(2I)^{O(d^2)}$ for index at most $I$.
+The log space before the extra equations is a sum
+of copies of the mean-zero space on the archimedean
+places. It has a rational basis of small integer vectors,
+for example coordinate differences with the place weights
+cleared. An independent list stays independent after
+errors of the Minkowski size by choosing a step of
+log at most $b_*$, using minors. For projection to the
+kernel of the equations, take the characteristic
+polynomial of $\sum_n A_n^* A_n$ on the full space,
+remove powers of the variable, and clear the nonzero
+constant denominator. The dimensions are at most
+$kd$ and each operator is an integral sum of
+permutations with polynomially bounded coefficient
+sum in $k,d$. All resulting operator coefficient
+bits are polynomial in $k,d$. The projection preserves
+the mean-zero space. The nonzero singular values
+needed for the distance to the kernel have inverse
+bounded by $\exp((kd+2)^{O(1)})$ by the same minor
+bound. Extra powers enforcing signs, roots of unity and
+residues have logs at most $b_*$, by the argument in
+Section~\ref{sec:expsign}. These estimates give the
+asserted log magnitude bound.
+
+Thus the common dyadic chain has length $\le b_*$.
+The right sides of the squared readings along it,
+the step multipliers and the ideal and residue
+coordinates cost $\le b_*$ bits by \eqref{eq:dyad}.
+Equation~\eqref{eq:phasecheck} uses just the final
+multiplier for signs. The checks on a step take
+polynomial time with absolute exponents in the written
+size by rational and univariate polynomial arithmetic,
+Hermite reduction and linear algebra. This proves the
+cost in \eqref{eq:onetower}. A successful verifier
+gives genuine points by Theorem~\ref{thm:classreturn}.
+Conversely both lemmas used to bound the guess apply
+to a minimizer in the selected chart.
+
+For unbounded instances use the unconditional certificate
+in the proof of Theorem~\ref{thm:param}. Equivalently
+one may use the witness from \cite{unbcost} on a
+single chart of dimension at most $r$. For the promised
+refinement, the time cutoff must also apply on rejecting
+paths. Enumerating faces by at most $r$ independent
+equations could cost $L^{O(r)}$ for many walls.
+The following small preliminary certificate suffices.
+Start with a short feasible lattice anchor, available
+on every nonempty instance by the monoid chart rule.
+Permit $k'=0$ directly. For $k'>0$ guess one face and
+a real algebraic zero in its relative interior giving
+parameter at least $2k'/3$. Work in the recession span
+of dimension $r$. Check the face equations, relative
+interior and vanishing by substitution, with the span
+of the face computed by rational linear programming.
+Under the promise its zero span is the kernel of the
+polar at the supplied point within that face span, by
+\cite[The parameter and the transition]{newbudget}.
+Expand a kernel basis in the field basis to get the
+rational envelope and check the dimension difference.
+By real algebraic sampling \cite{bpr} in $r$ variables
+at bounded degree the coordinate field degree and bit
+lengths of a sample, if needed, are at most
+$\mathcal B_1(L+2)^{O(1)}$. Here one uses a bound on
+one sample, independent of the number of sign conditions
+to enumerate. The next argument
+gives this directly for the required face. Once verified, the path is allowed
+the budget for $k'$ only. The maximum possible is
+$k$ and is attainable on nonempty instances.
+
+For clarity, one can see the small sample assertion
+without a multiple sign-condition bound. Work over the
+rational span of the face with only its tight equations
+imposed. The system $\nabla C=0$ there involves at
+most $r$ quadratic equations. If a zero in the relative
+interior exists, the real solution set of this system
+is exactly the required subspace. Choose a spanning
+tuple of up to $r$ solutions of maximal rank by
+single-system sampling with a nonzero minor. At most
+$r^2$ variables and polynomial degrees in $r$ suffice.
+The resulting subspace is over one field within the
+stated budget. In it the remaining strict linear
+conditions have a point of the same budget by scaling
+and the basic solution argument above. An empty list
+of strict conditions allows the origin.
+
+Binary search for the value uses
+Theorem~\ref{thm:valuebits}, integer feasibility and
+an unboundedness query first. With an $\mathsf{NP}$
+oracle one can maximize $k'$ in the preliminary test
+when using the refinement. Then unroll each threshold
+verification into satisfiability within the stated time,
+increasing $C$ as needed.
+
+Finally, under A, take the normal closure of the field
+of the geometric sample together with the projectors.
+Its degree and log discriminant are bounded respectively
+by $\mathcal B_2$ and $\mathcal B_2 b$ at chart bit cost
+$b$. This follows from the field and minor bounds in
+Section~\ref{sec:expshape}. Theorem~\ref{thm:Aframe}
+therefore gives $D(j)=E_3((j+2)^{O(1)})$ in dimension
+at most $j$. Substitution proves the last assertion.
+\end{proof}
+
+\begin{corollary}[What would close the unrestricted gap]\label{cor:oneframe}
+Assume S. If the frame in Lemma~\ref{lem:oneframe} has
+$D(j)\le2^{(j+2)^{O(1)}}$, threshold is
+$\mathsf{NEXP}$-complete, parity of a finite integer
+minimum is $\mathsf{EXP}^{\mathsf{NP}}$-complete,
+and every $\mathsf{OptEXP}$ function is realized
+as the negative of a finite minimum. Maximization of
+the nonnegative output on accepting branches suffices
+to compute the finite value by an affine change.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:onetower} with $k=r$. For the maximum
+of branch outputs, clear the rational denominators
+and take an explicit integer $H$ larger in magnitude
+than all possible finite values at this input size by
+Theorem~\ref{thm:valuebits}. On the promise of a
+finite minimum guess $a\in[-H,H]$ and output $H-a$
+on an accepting threshold verification at $a$.
+The hardness and exact realization are the reductions
+of \cite{newbudget}. None of those reductions needs
+a frame hypothesis.
+\end{proof}
+
+\flag{Where a full exponential still enters.}
+Even if the normal closure in the last step were of
+singly exponential degree, \eqref{eq:singlebound}
+would give $D$ doubly exponential. In that case
+the proof of Theorem~\ref{thm:Aframe} works with
+$\mathcal B_1$ in place of $\mathcal B_2$ and
+$\mathcal B_2$ in place of $\mathcal B_3$.
+One has to improve the relevant arithmetic estimate
+or change the geometric use of a frame to get the
+hypothesis of Corollary~\ref{cor:oneframe}. Conversely,
+no estimate on how soon an orbit of units first
+enters a prescribed open set is needed for that
+corollary. The distinction matters when trying to
+bound the size of an actual optimizer.

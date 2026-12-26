@@ -1,0 +1,151 @@
+\tools{Two product tests with an absolute exponent}
+\label{sec:constantproduct}
+
+The denominator and tolerance in an orbit test can be
+expensive when the rank grows. For the pencils in
+Lemma~\ref{lem:oneframe} we can now avoid the orbit
+comparison itself, including on the part with lower
+terms. We specify the products for which arithmetic
+is still required.
+
+\begin{theorem}[Before normalization]\label{thm:constantproduct}
+Use the projected tube \eqref{eq:proj} on the rational
+sum of all untranslated summands, when nonempty. Write
+$H=\max(2,\|X\|_\infty)$ in its lattice coordinates.
+There is a finite list of bases of real algebraic
+affine readings, independent of $X$, with independent
+linear parts, such that for each point some basis satisfies
+\begin{equation}\label{eq:constantproduct}
+                      \prod_i|L_i(X)|\ll H^{-1/2}.
+\end{equation}
+After removing the untranslated part by slicing, the same
+statement holds on any rational orbit that has no absolute
+summand of the three-slot type. For the latter test on
+the pure translated chart one may center rationally.
+\end{theorem}
+\begin{proof}
+The projected equation \eqref{eq:tightcentre} holds
+on the first sum by separation from its complement as
+in \eqref{eq:affsplit}. On the pure translated chart
+it holds on the entire singular space.
+Keep nonzero projected directions $q_j$, order their
+$s_j=1+t_j$ decreasingly, set $s_{m+1}=1$ and write
+\[
+ U_j=\Span(q_1,\ldots,q_j),\qquad
+             a_j=\dim U_j,\qquad r_j=\operatorname{codim} K(U_j).
+\]
+Take $a_0=r_0=0$. For each $j$ take $a_j-a_{j-1}$
+greedy axial readings as in \eqref{eq:rows}. They cost
+$O(s_j)$ each, including the contributions of dependent
+later rays. Take $r_j-r_{j-1}$ new independent rows of
+the matrix of $H_{q_j}$ applied to $X-a_V$. They cost
+$O(s_j^{-1/2})$ each by positivity and the bounded
+remainder. The rows kill the whole axial space, so the
+greedy systems are independent together. Complete the
+normal rows among the annihilators of the final axial
+space and use the bounded remainder on the additional
+rows. If there are no projected directions the point
+is bounded. Otherwise the product is at most a constant
+times
+\begin{equation}\label{eq:constanttel}
+ \prod_{j=1}^m s_j^{a_j-a_{j-1}-(r_j-r_{j-1})/2}
+     =\prod_{j=1}^m(s_{j+1}/s_j)^{e(U_j)/2}
+     \le s_1^{-1/2}.
+\end{equation}
+Indeed every nonempty prefix has $e(U_j)\ge1$ by
+Theorem~\ref{thm:tightpolar}, since otherwise it would
+exhibit an excluded summand. Now $H\ll s_1$.
+
+For the remaining orbits, suppose one
+absolute summand in such an orbit has the three slots
+of Theorem~\ref{thm:triple}. Transport them to any other
+summand in its Galois orbit. They are still permuted by
+the stabilizer. Complex conjugation fixes at least one
+of the three. The fixed space is a real singular space,
+hence lies in the singular flat there. At a suitable
+vector of that slot the polar has kernel exactly that
+slot by the transported nonsingularity. The flat is
+therefore equal to the slot. Two fixed slots are impossible
+by the same argument. This identifies the real slot and
+gives the stated structure on the whole orbit.
+\end{proof}
+\subsection{The price of one relation}
+
+Let $D(j)\ge2$ be nondecreasing and constructible.
+Use the rational lattice presentations in the proof of
+Lemma~\ref{lem:oneframe} with a current chart of dimension
+at most $j$ and bit cost $b\ge2$. A projected dimension
+may be smaller. Make the following request for an integer
+point $X$, with $H=\max(2,\|X\|_\infty)$.
+\begin{enumerate}
+\item On the ordered bases of Theorem~\ref{thm:constantproduct}
+use $\xi=(1,X)$, homogenizing the affine rows and adding
+time. Allow also the homogeneous version on the rationally
+centered pure part after clearing denominators.
+\item On the separate blocks of the normalized chart use
+the homogeneous rows of Theorem~\ref{thm:hermitianproduct}
+together on the integer vector $\xi=X$. Use the projected
+generators of the enlarged product cone as in
+Lemma~\ref{lem:oneframe}. The row choices precede the
+choice of normalization radius.
+\end{enumerate}
+For each of these independent systems at $\log H>D(j)b$
+ask only for
+\begin{equation}\label{eq:quarter}
+ \prod_i|L_i(\xi)|\le H^{-1/4}
+       \ \Longrightarrow\
+       \exists\,0\ne y\in\Z^{\dim\xi},\quad y^t\xi=0,\quad
+                         \log(2+\|y\|_\infty)\le D(j)b .
+\end{equation}
+Only the specified families are needed. The product can be zero.
+
+\begin{corollary}[A fixed exponent suffices]\label{cor:quarter}
+The conclusions of Lemma~\ref{lem:oneframe},
+Theorem~\ref{thm:threecost} and Corollary~\ref{cor:oneframe}
+hold with \eqref{eq:quarter} as the entire frame input.
+In particular, under S a bound $D(j)\le 2^{(j+2)^{O(1)}}$
+in these two tests suffices for the complexity conclusions
+of Corollary~\ref{cor:oneframe}.
+\end{corollary}
+\begin{proof}
+For the first call the implied constant in
+\eqref{eq:constantproduct} has logarithm at most
+$\mathcal B_1 b$ by the geometric estimates of
+Lemma~\ref{lem:oneframe}. These are just minors,
+changes of coordinates, polar entries and the incoming
+tube bounds. A conic representation uses at most the
+chart dimension in generators. Projecting the original
+lattice onto a rational direct summand gives a full
+lattice there. Thus for $\log H$ above $O(\mathcal B_1 b)$
+we can apply \eqref{eq:quarter}. A relation pulls back
+to a proper rational slice. A time-only row cannot vanish
+at time one. Small height gives coordinate layers of
+the required cost. This removes every failing chart or
+reduces its dimension. Every surviving chart is translated
+with all the indicated triples.
+
+At the second call the product estimate is $C/H$ by
+Theorem~\ref{thm:hermitianproduct}. Form the list of all
+candidate rows in \eqref{eq:quarter} \emph{before}
+choosing the multiplier, including fixed lattice changes.
+Its logarithmic cardinality is at most
+$\mathcal B_1(D(j)+1)b$. Use the same grid avoidance
+as in Lemma~\ref{lem:oneframe}. The resulting $\log C$
+is at most $\mathcal B_1(D(j)+1)b$, since all tube
+constants are raised only to powers polynomial in the
+dimension. The avoidance leaves just the small height
+case or $H^{3/4}<C$. The zero point is already bounded.
+The estimates on the representative, the cut recursion
+and the certificate verification are unchanged.
+\end{proof}
+
+Classical Schmidt gives a qualitative finite list for
+these products. T gives effectiveness by the determinant
+consequence of Lemma~\ref{lem:frame}, and A gives the
+budget of Lemma~\ref{lem:Arow}. The latter still incurs
+the normal field and dimension costs in
+\eqref{eq:singlebound}. Fixing the exponent alone does
+not give the desired singly exponential estimate.
+For example, the exponent $3k+70$ in that formula
+still grows with the dimension. The new point is the
+restricted arithmetic question at a fixed power.

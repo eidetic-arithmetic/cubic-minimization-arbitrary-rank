@@ -111,3 +111,8 @@ Public archival drafts added 25 December 2026; the dated manuscripts and formal 
 ## December 26, 2026 — dated research-draft continuation
 
 - [Computable transverse integer-row cover](research-drafts/computable-transverse-row-cover/README.md) — original dated source, exact proof notes, finite verification and scope limits.
+
+## December 26, 2026 — further dated research drafts
+
+- [Rank-six height inputs and triangular shifts](research-drafts/rank-six-height-and-triangular-shifts/README.md) — exact original proof drafts, research dates and computational scope.
+- [Sharp complexity of integer cubic threshold and value](research-drafts/sharp-complexity/README.md) — exact original proof drafts, research dates and computational scope.

@@ -1,0 +1,289 @@
+\tools{The remaining quantitative input is just a frame}
+\label{sec:oneframe}
+
+We turn the single-array argument into a bound on
+unrestricted threshold. Use $\mathcal B_j$ as in
+Section~\ref{sec:explicitframe}. A bit budget below
+means a bound on \emph{each} of the indicated bit
+lengths and logarithmic heights. The number of
+guessed data will also be controlled. The following
+separation of costs is useful.
+
+\begin{lemma}[From integral frames to a single array]\label{lem:oneframe}
+Suppose one has the following bound in chart dimension
+at most $r$, at incoming rational bit size $b\ge2$.
+Use the centered affine rows of the gap argument,
+in the projected lattices of Section~\ref{sec:translate}
+and on individual rational sums of blocks, also for
+the enlarged cone after normalization. There is a
+bound $D(r)b$ for the bits of a proper integral
+affine equation or for the log of the factor in the
+frame, at tolerance
+\[
+                      \delta=1/(10^5(n+1)^6)
+\]
+in dimension $n$. One may use the equation alternative
+separately for each point. In the normalized case the
+row choice uses the original generator list projected
+onto individual blocks, independently of the enlarged
+remainder bound. Require the bound for all lattice
+points. Assume $D(r)\ge 2$ is nondecreasing.
+
+Then, for a finite minimum on a chart, there is either
+an ordinary minimizing point, or a feasible integral
+chart and a single array of the type in
+Theorem~\ref{thm:classreturn}, with the following
+bounds. For some absolute $c$, write
+\[
+                   B=\mathcal B_1 D(r)^{(r+2)^c} b .
+\]
+The ordinary point in the first alternative has at
+most $B$ bits per coordinate. In the second the
+chart entries, $p,v,c_b$, residue moduli and residues
+have budget $B$. The common normal field has degree
+at most $r!$ up to replacing $r$ by $r+1$, and its
+log discriminant and presentation have budget $B$.
+The norm and log comparability hypotheses of
+Theorem~\ref{thm:classreturn} hold with this $B$ for
+an array giving the minimum and a strictly positive
+real slot sum. Individual entries $\alpha$ are
+\emph{not} subject to this bit bound.
+\end{lemma}
+
+\begin{proof}
+We specify the size changes in combining the geometry
+of Sections~\ref{sec:boundary}--\ref{sec:reflect}
+with the one-representative argument of \cite{newflags}.
+
+\subsection{Geometry before the frame}
+As long as we are on an integral orthant, restart at
+a preferred minimizer, using the origin for the
+incumbent. At a step use $b$ for the current bit
+size. The bounds on the remainder, directions,
+centers, and rational envelopes before a frame
+cost at most $\mathcal B_1 b$. For the remainder
+one may use the wall-or-distance statement in
+\cite{newflags} as in \cite[reduction to a rational
+envelope]{newbudget}. Quantify one bound on a real
+relaxation of polynomial description in the dimension.
+A positive direction and a spanning tuple for the
+space of positive directions can be specified by
+at most $r$ directions and linear algebra. There
+are an absolute constant number of quantifier blocks.
+Fixed-block real elimination gives degrees at most
+$\mathcal B_1$ and log coefficients at most
+$\mathcal B_1 b$. A univariate root bound gives
+the same budget on the logarithm of the cutoff.
+A sample positive direction gives $W$ by a kernel
+and $U$ by the restriction of the quadratic to $W$.
+All these operations, including the common center by
+linear equations, are in a field of degree at most
+$\mathcal B_1$. Rays of $U$ in the orthant and of
+$W$ in the homogeneous case use minors there.
+An annihilator over $\Q$ uses expansion in a field
+basis. If the envelope is proper, or the radical
+nonzero, or a bounded coordinate is available,
+perform the ordinary cuts.
+
+Otherwise the hypotheses for the centered tube hold.
+One can require any prescribed depth in the orthant
+by cutting off bounded coordinate layers. In particular
+if $d>0$ is the chosen interior zero direction and $u$
+the bounded-distance approximation to the point in $U$,
+then $u-sd\in U\cap\R_{\ge0}^n$ at depth exceeding the
+distance bound plus $s\|d\|$. The derivatives in these
+directions are globally nonnegative by recurrence and
+the full rational envelope, as in \cite[decision
+procedure]{newflags}. If the minimum of the derivative
+in direction $d$ is positive, it bounds $s$ using the
+bounded remainder. Otherwise stationarity and positivity
+on both sides of $d$ in $U$ give the common center.
+The width bound $H_u(e)\le B_0$ in the centered tube
+then follows by subtraction. All inverse positive
+quantities used here are controlled by the same
+algebraic height estimates. The projected tubes and
+the separate block projections of the generators add
+only the centroid projectors. They can be computed
+over a normal field of degree at most $r!$ as in
+Section~\ref{sec:expshape}. The compositum with the
+sample field still has degree at most $\mathcal B_1$.
+In particular the log costs for nonzero singular
+values, inverse bases, traces and positive eigenvalues
+of sums of forms are at most $\mathcal B_1 b$.
+A conic presentation needs at most $r$ generators,
+so this bound need only hold for each choice.
+
+\subsection{The rational orbit dimension check}
+Use the frame on the sum of untranslated blocks,
+and then, when the polynomial is a translate, on
+each rational orbit requiring the splitting test.
+We recall \href{\newflag/cubic-flags/orbit-rank.tex}
+{the orbit dimension argument} of \cite{newflags}.
+Take the largest gap from Section~\ref{sec:gap}.
+At large enough $T$, with all fixed log costs at
+most $b'$ including the loss factor and log tube
+bounds, one can arrange a gap of at least
+$1/(2n)$ in base-$T$ exponents, by requiring
+$\log T>(n+1)^{O(1)}b'$. Here $T$ is the projected
+height, and the trace comparison permits changing
+to the largest coefficient scale. Insert the integral
+frame and in the affine case the integral base point.
+The resulting rational polynomial $P$ has coefficient
+norm at most $T^{7\delta}$, and its degeneration $P'$
+is within $T^{-1/(4n)+7\delta}$, by
+\eqref{eq:rows}--\eqref{eq:gap} and the affine
+calculation of Theorem~\ref{thm:translate}. Its
+rational denominator has log at most $b'$.
+
+The dimension of the affine orbit is the rank of the
+columns $\partial_iP,X_j\partial_iP$, at most
+$n^2+n$. For the linear orbit just use the latter.
+A maximal nonzero minor for $P$ is at least
+$\exp(-(n^2+n)b')$ in absolute value. The change
+under this perturbation is at most
+\[
+       \exp(O((n+1)^2\log(n+1)))
+                 T^{-1/(4n)+7(n^2+n+1)\delta}
+\]
+by expansion and multilinearity. Thus the rank
+cannot drop. Since every orbit in the boundary has
+smaller dimension, the two polynomials are equivalent.
+This proves the same alternatives as the earlier
+gap test but uses only the displayed tolerance.
+If all least eigenvalues are bounded above, use
+Lemma~\ref{lem:again} to contradict the active
+positive block. That argument applies also with
+the upper bound included in $b'$.
+Consequently the cuts and log box bounds here cost
+at most $\mathcal B_1(D(r)+1)b$ before normalization,
+or that quantity plus a polynomial multiple of the
+new log tube bounds after normalization.
+
+The first test excludes the untranslated blocks by
+the affine splitting argument. For an orbit still
+needing a cubic splitting, an active summand supplies
+one by Lemma~\ref{lem:unip} and Theorem~\ref{thm:triple}.
+Its real singular slot must be its part of $W$,
+because that part is the whole real singular locus
+there and the positive split has kernel precisely its
+axis. More explicitly the axis lies in the real
+singular locus, and all real singular vectors have
+zero value on the positive polar, so lie in the
+axis. All blocks are real as in \cite[conjugate
+splittings]{newflags}, since the positive interior
+polar would vanish on both members of a nonreal
+pair and $B(W,W,V)=0$ excludes such a summand.
+The three conjugate slots per block now give the
+unique array needed here. Their projections are
+permuted on at most $r$ letters. Use the actual
+projectors onto the slots along the other slots.
+The field they generate is normal of degree at most
+$r!$ with the indicated height bounds, by the field
+calculation of Section~\ref{sec:expshape}.
+
+\subsection{Moving every normalized cut back at once}
+At this point $f$ in chart coordinates is a rational
+translate of the pure cubic, $U=W$, and the center
+can be replaced by this rational translation $p$.
+Use the original integral lattice for the normalized
+point, clearing fixed denominators as below. On the
+enlarged product cone generated by separate projections,
+form the list of \emph{all} nontrivial integral
+affine equations with the bit bound of the normalized
+frame, including coordinate changes of the lattice
+if necessary. Its cardinality $N$ satisfies
+\[
+                     \log(2+N)\le\mathcal B_1(D(r)+1)b.
+\]
+This list is independent of the tube radius. We
+only use it in an existence proof. If $x-p$ lies
+on such a hyperplane, translate that cut back to
+the chart. Otherwise write $P_0$ for the product
+of the left sides, so $P_0(x-p)\ne0$.
+
+Take depth sufficient that every least eigenvalue
+$\mu_b(u)$ is at least one. On the product of slot
+fields, of total degree at most $r$, take a Minkowski
+box of radii $\mu_b^{-1/2},\mu_b^{1/4},\mu_b^{1/4}$
+in each triple. Every separate field has volume
+bounded below up to dimensional constants because
+it consists of full triples. Apply the second theorem
+of Minkowski separately in each integer ring, then
+combine full independent lists supported in the
+individual fields. The lower bound on a first
+minimum uses the integral norm in that field. A
+dilation with log at most $\mathcal B_1 b$ suffices.
+
+Use $\rho$ for the equivariant linear action on the
+slots. Set $\alpha=q\theta^2$ with $q$ a positive
+integer of log at most $\mathcal B_1 b$ clearing
+the denominators of the projectors together with
+the translation. Choose $\theta$ an integral
+combination of the listed vectors with coefficients
+between zero and $2N+2r+1$, avoiding zero field
+components and ensuring
+\[
+                P_0(\rho(\alpha)(x-p))\ne0 .
+\]
+The polynomial to avoid has degree at most $2N+r$
+after multiplication by the field norms of $\theta$.
+It is nonzero since over the reals one can use
+$\theta=q^{-1/2}$ in every entry. This is exactly
+the grid argument of \cite[small representatives]{newflags},
+now allowing the number of exceptional equations to depend
+on $b$. Its log cost remains $\mathcal B_1(D(r)+1)b$.
+The choice of $q$ gives $y=\rho(\alpha)(x-p)$
+integral by equivariance.
+
+Write $B_1=\mathcal B_1(D(r)+1)b$, allowing increases
+of the absolute exponent in $\mathcal B_1$.
+The real multiplier is bounded by $\exp(B_1)/\mu_b$,
+the complex modulus by $\exp(B_1)\sqrt{\mu_b}$.
+Thus each product $c_b$ is a nonzero algebraic integer
+with all conjugates bounded by $\exp(O(B_1))$. This
+also bounds the log norms of the elements and gives
+the reverse bounds on the multipliers up to changing
+$B_1$, by the integral norm. The transformed tube has
+bounded remainders, polar energies and least eigenvalues
+with log bounds $O(B_1)$, since each energy is multiplied
+by $c_b>0$. Apply the already specified normalized
+frame on its fixed enlarged cone. No listed equation
+can hold, so the height bound gives $\log(2+\|y\|)\le
+\mathcal B_1(D(r)+1)b$. This step did not enlarge
+the list again.
+
+Use the slot projections of $y$ as $v$ in
+\eqref{eq:onearray}. The real slot sum is strictly
+positive at sufficient original depth because the
+nonreal part of the original point and the center
+are bounded. Within an orbit the $\mu_b$ are comparable
+with log ratios at most $\mathcal B_1 b$ by the
+common-growth argument of \cite{newflags}. Indeed
+the subgroup centralizing conjugation on the slots
+acts transitively on the blocks of that orbit, by
+the translation calculation in Lemma~\ref{lem:orbitexpand}.
+It fixes the equations of $W$ in row reduced form,
+hence fixes each normalized extreme ray of the cone
+in $W$. Thus ranks of every prefix of their positive
+polar sums agree throughout the orbit. In descending
+coefficient order the first positive definite prefix
+occurs at the same step. The least eigenvalue is
+comparable to that last coefficient by testing a
+unit vector in the preceding kernel for the upper
+bound and using positivity for the lower bound.
+This proves the required log comparability for
+$1/\alpha_{b0}$. Clear the denominators in the
+formula for $X$ using the products $c_b$ for the
+inverse entries. The modulus and order basis costs
+satisfy the same budget.
+
+Every actual cut reduces the chart dimension and
+uses the original optimization problem on the slice.
+Use the monoid chart rule on it, increasing the bit
+size by at most a polynomial in $r+1$ times the bit
+size of all slice data by minors and integer linear
+algebra. There are at most $r$ cuts and only polynomially
+many successive budget multiplications at each stage.
+Taking maxima over alternative orders or subspaces
+does not affect this estimate. This proves the lemma.
+\end{proof}
