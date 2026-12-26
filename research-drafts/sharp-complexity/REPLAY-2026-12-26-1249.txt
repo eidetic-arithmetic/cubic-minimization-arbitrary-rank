@@ -1,0 +1,7 @@
+Fresh assertion-enabled replay, 26 Dec 2026 UTC; pinned Math 5c4d7833eec64c3614aa95c1365febabb65be841. All source inputs verified byte-for-byte (Git blob identity), then executed in memory with Python -B, no source edits. Finite checks only.
+
+complexity-next/drift26/check_one_row.py: exit 0
+655360 quotient tests, 22 exact equalities
+292 addresses including endpoints and zero
+6 packed products, 728 corruptions excluded
+336 cleared congruences on a mixed repeated pivot

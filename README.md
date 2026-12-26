@@ -124,3 +124,8 @@ Public archival drafts added 25 December 2026; the dated manuscripts and formal 
 - [Single and simultaneous witness peak laws](research-drafts/infinity-and-finite-search/README.md)
 
 All exact source proofs, dated provenance and freshly replayed finite checks. See each guide for hypotheses and remaining limitations.
+
+## December 26, 2026 UTC — later prime-height and arithmetic-complexity proofs
+
+- [Prime tails, oscillation and fixed-grid edge restrictions](research-drafts/rank-six-height-and-triangular-shifts/README.md#december-26-2026-utc--prime-tails-oscillating-visits-and-fixed-grid-edge-obstructions): prime-denominator visits through exponent 25/6 for the specified shifted triangle using the cited arithmetic/character input, and exact upper bounds on fixed polynomial quotient exponent and specific edge branches. General classical fixed-grid rank six remains open.
+- [One congruence and fixed polynomial pivots](research-drafts/sharp-complexity/README.md#december-26-2026-utc--the-one-row-obstruction-and-short-fixed-pivots): reduction to cubic unboundedness and exact short-remainder criterion, not a general PSPACE upper bound. Q1 conditional threshold/value scope remains distinct from expanded optimizer output length.

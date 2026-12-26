@@ -1,0 +1,43 @@
+Fresh assertion-enabled replay, 26 Dec 2026 UTC; pinned Math 5c4d7833eec64c3614aa95c1365febabb65be841. All source inputs verified byte-for-byte (Git blob identity), then executed in memory with Python -B, no source edits. Finite checks only.
+
+six-next/dec26/check_big_visit.py: exit 0
+prime, pairwise gcds, height, cost and determinant passed
+residual reconstruction moduli 71560999945801274288598536869536827734198907946317722644660716325853319721518053189338601696008487335897111724393682860755097499171449549371251576890823040 28667188468733656046939927050407874159813631387756886495681396492767962568556527958815943822479791001811514549665479902097655178419597449549547378341027321760
+mixed residual -17772636119439158183847394724993062153317737370718852391256818739533761303828686
+
+six-next/dec26/check_conic_residues.py: exit 0
+Verified the conic gradient, double contractions and three pairs of constraints.
+
+six-next/dec26/check_fixed_converse.py: exit 0
+Identity passed, characteristic polynomial: x**2*(x + 2)*(3*x - 10)/3
+
+six-next/dec26/check_fixed_determinants.py: exit 0
+Rank-one reconstructions: 10702 with shared u,v factors: 7040
+
+six-next/dec26/check_fixed_mixed.py: exit 0
+Characteristic polynomial: x**2*(9*x - 2)*(27*x + 2)/243
+Integral product, parametrization and three strict margins passed.
+
+six-next/dec26/check_fixed_prime.py: exit 0
+Reduced fractions, additive denominator tuples: 64 1210
+Short combinations tested through denominator 300.
+Rank-six tail through every exponent below 4 + 1/12
+
+six-next/dec26/check_oscillation.py: exit 0
+Rank 5: singularity, Hessian bounds, shift obstruction and linear term verified.
+Rank 7: singularity, Hessian bounds, shift obstruction and linear term verified.
+
+six-next/dec26/check_prime_factors.py: exit 0
+local probabilities passed
+band inequalities passed
+unimodular elimination passed
+
+six-next/dec26/check_prime_grid.py: exit 0
+scales and caps: 2/45 2/33
+full dual paired
+
+six-next/dec26/check_prime_quarter.py: exit 0
+Verified the quotient factors and the rank-eight obstruction.
+2 summands, 344 equal sums, 156 possible encoded tuples
+3 summands, 17964 equal sums, 6594 possible encoded tuples
+Verified the multiplicity and energy exponents, and rank six through 25/6.
