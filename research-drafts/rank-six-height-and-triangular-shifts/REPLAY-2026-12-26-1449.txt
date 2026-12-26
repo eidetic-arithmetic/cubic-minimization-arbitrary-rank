@@ -1,0 +1,22 @@
+Replay record, 26 December 2026 UTC, source 18732d6e387aba63164cdbca12144ac2569bd4f2.
+Original source blobs retained exactly; public release is a research draft, not full independent proof audit.
+
+Fresh Python standard-library checkers, assertions enabled and original exact code loaded in memory without bytecode:
+--- papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_grid_intervals.py
+exit 0
+one row works on the block starting at 4452668842127381259040196654401
+norm and determinant thresholds passed on the block starting at 1772228437442398060646417376480
+
+--- papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/check_observed_planes.py
+exit 0
+uncharged 2520, charged 1980, expanded 873
+ordinary and reference denominator checks passed
+
+--- papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/check_varying_places.py
+exit 0
+84 power-curve lattice bases and all one- and two-gap bounds checked
+
+Fresh adaptation of small_points() in check_fixed_height.py and value() in check_big_visit.py, replacing gmpy2 integer cube roots by exact Python integer binary search, verified the small enumeration only:
+28 points through height 262143 by exact Python integer-root adaptation
+
+The full twenty-row certificate through 10^1,000,000 requires python-flint and gmpy2; the degree-19 and degree-21 checks require python-flint, NumPy/SciPy/Numba and SymPy. These full heavy checks were not repeated here. Source handoff reports all 46 degree-19 levels (both orientations), six degree-21 residual levels with product rank 364, and twenty rows through 10^1,000,000. Those are source-reported. No all-height numerical comparison, independent analytic audit, or Lean replay is claimed.
