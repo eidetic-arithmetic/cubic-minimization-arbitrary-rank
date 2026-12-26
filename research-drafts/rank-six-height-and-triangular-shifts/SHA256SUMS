@@ -1,7 +1,7 @@
-6c83683cf6acff7ccf58208f0b6a14521d194f425fbeabca48193fc2c1fdcf3a  README.md
+69b22d0823b2fbe2ebbfcdb18a24c83c57c08340ff7f98924d463b0d2d85a412  README.md
 57c1de5630c48bf79464242f707e6ce18344262a2d911578936bac7d2a03cf69  REPLAY-2026-12-26-1249.txt
 34829dffd08db44a084e357c8e8eab0908dae57d5881a0af876215869cc78017  REPLAY-2026-12-26-1449.txt
-1e7f3caf332aef58f6bb4987aa41c7413c1957d59693a78e88927c47a12f39a2  SOURCE-BLOBS.tsv
+8e548d5696dbab165eeb79c82b6b5aa41726428fc4b27e0591d8e803fda08ada  SOURCE-BLOBS.tsv
 f7f43ae5f1130803d0b4345b17d3fc7ddf9163e43076fd3ad8a778a2fb691b6f  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/big-visit.md
 b6ac1e4f1745e9547aab6172442e5718da1886e9e15d9c4a64f9981571c129d4  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_big_visit.py
 7ca0d5a0fac4edf8ab0efc789dd16db3ba055f11de690456a646f95f9e2e90d9  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_conic_residues.py
@@ -55,3 +55,6 @@ bcd51b56a296fcc91daf31d4f789c330ef0e050303d543cebfceb9b8fae80dd4  source/papers/
 8073ab668fb0635ddcc5a04e378b3d72c9d30d4c9ba0e715a37badbfd6109c74  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/observed-planes.md
 f824f44e330ee1299d9e8b1a08b288e3a30b6ef8aafc831a9fbdd5ae80849541  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/varying-places.md
 e8a6912eeb5752cf081f0cc3485ef6a7a3d633fa09f9a614a763ab4aad0ffe68  source/research/tensor-galois/forced-operations/Arithmetic-Scales.tex
+42a25e66c9911b870b5062fd216536c755871c8f1765d505378097421edd7c05  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/fixed-small-cuts.md
+1b7b8a57605a4ad42ab914cba602e530fe57218590c53e226f73f50072c52a03  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_small_cuts.py
+f637ade9d490189e0c492dc69c44941295b1e17d9c395a582572a0f458423fcf  REPLAY-2026-12-26-1649.txt

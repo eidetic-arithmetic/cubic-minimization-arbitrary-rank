@@ -437,7 +437,7 @@ bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
 1a77859bc13469bd106bc9cb0ad0d0ef5e39162344f31ef8ae06ac73ae8f0760  ./papers/cubic-minimization-arbitrary-rank/Decidability-of-Rational-Cubic-Integer-Minimization-in-Arbitrary-Rank.pdf
 76b21c35604153cb94200151e468a454ed96454d5eb29439893e9f561f87e32e  ./papers/cubic-minimization-arbitrary-rank/Decidability-of-Rational-Cubic-Integer-Minimization-in-Arbitrary-Rank.tex
 d92128df2593cae83497312f801305de59590022cbf24b4b79ff610f1ea8ebfe  ./papers/cubic-minimization-arbitrary-rank/PROOF-AUDIT.md
-2c98cd7f4ebf71491a4092b60aebddc5b2395122efe92bb12dfa7f150ca6c8a6  ./README.md
+36811d94d3d5256ea1c7cc22b365c60022a20f034d69c25e14f8ec50ecae2d1f  ./README.md
 a4b5c02bc0a050f8baed6614d082a29bc1ada5f1959752f6a1fbb95cf6eebca7  ./research-drafts/computable-transverse-row-cover/README.md
 2c78d458d32d9531a6d8666e92abff6d518324186e12c9a5022e63c2d6080220  ./research-drafts/computable-transverse-row-cover/SHA256SUMS
 9771366e2f50d5d3d7df55796ba655006cead91eb41db15009c0d83f0fd490a9  ./research-drafts/computable-transverse-row-cover/SOURCE-BLOBS.tsv
@@ -507,11 +507,11 @@ c551422c82a42b9a5c188b2b91e4ba92a5738349a65f6a943f15a576c1140b52  ./research-dra
 e8d25aa86e7f0ba10c04f9911200b4d474c05fac04adb0816ec03e8b11b09c4e  ./research-drafts/rank-complexity/spherical-circuits/single.tex
 a96eecf0848f8a8cd031eed487f857720ee99e6d2b079c62565d5b16c7dbcfcc  ./research-drafts/rank-complexity/spherical-circuits/units.tex
 fd3e5319c26052937899880163f1e058ac19407f7301238bf6e1578a8ea86328  ./research-drafts/rank-complexity/spherical-circuits/weighted.tex
-6c83683cf6acff7ccf58208f0b6a14521d194f425fbeabca48193fc2c1fdcf3a  ./research-drafts/rank-six-height-and-triangular-shifts/README.md
+69b22d0823b2fbe2ebbfcdb18a24c83c57c08340ff7f98924d463b0d2d85a412  ./research-drafts/rank-six-height-and-triangular-shifts/README.md
 57c1de5630c48bf79464242f707e6ce18344262a2d911578936bac7d2a03cf69  ./research-drafts/rank-six-height-and-triangular-shifts/REPLAY-2026-12-26-1249.txt
 34829dffd08db44a084e357c8e8eab0908dae57d5881a0af876215869cc78017  ./research-drafts/rank-six-height-and-triangular-shifts/REPLAY-2026-12-26-1449.txt
-affdfacfcc3235e3c5e32e7454fbdf9e2a8259b0c2aadeae3c9dacf9a0579159  ./research-drafts/rank-six-height-and-triangular-shifts/SHA256SUMS
-1e7f3caf332aef58f6bb4987aa41c7413c1957d59693a78e88927c47a12f39a2  ./research-drafts/rank-six-height-and-triangular-shifts/SOURCE-BLOBS.tsv
+60ce36a2fe539d3747bb82b9ef4c47ef64f70a7d1749894628ce4b21365abdfc  ./research-drafts/rank-six-height-and-triangular-shifts/SHA256SUMS
+8e548d5696dbab165eeb79c82b6b5aa41726428fc4b27e0591d8e803fda08ada  ./research-drafts/rank-six-height-and-triangular-shifts/SOURCE-BLOBS.tsv
 f7f43ae5f1130803d0b4345b17d3fc7ddf9163e43076fd3ad8a778a2fb691b6f  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/big-visit.md
 b6ac1e4f1745e9547aab6172442e5718da1886e9e15d9c4a64f9981571c129d4  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_big_visit.py
 7ca0d5a0fac4edf8ab0efc789dd16db3ba055f11de690456a646f95f9e2e90d9  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_conic_residues.py
@@ -683,3 +683,6 @@ b88024e90dfef8c6509933c0cd7f6334bfe43383564ef726f2c40219b5bfd091  ./work-in-prog
 b575a56d0bc25d3f5e34eab3bd5243c063b9a4ef42eb475d08622d7e20dcbd9d  ./work-in-progress/paper-9/cubic-flags/unit-signs.tex
 01e7d5d1fc6368f25f53dad8ff8cf2421ac61571c10b705e55878080a8e2c5d8  ./work-in-progress/paper-9/Cubic-Integer-Minimization-Boundary-Flags-and-Coupled-Units.pdf
 8ed49737b95cfa055ef6bd0f303ff6f9213b8610d0c4ac8d06f37766ac33ad5b  ./work-in-progress/paper-9/README.md
+42a25e66c9911b870b5062fd216536c755871c8f1765d505378097421edd7c05  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/fixed-small-cuts.md
+1b7b8a57605a4ad42ab914cba602e530fe57218590c53e226f73f50072c52a03  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_small_cuts.py
+f637ade9d490189e0c492dc69c44941295b1e17d9c395a582572a0f458423fcf  ./research-drafts/rank-six-height-and-triangular-shifts/REPLAY-2026-12-26-1649.txt

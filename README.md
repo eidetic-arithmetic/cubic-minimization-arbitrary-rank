@@ -133,3 +133,7 @@ All exact source proofs, dated provenance and freshly replayed finite checks. Se
 ## December 26, 2026 UTC — fixed triangular height and sharp observed-prime approximation
 
 - [Finite height and joint-count continuation](research-drafts/rank-six-height-and-triangular-shifts/README.md#december-26-2026-utc--finite-and-all-height-stopping-interval-costs-and-observed-prime-gaps) gives a source-reported 28-point classification through height 10^1,000,000, classical stopping on stated determinant loci, and all-height stopping for the fixed triangle via cited nonclassical arithmetic input (no numerical comparison with the finite interval). It also gives sharp interval-certificate costs and varying-prime approximation with coefficient n(n−1)/2 and an osculating-flag inverse result. Recent public research drafts; three fresh finite scripts and small-enumeration check; no complete independent analytic or Lean audit. General classical rank-six decision remains open.
+
+## December 26, 2026 UTC — small determinant restriction
+
+- [Fixed small determinant fibres](research-drafts/rank-six-height-and-triangular-shifts/README.md#december-26-2026-utc--fixed-small-determinant-fibres) — effective equations and derivative vanishing at specified high points, not general classical rank-six stopping. [Related six-block coefficient correction](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/blob/3203ac405bec37f672858fa309e662a326c57457/research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/ERRATUM-2026-12-26.md).
