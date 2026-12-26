@@ -17,3 +17,8 @@ Both source trees include their local TeX inputs. Compile the main files from th
 - The subsequent theorem gives an obstruction to multiplication with bounded error.
 
 These proofs use the qualitative classical cover and density arguments in the same source tree, not the assumptions (F), (U), or (S). The stronger statements are already present in the archived PDF and the exact source. They are written research proofs and have not been independently formalized at this generality. The earlier public polylogarithmic bound remains separately documented.
+
+
+## 26 December verification restoration
+
+[Five missing verification scripts restored and drift citation corrected](VERIFICATION-NOTICE-2026-12-26.md). See that notice for exact source identities, replay scope and run instructions.

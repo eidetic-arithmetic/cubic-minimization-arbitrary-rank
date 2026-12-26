@@ -8,6 +8,8 @@ Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 > **Correction notice (23 December 2026):** [Theorem 9.4's domain and formal premise](THEOREM-9-4-NOTICE.md) require repair. The released unrestricted-real premise is false in the positive-margin range. The general integral-grid theorem and its cutoff corollaries are not established by the current interface. Original editions remain available.
 
+> **Scope clarification (26 December 2026):** [Real versus lattice nonnegativity, soundness, rotation coding, sharp counting and Theorem 6.2 formal coverage](SCOPE-NOTICE-2026-12-26.md). The original manuscript and formal sources remain unchanged. The [Paper 9 verification restoration](../work-in-progress/paper-9/VERIFICATION-NOTICE-2026-12-26.md) is separate.
+
 ## The results
 
 ### Part I: Why Degree Three Comes First (Sections 1–3)
