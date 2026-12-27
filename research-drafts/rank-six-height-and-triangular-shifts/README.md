@@ -55,3 +55,14 @@ Exact related dependencies [unit rows](https://github.com/eidetic-arithmetic/cub
 [Small determinant restriction](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/fixed-small-cuts.md) gives a computable list of integer polynomials of degree at most 4000, rank at least 7×10^9 on each fixed level, nonzero on every specified integral determinant fibre. For the fixed triangle at f≤1/4, n>10^1,000,000 and one of the three determinants satisfying |Q|≤2 n^(1/5), high points must satisfy these exact polynomial and first derivative vanishing equations. It is a restriction on surviving points, not a classical all-height cutoff. Exact source pin `fb9f9178b60ba58577a49976c20d8db55713df13`; fresh [integer checks](REPLAY-2026-12-26-1649.txt) verify the counts 25,664,066,702,676,401 and 25,517,091,876,469,380 and 23 exact assertions. The source's SymPy polynomial checks were not rerun. No full independent analytic or Lean audit.
 
 Related [six-block erratum](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/blob/3203ac405bec37f672858fa309e662a326c57457/research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/ERRATUM-2026-12-26.md): corrected neutral coefficient in the companion cubic-septic draft; separate unit-row results unaffected.
+
+## December 27, 2026 UTC — fixed mixed determinant fibres
+
+[Source snapshot](https://github.com/Jason1649/Math/commit/36426f0cbaee9494e1382649cd82dfae30f4f10d). At the fixed shifted triangle a³=2 and b³=3, on the specified mixed determinant level XY=(n−1/2)W and f≤1/4, the exact source result counts ten nonnegative integer visits with n=0 and two with n=1. The proofs treat all six remaining nonzero levels using polynomial identities and integer divisibility, and provide explicit height certificates bounding the visits by the earlier finite search. This is restricted to the displayed mixed determinant; it does not control all points when all determinants remain nonzero and does not close general rank six. The original checks are supplied, source guide reports checks of 46 reflected levels, rank 233 and rank 337, but not a fresh independent replay here.
+
+- [fixed-mixed-levels.md](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/fixed-mixed-levels.md)
+- [fixed-mixed-ceiling.md](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/fixed-mixed-ceiling.md)
+
+Original checkers: [check_fixed_mixed_levels.py](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_mixed_levels.py) · [check_fixed_mixed_ceiling.py](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_mixed_ceiling.py).
+
+Exact source originals only, source-reported finite checks; no fresh independent analytic proof, Lean, checker or LaTeX replay is claimed. [Provenance](SOURCE-BLOBS.tsv) · [checksums](SHA256SUMS).

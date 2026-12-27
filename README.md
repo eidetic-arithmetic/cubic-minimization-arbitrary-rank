@@ -141,3 +141,7 @@ All exact source proofs, dated provenance and freshly replayed finite checks. Se
 ### Rational-line grid endpoints — 27 December 2026 UTC
 
 [Dated research draft](research-drafts/rational-line-grid-endpoints-2026-12-27/README.md): exact endpoint powers equivalent to simultaneous bad approximability for rational lines, primitive grid returns and signature restrictions. No general shifted-tube or arbitrary-rank claim.
+
+## December 27, 2026 UTC — latest research draft continuation
+
+[Fixed mixed determinant: twelve visits](research-drafts/rank-six-height-and-triangular-shifts/README.md) — exact count on the specified determinant fibre, not full rank-six decision.
