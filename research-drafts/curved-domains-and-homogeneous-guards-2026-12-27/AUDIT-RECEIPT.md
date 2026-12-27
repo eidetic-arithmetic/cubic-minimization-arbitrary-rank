@@ -1,0 +1,9 @@
+# Independent reconstruction: One square or two?
+
+**Jason Gray and Nick Etz · Eidetic Arithmetic · December 27, 2026.**
+
+The [ten-page PDF](One-or-Two-Squares.pdf) was supplied for public release by Jason Gray on December 27. It is a separate independently reconstructed research manuscript, not a replacement for the pinned source notes in this folder. It states an effective optimizer for arbitrary rational cubic objectives under one rational convex quadratic constraint whose homogeneous quadratic part has rank at most one, also on its boundary. On a fixed rank-two paraboloid its constructed family encodes arbitrary computably enumerable sets. For positive instances it gives a polynomial right inverse on the boundary and the sharp escape degree in the stated family, with strict convexity of the remaining real fibres. It explicitly does not determine the complexity of arbitrary rank-two inputs or the minimum number of free coordinates required for hardness. It cites Jeroslow, parametric LLL, cubic optimization on polyhedra, and DPRM.
+
+The supplied audit report found no fatal gap and reported 24,770 original digit tests, 20,511 new error-bound/perturbation checks and 126 polynomial-right-inverse evaluations. Those are source-reported checks; not independently replayed for this PDF publication. The companion notes' separate fourteen fresh finite-script results remain in [VERIFICATION.txt](VERIFICATION.txt). Full formal verification and exhaustive priority review remain outstanding. The supplied PDF itself already credits both authors on its visible title page and in its metadata, and acknowledges OpenAI Codex assistance. The exact 227,799-byte file is published unchanged. A LaTeX source for this supplied ten-page edition was not available in the provided file.
+
+Git blob: `cf49c3a74d1fc1e61eae47285ce36370f5b05a30`. SHA-256: `1bd4710324f12a3bc3796212c5e5effa76e6a135300d770d09b9295b0b2ba4f3`.

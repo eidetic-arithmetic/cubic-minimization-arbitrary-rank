@@ -1,4 +1,4 @@
-b7834200464523966fcc8b9bbe7003ffed4a245595f8df2fa1e1de0537af1356  README.md
+1fa20ed88f82d98f937c2fa043ce6247dd82b037828b1dceab21a33d3d0c0802  README.md
 e7b5cf250456508511c5dbdd5b1899ab8d25ac76cd0de946337c4daa0fa0413f  SOURCE-BLOBS.tsv
 f5aa2c86466e8fee2778e835bb6a73a54ce2b8176dd287d995b1869d88fa9b81  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_one_ray.py
 69ad6c5b4aa9b522ac58d431afc79921e5cb0cd64ac26d905b6fe3fb7376f6a9  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_one_square.py
@@ -28,3 +28,5 @@ bd1653290eb08765a0ca0c5920d1ed2828f61c5a33b3200059b1736c77122f9e  source/papers/
 42b6804dc06303ce4e72454f52f7cb9586d18326195324507a75dd284b51bd74  source/papers/10-Signed-Cubic-Equations/gram/scale-obstruction.md
 aa5e56712ab127dea141a27f3eb527cc704ef8be8c6997e3ab5eee281d010590  source/papers/10-Signed-Cubic-Equations/gram/two-guard.md
 1ee78ae96bb2c6dc1d35ddc9e82a540bfb9052cbabed8fe0e0859222350589af  VERIFICATION.txt
+53e346f4a5df022374cb676ec2763972b7dbf79c0174905e2e5e2520b4b2cd99  AUDIT-RECEIPT.md
+1bd4710324f12a3bc3796212c5e5effa76e6a135300d770d09b9295b0b2ba4f3  One-or-Two-Squares.pdf

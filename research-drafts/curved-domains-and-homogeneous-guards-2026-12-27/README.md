@@ -4,6 +4,10 @@
 
 **Research drafts — 27 December 2026 UTC.** Source revision `25748f58a23ec076830c06a9d3981af0fd1a87bb`; not a revision of the previously published polyhedral paper.
 
+## Independently reconstructed manuscript
+
+[**One square or two?** (PDF, 10 pages)](One-or-Two-Squares.pdf), dated December 27, 2026, Jason Gray and Nick Etz. A separate proof-reconstruction draft for the sharp rank-one/rank-two convex quadratic boundary, including a second construction, polynomial right inverse, exact fixed-coordinate minimum and sharp escape degree in the specified family. [Provenance and verification limits](AUDIT-RECEIPT.md).
+
 ## What is new
 
 * [One squared coordinate](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/one-square.md): the manuscript claims unconditional exact optimization of an arbitrary rational cubic on a full rational lattice coset subject to one convex quadratic inequality with quadratic part of rank at most one, including the boundary equation. Arbitrarily many free coordinates are allowed. The method detects emptiness, produces an optimizer or a polynomial escape path.
