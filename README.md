@@ -156,3 +156,7 @@ All exact source proofs, dated provenance and freshly replayed finite checks. Se
 [Sharp one-square/two-square boundary and homogeneous quadratic guards](research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/README.md): unconditional one-square optimization and polynomial certificates; c.e.-complete rank-two paraboloid instances; fixed rank-four quadratic guard at homogeneous cubic level one. Includes exact source provenance and fourteen fresh finite checker replays; not a solution of the unrestricted single-cubic or polyhedral rank-six problem.
 
 [Fixed triangle: nonzero minor size and divisibility](research-drafts/rank-six-height-and-triangular-shifts/README.md#27-december-utc--small-nonzero-minors-and-divisibility) — restricted proper algebraic cuts, not an unrestricted last height.
+
+### December 27, 2026 UTC — one free coordinate, arbitrary c.e. images and exact four-variable optimization
+
+[Curved-domain continuation](research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/README.md#27-december-2026-0831-utc--hierarchy-and-fixed-scalar-images): exact four-variable decision, rank-two recession-span hardness on a single standard paraboloid, finite-fibre scalar undecidability and arithmetical hierarchy for varying linear coefficients. These are dated research drafts, not general polyhedral or single-cubic decidability.

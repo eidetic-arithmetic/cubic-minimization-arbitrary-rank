@@ -1,0 +1,458 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype}
+\usepackage[margin=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{144D58}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Zero-cost witnesses for cubic integer optimization on a paraboloid},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Gray and Etz}}\fancyhead[R]{\small\textsc{Zero-cost witnesses}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\Large\scshape Zero-cost witnesses}\\[6pt]
+{\LARGE Cubic integer optimization on a paraboloid}\\[12pt]
+{\large Jason Gray \quad and \quad Nick Etz}\\[5pt]
+{\small Eidetic Arithmetic \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+\begin{abstract}
+On the fixed integer domain $t\ge X^2+M^2$ with free coordinates, the zero set of a nonnegative cubic can project onto any computably enumerable set. One fixed coercive cubic, with just one linear coefficient varied, has an undecidable exact minimum even after normalization to a choice between zero and one. With two linear coefficients varying, unboundedness below is $\Pi^0_2$-complete and coercivity is $\Pi^0_3$-complete. The latter holds even with a known unique minimizer. Every nonconstant polynomial lattice path can tend uphill in all these examples. Four variables are necessary and sufficient for unboundedness with growth on every nonconstant polynomial lattice path. All results hold on the boundary as well. A second construction obtains the hierarchy with one free coordinate and more squared coordinates. At rank two we cancel the cost of a multiplication table on correct computations while retaining a quadratic lower bound on incorrect ones.
+\end{abstract}
+
+\section{What changes at two squares}
+
+Write $\N=\{0,1,\ldots\}$ and, in a dimension fixed for each construction, let
+\[
+       P=\{(X,M,t,z)\in\Z^{3+m}:t\ge X^2+M^2\},\qquad
+       P_0=\{(X,M,t,z)\in P:t=X^2+M^2\}.
+\]
+Unless indicated otherwise, every assertion about optimization holds on both sets. Coercivity means finiteness of every lattice sublevel. A polynomial path takes feasible integer values at every sufficiently large integer argument. Its degree is unrestricted.
+
+The one-square algorithm of \cite{one} gives an exact optimizer in arbitrary dimension and a polynomial escape path whenever the infimum is $-\infty$. Its two-square construction uses a varying square to encode a computably enumerable bit. That construction pays for large witnesses by moving farther along a curve of descent. This leaves open what can be encoded at \emph{one fixed value}, including on instances known to attain a finite minimum. We answer this by making every correct computation cost zero.
+
+\begin{thm}[Fixed instances and linear perturbations]\label{main}
+The following conclusions hold with integral cubic objectives except for the indicated rational coefficients.
+\begin{enumerate}
+\item Every computably enumerable $S\subseteq\N^s$ is the projection onto $s$ free coordinates of the integer zero set of a fixed cubic nonnegative on $P$. Every fibre of this projection on the zero set can be made finite.
+\item There is a fixed coercive cubic $D$ and a free coordinate $u$ for which all $D-2nu$ are coercive, but deciding whether their minimum is $-n^2$ or $1-n^2$ is undecidable on a computable sequence of positive integers $n$. The sublevels of $D$ have no computable radius bound.
+\item Unboundedness below is $\Pi^0_2$-complete even with only two varying integer linear coefficients. Coercivity is $\Pi^0_3$-complete even with only two varying bounded rational linear coefficients, on a family with minimum zero uniquely at the origin.
+\end{enumerate}
+In each construction the objective can tend to $+\infty$ along every nonconstant polynomial path. The quadratic part in the free variables is positive definite at every feasible real base triple.
+\end{thm}
+
+We also realize a cut of Turing degree $\mathbf 0''$ by varying one rational linear coefficient. All completeness results use computable many-one reductions unless a Turing reduction is specified. Here $\Pi^0_2$ predicates have form $\forall i\,\exists j\,R$, and $\Pi^0_3$ predicates have form $\forall i\,\exists j\,\forall k\,R$, with decidable matrix $R$ and natural quantifiers. The complementary classes are denoted $\Sigma^0_i$. For background see \cite{Soare}.
+
+Theorem~\ref{small} gives a dimension-minimal obstruction to polynomial escape, independent of universality. The main algebraic lemma is elementary. The Diophantine representation theorem \cite{M} suffices for projection without a fibre bound, for the lower bound on unboundedness, and for an explicit failure of polynomial escape. We use OpenAI's single-fold theorem \cite{OAI} over $\N$ for the finite-fibre refinements. Passing to signed lattice variables preserves finiteness and can lose uniqueness. Only the finite bound for each individual input is needed. No size bound on a witness is assumed.
+
+\section{An exact penalty with a quadratic lower bound}\label{penalty}
+
+Let $a=(a_1,\ldots,a_{d-1})$, with $d\ge2$. Start with a finite system of integral quadratic equations in $a$. We always include one coordinate $a_f$ required to equal one. Introduce one more integer $k$ and put
+\[
+ b=(1,a_1,\ldots,a_{d-1},k),\qquad b_0=1,\quad b_d=k .
+\]
+Use independent slots $c_{ij}$ for $1\le i,j\le d$, and abbreviate $c_{0j}=b_j$. Write $D_0=(b,c)$. Let $G$ be the linear map on $D_0$ implementing the original equations by replacing products with their slots and constants with multiples of $b_0$. Include the extra row
+\[
+                   k-\sum_{i=1}^{d-1} c_{ii}=0 .
+\]
+Thus a true table has $k=\sum_{i=1}^{d-1} a_i^2\ge1$. The constant slot $b_0$ throughout is a literal one.
+
+\paragraph{The cancellation.}
+We will force $X=k^2$ and $c_{ij}=b_i b_j$ on low sublevels with $X\ne0$. Define
+\begin{equation}\label{S}
+       S^2=\sum_{i=1}^d b_i^2+
+       \sum_{\substack{1\le i,j\le d\\(i,j)\ne(d,d)}}c_{ij}^2 .
+\end{equation}
+On a true table the first sum is $k+k^2$. The second is $(k+k^2)^2-k^4=k^2+2k^3$. Hence
+\begin{equation}\label{cancel}
+                     S^2=k+2X+2Xk .
+\end{equation}
+The omission of the bottom corner is crucial. We check that entry separately. Subtracting the right-hand side of \eqref{cancel} costs only degree two. The risk is that a false table could profit from that subtraction. The next lemma eliminates this risk.
+
+\begin{lem}[Exact penalty]\label{barrier}
+There is an effective integral cubic $B$ with the following properties.
+\begin{enumerate}
+\item $B\ge0$ on $P$. Its zero set consists of the origin and exactly one lift, lying on $P_0$, of each signed solution $a$ of the system.
+\item At $X\ne0$, if $B\le |X|+S^2/4$, then the system holds, $X=k^2$, the products are correct, and $B=K^2 E$ for a nonnegative integral error $E$ and a fixed integer $K$. At $X=0$ one has $B\ge S^2/2$.
+\item For any linear functional $L$ on the nonconstant entries counted in \eqref{S}, and any real bound $H$, the sublevel $B+L\le H$ contains only finitely many points with bounded $|X|$. Outside a finite subset it consists of correctly decoded tuples with $B=K^2E$. The same assertions hold with any fixed positive multiple of $B$.
+\end{enumerate}
+The coefficient of $t$ is strictly positive. At every real base with $t\ge X^2+M^2$, the free quadratic part is positive definite.
+\end{lem}
+
+\subsection{All variables and the cubic}
+Set $R=32X$. For $0\le i\le d$ introduce $h_{i,j}$ for $0\le j<2d$, with $h_{i,2d}=b_i$ an alias. Define $g_{i,2l}=c_{i,l+1}$ and $g_{i,2l+1}=0$ for $0\le l<d$. The intended rows are
+\begin{equation}\label{rows}
+       h_{i,j}=R h_{i,j+1}+g_{i,j},\qquad h_{i,0}=M b_i .
+\end{equation}
+An empty place between digits allows the individual entries of a false table to be as large as a constant times $|X|$.
+
+Write $v=(D_0,h)$, of length $m_0=3d^2+3d+1$. In addition take four variable vectors $p,U,V,W$ of that length. Slot names are component indices, so $p_{b_0}$ is a variable. There are $5m_0-1$ free variables. Put
+\[
+ w=(v,p),\qquad Y=(X,M)\T,\qquad
+ Z=\begin{pmatrix}U\T&V\T\\ p\T&W\T\end{pmatrix}.
+\]
+Use the following identity, in which $p$ appears twice:
+\begin{align}
+ T&=t\norm w^2-2Y\T Zw+\norm Z_F^2 \label{T}\\
+  &=(t-X^2-M^2)\norm w^2+\norm{Z-Yw\T}_F^2 .\nonumber
+\end{align}
+In particular $T$ bounds the squared errors of the readings $U=Xv$, $p=Mv$, $V=Xp$, $W=Mp$. The first expression is cubic.
+
+For each row step take a triple $(H,s,m)$, with $H$ a linear functional, $s$ a slot name, and $m$ a scalar. Add one special triple for the omitted corner:
+\[
+\begin{array}{lll}
+ H(v)=h_{i,j}-g_{i,j},&s=h_{i,j+1},&m=32,\\
+ H(v)=c_{dd},&s=b_0,&m=1 .
+\end{array}
+\]
+In $H(p)$ use the corresponding slots of $p$, with a zero digit still zero. Form a list $\mathcal L$ of the following linear residuals:
+\begin{equation}\label{reports}
+\begin{array}{lll}
+ H(v)-mU_s,&H(p)-mV_s &\text{for every triple},\\
+ h_{i,0}-p_{b_i},&p_{h_{i,2d-1}}-32U_{h_{i,0}} & (0\le i\le d),\\
+ \multicolumn{3}{l}{G(U_{D_0})\text{ componentwise},\qquad
+             k-\sum_{i=1}^{d-1}c_{ii}.}
+\end{array}
+\end{equation}
+Here $U_{D_0}$ is the subvector of $U$ indexed by $D_0$. The trace is checked twice, once scaled and once unscaled. With $g$ the largest absolute row sum of $G$, take
+\begin{equation}\label{cubic}
+ K=256(1+g),\quad E=T+\norm{\mathcal L}^2,\qquad
+ \boxed{B=K^2 E+S^2-k-2X-2Xk .}
+\end{equation}
+There are no side conditions on the integer coordinates beyond the one paraboloid.
+
+\subsection{Why subtraction cannot buy a false computation}
+Suppose $x=|X|\ge1$ and $B\le x+S^2/4$. With $\epsilon=\sqrt E$ this gives
+\[
+       K^2\epsilon^2+\tfrac34S^2
+       \le 3x+(1+2x)|k|\le 3x(1+S).
+\]
+The positive root of $S^2\le4x(1+S)$ is less than $5x$ for $x\ge1$. Consequently
+\begin{equation}\label{bounds}
+                 S<5x,\qquad K\epsilon<5x .
+\end{equation}
+Each individual residual and each table error has magnitude at most $\epsilon$.
+
+First we need a large multiplier without assuming any product is known. The row steps have error at most $33\epsilon$ and the end at row zero has error at most $2\epsilon$. Since the digits of that row have magnitude at most $5x$ and its leading entry is one,
+\[
+ |M-R^{2d}|\le 2\epsilon+(5x+33\epsilon)
+       \frac{|R|^{2d}-1}{|R|-1}<\tfrac12 |R|^{2d}.
+\]
+Indeed $|R|-1\ge31x$, $33\epsilon\le165x/256$, and $|R|^{2d}\ge(32x)^4$. This works for negative $X$ as well.
+
+Multiply the first residual of a triple by $M$ and use its companion:
+\[
+ M(H(v)-mXv_s)=H(Mv-p)+(H(p)-mV_s)
+                     +m(V_s-Xp_s)+mX(p_s-Mv_s).
+\]
+As $\norm H_1\le2$, the right side has magnitude at most $(35+32x)\epsilon<|R|^{2d}/2<M$. Integrality forces $H(v)=mXv_s$. This proves every step of \eqref{rows} and also $c_{dd}=X$. The top step has zero digit, so $h_{i,2d-1}=32Xb_i$. The second line of \eqref{reports} now gives
+\[
+  |32X(Mb_i-h_{i,0})|\le(1+1+32)\epsilon<32x.
+\]
+Thus every row end is exact. Likewise $\norm{XG(D_0)}_\infty\le(1+g)\epsilon<x$, so all circuit equations hold on the slots.
+
+Expand row $i$ and subtract $b_i$ times row zero. The leading terms cancel:
+\[
+                \sum_{j=1}^d (R^2)^{j-1}(c_{ij}-b_i b_j)=0 .
+\]
+Every coefficient has magnitude at most $5x+25x^2<R^2$, including the exceptional slot $c_{dd}=X$. Successive reduction modulo $R^2$ and division give all claimed products. Now the trace gives $k=\sum_{i=1}^{d-1}a_i^2$, and $X=k^2$. Equation \eqref{cancel} proves $B=K^2E\ge0$. Points above the tested bound already have positive value.
+
+\subsection{The zero base, lifts and compactness}
+When $X=0$ we have $B=K^2E+S^2-k$. For $k\le0$ or $k\ge2$, $S^2-k\ge S^2/2$. For $k=1$ the only difficulty is $S^2=1$, when the unscaled trace residual is one. This proves the stated bound. At zero value we have $S=E=0$. Hence $U=0$, the corner and all lower row slots vanish, and $M=h_{0,0}=0$ by the constant column. The remaining columns vanish and $t=0$ because $\norm w^2\ge1$. Conversely the origin works even for an inhomogeneous circuit because it is $G(U_{D_0})$ that is checked.
+
+Given a genuine solution, the flag gives $k\ge1$. Take $X=k^2$, the true products, the expanded row zero for $M$, and the exact rows, with $t=X^2+M^2$ and $(p,U,V,W)=(Mv,Xv,Xp,Mp)$. All residuals vanish. Conversely at a zero with $X\ne0$ we have already proved the identities and $E=0$, so all coordinates are forced. In particular there is one lift per \emph{signed circuit tuple}.
+
+For bounded $x$ an upper bound on $B+L$ bounds $S,E$ by completing a scalar square, since $|L|\le C S$. The corner is bounded by the residual against $U_{b_0}$. The row recurrences with bounded errors then bound all $h$ from their tops, row zero bounds $M$, and \eqref{T} bounds the remaining entries and the height. For unbounded $x$, points outside the tested range satisfy $B+L>x+S^2/4-CS$, excluding them from any fixed sublevel eventually. The same proof works for a positive multiple of $B$.
+
+Finally, at a fixed real feasible triple take a null vector of the homogeneous free quadratic part. The literal one becomes zero. All entries in $S$ vanish, and the table errors vanish. The special residual forces the omitted corner to vanish too. Descending the row steps now gives all $h=0$ and then all columns zero. The slope in $t$ is $K^2\norm w^2>0$. This finishes Lemma~\ref{barrier}. \hfill$\square$
+
+
+\section{Transferring a computably enumerable relation}\label{transfer}
+
+Let $S_*\subseteq\N^s$ be computably enumerable, and write $u$ for its distinguished coordinates. Use a Diophantine representation on natural numbers, express nonnegativity by four squares, evaluate each arithmetic operation in its own slot, and add the flag $a_f=1$. Retain the $u_i$ themselves as variables of $a$. This produces precisely the quadratic systems used above. Each fixed natural tuple has only finitely many signed four-square decompositions and the arithmetic gates have unique outputs.
+
+We will often ask for two refinements. First replace the relation by its graph with an extra coordinate
+\begin{equation}\label{clock}
+                 l=2^{\,1+\sum_i u_i}.
+\end{equation}
+This graph is computably enumerable. Apply the single-fold theorem \cite[main theorem]{OAI} to this graph over $\N$. Its natural auxiliary tuple is unique for each member. After the signed conversion the full set of circuit tuples over each fixed $u$ is finite. We call this the finite-fibre construction. A distinguished output formed deterministically by additional polynomial gates may be included in the tuple.
+
+\begin{thm}[Linear optimization on enumerable sets]\label{transferthm}
+For the construction just described put $F=4B$ and let $L$ be a real linear functional on $u$. Then
+\begin{enumerate}
+\item $F+L(u)$ is unbounded below exactly when $L$ is unbounded below on $S_*$.
+\item With finite fibres, $F+L(u)$ is coercive exactly when $\{u\in S_*:L(u)\le H\}$ is finite for every $H$.
+\item For $\norm L_2\le1$ the exact infimum is
+\[
+       \inf_P(F+L)=\min\left(0,\ \inf_{u\in S_*} L(u)\right),
+\]
+with $\inf\varnothing=+\infty$.
+\item With the finite-fibre construction and \eqref{clock}, every nonconstant polynomial path has $F+L\to+\infty$, simultaneously for all fixed $L$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Every member has a lift of cost zero. In the reverse direction Lemma~\ref{barrier} says that all but finitely many points of any one sublevel decode to members and have value at least $L(u)$. This proves the first assertion. Finitely many $u$ give finitely many signed tuples in the second assertion, hence bounded $X=k^2$ there. Apply the bounded-$X$ assertion of the lemma. Infinitely many members in a sublevel give infinitely many distinct lifts.
+
+For the third assertion the origin gives zero. Outside the low range and at $X\ne0$ we have $F+L>4|X|+S^2-S\ge0$, since $S=0$ or $S\ge1$. At $X=0$ use $2S^2-S\ge0$. In the low range use $F\ge0$ and the decoded member.
+
+For the last assertion a real polynomial in the path parameter that fails to tend to $+\infty$ is bounded above on a tail. A nonconstant vector polynomial eventually leaves every finite set, so every sufficiently late point decodes. The coordinate $l$ is then a positive power of two. A nonconstant eventually positive polynomial has ratio of successive values tending to one, impossible for a nonconstant eventually increasing sequence of powers of two. Hence $l$ is constant, bounding all nonnegative $u_i$. Finite fibres and the bounded-$X$ assertion give a contradiction.
+\end{proof}
+
+In particular the set of linear perturbations bounded below can be read directly from an arbitrary enumerable set. The construction changes no quadratic or cubic coefficients when the linear functional varies. For an elementary geometric application, let $v_j$ be a computably enumerable list of integer vectors. Use as outputs all positive integer multiples of all $v_j$, representing a signed output by its nonnegative positive and negative parts. The boundedness region in the price vector $p$ is exactly
+\[
+                      \bigcap_j\{p:p\T v_j\ge0\}.
+\]
+Thus any cone given as an enumerable intersection of homogeneous rational half-spaces occurs, in a linear space of perturbations of a single cubic.
+
+\subsection{An explicit obstruction to polynomial escape}\label{pell}
+The clock and the single-fold theorem are unnecessary for an individual counterexample. Use just the three ordinary coordinates $a=(y,z,f)$ with
+\[
+                       y^2-2z^2=1,\qquad f=1 .
+\]
+The integral cubic $4B-y$ is unbounded below since $y+z\sqrt2=(3+2\sqrt2)^j$ supplies zero-cost lifts with $y\to\infty$. Yet on every nonconstant polynomial lattice path the objective tends to $+\infty$. Otherwise the path eventually decodes, and the Pell equation holds identically as a polynomial identity. Its factors $y\pm\sqrt2 z$ multiply to one in $\R[j]$, so both are constant. Now $k$ and $X$ are constant, contradicting finiteness at bounded $X$. This uses $d=4$ and hence $5(3d^2+3d+1)+2=307$ coordinates in total. No minimal dimension is asserted.
+
+\section{Four variables are necessary and sufficient}\label{four}
+
+There is a much smaller obstruction to polynomial escape. It requires neither a Diophantine representation theorem nor a large circuit.
+
+\begin{thm}[Least ambient dimension]\label{small}
+For rational objectives of degree at most three on the full integer lattice subject to one rational convex quadratic inequality, the least dimension admitting unboundedness below with growth to $+\infty$ on every nonconstant polynomial lattice path is four. The same is true for the boundary equation.
+\end{thm}
+\begin{proof}
+On $t\ge X^2+M^2$, with just one free coordinate $u$, take
+\begin{align*}
+ f&=t(X^2+4M^2+1)-6XMu+u^2-X^2-M^2-X\\
+  &=(X^2-2M^2)^2+(u-3XM)^2-X\\
+  &\qquad +(t-X^2-M^2)(X^2+4M^2+1).
+\end{align*}
+Take $X+M\sqrt2=(3+2\sqrt2)^j$, $u=3XM$ and $t=X^2+M^2$. Then $f=1-X\to-\infty$. Along any polynomial lattice path all coefficients are rational by interpolation at consecutive integers. If $m=\max(\deg X,\deg M)>0$, the degree of $X^2-2M^2$ is exactly $2m$, since a nonzero rational leading pair cannot lie on either irrational line. The first square dominates $-X$. With constant $X,M$, either $u$ is nonconstant or the height tends to infinity. The positive unit added to the height coefficient covers the vertical ray at the origin.
+
+For dimension at most three, ranks zero and one follow from the polynomial path assertion of \cite[Theorem 1]{one}. Full quadratic rank gives a bounded region. The only remaining case has rank two in dimension three. Split the primitive integral kernel direction as the last coordinate $h$. If the linear part vanishes there, only finitely many transverse pairs are possible and unboundedness gives a vertical half-line. Otherwise a choice of sign and residue splitting give $h\ge s(z)$ or $h=s(z)$, with $z\in\Z^2$ and $s$ integral-valued with positive definite top $s_2$. Indeed the fractional part of a rational quadratic is constant on coordinate classes modulo a denominator. Round up on each class in the inequality case and discard incompatible classes in the equality case.
+
+Write the objective as $A h^3+(\ell(z)+b)h^2+q(z)h+c(z)$, with $\ell$ linear homogeneous and $q,c$ of degrees at most two and three. For the inequality, $A<0$ gives vertical escape and $A>0$ forces growth since $\norm z=O(\sqrt h)$ at large height. When $A=0$ and $\ell+b$ is ever negative we again have vertical escape. Otherwise $\ell=0,b\ge0$. For $b=0$ either some slope $q(z)$ is negative or the endpoint suffices. For $b>0$ write $D=b s_2+q_2$ with $q_2$ the quadratic part. If $D$ is negative in a rational direction, the endpoint gives polynomial escape. Otherwise the derivative in $h$ at the endpoint has positive definite top $b s_2+D$. Outside finitely many $z$ the endpoint minimizes, and the omitted fibres are bounded below. For equality the leading terms $A s_2^3$ and, when $A=0$, $\ell s_2^2$ likewise give either growth or escape along an integral direction whenever present.
+
+It remains on either domain to consider $s_2(z)D(z)+C(z)$ with $\deg C\le3$. A negative direction of $D$ works as above. Otherwise split the rational kernel of $D$ by a unimodular basis, writing $z=(v,w)$ with $D$ positive definite on $v$. A pure cubic in $w$ gives escape on a line. In its absence, for $\norm v\ge1$,
+\[
+ s_2D\gg\norm v^2(\norm v^2+\norm w^2),\qquad
+ |C|\ll\norm v(\norm v^2+\norm w^2).
+\]
+Thus only finitely many $v$ can contribute negative values. At each such $v$ the objective is at most quadratic in $w$. An unbounded rational quadratic on a full lattice has a negative integral direction or a linear descent along its rational kernel, by completing the square on a positive definite complement. The same argument covers $D=0$. Lifting these lines to $h=s(z)$ gives polynomial paths.
+\end{proof}
+
+The theorem separates two questions at one free coordinate. It settles the failure of polynomial paths there. Section~\ref{onefree} proves undecidability when the squared dimension can grow to a larger fixed value.
+
+\section{Finite minima with no effective search radius}\label{finite}
+
+\begin{cor}[Zero fibres and exact integer images]\label{zero}
+There is a cubic $C\ge0$ on $P$ whose zero set projects exactly onto $S_*$, with finite fibres. Moreover a fixed cubic $J$ can be chosen so the image of the map $(u,J)$ is exactly
+\begin{equation}\label{image}
+ (\Z^s\times\Z_{\ge1})\ \cup\ (S_*\times\{0\}).
+\end{equation}
+\end{cor}
+\begin{proof}
+Take $C=4B+(a_f-1)^2$. This removes the unwanted zero at the origin and leaves precisely the genuine lifts. For \eqref{image} use a fresh finite-fibre relation with a bit $b$. Allow all signed $u$ at $b=0$ and only $u\in S_*$ at $b=1$. Represent signed inputs by their canonical positive and negative parts, enforcing $u=u^+-u^-$ and $u^+u^-=0$ coordinatewise. Keep the signed $u$ as actual slots. Then take
+\[
+                J=C+(b-1)^2+r_1^2+r_2^2+r_3^2+r_4^2
+\]
+using four fresh free coordinates. The two kinds of lift and the four-square theorem give the image. The added definite squares preserve strict positivity of the free quadratic part. The clock argument still applies: a bounded sublevel bounds the four new coordinates, and the finite-fibre relation includes the signed coding data.
+\end{proof}
+
+The vector image in \eqref{image} can be nonrecursive even though it omits points only at height zero from the full nonnegative half-space. This is a statement about a cubic with coordinate projections. The scalar image of $J$ itself is elementary.
+
+\begin{thm}[A single coefficient and a one-unit gap]\label{gap}
+For every computably enumerable $A\subseteq\N$ there is a fixed integral cubic $D$ with a distinguished free coordinate $u$ such that $D-\lambda u$ is coercive for every real $\lambda$ and, for $n=2e+1$,
+\[
+       \min_P (D-2nu)=
+       \begin{cases}
+          -n^2 & e\in A,\\
+          1-n^2 & e\notin A .
+       \end{cases}
+\]
+If $A$ is nonrecursive, there is no computable function of $H\in\N$ bounding the radii of the sublevels $D\le H$.
+\end{thm}
+\begin{proof}
+Apply Corollary~\ref{zero} to $2\N\cup\{2e+1:e\in A\}$ and set $D=C+u^2$. On a sublevel of $D-\lambda u$, nonnegativity of $C$ bounds $u$, then $C$ and $B$. All but finitely many points decode by Lemma~\ref{barrier}. The finitely many possible $u$ have finite fibres of signed circuit tuples, so $X$ is bounded and the sublevel is finite. The shifted objective $C+(u-n)^2$ is a nonnegative integer. It vanishes exactly on membership, and the even neighbour $n-1$ supplies value one. Finally a computable radius for $D\le n^2$ would let us search that box for $C=0,u=n$, deciding $A$.
+\end{proof}
+
+A related single coercive cubic can have a least sublevel radius function that eventually dominates every computable function. To see this, take the c.e. relation of triples $(e,j,r)$ with machine $e$ halting on input $j$ with output $r\in\N$, encoded by the single input $m=2^e(2j+1)$ together with $r$. Use the finite-fibre construction for the graph $(m,r)$, retaining $m,r$ as coordinates. Set $D_*=C+m^2$. There is at most one $r$ per $m$, so the same proof gives coercivity. Given a total computable $g:\N\to\N$, choose a machine $e$ outputting $1+\max_{h\le 2^j}g(h)$ on input $j$. For large $H$ take the largest $j$ with $(2^e(2j+1))^2\le H$. Then $H<2^j$ eventually, and the lift in $D_*\le H$ has coordinate $r>g(H)$. This argument works for either the maximum norm or the Euclidean norm.
+
+
+\section{Exact levels in the arithmetical hierarchy}\label{hierarchy}
+
+For integer or rational coefficients, unboundedness below has the description $\forall h\,\exists z\in P:\ f(z)<-h$. Coercivity has the description
+\[
+   \forall h\in\N\ \exists R\in\N\ \forall z\in P:
+      \quad \norm z_\infty>R\ \Longrightarrow\ f(z)>h .
+\]
+These give the upper bounds without a degree restriction. Here $z$ denotes the entire point.
+
+We recall the completeness arguments to specify the quantifiers in the reductions. Let $W_e$ denote an effective enumeration of the c.e. subsets of $\N$. The set of $e$ with $W_e$ infinite is $\Pi^0_2$-complete. Indeed for a predicate $\forall i\,\exists j\,R(e,i,j)$ enumerate $s$ once all $i<s$ have a witness. This set is infinite exactly when the predicate holds. The set of $e$ for which every column $W_{e,i}$ is finite, using a pairing function to code columns, is $\Pi^0_3$-complete: for a predicate $\forall i\,\exists j\,\forall k\,R(e,i,j,k)$ enumerate $s$ into column $i$ once every $j<s$ has a counterexample $k$. That column is finite exactly when a successful $j$ exists.
+
+\subsection{Two integer coefficients for unboundedness}\label{inf}
+Use the single fixed c.e. relation with outputs
+\[
+     (U_*,V_*,J_*)=(r^2j,rj,j),\qquad
+             r\in\N,\quad j\ge1,\quad j-1\in W_r .
+\]
+These three names denote distinguished ordinary slots, distinct from the table vectors. For input $e$ take the cubic
+\[
+                  F+U_*-2eV_*+(e^2-1)J_* .
+\]
+On a genuine lift the objective is $((r-e)^2-1)j$. Only $r=e$ can contribute negative values there. By Theorem~\ref{transferthm} the infimum is $-\infty$ exactly when $W_e$ is infinite. The two moving coefficients are integers. This proves $\Pi^0_2$-completeness, and $\Sigma^0_2$-completeness for boundedness below. With the finite-fibre construction every nonconstant polynomial path tends uphill even in the unbounded instances.
+
+There is a scalar image consequence. Add four fresh squares. The integer image is now all of $\Z$ on unbounded instances and a terminal interval $[m,\infty)\cap\Z$ on bounded ones, by integrality and the four-square theorem. Thus surjectivity onto $\Z$ is also $\Pi^0_2$-complete, with only the same two moving linear coefficients. Membership in $\Pi^0_2$ follows by quantifying over each target and a preimage.
+
+\subsection{Two bounded coefficients for coercivity}\label{coercivity}
+Use the c.e. relation with outputs
+\[
+ (U_*,V_*,J_*,I_*)=(r^2J,rJ,J,i+1),\qquad
+ r\ge1,\quad j\in W_{r-1,i},\quad J=r+i+j+1 .
+\]
+Set $q=1/(e+1)$ and use
+\begin{equation}\label{price}
+                16B+q^2U_*-2q V_*+J_*+I_* .
+\end{equation}
+On a genuine lift this is $(qr-1)^2 J+i+1$. On a decoded point it is at least that value. At $r\ne e+1$ the square is at least $q^2$, so a fixed upper bound leaves only finitely many triples there. At $r=e+1$ bounded value allows only finitely many columns $i$, with no restriction on $j$ within a column. The outputs determine the triple, since $r=V_*/J_*$ and $j=J-r-i-1$. Theorem~\ref{transferthm}, after a constant rescaling, gives coercivity exactly when every column of $W_e$ is finite.
+
+To check the promised unique minimum, the coefficient vector of the linear part has norm at most $\sqrt7<3$. Outside the tested range with $X\ne0$, \eqref{price} is greater than $16|X|+4S^2-3S>0$. At $X=0$ use $8S^2-3S$, strictly positive for $S\ne0$. With $S=0$ the linear part vanishes and only the origin gives zero. This proves $\Pi^0_3$-completeness even under the promise. If bounded coefficients are desired in $[-1,1]$, divide the family by two. The minimizer and all order comparisons are unchanged.
+
+\paragraph{An integral variant.}
+One can instead use $16B+U_*-2(e+1)V_*+(e+1)^2 J_*+I_*$. Its coercivity test is identical, with two varying integer coefficients. This argument makes no unique-minimum promise for that variant.
+
+\section{What a single price can encode}\label{cut}
+
+For a fixed objective $f$ and fixed linear form $v$, the real prices $q$ for which $f-qv$ is bounded below form an interval: convex combinations of two lower bounds remain lower bounds. In particular the intersection with integer prices is recursive for every fixed family, without a uniform procedure for finding the endpoints. Rational prices behave differently.
+
+\begin{thm}[A cut of degree $\mathbf 0''$]\label{oneprice}
+There are a fixed integral cubic $f$, a coordinate $v$ and an irrational $\alpha\in(0,1)$ of Turing degree $\mathbf 0''$ such that for $q\in\Q\cap(0,1)$,
+\[
+             f-qv\text{ is unbounded below}\quad
+                     \Longleftrightarrow\quad q>\alpha .
+\]
+Every nonconstant polynomial lattice path tends to $+\infty$ for every one of these prices.
+\end{thm}
+\begin{proof}
+Let $\mathrm{Fin}=\{e:W_e\text{ is finite}\}$, a $\Sigma^0_2$-complete set, and put
+\[
+                   \alpha=\sum_{e\in\mathrm{Fin}}2\cdot4^{-e-1}.
+\]
+The digit gaps recover $\mathrm{Fin}$ from a rational cut oracle by deciding, successively, between a zero digit and a two digit. The remaining tail at place $e$ is at most $(2/3)4^{-e-1}$. Conversely a $\mathrm{Fin}$ oracle computes arbitrarily tight bounds, and the number is irrational since a rational expansion would be eventually periodic. Thus the cut has degree $\mathbf 0''$ by the arithmetical hierarchy theorem \cite{Soare}.
+
+List all rationals in $(0,1)$ as $r_j=a_j/b_j$ with positive integers $a_j,b_j$. The predicate $r_j>\alpha$ is $\Pi^0_2$. Indeed $r_j<\alpha$ holds exactly when some finite set of indices in $\mathrm{Fin}$ already has sum exceeding $r_j$. This is a $\Sigma^0_2$ predicate by combining the finitely many existential stages after which the respective enumerations stop. Equality is impossible. Write the upper-cut predicate as $\forall k\,\exists l\,R(j,k,l)$ with $R$ decidable.
+
+Enumerate a pair $(u,v)=((j+h+1)a_j,(j+h+1)b_j)$ for $j,h\in\N$ when the following finite family of witness searches has succeeded:
+\[
+       \forall i\le j\ \text{with }r_i\ge r_j,\qquad
+       \forall k\le j+h\quad\exists l\ R(i,k,l).
+\]
+If $q>\alpha$, choose $r_j\in(\alpha,q)$. Every $h$ succeeds and $u-qv\to-\infty$. If $q<\alpha$, fix $r_i\in(q,\alpha)$ with a failed test $k_0$. For any $r_j<q$ with $j\ge i$ and $j+h\ge k_0$ this test blocks enumeration. Each of the finitely many earlier $j$ with $r_j<q$ is blocked by its own failed test for all sufficiently large $h$. Thus only finitely many pairs have $u-qv<0$. Checking the earlier, larger rationals prevents infinitely many false slopes from contributing isolated large losses.
+
+Apply Theorem~\ref{transferthm} to this c.e. set of pairs with $f=4B+u$. The assertion follows on the boundary and the whole epigraph.
+\end{proof}
+
+This is a Turing-degree statement about a cut. The two integer coefficients in Section~\ref{inf} give many-one completeness. On integer inputs the interval observation shows why the latter family cannot be replaced by a single varying integer linear coefficient.
+
+\section{The same hierarchy with one free coordinate}\label{onefree}
+
+We now exchange the two geometric restrictions. In the preceding sections exactly two coordinates are squared, with many free coordinates. Here the constraint is
+\[
+                 H\ge\norm z^2,\qquad U\text{ free},
+\]
+or its boundary, in a larger squared dimension. We use the cubic identity and trace test of \cite{free}. The point of the modification is to leave only finitely many sizes for any fixed witness. Arbitrary padding would invalidate the coercivity reduction.
+
+\begin{thm}\label{alternate}
+All three assertions of Theorem~\ref{main}, the linear transfer of Theorem~\ref{transferthm}, and the one-price cut hold with just one free coordinate. In these versions the distinguished outputs are among the squared coordinates $z$. The zero-set cubic can be nonnegative on the entire real epigraph. The second derivative in $U$ is a positive constant and the vertical derivative is positive.
+\end{thm}
+
+\begin{proof}
+Start with a signed quadratic system on $p\in\Z^d$, including a flag equal to one. Use vectors $x,u$ of length $n=2d+3$ and square matrices $Y,W$ of size $n$. Put
+\[
+\begin{gathered}
+ v=(x,Y),\quad w=(u,W),\quad z=(v,w),\quad
+ A=\norm x^2,\quad D=\norm Y^2,\\
+ Q(v)=(Y_s x,xx\T/2),\quad Y_s=(Y+Y\T)/2 .
+\end{gathered}
+\]
+All matrix norms below are Frobenius norms. The integral cubic of \cite{free} has the identity
+\begin{align*}
+ E_1&=H(1+\norm v^2)-\norm z^2+U^2-2U v\T w+3\norm w^2-6w\T Q(v)\\
+ &=(H-\norm z^2)(1+\norm v^2)+(U-v\T w)^2+\norm{v\wedge w}^2\\
+ &\quad+3\norm{w-Q(v)}^2+(A/2-D)^2+3(AD-\norm{Y_s x}^2).
+\end{align*}
+Indeed the squared minors give $\norm v^2\norm w^2-(v\T w)^2$, and the last two terms sum to $\norm v^4-3\norm{Q(v)}^2$. All terms are nonnegative on the real epigraph.
+
+Index the first column of $Y$ by $0$, two blocks of size $d$, and two last indices $b,c$. Write $h_i=Y_{i0}$, with $p$ read from the first data block. Make a list of homogeneous linear forms $L$ on matrices. Read each circuit equation on the first block via $1\mapsto Y_{00}$, $p_i\mapsto Y_{i0}$, $p_i p_j\mapsto Y_{ij}$. Include equality of the two blocks of the first column and the two additional equations
+\begin{equation}\label{close}
+           h_b=Y_{00}+\sum_{i=1}^d Y_{ii},\qquad h_c=h_b-Y_{00}.
+\end{equation}
+Use the differences of the two sides as residuals in $L(Y)$. Define
+\[
+ G=E_1+(W_{00}-\tr Y)^2+\norm{L(W)}^2+(x_0-2h_b)^2 .
+\]
+At a true tuple take $K=1+\norm p^2$ and
+\[
+ h=(1,p,p,K,K-1),\quad Y=hh\T,\quad x=2Kh,\quad
+ w=2K^2 v,\quad U=v\T w,\quad H=\norm z^2 .
+\]
+Since $\norm h^2=2K^2$, these values give $G=0$. Conversely, if $G=0$ and $v=0$, the identity forces the origin. Otherwise $w=T v/2=Q(v)$, $A=2D$ and $TY=xx\T$. Thus $T^2=2A$ and $T=2\tr Y\ne0$. The trace test gives $Y_{00}=1$, whence $T=x_0^2$ and $Y=hh\T$. The equations $L(Y)=0$ and \eqref{close} force the specified $h$, and $x_0=2h_b$ fixes the sign. This gives exactly one lift for each signed tuple.
+
+\smallskip\noindent\emph{Stability under linear perturbations.}
+Fix any constant $C>0$. We show that outside a bounded set, every integer point with
+\begin{equation}\label{cheap}
+                          G\le C(1+\norm p)
+\end{equation}
+has a correctly decoded tuple, and its size is bounded in terms of that tuple. Write $R=\norm v$, $\epsilon=\sqrt G$. Bounded $R$ bounds $G$, then $w,U,H$ by the identity. On a tail $R\to\infty$, initially $\epsilon=O(R^{1/2})$. Put $T=2v\T w/R^2$. The minors, the matrix block of $Q$ and the norm test yield
+\[
+  \norm{2w-Tv}\le2\epsilon/R,\qquad
+  \norm{TY-xx\T}\le4\epsilon,\qquad |A/2-D|\le\epsilon .
+\]
+Thus $A\sim2R^2/3$, $D\sim R^2/3$ and $|T|\asymp R$ by taking norms. Squaring $|T|\sqrt D=A+O(\epsilon)$ gives $T^2=2A+O(\epsilon)$. Taking traces gives $T-2\tr Y=O(\epsilon/R)$. The residual on $W_{00}$ now gives $T(Y_{00}-1)=O(\epsilon)$, so $Y_{00}=1$ by integrality. Likewise $TL(Y)=O(\epsilon)$ forces every entry of $L(Y)$ to vanish. Since $T=x_0^2+O(\epsilon)$ we have $T>0$ eventually.
+
+Write $e_{ij}=x_i x_j/T-Y_{ij}$, so $|e_{ij}|\le\delta=4\epsilon/T$. Then
+\begin{equation}\label{project}
+        Y_{ij}+e_{ij}=\frac{(h_i+e_{i0})(h_j+e_{j0})}{1+e_{00}} .
+\end{equation}
+First $|h_i|=O(\sqrt R)$ for every index by the diagonal equations, so \eqref{cheap} improves to $\epsilon=O(R^{1/4})$. Next \eqref{close} gives $\sum_{i=1}^d Y_{ii}=O(\sqrt R)$. Summing the diagonal equations of \eqref{project} over this block yields $\norm p^2=O(\sqrt R)$. Consequently on the entire data block the error in replacing $Y_{ij}$ by $p_i p_j$ is
+\[
+              O\big(\delta(1+\norm p^2)\big)=O(R^{-1/4}).
+\]
+It vanishes exactly by integrality. This proves the circuit equations. Only now use \eqref{close} again to bound \emph{every} $h_i$ in terms of $p$. For bounded $p$, \eqref{project} bounds $Y$, contradicting $D\sim R^2/3$ on an unbounded sequence. This proves the assertion. All tail estimates can be made effective by the displayed inequalities. Equivalently, bounds for the real inequalities at each stage before rounding an error of magnitude less than one can be found by real quantifier elimination.
+
+For fixed linear prices, every sublevel of $G+L_0(p)$ satisfies \eqref{cheap} for some $C$. The proof of Theorem~\ref{transferthm} therefore applies, including the clock argument. To obtain its exact small-price formula, use a fixed sufficiently large integer multiple of $G$. Indeed outside the correctly decoded points and the origin the ratios $\norm p/G$ are bounded: those with $G\le1+\norm p$ lie in a bounded set, and otherwise the ratio is less than one. Taking a multiplier strictly larger than three times this bound also protects the unique minimum in \eqref{price}. For zero projections add $(Y_{00}-1)^2$ to remove the origin. For the one-unit gap add the distinguished coordinate square as before. Coercivity follows by the finite-fibre argument, using the last consequence of \eqref{project}. For integral unboundedness and the one-price cut no bound on the fixed price vector is needed. All added reports and output terms involve only the squared coordinates and leave the two derivative assertions intact. The zero-projection objective and the normalized gap objective are nonnegative even on real points, by the identity for $E_1$.
+\end{proof}
+
+\section{Scope and verification}
+
+The constructions distinguish three questions. An exact optimizer may have no computable size bound even for a fixed coercive objective under linear perturbations. Unboundedness can require a universal quantifier over depths, and coercivity a further universal test outside a box. These phenomena already occur with the same fixed quadratic constraint and the same constraint after replacing its inequality by equality. They do not require a failure of pointwise positive definiteness on a real fibre. Nonnegativity and the estimates detecting correct digits are asserted on the integer domain.
+
+The exact-arithmetic companion evaluates \eqref{T} in both forms on Pell lifts, alters individual columns and entire rows, and checks the constants near the small-base cases. It also tests the integral prices in Section~\ref{inf}. It also checks the four-variable identity, the prices in Section~\ref{coercivity} and the one-free-coordinate identity on arbitrary matrices and exact lifts. These calculations are regression tests. The universal assertions follow from the estimates and reductions above.
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with the constructions, proof checking, computation and exposition.
+
+\begin{thebibliography}{9}\small
+\bibitem{one} J. Gray and N. Etz, \emph{One square or two? Cubic integer minimization under a single convex quadratic constraint}, Eidetic Arithmetic research manuscript, 27 December 2026.
+\bibitem{free} J. Gray and N. Etz, \emph{A cubic on one ordinary paraboloid with one free coordinate}, Eidetic Arithmetic research manuscript, 27 December 2026, equations (2)--(7).
+\bibitem{M} Y. V. Matiyasevich, \emph{Hilbert's Tenth Problem}, MIT Press, 1993.
+\bibitem{OAI} OpenAI, \emph{Single-fold Diophantine representations}, OpenAI Math Release preprint, 24 September 2026.
+\href{https://github.com/openai/math/blob/main/preprints/Single-fold-Diophantine-representations-September-24-2026/paper.pdf}{Paper} and
+\href{https://github.com/openai/math/blob/main/preprints/Single-fold-Diophantine-representations-September-24-2026/build/main.tex\#L41-L64}{theorem and conventions}.
+\bibitem{Soare} R. I. Soare, \emph{Recursively Enumerable Sets and Degrees}, Springer, 1987.
+\end{thebibliography}
+\end{document}
