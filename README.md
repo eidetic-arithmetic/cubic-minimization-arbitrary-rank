@@ -137,3 +137,7 @@ All exact source proofs, dated provenance and freshly replayed finite checks. Se
 ## December 26, 2026 UTC — small determinant restriction
 
 - [Fixed small determinant fibres](research-drafts/rank-six-height-and-triangular-shifts/README.md#december-26-2026-utc--fixed-small-determinant-fibres) — effective equations and derivative vanishing at specified high points, not general classical rank-six stopping. [Related six-block coefficient correction](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/blob/3203ac405bec37f672858fa309e662a326c57457/research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/ERRATUM-2026-12-26.md).
+
+### Rational-line grid endpoints — 27 December 2026 UTC
+
+[Dated research draft](research-drafts/rational-line-grid-endpoints-2026-12-27/README.md): exact endpoint powers equivalent to simultaneous bad approximability for rational lines, primitive grid returns and signature restrictions. No general shifted-tube or arbitrary-rank claim.

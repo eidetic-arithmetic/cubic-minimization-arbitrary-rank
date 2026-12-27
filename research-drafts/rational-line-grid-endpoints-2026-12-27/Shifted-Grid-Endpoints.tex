@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,71,96}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Exact cutoffs on rationally shifted grids}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Cubic integer minimization}
+\fancyhead[R]{\small\color{ink}Shifted grids}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\dist}{\operatorname{dist}_\infty}
+\newcommand{\Cut}{\mathcal C}
+\newcommand{\BA}{\mathrm{BA}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/0964fb535b033c45b5c8d1ea2c288ff52ce0a996/#1}{#2}}
+\newcommand{\tube}[2]{\repo{research/lean-bridges/Tubes/#1.lean}{#2}}
+\newcommand{\paper}[2]{\repo{papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/#1}{#2}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.8em}
+\title{\color{ink}\bfseries Exact cutoffs on rationally shifted grids\\[4pt]
+\large Bad approximation, least denominators and cubic sublevels}
+\author{\small PUB10 \quad$\cdot$\quad Separate research manuscript}
+\date{\small 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a line containing a rational point, a cutoff at either sharp grid exponent forces simultaneous bad approximability of the independent coordinate ratios. This in turn gives both exponents without loss. We determine the entire region of admissible powers for every real direction. A field norm and a finite pigeonhole argument give explicit constants for normalized field bases. Under bad approximation, on each sufficiently large compatible grid the last height has the predicted order even with the denominator in lowest terms and the transverse error in a prescribed open patch. The proof counts common divisors by using the rational center a second time. For a stationary cubic end we obtain separate laws on incompatible grids and at the contact level, and characterize the fields that can realize the full-basis case with positive transverse Hessian. At rank three the first level of unbounded return exceeds contact by $h^{-3}$ times a positive periodic function of the denominator $h$.
+\end{abstract}
+
+\section{The endpoint question}
+
+Fix $d\in\R^N\setminus\{0\}$ and $a=b+\tau d$, where $b\in\Q^N$ and $\tau\in\R$. Write $\Cut(d,a;\beta,p,t)$ if a constant $C>0$ makes
+\begin{equation}\label{grid}
+ X=z/h,\quad \norm{X-qd-a}\le Bq^{-\beta}
+ \quad\Longrightarrow\quad q\le C h^p B^t
+\end{equation}
+hold for all $h\in\Z_{\ge1}$, $z\in\Z^N$, and real $B,q\ge1$. All exponents are real. The least denominator is optional in \eqref{grid}. In Section~\ref{count} we impose it. The rank is
+\[
+ r=\dim_{\Q}\langle d_1,\ldots,d_N\rangle_{\Q},\qquad n=r-1,\qquad E=n\beta-1.
+\]
+Select $r$ independent coordinates, change their common sign if necessary, and divide by the positive first entry to obtain $u=(1,\alpha)$, $\alpha\in\R^n$. Put
+\[
+ \Delta(k)=\dist(k\alpha,\Z^n),\qquad
+ c_\gamma=\inf_{k\ge1,\ k\in\Z} k^\gamma\Delta(k).
+\]
+For $n\ge1$, simultaneous bad approximability means $c_{1/n}>0$.
+
+\begin{thm}[Either endpoint suffices]\label{main}
+Suppose $r\ge2$ and $E>0$. Write $p_*=r/E$ and $t_*=n/E$. The following are equivalent.
+\begin{enumerate}
+\item $c_{1/n}>0$ for one, equivalently every, such choice of basis and pivot.
+\item $\Cut(d,a;\beta,p_*,t_*)$ holds.
+\item $\Cut(d,a;\beta,p,t_*)$ holds for some finite $p$.
+\item $\Cut(d,a;\beta,p_*,t)$ holds for some finite $t$.
+\end{enumerate}
+In particular, attainment at one admissible $\beta$ implies attainment at every $\beta>1/n$ with the corresponding powers. If $r=1$ or $E\le0$, no cutoff exists.
+\end{thm}
+
+The starting point is the \href{https://github.com/Jason1649/Math/commit/b1e244bcdbe8b1a1b029ab29fe1775e11c35a68f}{26 December frontier theorem} \cite{frontier}. It forces both lower bounds and gives sufficiency with positive losses for algebraic directions under its numerical input. The question left by the losses has a uniform answer in terms of the actual approximation errors. Throughout, the proofs of the cutoff and counting results are independent of a Subspace Theorem.
+
+\section{The whole region of powers}
+
+\begin{lem}[Affine transport]\label{pull}
+Let $A$ be a rational matrix, $b_0$ rational, $d'=Ad$, $a'=Aa+b_0$. Then
+\[
+ \Cut(d',a';\beta,p,t)\ \Longrightarrow\ \Cut(d,a;\beta,p,t).
+\]
+If $D\ge1$ is an integer clearing $A,b_0$ and $L=\max(1,\max_i\sum_j|A_{ij}|)$, the new constant is $CD^p L^t$. For $\beta,p,t\ge0$, positive rescaling of $d$ and translating $a$ along $d$ preserve the predicate in both directions.
+\end{lem}
+\begin{proof}
+Use $Y=AX+b_0$ on denominator $Dh$, with numerator $DAz+hDb_0$ and width $LB$. For direction $sd$, $s>0$, use parameter $sq$ and width $\max(1,s^\beta)B$ for $d$ when $sq\ge1$. The new constant is at most $\max(s^{-1},C\max(1,s^\beta)^t/s)$. For shift $a+\tau d$ use $q+\tau\in[q/2,2q]$ when $q>2(1+|\tau|)$ and width $2^\beta B$. Thus $\max(2(1+|\tau|),2^{1+\beta t}C)$ works. Invert both changes.
+\end{proof}
+
+Any cutoff forces $p,t\ge0$ by enlarging the denominator of a fixed integral point or increasing its width. Rounding at arbitrary $q$ excludes $\beta\le0$. Projection and rational reconstruction now identify the original predicate with $\Cut(u,0;\beta,p,t)$, by Lemma~\ref{pull}. The same argument works for any basis of the rational span. For an arbitrary affine image the implication only runs backwards in general. Projection of $(1,\sqrt2)$ onto its first coordinate destroys every cutoff. If the rank of the direction is preserved and the source line meets a rational point, rational reconstruction followed by rational translation gives equivalence. For a general source shift one needs reconstruction of the shifted line as well for this argument.
+
+Rank one permits exact visits at arbitrarily large integral parameters after normalization. For $n\ge1$, pigeonholing $0,\alpha,\ldots,L^n\alpha$ modulo one in $L^n$ equal cubes gives $1\le k\le L^n$ with $0<\Delta(k)\le L^{-1}\le k^{-1/n}$. Such $k$ are unbounded by independence. Consequently $E\le0$ admits no cutoff. For $E>0$, these same points with $h=1$ and $B=k^{\beta-1/n}$ force $t>0$. Taking $h=\lceil k^{(\beta-1/n)/(\beta+1)}\rceil$, $q=k/h$, $B=1$ and dividing the integral point by $h$ forces $p>0$.
+
+\begin{thm}[Two one-parameter tests]\label{region}
+For $n\ge1$, $E>0$, $p,t>0$, set
+\[
+ \gamma_t=\beta-\frac1t,\qquad
+ \gamma_p=\beta-\frac{\beta+1}{p+1},\qquad
+ \gamma=\min(\gamma_t,\gamma_p).
+\]
+Then $\Cut(d,a;\beta,p,t)$ holds if and only if $c_\gamma>0$. Equivalently it suffices to test the normalized problem separately at $h=1$ and at $B=1$.
+\end{thm}
+\begin{proof}
+For $k\ge1$ choose $v\in\Z^n$ nearest $k\alpha$ in the sup norm. At $h=1$ take $q=k$, $X=(k,v)$ and
+\[
+                         B=\max(1,k^\beta\Delta(k)).
+\]
+For $k>C$ the maximum must exceed one. Hence $\Delta(k)\ge C^{-1/t} k^{-\gamma_t}$. This is the point at which replacing the error by Dirichlet's upper bound would lose the criterion.
+
+Independently, at $B=1$ take
+\[
+ h=\left\lceil (k^\beta\Delta(k))^{1/(\beta+1)}\right\rceil,
+ \qquad X=(k,v)/h,\qquad q=k/h.
+\]
+Here $1\le h\le k$ since $0<\Delta(k)\le1/2$. The tube inequality is exactly $k^\beta\Delta(k)\le h^{\beta+1}$. Now $k\le C h^{p+1}$. For $k>C$ the unrounded quantity exceeds one, so rounding costs at most a factor of two. Thus
+\[
+ \Delta(k)\ge 2^{-(\beta+1)} C^{-(\beta+1)/(p+1)} k^{-\gamma_p}.
+\]
+Finitely many positive errors can be absorbed in both constants. This proves necessity.
+
+Conversely $c_\gamma>0$ implies $\gamma\ge1/n$ by the pigeonhole sequence. Write $z=(k,v)$, and let $A=1+\norm{\alpha}$. If $Bq^{-\beta}\ge q/2$ then $q\le(2B)^{1/(\beta+1)}$. Otherwise the first integer coordinate satisfies
+\[
+ 0<hq/2<k<3hq/2,\qquad
+ c_\gamma(3hq/2)^{-\gamma}\le\Delta(k)\le A h B q^{-\beta}.
+\]
+The last inequality subtracts $\alpha$ times the first error from the others. It gives
+\begin{equation}\label{pair}
+ q\le \left(\frac{A(3/2)^\gamma}{c_\gamma}\right)^{1/(\beta-\gamma)}
+ h^{(1+\gamma)/(\beta-\gamma)}B^{1/(\beta-\gamma)} .
+\end{equation}
+The exponents are at most $p,t$ respectively by the two inequalities defining $\gamma$. The wide case also fits since $1/(\beta+1)<1/(\beta-\gamma)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The inequality $\gamma\ge1/n$ is equivalent to $p\ge p_*$ and $t\ge t_*$. Equality in either forces $\gamma=1/n$. Apply Theorem~\ref{region} and the basis changes above.
+\end{proof}
+
+Let $\omega=\limsup_{k\to\infty}(-\log\Delta(k))/\log k$. A cutoff exists precisely when $\beta>\omega$. In that case the lower corner is
+\[
+ \left(\frac{1+\omega}{\beta-\omega},\frac1{\beta-\omega}\right).
+\]
+Both bounding edges are included if $c_\omega>0$, and both are excluded otherwise. Indeed $\gamma>\omega$ gives $c_\gamma>0$ and $\gamma<\omega$ gives $c_\gamma=0$ by the definition of limsup. This also proves basis invariance of these data. For example, in dimension one an irrational with continued fraction $[0;1,2,3,\ldots]$ has $\omega=1$ but $c_1=0$. For convergents with denominators $q_j$ one has
+$(q_{j+1}+q_j)^{-1}<\Delta(q_j)<q_{j+1}^{-1}$ for large $j$, and no $k<q_{j+1}$ improves the error at $q_j$ \cite{cf}. Now $q_{j+1}/q_j\to\infty$ but $\log q_{j+1}/\log q_j\to1$ by the recurrence and at least Fibonacci growth. Thus even the correct infimum exponents do not entail attainment.
+
+\section{Explicit arithmetic without a height threshold}
+
+Here is a quantitative form of the classical Perron argument \cite{german}. The exponent depends on the degree of the field generated by the ratios. A larger input field can conceal a sharp answer.
+
+\begin{thm}[Norm certificate]\label{norm}
+Suppose $K=\Q(\alpha_1,\ldots,\alpha_n)\subset\R$ has degree $m$. Take an integer $D\ge1$ with $D\alpha_i$ algebraic integers, and $U\ge1$ bounding the absolute values of all images of the $\alpha_i$. Then
+\[
+ \Delta(k)\ge
+ \frac{k^{-(m-n)/n}}{nD^m[n(2U+1)]^{m-1}}\qquad(k\ge1).
+\]
+In particular $m=r$ gives the exact two powers with explicit constants in \eqref{pair} and Lemma~\ref{pull}.
+\end{thm}
+\begin{proof}
+Let $v$ be nearest to $k\alpha$. Put $L=\lfloor k^{1/n}\rfloor$. Map the $(L+1)^n>k$ vectors of $\{0,\ldots,L\}^n$ to their dot products with $v$ modulo $k$. A collision gives $0\ne w\in\Z^n$ with $\norm{w}\le L$ and $j=-w\cdot v/k\in\Z$. Then $|j|\le nL(U+1)$, and $\xi=j+w\cdot\alpha\ne0$ by independence. All other conjugate readings have magnitude at most $n(2U+1)L$. Taking the nonzero integral norm of $D\xi$ yields
+\[
+ D^{-m}[n(2U+1)L]^{1-m}\le|\xi|
+       =|w\cdot(k\alpha-v)|/k\le nL\Delta(k)/k.
+\]
+Use $L^m\le k^{m/n}$. This collision is the transference step from small linear forms to a common denominator. It uses no asymptotics.
+\end{proof}
+
+\paragraph{Computation in a power basis.}
+In $\Q[\theta]$ for an integral generator with monic irreducible polynomial $f$ of degree $s$, choose a basis of the direction entries by rational column reduction. Compute ratios by inversion modulo $f$. Clear the resulting rational coefficient denominators with $D$. If $\alpha_i=\sum_j a_{ij}\theta^j$, take
+\[
+ R_f=1+\max_{j<s}|f_j|,\qquad
+ U=\max\left(1,\max_i\sum_j |a_{ij}|R_f^j\right).
+\]
+Every embedding of the ratio field extends to the input field, so the root bound suffices. To test $m=r$, check whether the span of $1,\alpha_1,\ldots,\alpha_n$ is closed under pairwise multiplication. A finite-dimensional subalgebra of a field containing one is a field, by injectivity of multiplication by each nonzero element. Iterating the span with products until it stabilizes computes $m$ in general. All tests are rational. With a nonzero algebraic pivot, lower and upper scale bounds follow by the same root bound applied to it and its inverse. Transport back by projection, rescaling and translation, using an upper bound on $|\tau|$ for a numerical constant.
+
+For a pure power basis $(1,\theta,\ldots,\theta^{r-1})$ of degree $r$, one may use $D=1$, $U=R_f^{r-1}$. More generally any rationally independent list of length $r$ in a degree-$r$ real embedded field works, even after common multiplication by an arbitrary nonzero real number. For $\alpha=\sqrt2$, $U=2$ gives $c_1\ge1/5$. At $\beta=2$ the normalized unshifted cutoff is $q\le(45/2)h^2B$ by \eqref{pair}. This is a prefactor certificate, with no claim of best constant.
+
+\paragraph{Limits of the inference.}
+For $m>r$ the norm alone still gives \eqref{pair} when $\beta>(m-n)/n$. The resulting powers are $m/(n\beta-m+n)$ and $n/(n\beta-m+n)$. Failure of the multiplication test says nothing adverse about bad approximation. For $(1,\sqrt[3]2)$ the endpoint question at any $\beta>1$ is equivalent to bounded partial quotients of $\sqrt[3]2$, by the convergent inequalities above. Neither a norm estimate in degree three nor a family of bounds with arbitrary positive losses decides this condition.
+
+\section{The last visit at each least denominator}\label{count}
+
+We now work in coordinates adapted to the smallest rational vector subspace $V$ containing $d$. It is the joint kernel of integral relations on $d$ and has dimension $r$. The lattice $V\cap\Z^N$ is saturated, so an integral unimodular change of coordinates takes it to $\Z^r\times0$ (Smith normal form). After a sign, a permutation and a rescaling write
+\[
+ d=(1,\alpha,0),\qquad b=(b_0,b',b''),\qquad
+ X=b+(T,T\alpha+y,v).
+\]
+Here $y\in\R^n$, $v\in\R^{N-r}$. In these coordinates we measure height by $T=X_0-b_0$ and transverse error by $(y,v)$. On a grid $h^{-1}\Z^N$,
+\begin{equation}\label{layer}
+                    hv=w\in\Z^{N-r}-hb'' .
+\end{equation}
+Call $h$ compatible if $hb''$ is integral, equivalently if $h(b+V)$ contains an integer point. Take a fixed positive integer $D$ clearing all of $b$. Empty last blocks impose no restriction. Unimodularity preserves the least denominator. For the original real parameter the line origin changes by a constant and its scale by a fixed factor. An error in the first coordinate can be absorbed into $T$ at the cost of a fixed multiple of the error. Statements about patches below use exactly the displayed transverse coordinates.
+
+Assume $c=c_{1/n}>0$, $E>0$, and put
+\[
+ S=h^{r/E}B^{n/E},\qquad H=hL,\qquad F=hB L^{-\beta},
+ \qquad R=(HF^n)^{1/r}=(S/L)^{E/r}.
+\]
+The quantity $R$ measures the size of a window at height $L$ in lattice units.
+
+\begin{thm}[A uniform count on one grid]\label{counting}
+Let $h$ be compatible, $G=\gcd(h,hb''_1,\ldots,hb''_{N-r})$ (use $G=h$ for an empty block). Suppose $1\le L\le S$, $B L^{-\beta}\le L$. For a box $\Omega$ in a fixed bounded region of $(0,\infty)\times\R^n$, count points of least denominator $h$ with $v=0$ and
+\[
+              (T/L,\ y/(B L^{-\beta}))\in\Omega.
+\]
+Uniformly in the box and parameters their number is
+\begin{equation}\label{estimate}
+ \vol(\Omega)R^r\prod_{\ell\mid G,\ \ell\ {\rm prime}}(1-\ell^{-r})
+ +O\left(R^{r-1}
+ \begin{cases}\log(2R)&r=2,\\1&r\ge3.\end{cases}\right)
+\end{equation}
+The constant depends only on the direction, the clearing denominator and the bounding region.
+\end{thm}
+\begin{proof}
+Use the linear map $A(k,z)=(k/H,(z-k\alpha)/F)$ and lattice $\Lambda=A\Z^r$. Its determinant is $R^{-r}$. Every nonzero lattice vector has sup norm at least $a/R$, where $a=\min(1,c^{n/r})$. Indeed for $k\ne0$ its norm $\rho$ satisfies
+\[
+ \rho^r\ge \frac{|k|}{H}\left(\frac{c|k|^{-1/n}}{F}\right)^n.
+\]
+For $k=0$ use $F\le H$, hence $F\le R$. Minkowski's second theorem for the unit cube gives $\lambda_1\cdots\lambda_r\le R^{-r}$, so $\lambda_r\le a^{1-r}/R$. Independent vectors of this size give a covering radius $O(1/R)$ by rounding in their span. Thus Euclidean nearest-point cells of $\Lambda$ have diameter $O(1/R)$ and volume $R^{-r}$, including when the chosen independent vectors generate only a sublattice.
+
+Write $z_*$ for the first $r$ integral numerators and $b_*=(b_0,b')$. The test is $A(z_*-hb_*)\in\Omega$. For $j\mid G$ impose $j\mid z_*$ coordinatewise. Counting a translate of $j\Lambda$ by its cells, for $j\le C_0R$ we get
+\[
+       \vol(\Omega)(R/j)^r+O_{C_0}((R/j)^{r-1}).
+\]
+Indeed cells meeting the boundary lie in an $O(j/R)$ neighborhood of the faces, of volume $O_{C_0}(j/R)$ even for thin boxes.
+
+The decisive additional fact is that \emph{all} contributing $j$ satisfy $j\ll R$. Since $j\mid h$, the vector $D(z_*-hb_*)$ belongs to $j\Z^r$. It is nonzero since $T>0$. Its image has norm bounded by $D\sup_{\Omega}\norm{x}$, and at least $ja/R$. Choose $C_0\ge1$ accordingly. This argument would fail for an unrestricted translate.
+
+Apply M\"obius inversion over $j\mid G$. Extending the main term to all divisors costs $O(R^r\sum_{j>C_0R}j^{-r})=O(R)$. Summing the boundary errors gives \eqref{estimate}. The last coordinates have fixed numerators $hb''$, so this inversion tests the least denominator of the whole point.
+\end{proof}
+
+\begin{cor}[Every compatible denominator, every patch]\label{patch}
+Fix a nonempty open patch $P\subset(-1,1)^n$. For every compatible $h$ and $B\ge1$ with $hB$ sufficiently large there is a point of least denominator $h$ with
+\[
+       v=0,\qquad T\asymp_P S,\qquad T^\beta y/B\in P .
+\]
+Every point in the centered tube $\norm{(y,v)}\le BT^{-\beta}$ with $T\ge1$ has $T\ll S$. For incompatible $h$ its height is at most $(DhB)^{1/\beta}$.
+\end{cor}
+\begin{proof}
+Choose a positive-volume box about $(1,z)$ with $z\in P$ so that $(s,u)$ in the box implies $s^\beta u\in P$. Choose $R$ a sufficiently large fixed constant in \eqref{estimate}, using $\prod_{\ell\mid G}(1-\ell^{-r})\ge1/\zeta(r)$. Take $L=SR^{-r/E}$. Both size conditions hold eventually since $S\to\infty$ and $S^{\beta+1}/B=h^{r(\beta+1)/E}B^{r/E}$. Theorem~\ref{main} supplies the upper bound. Incompatibility forces $\norm{w}\ge1/D$ in \eqref{layer}.
+\end{proof}
+
+Thus the power losses in the every-grid lower bound of \cite{grid} can be removed here even with primitivity, without averaging over denominators. A finite limiting count at a fixed multiple of $S$ need not equal its volume prediction. We use a sufficiently small \emph{fixed} multiple to make the relative error small.
+
+\begin{prop}[A converse with fixed width and primitive points]\label{fixedwidth}
+If $c_{1/n}=0$, for every fixed $B_0>0$ there are compatible least denominators $h\to\infty$ and points with $v=0$, $\norm{y}\le B_0T^{-\beta}$ and $T/h^{r/E}\to\infty$.
+\end{prop}
+\begin{proof}
+Choose $k\to\infty$ and integral $z$ with $k^{1/n}\norm{z-k\alpha}\to0$. Divide $(k,z)$ by its common divisor. The scaled error only decreases, and the resulting $k$ still tend to infinity since no bounded positive $k$ has zero error. Rename the primitive pairs and write $\delta=\norm{z-k\alpha}$. Choose $j\equiv1\bmod D$ just above
+\[
+             \max\left\{k^{E/(2n(\beta+1))},
+                          (k^\beta\delta/B_0)^{1/(\beta+1)}\right\}.
+\]
+Then $j\to\infty$ and $j=o(k^{E/(n(\beta+1))})$. Take $X=b+(k,z,0)/j$, $T=k/j$. The error works by construction. If $D_b$ is the least denominator of $b$, the two summands have coprime least denominators $D_b,j$, so the sum has least denominator $h=D_bj$. It is compatible. Finally $1+r/E=n(\beta+1)/E$, so $k/(j h^{r/E})\to\infty$.
+\end{proof}
+
+\section{Consequences for stationary cubic ends}\label{cubic}
+
+Consider a rational polynomial $f$ of degree at most three. In the adapted coordinates assume the stationary expansion
+\begin{equation}\label{cubicexp}
+ f(X)=f(b)+T Q(y,v)+g\cdot(y,v)+P_2(y,v)+P_3(y,v),
+\end{equation}
+where $Q$ is positive definite and the $P_i$ are homogeneous of degree $i$. Write $\ell_0=f(b)$. Work on $T\ge1$, $|(y,v)|\le\epsilon T$ for sufficiently small fixed $\epsilon>0$, with Euclidean lengths here. Assume this neighborhood for large $T$ lies in the feasible set, as for an interior ray in a cone. The upper estimates only need containment of the points being studied in this neighborhood. No conclusion about other ends is implicit. One obtains \eqref{cubicexp} by Taylor expansion when the restriction to $b+Td$ is constant, its gradient there is constant, and the leading form has positive transverse Hessian. In this more general formulation with original rational coordinates, $g$ is the transverse part of $\nabla f(b)$. In fact \eqref{cubicexp} implies $\nabla f(b)\cdot d=0$. Rationality and independence give
+\[
+          \nabla f(b)=(0,\ldots,0,g''),\qquad
+          g\cdot(y,v)=g''\cdot v .
+\]
+Thus a linear improvement at contact must use a direction outside $V$.
+
+For a fixed level $\ell$ let $H_h(\ell)$ be the supremum of $T$ in this neighborhood for $f(X)\le\ell$ on points of least denominator $h$, with empty supremum set to zero. Define
+\[
+ Q_*(w)=\min_{\eta\in\R^n}Q(\eta,w),\qquad
+ \mathcal W_h=\Z^{N-r}-hb'' .
+\]
+The minimum is the positive definite Schur complement in the last variables. The coset depends only on $h\bmod D$.
+
+\begin{thm}[Three height regimes]\label{heights}
+Let $r\ge4$. On compatible grids, for every fixed $\ell>\ell_0$,
+\begin{equation}\label{order}
+ H_h(\ell)\asymp_\ell h^{2r/(r-3)}\quad\text{as compatible }h\to\infty
+\end{equation}
+if and only if $c_{1/n}>0$. Even the upper estimate alone implies this condition. Under it the following additional conclusions hold.
+\begin{enumerate}
+\item On incompatible grids, with $\ell>\ell_0$,
+\[
+ H_h(\ell)=h^2\left(\frac{\ell-\ell_0}{\min_{w\in\mathcal W_h}Q_*(w)}
+                       +O(h^{-\min(1,3/r)})\right).
+\]
+\item At $\ell=\ell_0$, if $g''\ne0$, on every grid
+\[
+ H_h(\ell_0)=h\left(
+       \max_{0\ne w\in\mathcal W_h}\frac{-g''\cdot w}{Q_*(w)}
+                           +O(h^{-\min(1,2/r)})\right).
+\]
+The maximum is positive and attained. If $g''=0$, contact heights are bounded independently of $h$.
+\item Below contact all heights are bounded independently of $h$.
+\end{enumerate}
+The boundedness conclusions require no bad approximation. The two asymptotic formulas hold with $o(1)$ inside parentheses even without bad approximation.
+\end{thm}
+
+\begin{lem}[Filling a nonzero layer]\label{fill}
+Fix a residue of $h$ modulo $D$, $0\ne w\in\mathcal W_h$, $a_0>0$, and bounded targets $s,\eta$ with $s$ bounded away from zero. There are points of least denominator $h$ in that layer satisfying
+\[
+              T/h^{a_0}=s+O(h^{-(a_0+1)/r}),\qquad
+              hy=\eta+O(h^{-(a_0+1)/r})
+\]
+under bad approximation. Without it both errors can be made $o(1)$.
+\end{lem}
+\begin{proof}
+The fixed last numerators are $z''=hb''+w$. Then $G'=\gcd(h,z'')$ divides each entry of $Dw$, hence is bounded. Impose $z_*\equiv(1,0,\ldots,0)\pmod {G'}$. This suffices for primitivity. Use the lattice of Theorem~\ref{counting} with $H=h^{a_0+1}$, $F=1$ and the translated coset modulo $G'$. Its covering radius is $O(G'H^{-1/r})$, proving the claim uniformly in the targets.
+
+For the qualitative assertion take the first numerator in the required residue near $hb_0+sH$. Advancing it by $G'$ translates the required remaining numerators, divided by $G'$, by $\alpha$ modulo one. The forward multiples of $\alpha$ are dense, since the closure is a subgroup with trivial annihilator by independence (Kronecker's theorem). A fixed finite initial segment is therefore a net at any given positive accuracy. Bounded $G'$ makes the resulting error in $hy$ arbitrarily small, and the change in $T/h^{a_0}$ tends to zero for each fixed accuracy. Taking decreasing accuracies successively proves the statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{heights}]
+Write $e=(y,v)$. For $\epsilon$ small and $T$ sufficiently large the quadratic and cubic remainders are absorbed, so
+\begin{equation}\label{coercive}
+ f(X)-\ell_0\ge c_0 T |e|^2-|g''||v|\ge -|g''|^2/(4c_0T)
+\end{equation}
+for a fixed $c_0>0$. This gives boundedness below contact. Above contact it gives $|e|\ll_\ell T^{-1/2}$, and a sufficiently small ball $|e|\le c_\ell T^{-1/2}$ lies in the sublevel for large $T$. Apply Corollary~\ref{patch} with $\beta=1/2$ and a patch sufficiently near zero for the compatible lower bound, and Theorem~\ref{main} for the upper bound. Proposition~\ref{fixedwidth} proves necessity. More generally for the tube bound with arbitrary $B\ge1$ the two powers are
+\[
+               \boxed{\quad h^{2r/(r-3)}B^{2(r-1)/(r-3)}\quad}
+\]
+
+On incompatible grids $|v|\ge1/(Dh)$ forces $T\ll h^2$. At $T/h^2=s$ bounded below, $\eta=hy$ and $w=hv$ are bounded. Uniformly there,
+\[
+                    f(X)-\ell_0=s Q(\eta,w)+O(h^{-1}).
+\]
+Minimizing gives the required upper bound, since $Q_*(w)$ is bounded away from zero. For the lower bound take a minimizing layer and its minimizing $\eta$. Apply Lemma~\ref{fill} with $a_0=2$ and target $s$ equal to the displayed limiting value less a sufficiently large multiple of $h^{-1}+h^{-3/r}$. Bounded derivatives on this compact set and the strictly positive slope $Q_*(w)$ ensure the point lies below the level. Only finitely many residue classes and chosen minimizers occur.
+
+At contact, $w=0$ forces $e=0$ at large $T$ by \eqref{coercive}. This is impossible since $T$ is rational and nonzero and $\alpha$ has irrational entries. The same proof works for all layers if $g''=0$. Otherwise $|e|\ll1/T$, so $T\ll h$ on nonzero layers. For $s=T/h$ bounded below, $\eta,w$ are bounded and
+\[
+           h(f(X)-\ell_0)=s Q(\eta,w)+g''\cdot w+O(h^{-1}).
+\]
+The ratio in the maximum has positive values by going far enough in a direction with negative pairing, and tends to zero at infinity. It therefore has a positive maximum. Use its maximizing layer and the minimizer of $Q$ as before, now with $a_0=1$ and margin a sufficiently large multiple of $h^{-1}+h^{-2/r}$. In both lower bounds the qualitative version follows by first taking any fixed small positive margin and then sending it to zero.
+\end{proof}
+
+\paragraph{A local optimization consequence.}
+On a compatible grid in the badly approximable case, the estimate for the tube gives a computable height bound once the geometric constants and a lower bound for $c_{1/n}$ are given. For instance $Q\ge\lambda |e|^2$ and $|P_i(e)|\le A_i |e|^i$ allow $\epsilon A_3\le\lambda/4$, $T\ge4A_2/\lambda$ and $c_0=\lambda/2$ in \eqref{coercive}. Young's inequality then permits
+\[
+ B=\max\left(1,\sqrt{2(\ell-\ell_0)_+/c_0+|g''|^2/c_0^2}\right).
+\]
+With $T\ge1$ this bounds the sup error by $BT^{-1/2}$. Formula \eqref{pair} bounds the height, and the neighborhood bounds the remaining coordinates. Thus each such end has a finite box for sublevel search, with polynomial dependence on $h,B$ at fixed data. This is a size bound for search. It supplies neither a polynomial running time in binary input length nor a decomposition of an arbitrary feasible region into these ends.
+
+\section{Which field bases actually occur?}
+
+The arithmetic certificate works in every degree. A rational cubic with a definite transverse Hessian imposes an additional restriction. The following construction adapts the conjugate-coordinate argument of \cite{osc} to a line through the origin and gives its converse.
+
+\begin{thm}[Signature criterion]\label{signature}
+Let $p=(1,\alpha)$ be a basis of a real embedded number field $K$ of degree $r\ge4$. There is a rational homogeneous cubic $F$ singular at $p$ with positive definite Hessian on $x_0=0$ if and only if $K$ has exactly one real embedding. In the affirmative case one can choose a full-dimensional pointed rational polyhedral cone with $p$ interior on which $F$ is nonnegative and vanishes precisely along the ray and at zero.
+\end{thm}
+\begin{proof}
+Every column $p^\sigma$ of conjugate coordinates is singular for $F$. They form a basis over $\mathbb C$ by separability and the field-basis property. A second real column $p^\sigma$ would give a real vector $p^\sigma-p\ne0$ in $x_0=0$ on which the Hessian vanishes quadratically. Indeed the Hessian at $p$ kills $p$ by Euler's identity, and $D^2F(p)[p^\sigma,p^\sigma]=2\,DF(p^\sigma)[p]=0$ by polarization.
+
+Conversely write real vectors as $\sum_\sigma X_\sigma p^\sigma$, with conjugate coefficients paired, and use $X_0$ for the specified embedding. Over the reals the linear space defined by the rational coefficient equations obtained by expanding $\nabla F(p)=0$ in $K$ is exactly the space singular at all the columns. This follows by applying the invertible embedding matrix to each list of coefficient equations. The real cubic
+\[
+                   X_0\sum_{\{\sigma,\bar\sigma\}}X_\sigma X_{\bar\sigma}
+\]
+is in that space, since all monomials have three distinct indices. At $p$ its transverse quadratic term is a sum of absolute squares, positive definite on $x_0=0$ because $x_0=\sum X_\sigma$. Rational vectors are dense in this rational linear solution space. Approximate closely enough to preserve definiteness. A small closed rational box about $\alpha$ in $x_0=1$ has strictly positive values except at $\alpha$ by Taylor's formula. Take the cone over the box.
+\end{proof}
+
+For every odd $r\ge5$, the positive root of $x^r-2$ gives such a power basis by Eisenstein and uniqueness of the real root. The rational approximation in the proof can be carried out by enumerating rational vectors in the nullspace and testing the transverse principal minors by real algebraic arithmetic. Clearing denominators gives an integer cubic. With $f=F$, $b=0$, each positive fixed sublevel on the cone realizes the sharp order on \emph{every} large least denominator. The box may be taken inside the positive orthant. This also realizes both powers jointly for growing widths. In a sufficiently small cone $F(Tp+(0,y))$ is bounded above and below by positive constants times $T|y|^2$. At level $B^2$, use a small fixed patch in Corollary~\ref{patch} for the lower bound. The cone condition holds eventually since $B/S^{3/2}\to0$. The upper bound follows from the same comparison and \eqref{pair}.
+
+The additional laws are realized by adjoining one coordinate $u$ and taking, for example,
+\[
+              f(x,u)=F(x)+x_0(u-1/2)^2-(u-1/2).
+\]
+Use the cone above with $|u|\le\epsilon x_0$, shrinking its cross-section as needed. The center is $(0,\ldots,0,1/2)$ and $Q_*(w)=w^2$. The polynomial is bounded below there by completion of the square for $x_0\ge1$ and compactness below. For fixed $\ell>0$, even denominators give order $h^{2r/(r-3)}$ while odd denominators give $H_h(\ell)/h^2\to4\ell$. At contact the limits of $H_h(0)/h$ are $1$ for even $h$ and $2$ for odd $h$. These conclusions apply to the whole cone at large height by positivity away from the ray, or directly by the quadratic comparison for $F$ and completion of the square.
+
+\section{The critical rank is a norm problem}\label{critical}
+
+At $r=3$ and cubic width, $E=0$. In this case the geometry forces the field hypothesis and gives more information than the failure of a uniform cutoff. Retain the rational stationary assumptions of Section~\ref{cubic}, restricting to $v=0$. Write $p=(1,\alpha)$ in the first $r$ coordinates.
+
+\begin{thm}[Exact test at rank three]\label{three}
+Rank two is impossible for this rational cubic end. At rank three the entries of $p$ form a basis of a cubic field $K$ with exactly one real embedding. In trace coordinates
+\[
+ x_i=\operatorname{Tr}_{K/\Q}(p_i\xi),\quad i=0,1,2,\qquad
+ f(b+(x,0))=\ell_0+\kappa\,N_{K/\Q}(\xi),\quad \kappa\in\Q_{>0}.
+\]
+Here $x$ is rational and $\xi\in K$. For each fixed compatible $h$ there is a computable positive rational $\nu_h$ such that the least-denominator-$h$ sublevel has unbounded height exactly for $\ell\ge\ell_0+\nu_h$. Equality gives unbounded visits on the level itself. Along compatible $h\to\infty$ the positive values $h^3\nu_h$ are periodic with a computable period. On an incompatible fixed grid every fixed sublevel has bounded height.
+\end{thm}
+\begin{proof}
+The leading cubic $F$ restricted to the first $r$ variables is singular at $p$ by \eqref{cubicexp}. In the chart $x_0=1$ the $r-1$ transverse first derivatives have invertible Jacobian there. This makes the solution isolated over $\mathbb C$ and algebraic over $\Q$ (an isolated component of rational polynomial equations is zero dimensional). For $K=\Q(\alpha)$ the conjugate columns span $\mathbb C^r$ by extending the entries to a field basis and using its embedding matrix. Choose $r$ independent columns. In these coordinates singularity at each coordinate axis eliminates all monomials with a repeated index. In rank two this forces zero, impossible. In rank three only the product of the three coordinates remains, with nonzero coefficient. Its only projective singularities are the three axes, so all conjugates are among these three. They are distinct because the entries generate $K$ and the first entry is one. Hence $[K:\Q]=3$, and the necessity argument in Theorem~\ref{signature} excludes another real embedding.
+
+The quadratic part at $b$ restricted to this span has rational matrix killing $p$ by absence of any term of degree two involving $T$ in \eqref{cubicexp}. It vanishes by independence, as does the linear part. The coordinates in the conjugate columns are exactly the conjugates of $\xi$ by the trace equations. Evaluating at $\xi=1$ proves rationality of the product coefficient, and transverse positivity gives its sign.
+
+Let $J$ be the lattice in $K$ corresponding to $\Z^3$ under the trace map, and choose a positive integer $D_0$ with $D_0J\subset\mathcal O_K$. Let $D$ clear $b$. Define $\nu_h$ as the least $\kappa N(\xi)$ among $\xi$ with positive real embedding and $b+(x,0)$ of least denominator $h$. This set is nonempty. The trace coordinates range over a translate of $h^{-1}\Z^3$ with a primitivity condition, and choosing the first three numerators in the class $(1,0,0)\bmod h$ leaves a full lattice translate. Since $Dh\xi\in J$, positive values lie in $\kappa(D_0Dh)^{-3}\Z_{>0}$.
+
+Here is an explicit finite reduction. Work with $\xi'=Dh\xi\in J$, whose trace vector is $D z_*-Dh b_*$. The admissibility test on that vector depends only on its residue modulo $Dh$. Choose a unit $u$ of norm one with real value $u_0>1$, by the unit theorem and squaring or inversion. It can also be found by enumeration. Replacing $u$ by a positive power and updating $u_0$ accordingly, it preserves $J$ and acts trivially on $J/(Dh)J$. Indeed choose $A$ with $A\mathcal O_K\subset J\subset A^{-1}\mathcal O_K$, and take a power congruent to one modulo $A^2 Dh\,\mathcal O_K$, using the finite unit group of the quotient. The inverse has the same property.
+
+Start with any admissible positive witness and call its norm in the $\xi'$ variable $N_0$. Reduce the real coordinate of any competitor to $[1,u_0)$ by these powers. The complex coordinate then has modulus at most $\sqrt{N_0}$, so a bounded lattice enumeration computes the minimum. Conversely positive powers send the real coordinate to infinity and contract both complex coordinates by $u_0^{-1/2}$ per step, keeping the exact denominator and norm. Thus $T\to\infty$ and $y=O(T^{-1/2})$, so the entire tail lies in the prescribed end. Any unbounded sublevel sequence at fixed $h$ has $v=0$ eventually by \eqref{coercive} and discreteness, and the real embedding is eventually positive since $x=Tp+O(T^{-1/2})$. This proves both directions and the incompatible assertion.
+
+In fact $h^3\nu_h$ on compatible integers is a computable periodic function. Put $M=D\operatorname{rad}(D)$ with $\operatorname{rad}(1)=1$, $B_*=Db_*$ and $Y=Dz_*-hB_*\in\Z^3$. For each compatible residue of $h$ modulo $M$ choose
+\[
+                       Y\equiv D(1,0,0)-hB_*\pmod M.
+\]
+Take $Y_0\ne0$, then choose $Y_1$ avoiding divisibility by every prime outside $D$ dividing $Y_0$, by the Chinese remainder theorem. Vary $Y_2$ in its progression to make the real embedding of $\xi'$ positive. Its coefficient in that embedding is a nonzero trace-dual basis element. This gives a single witness throughout the residue. Indeed the congruence forces $z_0\equiv1$ at primes dividing $D$, and no other prime divides all of $Y$. A prime outside $D$ dividing $h$ divides every numerator precisely when it divides all of $Y$, since the remaining numerators $hb''$ are already divisible by it.
+
+These finitely many witnesses give a uniform upper bound for $N(\xi')$. For the finite reduction above choose the unit to act trivially modulo $MJ$ instead of $(Dh)J$. This suffices for all $h$ at once. Integrality and the primitivity tests at primes dividing $D$ depend only on $h,Y$ modulo $M$, including $hb''$ modulo those primes. At all other primes divisibility of $Y$ is preserved by the unimodular action on $J$. Thus one bounded enumeration gives a finite list of nonzero $Y$ for every $h$. The remaining tests on $h$ only involve primes outside $D$ dividing the content of some listed $Y$. Multiplying $M$ by these distinct primes gives a period for the least admissible $\kappa N(\xi')/D^3=h^3\nu_h$.
+\end{proof}
+
+In particular, every fixed positive excess over contact admits unbounded visits on every sufficiently large compatible grid of rank three. At rank one the rational line itself supplies exact returns on a clearing grid. These conclusions distinguish the critical behavior from the finite boxes above it.
+
+
+\begin{cor}[The gap before rank five]
+Under the hypotheses of Section~\ref{cubic}, rank four cannot occur. Hence rank five is the first rational rank above the critical one realized by such an end.
+\end{cor}
+\begin{proof}
+Use the algebraicity and independent conjugate columns from the proof of Theorem~\ref{three}, now in rank four. In column coordinates the restricted leading form is
+\[
+                     F=\sum_{i=1}^4 c_i\prod_{j\ne i}X_j .
+\]
+Each coordinate point has nonsingular transverse Hessian by conjugacy. At the $i$th point the determinant of this Hessian in the other three coordinates is $2\prod_{j\ne i}c_j$, so all four coefficients are nonzero. No point with exactly two nonzero coordinates is singular, by differentiating in a missing coordinate. With exactly three nonzero coordinates the value is nonzero. On the torus, divide by $\prod X_j$. The resulting $\sum c_i/X_i$ has nowhere vanishing gradient, so its zero set is smooth. Thus precisely four projective singularities exist. As in rank three the field has degree four. A quartic field with a real embedding has at least two, contradicting Theorem~\ref{signature}. The construction after that theorem realizes rank five.
+\end{proof}
+
+\section{Scope for PUB10}
+
+\begin{itemize}
+\item For the rational-line branch the cutoff now has a necessary and sufficient condition at zero loss. For normalized field bases it has an elementary arithmetic certificate, independent of the external numerical theorem used to produce finite rows in \cite{rows}. This proof works directly on the integer grid. It does not produce a finite cover of every point in a small-product test by transverse hyperplanes. Allowing arbitrary real $X$ in \eqref{grid} would fail by taking $X=qd+a$.
+\item For a rank-six rational line the cubic-width powers would be $4$ and $10/3$ under bad approximation. Theorem~\ref{signature} precludes a full degree-six basis for a rational cubic with this definiteness, even if one first restricts the leading form to the rational span of the ray. One cannot deduce the rank-six cubic application from a sextic power basis alone.
+\item In the fixed shifted triangle of \cite{grid}, write $a_1=\sqrt[3]2$, $a_2=\sqrt[3]3$. The direction and the coordinatewise shift multipliers are respectively
+\[ (1,a_1,a_1^2,a_2,a_2^2,a_1a_2),\qquad (0,-5/6,-2/3,-1/6,-1/3,-1/2). \]
+ A rational point forces the first parameter rational, then simultaneously $5/6$ and $2/3$ from the next two coordinates. Even its unshifted span fails the field test. Indeed $\Q(a_1,a_2)$ has degree nine. The prime 2 is unramified in $\Q(a_2)$ since the discriminant of $x^3-3$ is $-243$. A valuation above 2 gives $v(2)=1$, excluding a cube. Thus $x^3-2$ is irreducible over $\Q(a_2)$. The nonrational shifted scale $M^{14/3}B^{10/3}$ up to subpowers in \cite{grid} remains separate.
+\end{itemize}
+
+For a line without a rational point, a rational projection whose image meets one still gives the upper estimate of Theorem~\ref{main} at the projected rank whenever its normalized direction is badly approximable. This is precisely the one-way use of Lemma~\ref{pull}. The converse and the primitive count used all coordinates of a rational center. The residual questions include the status of incomplete algebraic bases and the endpoint for genuinely nonrational translates. The statements here are mathematical proofs. No new Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{frontier} \tube{Optimal}{Tubes.Optimal}, \tube{Pullback}{Tubes.Pullback}, \tube{Frontier}{Tubes.Frontier} and \tube{Rational}{Tubes.Rational}. The rational-line grid theorem and its two lower bounds. Repository links use revision \texttt{0964fb535}.
+\bibitem{cf} A.\,Ya. Khinchin, \emph{Continued Fractions}, Dover, 1997, Chapters I--II.
+\bibitem{german} O.\,N. German, \href{https://www.mathnet.ru/eng/rm10089}{Geometry of Diophantine exponents}, Russian Math. Surveys \textbf{78} (2023), 273--347. See the discussion of Perron and Khintchine on transference.
+\bibitem{cassels} J.\,W.\,S. Cassels, \emph{An Introduction to the Geometry of Numbers}, Springer, 1959. Minkowski's second theorem.
+\bibitem{grid} \paper{six-next/dec26/grid.md}{How high can a shifted ray return on a variable grid?}, Theorem 1 and Sections 3--4, and \paper{six-next/dec26/last-visit.md}{The last visit on each denominator}, section on every grid.
+\bibitem{osc} \paper{six-next/dec26/oscillation.md}{Cubic last heights with no constant typical law}, sections on field bases and construction of the rational cubic.
+\bibitem{rows} \paper{transverse-rows/2026-12-25-transverse-rows.md}{A computable transverse integer-row cover} and the \repo{ops/repo-map-2026-12/public-integrity/grid-replay.md}{PUB10 grid replay audit}.
+\end{thebibliography}
+\end{document}
