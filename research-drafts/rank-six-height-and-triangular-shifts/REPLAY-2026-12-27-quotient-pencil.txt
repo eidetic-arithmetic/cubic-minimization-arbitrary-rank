@@ -1,0 +1,5 @@
+Source snapshot 4c989cf17f095dfa4f5caf850b7fc9fbb03e8486. December 27 2026 UTC.
+Python 3, SymPy, in-memory exact source execution of each main with phase module registered for pencil import; exit 0.
+2 quotient identities, 5 expansions and character checks, 3 comparisons at infinity, 8 split signs
+5 free expansions, 10 quadratic directions, 1 resultant, irreducibility mod 11, 8 signs and the 5 by 5 Jacobian
+Finite symbolic replay is not an independent analytic proof or Lean verification.

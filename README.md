@@ -160,3 +160,5 @@ All exact source proofs, dated provenance and freshly replayed finite checks. Se
 ### December 27, 2026 UTC — one free coordinate, arbitrary c.e. images and exact four-variable optimization
 
 [Curved-domain continuation](research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/README.md#27-december-2026-0831-utc--hierarchy-and-fixed-scalar-images): exact four-variable decision, rank-two recession-span hardness on a single standard paraboloid, finite-fibre scalar undecidability and arithmetical hierarchy for varying linear coefficients. These are dated research drafts, not general polyhedral or single-cubic decidability.
+
+[Forced denominator growth at the fixed triangle](research-drafts/rank-six-height-and-triangular-shifts/README.md#27-december-2026-utc--forced-denominator-growth-at-the-fixed-triangle) — new restricted classical effective polynomial bound for a small reduced denominator and small coefficients in a quadratic pencil; general rank-six minimization remains open.
