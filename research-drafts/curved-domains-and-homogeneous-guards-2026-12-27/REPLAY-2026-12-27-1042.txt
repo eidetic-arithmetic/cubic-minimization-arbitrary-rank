@@ -1,0 +1,6 @@
+Fresh in-memory execution (CPython), 27 December 2026 UTC; exact pinned check_moving_directions.py, exit 0.
+Scale overlaps and dyadic exclusions (25806, 14238)
+Quadratic residuals 45125
+Block ranks and exceptional specializations (1715, 272)
+Coset-preserving scales 70
+Finite checks only; no full proof or Lean replay.

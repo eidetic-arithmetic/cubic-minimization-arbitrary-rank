@@ -38,3 +38,13 @@ No claim here closes the unrestricted signed-cubic eight-to-seven reduction, the
 - [Four variables on one convex quadric](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/binary-base.md): unconditional exact optimization for any rational cubic with one convex quadratic constraint on any rational affine lattice of rank at most four; equality as well as inequality. An unbounded case may require an escaping Pell orbit instead of a polynomial curve, and deciding existence of a polynomial escape is claimed effective.
 
 The mixed-pencil, Pell norm/factorization and prime-discriminant extensions remain separate and are not included in this release pending the complete dependency review. The five-variable unrestricted decision, bare single cubic and polyhedral rank-six problems remain open. No fresh full theorem audit or Lean replay is claimed.
+
+## Continuation — 27 December 2026, 10:42 UTC source cutoff
+
+**Jason Gray and Nick Etz. Research drafts.**
+
+- [Moving quadratic directions](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/moving-directions.md) proposes a finite-fibre positive-tail theorem under a uniformly bounded nonzero fourth determinantal divisor. In its complementary construction three surviving directions suffice to realize arbitrary c.e. degrees. This is a scalar-image result with hypotheses, not a general five-variable decision theorem or a single unguarded cubic solution.
+- [Constant directions](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/constant-directions.md) is updated to link the new varying-matrix theorem. The previously published version is preserved in git history.
+- [Original exact checker](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_moving_directions.py) and [fresh finite replay](REPLAY-2026-12-27-1042.txt). These tests do not replace a full independent proof audit or Lean verification.
+
+Source pin `528505190a3273b96715814a7986933d5d4a7eae`; original mathematical continuation commit `1d51ede8967cd3e06873e72176fed4b666757953`, 27 December 2026. Other unresolved norm/pencil continuations are excluded from this package.
