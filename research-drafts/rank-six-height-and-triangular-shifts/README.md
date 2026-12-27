@@ -71,3 +71,7 @@ Related [six-block erratum](https://github.com/eidetic-arithmetic/cubic-septic-r
 Original checkers: [check_fixed_mixed_levels.py](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_mixed_levels.py) · [check_fixed_mixed_ceiling.py](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_mixed_ceiling.py).
 
 Exact source originals only, source-reported finite checks; no fresh independent analytic proof, Lean, checker or LaTeX replay is claimed. [Provenance](SOURCE-BLOBS.tsv) · [checksums](SHA256SUMS).
+
+## 27 December UTC — small nonzero minors and divisibility
+
+[Polynomial cuts on the fixed triangle](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/small-minor-jets.md) provide a computable proper algebraic subset of each specified fixed rational level containing all sufficiently large integer visits satisfying one of the small-minor/product conditions, or the stated common-divisor conditions. These cuts do not produce a last height for the unrestricted level; all ten readings of order H remain possible in the scope. The six-changing-rows link is contextual and not yet part of the package. Six direct local inputs (triangle, fixed-jets, fixed-height, fixed-mixed, fixed-mixed-levels, fixed-joint) match the original source identities already published. The [fresh finite replay](REPLAY-2026-12-27-small-minor-jets.txt) passed 1023 subsets and 137 bases; degree-92 kernel dimension at least 68,881. No independent analytic or Lean verification claimed.

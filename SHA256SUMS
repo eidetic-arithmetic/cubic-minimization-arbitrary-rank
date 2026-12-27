@@ -506,11 +506,8 @@ c551422c82a42b9a5c188b2b91e4ba92a5738349a65f6a943f15a576c1140b52  ./research-dra
 e8d25aa86e7f0ba10c04f9911200b4d474c05fac04adb0816ec03e8b11b09c4e  ./research-drafts/rank-complexity/spherical-circuits/single.tex
 a96eecf0848f8a8cd031eed487f857720ee99e6d2b079c62565d5b16c7dbcfcc  ./research-drafts/rank-complexity/spherical-circuits/units.tex
 fd3e5319c26052937899880163f1e058ac19407f7301238bf6e1578a8ea86328  ./research-drafts/rank-complexity/spherical-circuits/weighted.tex
-eb7f9a3007596a5ee6e74834753bd7cfc28c59fba870c61ed7948f8a3faa464b  ./research-drafts/rank-six-height-and-triangular-shifts/README.md
 57c1de5630c48bf79464242f707e6ce18344262a2d911578936bac7d2a03cf69  ./research-drafts/rank-six-height-and-triangular-shifts/REPLAY-2026-12-26-1249.txt
 34829dffd08db44a084e357c8e8eab0908dae57d5881a0af876215869cc78017  ./research-drafts/rank-six-height-and-triangular-shifts/REPLAY-2026-12-26-1449.txt
-ca834cd3d8c0c3af41a6914b40f69f182f1600015a6a99918bdf042aa457059c  ./research-drafts/rank-six-height-and-triangular-shifts/SHA256SUMS
-299f1e125bbff9de9320c03ca38b73f40acee120c404d9f6c3be3ee71a0199de  ./research-drafts/rank-six-height-and-triangular-shifts/SOURCE-BLOBS.tsv
 88ae5ec21829287635371aa6f7f3ea175e0d7c9eec23ba5135838c084ff8ef32  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/big-visit.md
 b6ac1e4f1745e9547aab6172442e5718da1886e9e15d9c4a64f9981571c129d4  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_big_visit.py
 7ca0d5a0fac4edf8ab0efc789dd16db3ba055f11de690456a646f95f9e2e90d9  ./research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_conic_residues.py
@@ -724,5 +721,11 @@ b7834200464523966fcc8b9bbe7003ffed4a245595f8df2fa1e1de0537af1356  research-draft
 1ee78ae96bb2c6dc1d35ddc9e82a540bfb9052cbabed8fe0e0859222350589af  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/VERIFICATION.txt
 e7b5cf250456508511c5dbdd5b1899ab8d25ac76cd0de946337c4daa0fa0413f  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/SOURCE-BLOBS.tsv
 404104783104fadf92bce22bb8b38357b2aa42a8aac606a27393049d056266e2  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/SHA256SUMS
-79ba0664952eca3776da97a7acb4255714b1b2ce31caafb3a84644c5ce4adf9e  README.md
-4699a9950ae42aa31564814b6b050312d95c8dd20e15b8354d0061774ae722a2  CREDIT-EDITION-2026-12-27.tsv
+e53f8060f47453abf59d9820873c9e7f8e8180985c7f21648541f52bb122563b  research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/small-minor-jets.md
+a3b972322019b1f5fb85699a18e208796f74a7be5cf62bc01daf4f3645ac3576  research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_small_minor_jets.py
+9f99cb26234393d575d985fbeee32349327c833a4ceaebb1ae24cd13b3c6e0fa  research-drafts/rank-six-height-and-triangular-shifts/REPLAY-2026-12-27-small-minor-jets.txt
+6a5d0da5c971dc965cc847c62b9e589db7e164e6b240e3153ca9ffc98daf43b3  research-drafts/rank-six-height-and-triangular-shifts/README.md
+d1583aae3ae6e97506ebaddde0a73b53acf8457d08027232dd4e2676ac9cc6b6  research-drafts/rank-six-height-and-triangular-shifts/SOURCE-BLOBS.tsv
+ea4a08c051384a37f1e5055e6feb9d0a84ac937a6c65fda1ff143c2e9366a5df  research-drafts/rank-six-height-and-triangular-shifts/SHA256SUMS
+d3a0ccdc282584b4a300ef969a4aaf155b8b9cf1ab904357db08a3b6eb68801c  README.md
+b105cbc7fbea523a6bfa9eac8cb9f87d848d10133527871f4305a2520837c793  CREDIT-EDITION-2026-12-27.tsv

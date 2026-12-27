@@ -1,7 +1,5 @@
-eb7f9a3007596a5ee6e74834753bd7cfc28c59fba870c61ed7948f8a3faa464b  README.md
 57c1de5630c48bf79464242f707e6ce18344262a2d911578936bac7d2a03cf69  REPLAY-2026-12-26-1249.txt
 34829dffd08db44a084e357c8e8eab0908dae57d5881a0af876215869cc78017  REPLAY-2026-12-26-1449.txt
-299f1e125bbff9de9320c03ca38b73f40acee120c404d9f6c3be3ee71a0199de  SOURCE-BLOBS.tsv
 88ae5ec21829287635371aa6f7f3ea175e0d7c9eec23ba5135838c084ff8ef32  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/big-visit.md
 b6ac1e4f1745e9547aab6172442e5718da1886e9e15d9c4a64f9981571c129d4  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_big_visit.py
 7ca0d5a0fac4edf8ab0efc789dd16db3ba055f11de690456a646f95f9e2e90d9  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_conic_residues.py
@@ -62,3 +60,8 @@ f637ade9d490189e0c492dc69c44941295b1e17d9c395a582572a0f458423fcf  REPLAY-2026-12
 048374bd75748d8ea99ab52877a8c6f8dc7ba594bfaaf41f8b86c0c66951a40f  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_mixed_levels.py
 a1f8929e7dcaea75c65cd78b43be50faaa95f22f49bc897bc43dd7b8562ca6f6  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/fixed-mixed-ceiling.md
 de2d57554b2494d2e84036acb6e6a393388e2df4dea7c9a966378e537861edde  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fixed_mixed_ceiling.py
+e53f8060f47453abf59d9820873c9e7f8e8180985c7f21648541f52bb122563b  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/small-minor-jets.md
+a3b972322019b1f5fb85699a18e208796f74a7be5cf62bc01daf4f3645ac3576  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_small_minor_jets.py
+9f99cb26234393d575d985fbeee32349327c833a4ceaebb1ae24cd13b3c6e0fa  REPLAY-2026-12-27-small-minor-jets.txt
+6a5d0da5c971dc965cc847c62b9e589db7e164e6b240e3153ca9ffc98daf43b3  README.md
+d1583aae3ae6e97506ebaddde0a73b53acf8457d08027232dd4e2676ac9cc6b6  SOURCE-BLOBS.tsv
