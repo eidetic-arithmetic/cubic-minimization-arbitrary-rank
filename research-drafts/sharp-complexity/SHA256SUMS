@@ -20,3 +20,8 @@ a4f29f34ca825394ac53d1a4c4522773abd277f677154717d237cbe80b609729  source/papers/
 c7fa4c858c095cd3ed821115dae5bc4f88997143e1155c31b0570693c9f75fc4  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/complexity-next/drift26/pivots.md
 7686ff79e605de00d32e69467cb996e12f1470e9e4f3c4825a747356d8309dcc  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/complexity-next/drift26/check_one_row.py
 b94424701787cbfb20974cf60386edbc01edeb8bf5a257497c1f9c34c0706a94  REPLAY-2026-12-26-1249.txt
+d4b39aa0ed6df373e1308bf73ecfcfdb292b7acfd2b6b542a3698aaed9ab6a75  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/witt-width.md
+b0a42dd82ea3c8bbac6f3629788fdcd088255ae1437f6627ce8f6012ca889e33  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/witt-projection.md
+3d5aa27afa0a3fb8a22f961e502025256c6a4e947114438e139bb48c71e2e3c8  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_witt_width.py
+dd399916d474246060a1558509061ba77490ff68e821f292c641195097e6a7ac  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_witt_projection.py
+d2d15c0bfd0ea2d08547e58000b87159922f31baa2773d41f287e5d83390df98  REPLAY-2026-12-27-WITT.txt

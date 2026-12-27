@@ -1,0 +1,7 @@
+witt-width.md d4b39aa0ed6df373e1308bf73ecfcfdb292b7acfd2b6b542a3698aaed9ab6a75
+witt-projection.md b0a42dd82ea3c8bbac6f3629788fdcd088255ae1437f6627ce8f6012ca889e33
+check_witt_width.py 3d5aa27afa0a3fb8a22f961e502025256c6a4e947114438e139bb48c71e2e3c8
+Checked 80 determinants, 12 translation ranks, 323 separated speeds and 48 weighted jet counts.
+check_witt_projection.py dd399916d474246060a1558509061ba77490ff68e821f292c641195097e6a7ac
+Checked 32 variable-coefficient p-powers, 14484 rank pairs including 3976 proper components with dominant initial projection, 540 Hilbert bounds, 32 power maps and 120 chart degree factors.
+Exit 0 for both exact source Python scripts, 27 December 2026 UTC. Finite regression only.
