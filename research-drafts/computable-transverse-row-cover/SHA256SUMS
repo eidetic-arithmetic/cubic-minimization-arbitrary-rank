@@ -1,7 +1,7 @@
-a4b5c02bc0a050f8baed6614d082a29bc1ada5f1959752f6a1fbb95cf6eebca7  README.md
+01caab676c432cf61be1f59c99d2d4f7bdf23dbbb69fbd726430409dbb2a9c27  README.md
 9771366e2f50d5d3d7df55796ba655006cead91eb41db15009c0d83f0fd490a9  SOURCE-BLOBS.tsv
 cab46a5175677ef82ced79aea6c7497c42e09682dc8a8cd285ba496aa63b6ad7  source/ops/repo-map-2026-12/literature-and-priority/GridTube.lean
-14e7e671eb73ba226f0e71707e3189cc4dea7018925adb1d60574c1db1488d17  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/2026-12-25-transverse-rows.md
+f1c7938d9988f6030d4e243bbc9e625385e4ad01e7641ffe04be66dee5d8feba  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/2026-12-25-transverse-rows.md
 2c0116cc2b4a16580fe5889752a982d458ef3d97e43e21788403eb28ea33a3d9  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowBudget.lean
 03566d1c93450df6e43f68347f8a7c1c26495a7e174d29eecb7d788d4df4e993  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowCover.lean
 74105e3fb211ddaaaac0afda768b6fc0aefeeb913f2642d2878224a85cad44c5  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/GridRowFormHeight.lean

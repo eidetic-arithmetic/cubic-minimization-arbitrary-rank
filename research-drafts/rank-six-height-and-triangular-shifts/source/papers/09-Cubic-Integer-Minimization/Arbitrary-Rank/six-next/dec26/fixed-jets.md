@@ -1,5 +1,7 @@
 # Seven degree-nineteen polynomials on the zero branch
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Mixed edge](fixed-mixed.md#keep-the-mixed-edge) · [Converse](fixed-converse.md) · [Exact certificate](check_fixed_jets.py)
 
 ## 1. Exclusion at both edges

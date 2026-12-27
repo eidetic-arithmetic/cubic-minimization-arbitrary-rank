@@ -1,5 +1,7 @@
 # The last visit on each denominator
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Sharp variable-grid scale](grid.md#1-the-scale-in-every-dimension) · [The fixed rank-six cubic](../general/triangle.md#1-what-persists-at-rank-six)
 
 ## A distribution for the last height

@@ -1,5 +1,7 @@
 # What changing rows built from units can achieve
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The seven tests](rows.md#4-seven-tests-for-a-shifted-triangle) · [A shifted level with no bounded norm](../general/triangle.md#1-what-persists-at-rank-six)
 
 For the fixed shifted triangle put

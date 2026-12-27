@@ -1,5 +1,7 @@
 # A small integer product on the rank-one branch
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Square determinants](fixed-determinants.md#1-the-square-determinants-cannot-vanish-late) · [The level and transverse ellipsoid](last-visit.md#the-actual-cubic-objective)
 
 Use the actual integer entries $n,X,Z,Y,V,W$, in that order on the ray $(1,a,a^2,b,b^2,ab)$ with $a^3=2,b^3=3$. Thus these are the entries **before** multiplying by six in [the edge reduction](residue.md#2-the-fixed-example). Put

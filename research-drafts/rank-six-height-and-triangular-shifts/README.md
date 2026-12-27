@@ -1,5 +1,10 @@
 # Stationary tubes after rank five: rank-six height inputs and triangular shifts
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`c7c276754de5`](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/c7c276754de550fc090588382db2683c27eee942). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Research drafts · original research 26 December 2026 UTC · public release 26 December 2026 UTC.** This extends the [computable transverse row cover](../computable-transverse-row-cover/README.md) and the [recognized rank-six stationary return class](../rank-six-stationary-returns/README.md). The [already public dependent-ray stopping notes](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/tree/main/research-drafts/dependent-ray-classical-stopping) supply the complementary unit and cap arguments.
 
 The diagonal theorem extracts effective linear exceptions at one real place using the stated rational-point inequality through dimension n−1, and the moving-grid exponent T≪m^(14/3+ρ)B^(10/3+ρ) for six independent coordinates. The four-coordinate reduction of rank-six minimization invokes the rational-point case of the cited effective truncated Vojta theorem through dimension four. This is not an unconditional classical rank-six result. The triangular nonic example classifies shifts and bounded rational polynomials on real tube ends, exposing a limitation of bounded norm polynomial methods; it does not disprove the existence of an effective last height. General classical rank-six decision is still open.

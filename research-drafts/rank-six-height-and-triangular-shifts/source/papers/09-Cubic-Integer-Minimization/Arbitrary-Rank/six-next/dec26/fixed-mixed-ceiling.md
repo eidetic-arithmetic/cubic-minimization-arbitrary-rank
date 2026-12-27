@@ -1,5 +1,7 @@
 # Exactly twelve points on the mixed determinant
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The six nonzero cases](fixed-mixed-levels.md) · [The zero cases](fixed-jets.md) · [Search through a million digits](fixed-height.md)
 
 ## The count

@@ -1,5 +1,7 @@
 # A computable transverse integer-row cover
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 **26 December · [Sharp approximation for a changing set of primes](varying-places.md#the-sharp-cost-of-changing-the-places).** The coefficient on the sum of the log primes is exactly $n(n-1)/2$. If the excess over the bound with coefficient $n(n-1)/2-1$ beats the height errors, the [successive short spaces osculate one curve](varying-places.md#when-every-short-plane-has-to-turn). The [joint gap estimate](observed-planes.md#one-prime-for-the-whole-tuple) allows arbitrary local diagonal scales and uses only the observed plane heights. At infinity it gives the [transverse rows in every rank](varying-places.md#transverse-rows-and-last-heights), including every strict exponent above $1/5$ on the fixed triangle. The input is OpenAI’s joint prime count via logarithmic Jacobians and proof search. [Local checks](check_observed_planes.py) and [84 lattice bases](check_varying_places.py) passed against `d16f276ea`. Next eliminate the joint count or supply a numerical last height.
 
 25–26 December 2026 UTC

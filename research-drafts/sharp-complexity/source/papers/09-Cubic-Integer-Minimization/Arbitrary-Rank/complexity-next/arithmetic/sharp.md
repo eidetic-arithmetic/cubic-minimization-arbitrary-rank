@@ -1,5 +1,7 @@
 # A single-exponential rational Subspace Theorem for one real place
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 ## 1. The estimate
 
 Let $A$ be an invertible real $n$ by $n$ matrix over a number field of degree $D$ in its given embedding. Suppose the absolute logarithmic heights of the entries are at most $b\ge1$. Write $h(E)$ for the logarithm of the maximum absolute primitive Plücker coordinate of a rational plane $E$. Use sup norms throughout.

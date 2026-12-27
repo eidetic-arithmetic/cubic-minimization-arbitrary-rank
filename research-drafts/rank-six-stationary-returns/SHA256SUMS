@@ -1,4 +1,4 @@
-bc9139562103b1da4856ad7646e2f0f38e56dc1446cb03f7e077040c043cdb18  ./README.md
+4050b71a08e8eadf80c83c10fe4f6dd52b6b25304647b8ac3c6604d401be8539  ./README.md
 39edd687dfc5d9ce7f93942007440dc4d85b1c9e33ff7451de36015b59228158  ./REPLAY.md
 a7194bf855a0bdf5dedc2b8ef8fadcaf5e2ed195a40bf24366bcbff8e02c2714  ./SOURCE-BLOBS.tsv
 2df3d156e89198a0abbeacd20749b9d1371df09230a72a219317df5e7466155f  ./source/algebra.py
@@ -36,6 +36,6 @@ a584f10d16cb07e53cb31dd0ae99e7b1019c67a07c1552f90f3447f352f05feb  ./source/SHA25
 3757459c82918083e3b9d25095b8d45c83bbc26668ac22b6338bea1918874030  ./source/split_centroid.py
 7920e4b4d8b110f915eeeb5abc63353cec21e18a1c15563c4f872af656b60342  ./source/synchronized_perturbations.py
 ad8bd31f0cdaf05d14cf3001f229571b6686084b093ce7ace11bb43be1d8cc08  ./source/thresholds.py
-707e3aed8d71bf583a67224d2f8b6ec2ff226972a9e561ba3f8d398eae7ef127  ./source/Typed-Observation-and-Stationary-Returns.pdf
-d718ed7117f0ddf4c73d8eb0bb896d491194466e233c1d9710ca160fd63ccf4f  ./source/Typed-Observation-and-Stationary-Returns.tex
+d150335d1a0746048e6dfb910d9708f15e58829633bfd93e4c0a9fa2b7e919cd  ./source/Typed-Observation-and-Stationary-Returns.pdf
+76d5f49c2744505d4e6fe9aeca6c15d176a60179b42e5fa786bafda7e2781ada  ./source/Typed-Observation-and-Stationary-Returns.tex
 8698b8d2cd240b0b5a4c0489742880b5ef2fe87ef2bec6cfc2a61ad036fce0d4  ./source/verify_release.py

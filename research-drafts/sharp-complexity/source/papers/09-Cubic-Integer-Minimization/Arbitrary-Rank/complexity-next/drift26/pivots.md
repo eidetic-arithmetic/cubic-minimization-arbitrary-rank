@@ -1,5 +1,7 @@
 # Which fixed pivots have short remainders?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The second elimination](layers.md#3-proof-of-theorem-1) · [The shared-variable test](one-row.md#1-two-equivalent-tests)
 
 For $U=2^K$ the next power is $U^K$. At the pivot $U-3$ the least

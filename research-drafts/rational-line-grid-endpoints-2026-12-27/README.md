@@ -1,5 +1,10 @@
 # Exact cutoffs on rationally shifted grids
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`c7c276754de5`](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/c7c276754de550fc090588382db2683c27eee942). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Research draft — 27 December 2026 UTC publication; manuscript dated 26 December.**
 
 [PDF](Shifted-Grid-Endpoints.pdf) · [TeX](Shifted-Grid-Endpoints.tex) · [SHA256SUMS](SHA256SUMS) · [source identities](SOURCE-BLOBS.tsv).

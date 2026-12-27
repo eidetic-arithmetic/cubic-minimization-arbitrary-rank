@@ -1,5 +1,10 @@
 # Decidability of Rational Cubic Integer Minimization in Arbitrary Rank
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+[Current research-draft credit edition](CREDIT-EDITION-2026-12-27.tsv); original public source snapshot [`c7c276754de5`](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/c7c276754de550fc090588382db2683c27eee942) remains accessible. Earlier published papers and existing acknowledgments unchanged.
+
 A self-contained paper and Lean 4.36.0 formalization proving that minimizing an arbitrary rational polynomial of degree at most three over the integer points of an arbitrary rational polyhedron is uniformly decidable in every ambient dimension and every recession rank, assuming OpenAI's Effective Truncated Vojta Inequality (December 11, 2026, Theorem A) and Complex Schanuel Theorem (`OAI.NumberTheory.Transcendence.schanuel`, December 11, 2026).
 
 Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.

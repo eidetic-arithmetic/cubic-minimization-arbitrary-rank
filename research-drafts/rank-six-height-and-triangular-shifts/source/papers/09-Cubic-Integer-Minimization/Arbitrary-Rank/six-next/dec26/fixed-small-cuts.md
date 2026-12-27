@@ -1,5 +1,7 @@
 # A numerical algebraic restriction when a determinant is small
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The fixed triangle](fixed-height.md#an-explicit-width) · [Integer checks](check_fixed_small_cuts.py)
 
 ## The three exceptional sets

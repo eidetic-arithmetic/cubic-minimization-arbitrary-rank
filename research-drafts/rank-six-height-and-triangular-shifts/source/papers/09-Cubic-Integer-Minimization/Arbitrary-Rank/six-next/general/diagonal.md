@@ -1,5 +1,7 @@
 # Effective linear exceptions without increasing the dimension
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026
 
 ## 1. A uniform statement for arbitrary scales

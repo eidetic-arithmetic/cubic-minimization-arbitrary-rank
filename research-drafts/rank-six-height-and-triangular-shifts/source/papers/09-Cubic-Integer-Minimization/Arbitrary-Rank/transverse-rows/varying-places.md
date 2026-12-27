@@ -1,5 +1,7 @@
 # Linear approximation at an arbitrary finite set of places
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Gap estimate from joint prime counting](observed-planes.md#the-common-failure-and-its-tangent-space) · [A numerical transverse cover](2026-12-25-transverse-rows.md#input-and-output) · [Checks](check_varying_places.py)
 
 ## The sharp cost of changing the places

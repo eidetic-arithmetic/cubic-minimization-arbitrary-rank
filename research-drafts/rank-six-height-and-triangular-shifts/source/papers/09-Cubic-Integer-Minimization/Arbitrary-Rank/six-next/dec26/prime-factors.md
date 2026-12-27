@@ -1,5 +1,7 @@
 # The prime factors of an actual last visit
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The last height on each denominator](last-visit.md#a-distribution-for-the-last-height) · [When the denominator is prime](prime-grid.md#1-the-two-ranges)
 
 On the fixed $2,3$ triangle at sublevel $1/4$, take any fixed $0<\delta<1/3$ and $M$ large. There are last visits above $M^{14/3-\delta}$ with the following arithmetic at once.

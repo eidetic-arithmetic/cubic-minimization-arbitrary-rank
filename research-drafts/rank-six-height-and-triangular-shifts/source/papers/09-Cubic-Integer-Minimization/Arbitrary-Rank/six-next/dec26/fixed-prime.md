@@ -1,5 +1,7 @@
 # A longer prime tail from coincidences of rational phases
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The prime-grid law](prime-grid.md#1-the-two-ranges) · [The fixed shifted nonic](../general/triangle.md#1-what-persists-at-rank-six)
 
 ## 1. The range

@@ -1,5 +1,7 @@
 # How high can a shifted ray return on a variable grid?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The uniform upper bound](../general/diagonal.md#5-the-moving-denominator-and-width) · [The shifted triangle](../general/triangle.md#1-what-persists-at-rank-six)
 
 At the cubic width in six independent coordinates, the largest height on grids of denominator $M$ to $2M$ has scale

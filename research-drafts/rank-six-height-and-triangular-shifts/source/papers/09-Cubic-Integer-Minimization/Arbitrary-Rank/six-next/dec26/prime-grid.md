@@ -1,5 +1,7 @@
 # Last visits when the denominator is prime
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Typical heights](typical.md#the-translating-lattice) · [The earlier tail for all denominators](last-visit.md#the-part-of-the-tail-with-no-collisions) · [Oscillating cubic examples](oscillation.md#a-fixed-cubic-can-oscillate)
 
 For the fixed shifted triangle, denominators which are **prime** in $[M,2M]$ reach height at least

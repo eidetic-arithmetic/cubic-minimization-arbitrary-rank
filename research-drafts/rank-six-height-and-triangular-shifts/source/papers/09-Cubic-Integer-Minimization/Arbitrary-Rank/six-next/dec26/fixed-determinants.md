@@ -1,5 +1,7 @@
 # Integer factors of the three edge determinants
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The cubic residuals](residue.md#1-one-edge) · [The shifted rank-six example](residue.md#2-the-fixed-example)
 
 ## 1. The square determinants cannot vanish late

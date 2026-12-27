@@ -1,5 +1,7 @@
 # Eliminating long intervals in cubic unboundedness
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Unboundedness](../../cubic-drift/identity.tex) · [One bare shift](../../cubic-drift/shift.tex) · [Question 3](../../RESULTS-APPENDIX.md#q3-is-cubic-integer-unboundedness-pspace-complete)
 
 In the bare-shift test, isolate the large variables whose distances from both walls are large. The corresponding columns are independent. Only the action of the shift **modulo a maximal minor of these columns** needs to pass between the two ends of a long interval. This gives a polynomial-space test under a condition on the linear equations alone. It permits the full matching of signed products. A second consequence is a polynomial-space algorithm for linear systems with arbitrary binary shifts and at most one cycle per component of the incidence graph.

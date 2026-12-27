@@ -1,5 +1,7 @@
 # A prime grid with exactly one visit between two large heights
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The fixed triangle](../general/triangle.md#1-what-persists-at-rank-six) · [Integer certificate](check_big_visit.py)
 
 **Theorem.** Set $m=2114842146729267139$. On the nonnegative grid $m^{-1}\mathbb Z^6$ there is exactly one point of the fixed $2,3$ triangle satisfying

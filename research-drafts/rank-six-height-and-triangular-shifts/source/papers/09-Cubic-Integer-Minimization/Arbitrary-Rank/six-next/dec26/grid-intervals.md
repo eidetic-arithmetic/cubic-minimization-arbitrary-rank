@@ -1,5 +1,7 @@
 # One interval for every grid and a transition with no limiting exponent
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Last visits on variable grids](grid.md#1-the-scale-in-every-dimension) · [Fixed-grid intervals](phase-intervals.md#the-two-possible-lengths)
 
 ## The right endpoint

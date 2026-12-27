@@ -1,5 +1,7 @@
 # A computable transverse integer-row cover
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 25–26 December 2026 UTC
 
 [Exact arithmetic implementation](transverse_rows.py) · [Tests](test_transverse_rows.py) · [Existing grid-to-height deduction](../../../../ops/repo-map-2026-12/literature-and-priority/GridTube.lean) · [Earlier product and trace reduction](../../../../ops/repo-map-2026-12/literature-and-priority/dossiers/tube-input.md#what-the-external-theorem-actually-supplies)

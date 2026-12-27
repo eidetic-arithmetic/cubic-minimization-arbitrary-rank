@@ -1,5 +1,7 @@
 # The three incidences on a conic exclude every exponent above two
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Polynomial quotients and their differential](fixed-quotients.md) · [Exact checks](check_conic_residues.py) · [The triangle and the surface calculation](../general/triangle.md#3-the-homogeneous-calculation-at-the-nine-marks)
 
 ## The level theorem

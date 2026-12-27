@@ -1,5 +1,7 @@
 # A law at the typical height, including least denominators
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Ranks and the tail](last-visit.md#ranks-and-moments) · [Grid lattice and its dual](grid.md#2-why-just-one-projection-suffices)
 
 ## The translating lattice

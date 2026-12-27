@@ -1,5 +1,7 @@
 # The fewest integer rows for parallel shrinking tubes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Finite certificate on the shifted triangle](fixed-height.md#exact-exclusion-intervals) · [Rows from units](unit-rows.md#2-the-sharp-exponent-for-the-fixed-triangle) · [Variable grids](grid.md#2-why-just-one-projection-suffices)
 
 ## The two possible lengths

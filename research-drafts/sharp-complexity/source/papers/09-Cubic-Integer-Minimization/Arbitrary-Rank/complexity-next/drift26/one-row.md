@@ -1,5 +1,7 @@
 # A single congruence with a shared variable
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The separated blocks](layers.md#4-dense-systems-with-a-growing-remainder) · [The bare shift](../../cubic-drift/shift.tex#L13-L38) · [The quadratic equivalence](../../cubic-drift/identity.tex#L1-L33)
 
 The unrestricted shared-variable extension of Corollary 2 of

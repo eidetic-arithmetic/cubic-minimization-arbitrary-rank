@@ -1,5 +1,7 @@
 # The fixed triangle from joint prime counting
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Fixed objective and width](fixed-height.md#an-explicit-width) · [A general result by another route](../general/diagonal.md#1-a-uniform-statement-for-arbitrary-scales)
 
 ## 1. A bound with arbitrary algebraic shifts

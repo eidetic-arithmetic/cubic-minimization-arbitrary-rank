@@ -1,5 +1,7 @@
 # Signed quadratic costs on shifted integer windows
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The unboundedness question](../HANDOFF-2026-12-26.md#next-questions) · [Linear windows](../space/intervals.md#3-arbitrary-shift-lengths-on-a-graph-with-one-cycle-per-component) · [Quadratic equivalence](../../cubic-drift/identity.tex)
 
 ## 1. Two ways to use the result

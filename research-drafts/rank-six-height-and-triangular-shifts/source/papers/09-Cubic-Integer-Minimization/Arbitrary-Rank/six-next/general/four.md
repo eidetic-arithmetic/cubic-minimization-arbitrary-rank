@@ -1,5 +1,7 @@
 # Four coordinates suffice for every isolated shifted ray
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026
 
 ## 1. The remaining height input

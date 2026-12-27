@@ -1,5 +1,7 @@
 # Cubic last heights with no constant typical law
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The translated lattice](typical.md#the-translating-lattice) · [Power law above the typical height](last-visit.md#a-distribution-for-the-last-height)
 
 ## A fixed cubic can oscillate

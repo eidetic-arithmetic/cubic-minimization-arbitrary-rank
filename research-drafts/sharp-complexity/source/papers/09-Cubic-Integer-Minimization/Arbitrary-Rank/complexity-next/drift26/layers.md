@@ -1,5 +1,7 @@
 # Several powers in a stationarity calculation
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Signed windows](windows.md) · [Two scales](../../cubic-drift/twoscales.tex) · [A growing remainder](../space/intervals.md#exactly-where-a-long-word-is-still-required)
 
 The short-remainder method extends to quadratic costs on the long digits themselves. One can then eliminate a second time when the first remainders have a common smaller radix. Section 4 gives an unconditional application with simultaneously many large remainders, dense matrices and arbitrary signs.

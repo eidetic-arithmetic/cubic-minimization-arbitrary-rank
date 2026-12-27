@@ -1,5 +1,7 @@
 # How accurately can a polynomial quotient recover one cube root?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The shifted rank-six triangle](../general/triangle.md#1-what-persists-at-rank-six) · [The two cubic residuals](residue.md#2-the-fixed-example)
 
 [The three conic incidences](conic-residues.md#the-level-theorem) complete this calculation. They exclude the last possible degree class below and give exponent two for every irrational target even on a single level.

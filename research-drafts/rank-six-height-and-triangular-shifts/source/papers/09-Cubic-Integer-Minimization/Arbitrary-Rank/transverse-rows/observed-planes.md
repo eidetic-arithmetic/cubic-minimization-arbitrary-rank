@@ -1,5 +1,7 @@
 # A gap estimate using only the observed planes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Arithmetic scales](../../../../research/tensor-galois/forced-operations/Arithmetic-Scales.tex#L87-L151) · [Prime recovery for the triangle](../six-next/dec26/fixed-joint.md#3-recovering-denominator-primes) · [Checks](check_observed_planes.py)
 
 ## A theorem with no height budget on the scales

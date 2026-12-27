@@ -1,5 +1,7 @@
 # A degree-21 certificate for the nonzero product
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The two possibilities](fixed-mixed.md#keep-the-mixed-edge) · [The zero product](fixed-jets.md#1-exclusion-at-both-edges) · [Integer certificate](check_fixed_product.py)
 
 ## 1. The last height on the determinant locus

@@ -1,5 +1,7 @@
 # The cross determinant throughout the integer sublevel
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The degree-21 certificate](fixed-product.md#1-the-last-height-on-the-determinant-locus) · [The six checks](check_fixed_levels.py)
 
 **Theorem.** For nonnegative integers in the [fixed triangle](fixed-jets.md#1-exclusion-at-both-edges), the conditions

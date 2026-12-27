@@ -1,5 +1,7 @@
 # Prime denominators down to tail mass $M^{-1/4+\epsilon}$
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Exact checks](check_prime_quarter.py) · [The prime-grid distribution](prime-grid.md#1-the-two-ranges) · [Four denominators](fixed-prime.md#2-the-cost-of-four-denominators) · [Three-shift character estimates](../../../../../research/incident-recovery/volume-ii/three-shifts/dec26/pair-residues.md#cancellation-in-one-long-variable)
 
 ## The range for an algebraic ray

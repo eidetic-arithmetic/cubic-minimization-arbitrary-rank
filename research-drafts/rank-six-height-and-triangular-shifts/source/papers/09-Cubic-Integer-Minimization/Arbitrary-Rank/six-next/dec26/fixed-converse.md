@@ -1,5 +1,7 @@
 # Vanishing of the mixed determinant forces a radical edge
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The two branches](fixed-mixed.md#keep-the-mixed-edge)
 
 Use the integer coordinates $n,X,Z,Y,V,W$ and errors $r,s,d,e,w$ of the linked calculation. Write

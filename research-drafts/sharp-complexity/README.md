@@ -1,5 +1,10 @@
 # Sharp complexity of cubic integer threshold and exact value
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`c7c276754de5`](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/c7c276754de550fc090588382db2683c27eee942). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Research drafts · original research 26 December 2026 UTC · public release 26 December 2026 UTC.** Completes the proposed NEXP threshold and EXP^NP finite-minimum parity classification **using the expressly cited Alpöge–Anonymous–Claude effective arithmetic input and OpenAI Schanuel/log independence input**. The new one-real-place written result bounds the bits of an exceptional integral row by b exp((n+1/τ+log(2D))^O(1)). The claimed threshold bound is NEXP-complete and finite integer minimum parity EXP^NP-complete under polynomial-time many-one reductions; exact value and status deterministic exponential time with ordinary NP oracle. Rank-dependent time is 2^((r+2)^C)(L+2)^C for absolute C. These bounds concern value or decision, not output length of an optimizer. The companion shifted-system result handles one cycle per component under stated graph assumptions, not the general polynomial-space problem.
 
 The four prior mathematical dependencies (constantproduct.tex, oneframe.tex, placecut.tex, threecost.tex) are reproduced byte-for-byte at their original relative paths. The [earlier complexity draft](../rank-complexity/README.md) supplies the lower bounds (spherical-circuits/hardness.tex and weighted.tex). The current public Paper 15 and private R69–R74 repair have not been modified. The arithmetic proof claims are new written arguments, not newly established unconditional classical theorems, and not fresh Lean verification.

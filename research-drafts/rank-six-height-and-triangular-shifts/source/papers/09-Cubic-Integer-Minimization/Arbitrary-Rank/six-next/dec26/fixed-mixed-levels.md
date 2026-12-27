@@ -1,5 +1,7 @@
 # A last height on the entire mixed determinant
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Integer product restriction](fixed-converse.md) · [Zero product](fixed-jets.md#1-exclusion-at-both-edges) · [Exact checks](check_fixed_mixed_levels.py)
 
 ## The six nonzero cases

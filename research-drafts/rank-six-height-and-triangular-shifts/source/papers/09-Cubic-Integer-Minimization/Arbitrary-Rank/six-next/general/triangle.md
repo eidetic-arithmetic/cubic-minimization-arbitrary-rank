@@ -1,5 +1,7 @@
 # A shifted nonic with no further bounded polynomial observations
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026
 
 ## 1. What persists at rank six

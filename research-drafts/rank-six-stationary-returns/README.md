@@ -1,5 +1,10 @@
 # The Cost of Composing Arithmetic Observations — rank-six stationary returns
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`c7c276754de5`](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/c7c276754de550fc090588382db2683c27eee942). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Research draft, Jason Anthony Gray, 5 December 2026, with OpenAI ChatGPT assistance.** The rank-six curvature step was committed **5 December 2026, 06:38:47 UTC** ([1942d811](https://github.com/Jason1649/Math/commit/1942d811d8ac33dc0ada0aa136840f2f1dc8a336)); all lower-order perturbations for recognized sextic traces were closed in the written manuscript **06:58:41 UTC** ([9734c026](https://github.com/Jason1649/Math/commit/9734c0266506b4fa8e1fb4060575d23ead14c9b8)); the final archived PDF/TeX checkpoint is **07:01:41 UTC** ([ef284ad8](https://github.com/Jason1649/Math/commit/ef284ad8576bd1f28ca693f66290ace9ad38b2c3)). **Public archival draft: 25 December 2026.** The exact source package, manuscript, original README, and original verification manifest are preserved under `source/`. No published paper or tag is replaced.
 
 [Manuscript PDF](source/Typed-Observation-and-Stationary-Returns.pdf) · [Self-contained TeX](source/Typed-Observation-and-Stationary-Returns.tex) · [Original guide](source/README.md) · [Original proof audit](source/PROOF-AUDIT.md) · [Replay receipt](REPLAY.md) · [Source-object manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS)

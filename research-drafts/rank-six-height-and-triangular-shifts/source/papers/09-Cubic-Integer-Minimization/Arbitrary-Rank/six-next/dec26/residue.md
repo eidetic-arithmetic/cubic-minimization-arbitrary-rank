@@ -1,5 +1,7 @@
 # Two cubic norm equations at the square root of the height
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The fixed shifted triangle](../general/triangle.md#1-what-persists-at-rank-six)
 
 ## 1. One edge

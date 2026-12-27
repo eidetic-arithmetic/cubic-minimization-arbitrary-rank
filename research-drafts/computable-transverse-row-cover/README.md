@@ -1,5 +1,10 @@
 # Computable transverse integer-row cover
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`c7c276754de5`](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/c7c276754de550fc090588382db2683c27eee942). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Research draft — publicly archived December 26, 2026 (UTC).** Jason Gray's research program; original research checkpoint(s): **2026-12-26 00:03:08 UTC**. Exact original commit(s): [2454ab226c43fff39cb78f5a80362f039f0ce098](https://github.com/Jason1649/Math/commit/2454ab226c43fff39cb78f5a80362f039f0ce098). Source snapshot: `5d4b23dea4` (2026-12-26 00:41:57 UTC); this archive preserves the source blobs rather than re-dating the mathematics.
 
 Constructs an explicit symbolic row cap and finite affine integer row cover from the stated numerical Effective Subspace Theorem, common real algebraic power basis and saving parameter. It handles normal-closure embedding multiplicities and primitive integer coordinates, and feeds the row family into the shifted-grid height theorem. This addresses the row-cover obligation for the integral grid with h and hX integral. It does not validate the earlier unrestricted-real premise or avoid the numerical Subspace input, and does not independently solve unconditional arbitrary-rank minimization. The Lean source replay recorded by the original author checks the implication with numerical Subspace Statement as a parameter; the field/budget interface and final explicit constant are on paper/Python, not all formalized. Fresh Python regression below, not a fresh Lean replay.

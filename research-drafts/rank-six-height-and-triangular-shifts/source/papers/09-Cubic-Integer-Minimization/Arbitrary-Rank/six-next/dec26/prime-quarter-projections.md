@@ -1,5 +1,7 @@
 # Rational projections in the quarter-range prime tail
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Prime-tail theorem](prime-quarter.md#the-range-for-an-algebraic-ray) · [All-grid projection bound](grid.md#finding-the-projection-and-proving-the-upper-bound)
 
 ## The bounds and the obstruction

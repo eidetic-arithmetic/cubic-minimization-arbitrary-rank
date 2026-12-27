@@ -1,5 +1,7 @@
 # Twenty integer rows for the fixed triangle
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Objective and notation](fixed-jets.md#1-exclusion-at-both-edges) · [Replay](check_fixed_height.py)
 
 ## Exact points through a million decimal places in the height
