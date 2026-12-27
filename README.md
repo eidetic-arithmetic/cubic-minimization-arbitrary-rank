@@ -150,3 +150,7 @@ All exact source proofs, dated provenance and freshly replayed finite checks. Se
 ## December 27, 2026 UTC — latest research draft continuation
 
 [Fixed mixed determinant: twelve visits](research-drafts/rank-six-height-and-triangular-shifts/README.md) — exact count on the specified determinant fibre, not full rank-six decision.
+
+## December 27, 2026 UTC — curved-domain and homogeneous-guard drafts
+
+[Sharp one-square/two-square boundary and homogeneous quadratic guards](research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/README.md): unconditional one-square optimization and polynomial certificates; c.e.-complete rank-two paraboloid instances; fixed rank-four quadratic guard at homogeneous cubic level one. Includes exact source provenance and fourteen fresh finite checker replays; not a solution of the unrestricted single-cubic or polyhedral rank-six problem.

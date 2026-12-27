@@ -1,0 +1,90 @@
+Fresh source-script replay, 27 December 2026 UTC. In-memory execution of pinned source scripts; check_rectangular imports the exact check_scale module loaded from source. Exit status zero for all fourteen scripts. Finite regression only.
+
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_one_ray.py
+36000 penalty tests, one quadratic escape, 1200 endpoint tests
+
+
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_one_square.py
+scalar_minimizers 2268
+cosets 1080
+rounding 1600
+vertical 16665
+
+
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_parallel.js
+{ repairs: 28782, endpoints: 4293, strips: 5772 }
+
+
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_one_switch.py
+endpoint identities by region [14580, 3645, 9720, 4860]
+negative paths 6750
+rank two repairs 21609
+
+
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_small_certificates.py
+basis trials, largest recovered degree (15, 6)
+chain checks 31250
+penalty checks 24942
+Pell first hits, last minimum bits (11, 5195)
+two-bound lifts 87846
+
+
+papers/10-Signed-Cubic-Equations/gram/check_paraboloid.py
+20412 small points, 90 determinants, 60 inverse rows, 30 singular rays
+
+
+papers/10-Signed-Cubic-Equations/gram/check_rectangular.py
+3000 identities, 242 signed lifts, 150 localization points
+
+
+papers/10-Signed-Cubic-Equations/gram/check_eight_guard.py
+interpolation 120
+radicals 3844
+residue_words 2183
+budget 288
+ratio_edges 7000
+gram 800
+scaled_rows 704
+rays 35361
+
+
+papers/10-Signed-Cubic-Equations/gram/check_two_guard.py
+expanded digit reports 24770
+bounded products 85280
+ratio steps 7000
+slots, first-index steps, full tables (16665, 8250, 5)
+
+
+papers/10-Signed-Cubic-Equations/gram/check_scale_obstruction.py
+extra cube conditions 154
+fixed local pairs 100
+exact integral lifts 63 largest scale 9663676417
+
+
+papers/10-Signed-Cubic-Equations/gram/check_scale_break.py
+primitive quaternion classes 2196
+signed moment congruences 10100
+perturbed division tables 250
+integral lifts (X, input, modulus, carrier bits) [(2, 0, 410338673, 250), (3, 1, 94931877133, 325), (5, 0, 107213535210701, 419), (5, 1, 107213535210701, 416)]
+even polynomial roots 28
+two-square congruence (X before rescaling, input, modulus, carrier bits) [(2, 0, 410338673, 508), (3, 1, 94931877133, 655), (5, 0, 107213535210701, 839), (5, 1, 107213535210701, 839)]
+perturbed determinant blocks 2400
+rank-four lifts, maximum carrier bits (18, 394)
+
+
+papers/10-Signed-Cubic-Equations/gram/check_scale_boundary.py
+irrational orbit bits, saved-basis substitutions (878, 600)
+irrational kernel checks 2023
+feasible parabolic points, level decisions (4263, 320)
+
+
+papers/10-Signed-Cubic-Equations/gram/check_fixed_determinants.py
+Cleared determinant identities: 1600
+Negative lines and axis: 867
+
+
+papers/10-Signed-Cubic-Equations/gram/check_scale.py
+Scale, orbit and reflection samples: 2500
+Localized witnesses: 49
+Lower half-plane and axis witnesses: 1266
+
