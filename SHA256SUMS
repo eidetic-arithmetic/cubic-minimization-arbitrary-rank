@@ -742,7 +742,6 @@ e51ec63d30d79a75f832e8a3a3a5594d24a6f183e17dbebb59abdf989265f2b5  research-draft
 385e34ee1a42121ebfcbb33a0bd2ca90f4685faec17b843ce84c63da314c26ce  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_two_free.py
 fd51780c0f851768bbb7b2f06eb70ca536635bf7ba09a5a7d3a159ca335f7588  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_zero_cost.py
 ac8079b71d55a2297591920db91076a3fcedfc2d16fcecdb0e5f7e5ab98edf05  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/REPLAY-2026-12-27-0831.txt
-98b2f6e3119b11e582a7d59053a0f63c284c58e6de5d6eb154ecdce7e762de10  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/SOURCE-BLOBS.tsv
 295365dc71507d87a3bd7e6bbc578cf456b89d354bcbef044f012179215e44c3  research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/quotient-phase.md
 997752b43648c59833b05189d6eead9a6b8bf6a97bc913e5a1e1214a65ccdcd0  research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/quotient-pencil.md
 a1c81b75464fdd5eebd317e67b45868fb5a0543f362419b21c47273626886989  research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_quotient_phase.py
@@ -755,5 +754,9 @@ dfdfe466f7e7bfab7ed16ffd65e1a8c0b565319e642047a920eb4d40f9e1fcf5  research-draft
 8aff61245e6e2348e53b10f5d65e4bf1d4a28db66a3f3f1bec79636cfa8f3b3c  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/EDITION-REPLAY-2026-12-28.md
 9a8c19e1b6b37e26e44724ae835f041fb2156978c1c34b537db57554f93f361f  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/REPLAY-EDITION-2026-12-28.txt
 60c5b7f10dd1fbd9b6dadce3d6b5df2e1f4768d98f7776674221acd938670b38  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/verify-edition.py
-3eb0c88ca2e0af50a160f0ab9a4479060c801c3398519a03a533b9ebe64d2f3a  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/README.md
-46d4109832ece9df8508b08034e94c077722529a41bda1149476d34e8de28f6b  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/SHA256SUMS
+7c67c85a7170ec55c6640bb963437f6ae3b90322cf6c2058e23df32edc1b9921  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/square-boundary/One-versus-Two.tex
+d24bb25a31d6506a9b56ebca6b057068c1da21b11265fda6ed02d65774beff2a  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/square-boundary/check_guard.py
+4a99be9a67165830f5a64da1a7b0756c28557359a93516144f0952dc7cacd312  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/FIXED-QUADRIC-2026-12-28.md
+fd12c971fb584839a2350f2bad0fadee60bb38601b9aec20dc760a41d2ac50c4  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/README.md
+188fd33ab3c1ce77beeaa7e232fc5e0975a27854d140f3841cb38ca689156752  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/SOURCE-BLOBS.tsv
+61fba4d4241cc2b1cb0010878c745fdddc2d43a3cca4d057a332a7ebf1de80a0  research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/SHA256SUMS

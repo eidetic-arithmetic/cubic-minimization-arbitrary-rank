@@ -52,3 +52,7 @@ Source pin `528505190a3273b96715814a7986933d5d4a7eae`; original mathematical con
 ## 28 December 2026 UTC — recovered historical edition
 
 [Edition and verification supplement](EDITION-REPLAY-2026-12-28.md): the original credited 10-page PDF and exact matching TeX are unchanged. The historical source reports identical extracted layout text after recompilation and fourteen finite-script replays. This public supplement includes the exact transcript excerpt for twelve already-public checkers, verifies their byte identities, and supplies a [portable verifier](verify-edition.py). No fresh full theorem audit or Lean verification is claimed; separately unreleased continuations remain excluded.
+
+## 28 December 2026 UTC — fixed convex quadratic classification
+
+[Fixed-quadric continuation](FIXED-QUADRIC-2026-12-28.md) builds on the rank-one/rank-two boundary. It classifies fixed convex rational quadratic constraints after allowing additional free integer coordinates, including the empty domain, kernel-linear form and equality/inequality distinction. Exact source and checker included; no fresh full analytic or Lean certification claimed. The historical ten-page PDF remains unchanged.
