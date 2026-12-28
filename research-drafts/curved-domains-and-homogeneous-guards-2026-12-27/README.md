@@ -56,3 +56,7 @@ Source pin `528505190a3273b96715814a7986933d5d4a7eae`; original mathematical con
 ## 28 December 2026 UTC — fixed convex quadratic classification
 
 [Fixed-quadric continuation](FIXED-QUADRIC-2026-12-28.md) builds on the rank-one/rank-two boundary. It classifies fixed convex rational quadratic constraints after allowing additional free integer coordinates, including the empty domain, kernel-linear form and equality/inequality distinction. Exact source and checker included; no fresh full analytic or Lean certification claimed. The historical ten-page PDF remains unchanged.
+
+## 28 December 2026 UTC — formal source and solver checkpoint
+
+[Formal proof package and exact reference solver](FORMAL-SQUARES-2026-12-28.md): 50 local Lean modules, exact formal guide and proof driver, exact Python solver and checks, plus a scope-limited derivative of the extended manuscript. Source reports the 96-module checked closure; no fresh kernel replay or end-to-end positive-side certification in this export.
