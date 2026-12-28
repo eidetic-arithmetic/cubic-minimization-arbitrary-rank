@@ -33,6 +33,23 @@ import Squares.Embedding
 import Squares.WeightedImages
 import Squares.WeightedExpansion
 import Squares.Hardness
+import Squares.PadClassification
+import Squares.Strip
+import Squares.CoverData
+import Squares.Differences
+import Squares.ThresholdTests
+import Squares.MinimumTests
+import Squares.ProperTests
+import Squares.Extract
+import Squares.GraphTests
+import Squares.CompareBand
+import Squares.TailTests
+import Squares.SolveEpi
+import Squares.EpiTests
+import Squares.RationalTests
+import Squares.EasyTests
+import Squares.StaticTests
+import Squares.GuardTests
 
 /-! Public axiom inventory for the boundary verification. -/
 #print axioms Squares.Circuit.one_square
@@ -288,3 +305,95 @@ import Squares.Hardness
 #print axioms Squares.One.Readings.section_iff
 #print axioms Squares.One.Guard.hard_family
 #print axioms Squares.One.Guard.hard_undecidable
+#print axioms Squares.Pads.odd_mod
+#print axioms Squares.Pads.pad_lift
+#print axioms Squares.Pads.image
+#print axioms Squares.Pads.finite
+#print axioms Squares.Pads.unique
+#print axioms Squares.Pads.infinite
+#print axioms Squares.Pads.parity
+#print axioms Squares.Pads.degree
+#print axioms Squares.Pads.iff_odd
+#print axioms Squares.Pads.price_growth
+#print axioms Squares.Pads.real_degree
+#print axioms Squares.Pads.exact_scale
+#print axioms Squares.One.Search.jump
+#print axioms Squares.One.Search.strip
+#print axioms Squares.One.Search.floor_lines
+#print axioms Squares.One.Search.active_rule
+#print axioms Squares.One.Search.inverse_iff
+#print axioms Squares.One.Search.covers_late
+#print axioms Squares.One.Search.Has.sign
+#print axioms Squares.One.Search.Has.live
+#print axioms Squares.One.Search.Curve.ray
+#print axioms Squares.One.Search.Seek.decideBy
+#print axioms Squares.One.Search.Family.grid_val
+#print axioms Squares.One.Search.Family.pin_val
+#print axioms Squares.One.Search.Family.Layers.sound
+#print axioms Squares.One.Search.Family.layers_late
+#print axioms Squares.One.Search.Family.cert_iff
+#print axioms Squares.One.Search.Family.positive
+#print axioms Squares.One.Search.Family.threshold_exact
+#print axioms Squares.One.Search.linear_drop
+#print axioms Squares.One.Search.Family.below
+#print axioms Squares.One.Search.Family.result
+#print axioms Squares.One.Search.Family.minimum_spec
+#print axioms Squares.One.Problem.Coercive.linear
+#print axioms Squares.One.Search.constant_iff
+#print axioms Squares.One.Search.Family.proper_iff
+#print axioms Squares.One.Search.Family.improper_iff
+#print axioms Squares.One.Search.Family.coercive
+#print axioms Squares.One.Search.Cost.core
+#print axioms Squares.One.Search.Cost.onBase
+#print axioms Squares.One.Search.Cost.base_val
+#print axioms Squares.One.Search.table_eq
+#print axioms Squares.One.Search.Method.threshold
+#print axioms Squares.One.Search.Method.below
+#print axioms Squares.One.Search.Method.coercive
+#print axioms Squares.One.Search.Method.result
+#print axioms Squares.One.Search.Method.minimum_spec
+#print axioms Squares.One.Search.Cost.graph
+#print axioms Squares.One.Pencil.Grid.fibres
+#print axioms Squares.One.Search.compare_clean
+#print axioms Squares.One.Search.Ready.pays
+#print axioms Squares.One.Search.Cost.stair_moves
+#print axioms Squares.One.Search.step_exists
+#print axioms Squares.One.Search.Cost.periodic
+#print axioms Squares.One.Search.Cost.Periodic.clean
+#print axioms Squares.One.Search.Family.homogeneous_val
+#print axioms Squares.One.Search.Cost.compareAt_val
+#print axioms Squares.One.Search.Cost.gap_nonneg
+#print axioms Squares.One.Search.Cost.margin_moves
+#print axioms Squares.One.Search.gap_ready
+#print axioms Squares.One.Search.margin_exists
+#print axioms Squares.One.Search.Cost.epi_iff
+#print axioms Squares.One.Search.Cost.epigraph
+#print axioms Squares.One.Search.Cost.oneSquare
+#print axioms Squares.One.Search.Family.Diagonal.good
+#print axioms Squares.One.Search.Family.fast
+#print axioms Squares.One.Search.Curve.rounded
+#print axioms Squares.One.Search.Cost.inhabited
+#print axioms Squares.One.Search.Cost.rationalHeight
+#print axioms Squares.One.Search.Cost.solveSquare
+#print axioms Squares.One.Search.compiled
+#print axioms Squares.One.Search.allowed_eq
+#print axioms Squares.One.Search.Cost.same
+#print axioms Squares.One.Search.drift_empty
+#print axioms Squares.One.Search.stationary
+#print axioms Squares.One.Search.low_rank_iff
+#print axioms Squares.One.Search.easy
+#print axioms Squares.One.Search.decidableSide_iff
+#print axioms Squares.One.Search.pad_nice
+#print axioms Squares.One.Search.Columns.criterion
+#print axioms Squares.One.Search.cutoff_iff
+#print axioms Squares.One.Search.Cylinder.complete
+#print axioms Squares.One.Search.Cylinder.plan
+#print axioms Squares.One.Search.staticPlan
+#print axioms Squares.One.Search.Half.plan
+#print axioms Squares.One.Search.Half.complete
+#print axioms Squares.One.Search.Parabolic.fits
+#print axioms Squares.One.Search.Parabolic.complete
+#print axioms Squares.One.Search.guardPlan
+#print axioms Squares.One.Search.guardMethod
+#print axioms Squares.One.Search.solveGuard
+#print axioms Squares.One.Search.prepare

@@ -64,3 +64,7 @@ Source pin `528505190a3273b96715814a7986933d5d4a7eae`; original mathematical con
 ## 28 December 2026 UTC — arbitrary fixed-quadric formal classification
 
 [Formal classification checkpoint](FORMAL-CLASSIFICATION-2026-12-28.md): updated scoped TeX, 129 local Lean modules, 253 axiom queries, exact higher-rank quadratic solver and classification, height and stress scripts. Source reports a 175-module checked closure, including DPRM; the easy-side structural proof does not itself implement a computable optimizer; the hard-side noncomputability theorem applies to every nonempty fixed hard guard with sufficiently many additional free coordinates. Earlier editions preserved. No fresh end-to-end Lean replay in this export.
+
+## 28 December 2026 UTC — executable fixed-guard classification
+
+[Executable optimizer and sharp section-degree checkpoint](FORMAL-EXECUTABLE-2026-12-28.md): 215 local Lean modules, 345 axiom queries, source-reported 261 checked modules and 54 compiled examples. Exact rational guard classification and certified easy-side optimization for integral cubic evaluators in lattice coordinates; new dyadic section-degree appendix and finite verifier. Scope-limited 39-page manuscript TeX derivative; earlier public PDFs remain intact. No new PDF or fresh kernel replay in this export.
