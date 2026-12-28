@@ -48,3 +48,7 @@ The mixed-pencil, Pell norm/factorization and prime-discriminant extensions rema
 - [Original exact checker](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/curved/check_moving_directions.py) and [fresh finite replay](REPLAY-2026-12-27-1042.txt). These tests do not replace a full independent proof audit or Lean verification.
 
 Source pin `528505190a3273b96715814a7986933d5d4a7eae`; original mathematical continuation commit `1d51ede8967cd3e06873e72176fed4b666757953`, 27 December 2026. Other unresolved norm/pencil continuations are excluded from this package.
+
+## 28 December 2026 UTC — recovered historical edition
+
+[Edition and verification supplement](EDITION-REPLAY-2026-12-28.md): the original credited 10-page PDF and exact matching TeX are unchanged. The historical source reports identical extracted layout text after recompilation and fourteen finite-script replays. This public supplement includes the exact transcript excerpt for twelve already-public checkers, verifies their byte identities, and supplies a [portable verifier](verify-edition.py). No fresh full theorem audit or Lean verification is claimed; separately unreleased continuations remain excluded.

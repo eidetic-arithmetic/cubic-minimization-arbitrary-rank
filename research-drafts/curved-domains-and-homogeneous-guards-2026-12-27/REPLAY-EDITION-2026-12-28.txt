@@ -1,0 +1,56 @@
+== check_one_square.py
+scalar_minimizers 2268
+cosets 1080
+rounding 1600
+vertical 16665
+== ../../../10-Signed-Cubic-Equations/gram/check_two_guard.py
+expanded digit reports 24770
+bounded products 85280
+ratio steps 7000
+slots, first-index steps, full tables (16665, 8250, 5)
+== check_square_boundary.py
+singular endpoint comparisons 246
+error envelopes and local perturbations 20511
+polynomial section evaluations 126
+== check_small_certificates.py
+basis trials, largest recovered degree (15, 6)
+chain checks 31250
+penalty checks 24942
+Pell first hits, last minimum bits (11, 5195)
+two-bound lifts 87846
+== check_two_free.py
+perturbed determinant identities 1800
+base dimension, multiplier bits, target [(23798, 1595, -20261227), (23798, 2710, 0), (23798, 3747, 2026)]
+== check_one_free_hard.py
+perturbed cubic identities 1800
+signed targets 40 nonnegative origin lifts 256
+degrees of x0, |v|^2, |w|^2, U, H, value [2, 8, 16, 12, 16, 2]
+== check_one_free_section.py
+636 section values with degrees [2, 8, 16, 12, 16, 1]
+729 degree-two discrepancies
+== check_zero_cost.py
+Pell lifts and perturbed entries 600
+error and zero-base bounds 7373
+tagged output prices 40000
+four-variable cubic identities 45543
+one-free random identities and exact lifts (500, 729)
+== check_binary_base.py
+Full residue classes, constant-Hessian fibres, strict rounding errors (500, 1500, 44)
+Pell tail points, lifted cubic identities (60, 180)
+Rational polynomial leading terms 24
+Fourth-power identities 155
+Repeated rational line identities 323
+Height-leading affine shears 153
+== check_scalar_image.py
+origin lifts 501 table perturbations 1448
+signed square shifts 65 negative decodings 29
+largest input bits 2049 height bits 65542
+== check_constant_directions.py
+ternary decodings 37443
+binary tests, bits in second level (3750, 54)
+bad-prime residue choices 21600
+== check_moving_directions.py
+Scale overlaps and dyadic exclusions (25806, 14238)
+Quadratic residuals 45125
+Block ranks and exceptional specializations (1715, 272)
+Coset-preserving scales 70
