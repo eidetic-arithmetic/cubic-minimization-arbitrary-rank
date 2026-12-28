@@ -2,6 +2,7 @@
 
 Use minimize(f, q, xs) for q <= 0 and minimize(..., equality=True) for q = 0.
 Use minimize_parameter(f, j, vs) for polynomially parametrized quadratic fibres.
+Use minimize_height(f, s, x, t, vs) for t >= s(x) or its graph.
 Inputs are exact SymPy expressions. No numerical tolerance or search box is used.
 See SOLVER.md for conventions, the termination arguments and examples.
 """
@@ -415,6 +416,20 @@ def _first_bad(H, j, *, both=False):
     return None
 
 
+def _relevant(det, gap, j, stop):
+    """All 0 <= a < stop with a singular fibre or real minimum below the incumbent."""
+    bounds = {0, stop}
+    for p in (gap, det):
+        for i in _samples(p, j):
+            if 0 <= i < stop:
+                bounds.update((i, i+1))
+    cuts = sorted(bounds)
+    d, g = _poly(det, j), _poly(gap, j)
+    for a, b in zip(cuts, cuts[1:]):
+        if not d.eval(a) or g.eval(a) < 0:
+            yield from range(a, b)
+
+
 def _param(f, j, vs):
     H, b, c = _quad(f, vs)
 
@@ -430,7 +445,35 @@ def _param(f, j, vs):
         if h:
             return at(_beyond(h, j))
     G = (A.T * H * A).expand()
-    start = _beyond(G.det(), j)
+    det = G.det().expand()
+    start = _beyond(det, j)
+
+    def finish(result):
+        if K.cols:
+            result = _add_flat(result, (S.S.Zero, *(STEP * K[:, 0].subs(j, 0))))
+        return result
+
+    # At nonsingular parameters this bordered determinant divided by det
+    # gives the real minimum. At singular parameters always solve directly.
+    linear = (A.T * b).expand()
+    bordered = G.row_join(linear).col_join(linear.T.row_join(S.Matrix([[c]])))
+    num = bordered.det().expand()
+    p = _poly(num, j)
+    if G.rows and p.degree() > _poly(det, j).degree() and p.LC() > 0:
+        first = at(0)
+        if first.flag == "unbounded":
+            return first
+        gap = (num - first.value * det).expand()
+        stop = max(start, _beyond(gap, j))
+        # The real minimum tends to +infinity. A short list suffices here,
+        # otherwise use the general reduction below, even for a distant minimum.
+        small = []
+        for a in _relevant(det, gap, j, stop):
+            if len(small) == 32:
+                break
+            small.append(a)
+        else:
+            return finish(_choose((first, _choose(at(a) for a in small if a))))
 
     def cutoff(*polys):
         nonlocal start
@@ -441,13 +484,15 @@ def _param(f, j, vs):
             g = (A.T * (H * r + b)).expand()
             h = (c + _sq(r, H) + 2 * b.dot(r)).expand()
             yield from _candidates(j, G, g, h, r, A, 0, 1, cutoff)
-        for a in range(start):
-            yield at(a)
 
     best = _choose(solutions())
-    if K.cols:
-        best = _add_flat(best, (S.S.Zero, *(STEP * K[:, 0].subs(j, 0))))
-    return best
+    if best.flag == "unbounded":
+        return best
+    if start:
+        gap = (num - best.value * det).expand()
+        exceptional = _choose(at(a) for a in _relevant(det, gap, j, start))
+        best = _choose((best, exceptional))
+    return finish(best)
 
 
 def minimize_parameter(f, j, free):
@@ -469,7 +514,7 @@ def _tails(f, x, vs):
 
 
 def _base(f, x, t, s, vs, *, equality):
-    """s has integral coefficients, positive quadratic term, and x ranges over Z."""
+    """s is integral, nonlinear for inequalities, and x ranges over Z."""
     origin = S.S.Zero, s.subs(x, 0)
     top = _top_cubic(f, vs)
     if top:
@@ -543,8 +588,12 @@ def _normal(f, x, t, s, vs, nw):
     if a < 0:
         return _vertical(f, x, t, s, vs, 0)
     ell = linear.diff(t)
+    p = _poly(s, x)
+    falls = p.degree() % 2 or p.LC() < 0
     if a > 0:
         best = _end(f, x, t, s, vs)
+        # At a superlinearly falling endpoint the leading cube descends.
+        assert not falls or best.flag == "unbounded"
         if best.flag == "unbounded":
             return best
         cutoff = _positive_cutoff(
@@ -566,7 +615,11 @@ def _normal(f, x, t, s, vs, nw):
     flat = None
     cutoff = 0
     if b0:
-        if b0 * s.coeff(x, 2) + q0.coeff(x, 2) < 0:
+        if falls:
+            # A nonzero positive dH/dt fails at the bottom of this tail.
+            assert not nw
+            return _nearest(f, x, t, s, vs, -q0/(2*b0), period)
+        if p.degree() == 2 and b0 * s.coeff(x, 2) + q0.coeff(x, 2) < 0:
             return _end(f, x, t, s, vs)
         derivative = (2 * b0 * s + q0).expand()
         cutoff = max(_beyond(derivative, x), _beyond(derivative.subs(x, -x), x))
@@ -635,51 +688,219 @@ def _affine(f, t, vs, height, equality):
     return _lift(best, lambda z: (base + z[0], *z[1:]))
 
 
-def _reduce_domain(f, q, xs, equality):
+def _geometry(q, xs):
+    """Unimodular coordinates. Return V, the rank, and either q(x) or t >= s(x)."""
     H, b, c = _quad(q, xs)
     if _negative_dir(H) is not None:
         raise ValueError("the quadratic part of q on the lattice must be positive semidefinite")
     rank, V = _split(H)
     coeff = V.T * b
     B = V[:, :rank]
-    transverse = B.T * H * B
+    x = _col(xs[:rank])
+    base = (_sq(x, B.T * H * B) + 2 * coeff[:rank, :].dot(x) + c).expand()
     ker = coeff[rank:, :]
     if ker.is_zero_matrix:
-        def pieces():
-            for p, cost in _ball(transverse, coeff[:rank, :], c, S.S.Zero):
-                if not equality or not cost:
-                    free = xs[rank:]
-                    g = _at(f, xs, V * _col((*p, *free)))
-                    yield _lift(_unrestricted(g, free), lambda z: V * _col((*p, *z)))
-        return _choose(pieces())
-    if rank > 1:
-        raise ValueError("rank exceeds one with a nonzero linear part on the kernel")
+        return V, rank, False, base
     _, W = _split(ker.T)
     V = V * S.diag(S.eye(rank), W)
     linear = 2 * b.dot(V[:, rank])
     if linear > 0:
         V[:, rank] *= -1
         linear = -linear
+    return V, rank, True, (-base/linear).expand()
+
+
+def _transverse(base, xs, equality):
+    for p, cost in _ball(*_quad(base, xs), S.S.Zero):
+        if not equality or not cost:
+            yield p
+
+
+def _heights(s, xs, equality, period=1):
+    """For x = p + stride*y, first height h(y) with h-h(0) divisible by period."""
+    stride = period * _denoms(S.Poly(s, *(xs or _symbols(1))).coeffs())
+    # Iterate lazily, including when only the first feasible residue is needed.
+    for i in range(stride**len(xs)):
+        p = tuple((i // stride**j) % stride for j in reversed(range(len(xs))))
+        value = _at(s, xs, p)
+        if equality and not value.is_Integer:
+            continue
+        h = _at(s, xs, _col(p) + stride * _col(xs)) + S.ceiling(value) - value
+        yield p, stride, h.expand()
+
+
+def _first_height(s, xs, equality):
+    for p, stride, _ in _heights(s, xs, equality):
+        return _col(p), stride, S.ceiling(_at(s, xs, p))
+    return None
+
+
+def _large_quadratic(f, xs, t, vs, s, equality, witness):
+    """Any rank with a height, for total objective degree at most two."""
+    p, step, floor = witness
+    H, b, c = _quad(f, vs)
+    coordinates = (*xs, t)
+
+    def at(z, height):
+        args = (*z, height)
+        obj = _at(f, coordinates, args)
+        return _lift(_fixed(*_quad(obj, vs)), lambda y: (*args, *y))
+
+    if _negative_dir(H) is not None:
+        return at(p, floor)
+    r, V = _split(H)
+    B, K = V[:, :r], V[:, r:]
+    if not (K.T * b).expand().is_zero_matrix:
+        # An affine form vanishing at p and the two bottom points along each
+        # axis is zero. Its second differences first kill the t coefficient.
+        for delta in (0, 1, 2):
+            for i in range(len(xs)):
+                z = p + delta * step * S.eye(len(xs))[:, i]
+                ans = at(z, S.ceiling(_at(s, xs, z)))
+                if ans.flag == "unbounded":
+                    return ans
+        raise AssertionError("nonzero affine drift vanished on a quadratic graph")
+    G = B.T * H * B
+    linear = B.T * b
+    centre = (-G.inv() * linear).expand()
+    reduced = (c + linear.dot(centre)).expand()
+    a = reduced.coeff(t, 2)
+    if a > 0:
+        # On t >= s and t >= 0, b1 >= L - a*t/2 and c0 >= M - R*t.
+        b1, c0 = reduced.coeff(t, 1), reduced.coeff(t, 0)
+        lo = _unrestricted(b1 + a*s/2, xs).value
+        R = 1
+        while True:
+            test = _unrestricted(c0 + R*s, xs)
+            if test.flag == "minimum":
+                break
+            R *= 2
+        upper = at(p, floor).value
+        gap = a*t**2/2 + (lo - R)*t + test.value - upper
+        end = _beyond(gap, t)
+
+        def points():
+            for z, _ in _ball(*_quad(s, xs), S.Integer(end)):
+                height = _at(s, xs, z)
+                if equality:
+                    if height.is_Integer:
+                        yield at(z, height)
+                else:
+                    for T in range(int(S.ceiling(height)), end+1):
+                        yield at(z, S.Integer(T))
+        return _choose(points())
+
+    # Resolve the finite rounding costs by classes of (x,t). Within each class
+    # optimizers may be translated by the integral difference of the centres.
+    period = _denoms(centre.jacobian(coordinates))
+
+    def progressions():
+        for origin, stride, base in _heights(s, xs, equality, period):
+            x0 = _col(origin)
+            X = x0 + stride * _col(xs)
+            for k in range(1 if equality else period):
+                T = base + k
+                start = (*x0, _at(T, xs, S.zeros(len(xs), 1)))
+                y0 = _col(_fixed(*_quad(_at(f, coordinates, start), vs)).point)
+                offset = y0 - B * centre.subs(dict(zip(coordinates, start, strict=True)))
+
+                def lift(z):
+                    mu = centre.subs(dict(zip(coordinates, z, strict=True)), simultaneous=True)
+                    return (*z, *(offset + B * mu))
+
+                if a < 0:
+                    z = STEP * S.eye(len(xs))[:, 0]
+                    yield _descent(lift((*(_col(origin)+stride*z), _at(T, xs, z))))
+                    return
+                slope = _at(reduced.coeff(t, 1), xs, X)
+                if not equality:
+                    bad = _negative_point(slope, xs)
+                    if bad is not None:
+                        args = (*(x0 + stride * _col(bad)), _at(T, xs, bad) + period*STEP)
+                        yield _descent(lift(args))
+                        return
+                g = _at(reduced, coordinates, (*X, T))
+                gap = _at(f, (*coordinates, *vs), (*start, *y0)) - _at(reduced, coordinates, start)
+                best = _unrestricted((g + gap).expand(), xs)
+                best = _lift(best, lambda z: lift((*(x0+stride*_col(z)), _at(T, xs, z))))
+                if not equality and slope == 0:
+                    best = _add_flat(best, lift((*x0, start[-1] + period * STEP)))
+                yield best
+
+    result = _choose(progressions())
+    if K.cols:
+        result = _add_flat(result, (*p, floor, *(STEP * K[:, 0])))
+    return result
+
+
+def _reduce_domain(f, q, xs, equality):
+    V, rank, height, base = _geometry(q, xs)
+    if not height:
+        def pieces():
+            for p in _transverse(base, xs[:rank], equality):
+                free = xs[rank:]
+                g = _at(f, xs, V * _col((*p, *free)))
+                yield _lift(_unrestricted(g, free), lambda z: V * _col((*p, *z)))
+        return _choose(pieces())
     g = _at(f, xs, V * _col(xs))
     if not rank:
-        best = _affine(g, xs[0], xs[1:], -c/linear, equality)
+        best = _affine(g, xs[0], xs[1:], base, equality)
+        return _lift(best, lambda z: V * _col(z))
+    if rank > 1:
+        witness = _first_height(base, xs[:rank], equality)
+        if witness is None:
+            return Result()
+        if S.Poly(g, *xs).total_degree() > 2:
+            raise ValueError("cubic with a height and rank exceeding one is outside this solver")
+        best = _large_quadratic(g, xs[:rank], xs[rank], xs[rank+1:], base, equality, witness)
         return _lift(best, lambda z: V * _col(z))
     x, t, *vs = xs
-    s = (-(transverse[0, 0]*x**2 + 2*coeff[0]*x + c)/linear).expand()
-    period = _denoms(_poly(s, x).all_coeffs())
+    best = _height_problem(g, x, t, base, tuple(vs), equality)
+    return _lift(best, lambda z: V * _col(z))
 
-    def classes():
-        for a in range(period):
-            value = s.subs(x, a)
-            if equality and not value.is_Integer:
-                continue
-            abscissa = a + period * x
-            height = (s.subs(x, abscissa) + S.ceiling(value) - value).expand()
-            obj = g.subs(x, abscissa).expand()
-            best = _base(obj, x, t, height, tuple(vs), equality=equality)
-            yield _lift(best, lambda z: V * _col((a + period * z[0], *z[1:])))
 
-    return _choose(classes())
+def _lattice(xs, origin, basis):
+    n = len(xs)
+    p = S.zeros(n, 1) if origin is None else _col(origin)
+    B = S.eye(n) if basis is None else S.Matrix(basis)
+    if p.rows != n or B.rows != n or any(not h.is_Rational for h in (*p, *B)):
+        raise ValueError("expected a rational origin and basis of the given ambient dimension")
+    if B.rank() != B.cols:
+        raise ValueError("the lattice columns must be independent")
+    z = _symbols(B.cols)
+    return z, p + B * _col(z)
+
+
+@dataclass(frozen=True)
+class Domain:
+    """The fixed constraint, allowing arbitrarily many additional free coordinates."""
+
+    rank: int
+    height: bool
+    point: tuple | None
+
+    @property
+    def decidable_with_free_coordinates(self):
+        return self.point is None or not self.height or self.rank <= 1
+
+
+def classify(q, variables, *, equality=False, origin=None, basis=None):
+    """Return rank, kernel drift, feasibility witness and free-coordinate classification."""
+    xs = tuple(variables)
+    q = _expression(q, xs, 2)
+    z, ambient = _lattice(xs, origin, basis)
+    V, rank, height, base = _geometry(_at(q, xs, ambient), z)
+    point = None
+    if height:
+        first = _first_height(base, z[:rank], equality)
+        if first is not None:
+            p, _, t = first
+            point = (*p, t)
+    else:
+        point = next(_transverse(base, z[:rank], equality), None)
+    if point is not None:
+        point = tuple(V * _col((*point, *((0,) * (len(z) - len(point))))))
+    return Domain(rank, height, point)
 
 
 def minimize(f, q, variables, *, equality=False, origin=None, basis=None):
@@ -692,14 +913,63 @@ def minimize(f, q, variables, *, equality=False, origin=None, basis=None):
     """
     xs = tuple(variables)
     f, q = _expression(f, xs, 3), _expression(q, xs, 2)
-    n = len(xs)
-    p = S.zeros(n, 1) if origin is None else _col(origin)
-    B = S.eye(n) if basis is None else S.Matrix(basis)
-    if p.rows != n or B.rows != n or any(not h.is_Rational for h in (*p, *B)):
-        raise ValueError("expected a rational origin and basis of the given ambient dimension")
-    if B.rank() != B.cols:
-        raise ValueError("the lattice columns must be independent")
-    z = _symbols(B.cols)
-    ambient = p + B * _col(z)
+    z, ambient = _lattice(xs, origin, basis)
     obj, constraint = (_at(h, xs, ambient) for h in (f, q))
     return _integral_path(_reduce_domain(obj, constraint, z, equality))
+
+
+def _nearest(f, x, t, s, vs, centre, period):
+    """When dH/dt = 0, take the nearest feasible height per translated grid."""
+    def pieces():
+        for r in range(period):
+            first = s + r
+            # The best step count is max(0, floor((centre-first)/period + 1/2)).
+            neg = ((first - centre)/period - half).expand()
+            for (a,), D, k in _heights(neg, (x,), False):
+                base = a + D*x
+                bottom = first.subs(x, base).expand()
+                top = (bottom - period*k).expand()
+                obj = f.subs(x, base).expand()
+                for sign in (1, -1):
+                    start = 0 if sign == 1 else -1
+                    y = start + sign*x
+                    h = k.subs(x, y).expand()
+                    cutoff = _beyond(h, x)
+                    for i in range(cutoff):
+                        u = y.subs(x, i)
+                        height = bottom if h.subs(x, i) >= 0 else top
+                        v = height.subs(x, u)
+                        fixed = _fixed(*_quad(_at(obj, (x, t), (u, v)), vs))
+                        yield _lift(fixed, lambda z: (base.subs(x, u), v, *z))
+                    tail = y.subs(x, x + cutoff)
+                    height = bottom if h.subs(x, cutoff) >= 0 else top
+                    v = height.subs(x, tail)
+                    best = _param(_at(obj, (x, t), (tail, v)), x, vs)
+                    yield _lift(best, lambda z: (base.subs(x, tail).subs(x, z[0]),
+                                                 v.subs(x, z[0]), *z[1:]))
+
+    return _choose(pieces())
+
+
+def _height_problem(f, x, t, height, vs, equality):
+    def classes():
+        for (a,), period, s in _heights(height, (x,), equality):
+            obj = f.subs(x, a + period*x).expand()
+            best = _base(obj, x, t, s, vs, equality=equality)
+            yield _lift(best, lambda z: (a + period*z[0], *z[1:]))
+
+    return _choose(classes())
+
+
+def minimize_height(f, height, x, t, free=(), *, equality=False):
+    """Minimize a rational cubic over t >= height(x), or t = height(x).
+
+    The height is any univariate rational polynomial, with no sign or degree
+    condition. Coordinates of points and paths are (x, t, *free).
+    """
+    vs = tuple(free)
+    f = _expression(f, (x, t, *vs), 3)
+    height = _expression(height, (x,))
+    if _poly(height, x).degree() <= 1:
+        return minimize(f, height-t, (x, t, *vs), equality=equality)
+    return _integral_path(_height_problem(f, x, t, height, vs, equality))

@@ -60,3 +60,7 @@ Source pin `528505190a3273b96715814a7986933d5d4a7eae`; original mathematical con
 ## 28 December 2026 UTC — formal source and solver checkpoint
 
 [Formal proof package and exact reference solver](FORMAL-SQUARES-2026-12-28.md): 50 local Lean modules, exact formal guide and proof driver, exact Python solver and checks, plus a scope-limited derivative of the extended manuscript. Source reports the 96-module checked closure; no fresh kernel replay or end-to-end positive-side certification in this export.
+
+## 28 December 2026 UTC — arbitrary fixed-quadric formal classification
+
+[Formal classification checkpoint](FORMAL-CLASSIFICATION-2026-12-28.md): updated scoped TeX, 129 local Lean modules, 253 axiom queries, exact higher-rank quadratic solver and classification, height and stress scripts. Source reports a 175-module checked closure, including DPRM; the easy-side structural proof does not itself implement a computable optimizer; the hard-side noncomputability theorem applies to every nonempty fixed hard guard with sufficiently many additional free coordinates. Earlier editions preserved. No fresh end-to-end Lean replay in this export.

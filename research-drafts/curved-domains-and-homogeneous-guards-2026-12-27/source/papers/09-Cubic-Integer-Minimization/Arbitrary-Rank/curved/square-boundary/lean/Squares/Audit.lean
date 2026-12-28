@@ -14,6 +14,25 @@ import Squares.HeightBound
 import Squares.Shears
 import Squares.Eventual
 import Squares.Window
+import Squares.Coordinate
+import Squares.Selection
+import Squares.Transference
+import Squares.Parameter
+import Squares.Fixed
+import Squares.Global
+import Squares.Localization
+import Squares.Column
+import Squares.High
+import Squares.Epi
+import Squares.OneSquare
+import Squares.RationalHeight
+import Squares.Halfspace
+import Squares.Rank
+import Squares.Classification
+import Squares.Embedding
+import Squares.WeightedImages
+import Squares.WeightedExpansion
+import Squares.Hardness
 
 /-! Public axiom inventory for the boundary verification. -/
 #print axioms Squares.Circuit.one_square
@@ -123,3 +142,149 @@ import Squares.Window
 #print axioms Squares.One.PositiveTail.transform
 #print axioms Squares.One.PositiveTail.psd
 #print axioms Squares.One.Active.window
+#print axioms Squares.One.divide
+#print axioms Squares.One.frac_sign
+#print axioms Squares.One.Division.proper
+#print axioms Squares.One.floor_plan
+#print axioms Squares.One.FloorPlan.integral
+#print axioms Squares.One.FloorPlan.affine
+#print axioms Squares.One.cost_identity
+#print axioms Squares.One.Optimal.nearest
+#print axioms Squares.One.Active.coordinate
+#print axioms Squares.One.Optimal.condition
+#print axioms Squares.One.vector_list
+#print axioms Squares.One.Active.attains
+#print axioms Squares.One.Formula.Fits.score
+#print axioms Squares.One.CandidateList.select
+#print axioms Squares.One.VectorList.select
+#print axioms Squares.One.radical
+#print axioms Squares.One.grid_identity
+#print axioms Squares.One.grid_cost
+#print axioms Squares.One.grid_prune
+#print axioms Squares.One.CostCover.transfer
+#print axioms Squares.One.semidefinite
+#print axioms Squares.One.schur
+#print axioms Squares.One.Pointwise.uniform
+#print axioms Squares.One.negative_vector
+#print axioms Squares.One.descent_negative
+#print axioms Squares.One.descent_drift
+#print axioms Squares.One.parameter
+#print axioms Squares.One.progressions_iff
+#print axioms Squares.One.StrictMidpoint.finite
+#print axioms Squares.One.fixed
+#print axioms Squares.One.direction
+#print axioms Squares.One.fixed_finite
+#print axioms Squares.One.clear_den
+#print axioms Squares.One.Formula.Fits.reindex
+#print axioms Squares.One.Problem.branches
+#print axioms Squares.One.Problem.Branch.behaviour
+#print axioms Squares.One.glue_period
+#print axioms Squares.One.Problem.attained
+#print axioms Squares.One.Problem.unbounded_iff
+#print axioms Squares.One.Problem.coercive_iff
+#print axioms Squares.One.Problem.global_cases
+#print axioms Squares.One.Sheet.Regular.trichotomy
+#print axioms Squares.One.Sheet.regular_chart
+#print axioms Squares.One.Sheet.regular_graph
+#print axioms Squares.One.Sheet.regular_column
+#print axioms Squares.One.Sheet.regular_band
+#print axioms Squares.One.Sheet.Localizes.project
+#print axioms Squares.One.Sheet.regular_epi
+#print axioms Squares.One.PolySeq.pair
+#print axioms Squares.One.PolySeq.dominated
+#print axioms Squares.One.Tall.quadratic
+#print axioms Squares.One.Tall.dominates
+#print axioms Squares.One.Form.Sym.solve_pair
+#print axioms Squares.One.Pencil.shear_eq
+#print axioms Squares.One.relax_grid
+#print axioms Squares.One.Pencil.Lower.top
+#print axioms Squares.One.Pencil.Grid.normalize
+#print axioms Squares.One.Pencil.Safe.common
+#print axioms Squares.One.Pencil.Safe.corrections
+#print axioms Squares.One.Pencil.along
+#print axioms Squares.One.Pencil.compare
+#print axioms Squares.One.Pencil.small_tail
+#print axioms Squares.One.Pencil.Safe.high
+#print axioms Squares.One.Pencil.Grid.positive
+#print axioms Squares.One.Pencil.Safe.shift
+#print axioms Squares.One.Pencil.Shift.identity
+#print axioms Squares.One.Pencil.Shift.rising
+#print axioms Squares.One.Pencil.Grid.law
+#print axioms Squares.One.Pencil.Grid.slope_nonnegative
+#print axioms Squares.One.Pencil.Grid.nondecreasing
+#print axioms Squares.One.Pencil.Grid.zero
+#print axioms Squares.One.Pencil.Grid.localizes
+#print axioms Squares.One.Pencil.Grid.regular
+#print axioms Squares.One.Pencil.Grid.trichotomy
+#print axioms Squares.One.Cubic.split
+#print axioms Squares.One.Cubic.Core.line
+#print axioms Squares.One.Cubic.Core.slice
+#print axioms Squares.One.Cubic.Core.grid
+#print axioms Squares.One.Cubic.Core.transfer
+#print axioms Squares.One.Cubic.pure_descent
+#print axioms Squares.One.Lattice.Resolved.unbounded_iff
+#print axioms Squares.One.Lattice.Resolved.coercive_iff
+#print axioms Squares.One.Cubic.graph
+#print axioms Squares.One.Cubic.epigraph
+#print axioms Squares.One.Cubic.one_square
+#print axioms Squares.One.Lattice.Resolved.biUnion
+#print axioms Squares.One.Lattice.Resolved.image
+#print axioms Squares.One.Lattice.substitution_degree
+#print axioms Squares.One.Lattice.maps_paths
+#print axioms Squares.One.Rounded.exists_on
+#print axioms Squares.One.Rounded.tall
+#print axioms Squares.One.Cubic.denominator
+#print axioms Squares.One.Cubic.rational_square
+#print axioms Squares.One.fixed_coord
+#print axioms Squares.One.Sheet.regular_point
+#print axioms Squares.One.Lattice.basis
+#print axioms Squares.One.Lattice.push
+#print axioms Squares.One.Lattice.coset
+#print axioms Squares.One.Lattice.whole
+#print axioms Squares.One.Lattice.halfline
+#print axioms Squares.One.Lattice.generator
+#print axioms Squares.One.Lattice.discrete
+#print axioms Squares.One.Lattice.affine
+#print axioms Squares.One.Guard.Static.finite
+#print axioms Squares.One.Guard.static_case
+#print axioms Squares.One.Guard.one_price
+#print axioms Squares.One.Guard.integer_drift
+#print axioms Squares.One.Lattice.Plane.bijective
+#print axioms Squares.One.Cubic.parabola_case
+#print axioms Squares.One.Guard.plane_case
+#print axioms Squares.One.Guard.resolved
+#print axioms Squares.One.clear_objective
+#print axioms Squares.One.RationalCost.Scale.strict
+#print axioms Squares.One.RationalCost.Scale.closed
+#print axioms Squares.One.RationalCost.Scale.exact
+#print axioms Squares.One.Guard.classification
+#print axioms Squares.One.Guard.pull_val
+#print axioms Squares.One.Guard.pull_cost
+#print axioms Squares.One.Guard.affine_classification
+#print axioms Squares.One.Guard.top_level
+#print axioms Squares.One.Guard.two_axes
+#print axioms Squares.One.Guard.Axes.bound
+#print axioms Squares.One.Guard.Axes.lattice_lift
+#print axioms Squares.One.Guard.Axes.Scaled.project
+#print axioms Squares.One.Guard.Axes.Scaled.realize
+#print axioms Squares.One.Guard.readings
+#print axioms Squares.re_zero
+#print axioms Squares.One.Joint.write_view
+#print axioms Squares.One.Readings.comparison
+#print axioms Squares.One.Readings.expansion
+#print axioms Squares.One.Readings.finite
+#print axioms Squares.One.Readings.solution_value
+#print axioms Squares.One.Readings.infinite
+#print axioms Squares.One.Readings.image
+#print axioms Squares.One.Readings.unique
+#print axioms Squares.One.Readings.fibres
+#print axioms Squares.One.Readings.unbounded
+#print axioms Squares.One.Readings.sublevels
+#print axioms Squares.One.Guard.readings_top
+#print axioms Squares.One.Readings.polynomial
+#print axioms Squares.One.Readings.curve_eval
+#print axioms Squares.One.Readings.curve_degree
+#print axioms Squares.One.Readings.right_inverse
+#print axioms Squares.One.Readings.section_iff
+#print axioms Squares.One.Guard.hard_family
+#print axioms Squares.One.Guard.hard_undecidable
