@@ -1,0 +1,805 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Cubic Integer Minimization in Recession Rank Five},
+  pdfauthor={Jason Gray and Nick Etz}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\SF}[1]{\mathsf{#1}}
+\newcommand{\PosSLP}{\mathrm{PosSLP}}
+\newcommand{\DivSLP}{\mathrm{DivSLP}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rec}{rec}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title{Cubic Integer Minimization in Recession Rank Five}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.} \and Nick Etz\footnotemark[1]}
+\date{2026}
+\maketitle
+
+\begin{abstract}
+Integer minimization of a polynomial over a rational polyhedron is decidable for degree at most two and undecidable for degree four, while degree three remains open in general. We establish unconditional decidability and exact minimization for rational cubic objectives whenever the recession cone of the polyhedron spans at most five dimensions, in arbitrary ambient dimension $n$. Let $P = \{x \in \R^n : Ax \le b\}$ be a rational polyhedron of recession rank at most five, and let $f \in \Q[x_1,\ldots,x_n]$ have degree at most three. Our procedure decides whether $P \cap \Z^n$ is empty or $f$ is unbounded below on $P \cap \Z^n$, and otherwise returns an integer vector attaining the minimum in the original coordinates; in particular, threshold feasibility and strict positivity are decidable on this class. Two phenomena arise for the first time at recession rank five: a face may carry the norm form of a cubic field with two transverse normal coordinates, and the leading cubic may have an isolated interior singular ray of full rational span, which we prove has algebraic degree five or nine. Near a translated quintic ray, thirty interpolation sections reduce the lattice problem to an equation on two circles, which effective lower bounds for linear forms in logarithms resolve; a degree-nine ray leads to a nine-nodal Perazzo cubic threefold, where the affine terms leave two bounded products and one linear equation, resolved by the same logarithmic bounds. The decision procedure, its correctness, its termination, and the required lower bound for linear forms in logarithms are formalized end to end in Lean~4 with Mathlib using only the three standard axioms.
+
+Complementing decidability, we determine the witness-length frontier and the fiber geometry of the rank-five locus on paper. First, we construct an explicit family of coupled, absolutely irreducible, zero-radical cubics on $\R_{\ge 0}^5$ of binary input length $L_m = O(m)$ whose exact minimum is $1$ and for which every integer point in $\{f_m \le 1\} \cap \N^5$ satisfies $\log_2(1 + \|X\|_\infty) = \Omega(3^m) = 2^{\Omega(L_m)}$, proving that doubly exponential minimizer coordinates are unavoidable even at fixed dimension and recession rank. In contrast, the exact optimum value $v^*$ has polynomial bit length under the branch decomposition's fixed-format slice-height bounds. Second, we prove an unconditional Asymptotic Singleton-Fiber Theorem showing that for every translated signature-$(1,2)$ quintic chart with distinct off-diagonal column entries and unique normalized sections, every nonvanishing tube point above an effective single-exponential height threshold is the unique reduced complex point of its thirty-section affine fiber, even along the explicit characteristic-zero degree-four curve where the section span drops from rank $21$ to rank $17$. Finally, we establish fixed- and variable-dimension hardness results, including a floating-point-free linear-size reduction from safe-prime Decisional Diffie--Hellman, and state the remaining open complexity problems.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The decidability and complexity landscape}
+
+Given a rational polyhedron $P = \{x \in \R^n : Ax \le b\}$ with $A \in \Q^{m \times n}$, $b \in \Q^m$, and a rational polynomial $f \in \Q[x_1,\ldots,x_n]$, consider the integer optimization problem
+\begin{equation}\label{eq:problem}
+  \text{minimize } f(x) \quad \text{subject to} \quad x \in P \cap \Z^n.
+\end{equation}
+For linear objectives, \eqref{eq:problem} is integer linear programming, which is decidable in general and solvable in polynomial time in every fixed dimension by Lenstra's theorem~\cite{lenstra}, and remains polynomial-time solvable for convex polynomials in fixed dimension by Khachiyan and Porkolab~\cite{kp}. For quadratic objectives, mixed-integer quadratic programming is decidable, its threshold decision version lies in $\SF{NP}$ in every dimension~\cite{ddm}, and fixed-dimension integer quadratic programming is solvable in polynomial time~\cite{ah,wei-iqp}. By contrast, degree four is undecidable even without constraints: every Diophantine system $q_1 = \cdots = q_k = 0$ of quadratic equations has an integer solution if and only if the quartic $\sum_i q_i^2$ attains minimum zero on $\Z^n$, so Matiyasevich's solution of Hilbert's tenth problem~\cite{matiyasevich} makes quartic integer minimization undecidable. With quadratic constraints, even linear integer optimization is undecidable~\cite{jeroslow}.
+
+Degree three lies precisely at the boundary, and whether cubic integer minimization is decidable in general remains open, paralleling Hilbert's tenth problem for cubic Diophantine equations. Recent work has charted the low-dimensional and bounded regimes: Del Pia, Hildebrand, Weismantel, and Zemmer~\cite{dhwz} proved polynomial-time solvability in dimension two; Ari and Hildebrand~\cite{ah} proved polynomial-time solvability on bounded polyhedra in every fixed dimension; Wei~\cite{wei} proved that cubic minimization is $\SF{NP}$-hard already over $\Z_{\ge 0}^3$; Del Pia~\cite{dp} characterized unboundedness of cubic integer programs via thin rays; and Ari, Del Pia, and Hildebrand~\cite{adh} gave a polynomial-time algorithm for infeasibility and unboundedness in every fixed ambient dimension as well as an $\SF{FP}^{\SF{NP}}$ value and compact-optimizer algorithm in dimension three.
+
+The true arithmetic obstruction in \eqref{eq:problem} resides entirely in the unbounded directions of $P$. Bounded coordinates can be absorbed by finite enumeration or polyhedral decomposition, whereas along unbounded directions the integer points of a cubic sublevel set can escape to infinity along irrational rays, just as the positive units of a signature-$(1,1)$ cubic number field accumulate along its real embedding axis. We therefore stratify instances by the \emph{recession rank} of $P$,
+\[
+  \operatorname{rk}(P) = \dim_\R \operatorname{span}_\R \{v \in \R^n : Av \le 0\},
+\]
+which is determined syntactically by $A$ even when $P = \emptyset$. A polytope has recession rank zero in every ambient dimension, while the orthant $\R_{\ge 0}^d$ has recession rank $d$. In a companion paper~\cite{rank4}, we establish decidability and exact minimization for recession rank at most four in arbitrary ambient dimension and prove that the threshold problem then lies in $\SF{NP}$, with compressed norm-chain certificates of $O(L^4)$ bits checked by $O(L^8)$ Boolean gates.
+
+\subsection{Main results}
+
+This monograph develops the complete theory of cubic integer minimization at recession rank five, uniting our Lean-verified unconditional decision procedure with our paper-proved witness-length lower bounds, optimum-value bounds, thirty-section fiber geometry, and complexity lower bounds.
+
+\begin{maintheorem}[Unconditional decidability and exact minimization in recession rank at most five]\label{thm:A}
+There is an effective decision procedure which, given rational $A \in \Q^{m \times n}$, $b \in \Q^m$, and the sparse rational coefficients of $f \in \Q[x_1,\ldots,x_n]$ of total degree at most three such that $\operatorname{rk}(P) \le 5$ (with $m$ and $n$ arbitrary), decides whether $P \cap \Z^n$ is empty and whether $f$ is unbounded below on $P \cap \Z^n$, and otherwise returns an integer vector $x^* \in P \cap \Z^n$ attaining $\min_{x \in P \cap \Z^n} f(x)$ in the original coordinates. In particular, the threshold problem $\exists x \in P \cap \Z^n : f(x) \le t$ and strict positivity of $f$ on $P \cap \Z^n$ are decidable on this class.
+\end{maintheorem}
+
+Theorem~\ref{thm:A} is proved completely in Sections~\ref{sec:reduction}--\ref{sec:assembly} and formalized end to end in Lean~4 with Mathlib (Section~\ref{sec:formal}), from the raw rational input $(A, b, f)$ to all three verdicts, with only the three standard axioms (\code{propext}, \code{Classical.choice}, and \code{Quot.sound}) and with a self-contained Lean proof of the required lower bound for linear forms in complex logarithms. The procedure is a certificate search whose termination and correctness are proved unconditionally; it carries no running-time bound.
+
+Our second main theorem settles the worst-case coordinate bit length of minimizers unconditionally, showing that expanded binary optimizers cannot be computed in subexponential time even in fixed dimension.
+
+\begin{maintheorem}[Doubly exponential minimizer coordinate lower bound]\label{thm:B}
+For every integer $m \ge 1$, set $M = 3^m$, $P_m = \R_{\ge 0}^5$ (ambient dimension $n = 5$ and recession rank $r = 5$), and define $f_m \in \Z[X_0, X_1, X_2, X_3, X_4]$ by
+\begin{align*}
+  f_m(X) &= \Nm_{\Q(\sqrt[3]{2})/\Q}\!\big((M - 1 + M X_0) + (1 + M X_1)\sqrt[3]{2} + M X_2 \sqrt[3]{4}\big) \\
+         &\quad + M^2 X_3^2 (M - 1 + M X_0) + M^2 X_4^2 (1 + M X_1) + X_3^3 + X_4^3.
+\end{align*}
+Then:
+\begin{enumerate}
+\item The binary input length is $L_m = O(m)$, and the leading homogeneous cubic of $f_m$ is absolutely irreducible, has trivial radical, and nontrivially couples all five variables.
+\item On $\N^5$, we have $f_m(X) \ge 1$ everywhere, and the sublevel $\{X \in \N^5 : f_m(X) \le 1\}$ is nonempty with exact minimum $\min_{X \in \N^5} f_m(X) = 1$.
+\item Every integer point $X \in \N^5$ with $f_m(X) \le 1$ (and in particular every global minimizer of $f_m$ on $\N^5$) satisfies
+\[
+  \log_2(1 + \|X\|_\infty) \ge (3^m - 2)\log_2(1 + \sqrt[3]{2} + \sqrt[3]{4}) - m \log_2 3 = \Omega(3^m) = 2^{\Omega(L_m)}.
+\]
+\end{enumerate}
+The same lower bound already holds for the three-variable boundary restriction $g_m(X_0, X_1, X_2) = f_m(X_0, X_1, X_2, 0, 0)$ on $\N^3$ (ambient dimension and recession rank three).
+\end{maintheorem}
+
+Our third main theorem establishes the geometric uniqueness of the thirty-section affine fiber on large translated quintic tubes and contrasts the doubly exponential coordinate lower bound of Theorem~\ref{thm:B} with the short binary length of the exact optimum value.
+
+\begin{maintheorem}[Asymptotic singleton-fiber uniqueness and short optimum value]\label{thm:C}
+Let $(A, b, f)$ be a rational cubic instance of total binary input length $L$ and recession rank $r \le 5$.
+\begin{enumerate}
+\item \emph{(Asymptotic singleton-fiber uniqueness.)} Let $(K, v, w)$ be any translated signature-$(1,2)$ quintic chart of bit length $s$ with distinct off-diagonal entries in each column ($c_{ij} \ne c_{i'j}$ for $i \ne i'$) and unique normalized triaffine sections $F_{i;jk}$ (Section~\ref{sec:three}). Then there exists an effective constant $C$, depending only on dimension $5$, such that for every lattice point $x^* \in \Z^5$ on the tube $\|x^* - Tv - w\| \le B T^{-1/2}$ (with $B \le 2^{O(s)}$) satisfying $T > 2^{Cs}$ and $s_\alpha := F_\alpha(z^*) \ne 0$ for all $30$ sections $\alpha$, the common complex affine fiber
+\[
+  S(s) = \big\{ z \in \C^5 : F_\alpha(z) = s_\alpha \text{ for all } 30 \text{ sections } \alpha \big\}
+\]
+consists of the single reduced point $\{z^*\}$. Moreover, at arbitrary height $T$, every nonvanishing $30$-section complex affine fiber has at most $3^5 = 243$ points.
+\item \emph{(Short binary optimum value.)} Assume $P \cap \Z^n \ne \emptyset$ and $f$ is bounded below on $P \cap \Z^n$. Under the uniform $2^{O(s)}$ fixed-format slice-height bounds for the boundary reductions in the branch decomposition of Theorem~\ref{thm:A}, the exact minimum $v^* = \min_{x \in P \cap \Z^n} f(x) \in \Q$ has binary encoding length $O_n(L)$ at fixed ambient dimension $n$ and $\poly(L)$ in variable ambient dimension.
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:B} and Theorem~\ref{thm:C} are proved on paper (Sections~\ref{sec:witness} and~\ref{sec:fiber}) and are not formalized in Lean, with the exception of the small feasible cell cover underlying the upper bound on $v^*$ (formalized in \code{CubicSmallFeasibleCells.small_cell}). Every algebraic identity, rank-drop curve, Jacobian determinant, witness-length check, and hardness reduction is additionally verified by reproducible Python/SymPy scripts (Section~\ref{sec:scripts}). In Section~\ref{sec:hardness}, we also prove fixed- and variable-dimension hardness results—including a linear-size safe-prime Decisional Diffie--Hellman reduction—and carefully delineate the open complexity questions regarding audited upper bounds for threshold feasibility and fixed-dimension optimization.
+
+\subsection{Why rank five is different, and what breaks at rank six}
+
+\paragraph{Why rank five changes character.}
+Up through recession rank four~\cite{rank4}, every irrational singular direction that governs the integer sublevel spans a cubic field of signature $(1,1)$. Dirichlet's unit theorem drives the entire argument: units act homogeneously on the lattice, giving either signed-shear descent or a compressed chain of norm identities. Recession rank five is the first rank at which an \emph{irrationally shifted} isolated ray can occur. Two genuinely new phenomena appear together in five variables:
+\begin{enumerate}
+\item A boundary face can carry a ternary cubic norm form together with \emph{two} transverse normal coordinates rather than one, so a single inward coordinate bound no longer suffices (Section~\ref{sec:face}).
+\item The leading cubic can possess an isolated interior singular ray $d$ whose five coordinates are linearly independent over $\Q$. We prove in Lemma~\ref{lem:node} that $d$ has algebraic degree five or nine. Near such a ray, the integer sublevel asks for lattice points within distance $O(t^{-1/2})$ of a translated irrational line $td + a$ at height $t$.
+\end{enumerate}
+For an irrational translation $a$ along a quintic ray, the problem becomes inhomogeneous Diophantine approximation by algebraic units, where no homogeneous descent applies. Thirty triaffine interpolation sections reduce the problem to an algebraic equation on two circles (Section~\ref{sec:three}), whose solutions correspond to near-coincidences among products of unit powers. Excluding such coincidences above an explicit height requires effective lower bounds for linear forms in logarithms of algebraic numbers, namely Baker's theorem in the explicit forms of Baker--W\"ustholz~\cite{bw} and Matveev~\cite{matveev}. In the degree-nine case, the cubic threefold has nine ordinary nodes and admits Shepherd-Barron's Perazzo representation~\cite{sb}, where the affine terms leave two bounded ternary products and one linear equation, resolved by the same logarithmic lower bounds (Section~\ref{sec:nonic}). Thus transcendence theory enters intrinsically at recession rank five.
+
+\paragraph{What breaks at rank six.}
+At recession rank six, the boundary faces and full-envelope interior critical planes can be treated by analogous methods, leaving isolated interior singular rays of full rational span with zero stationary drift. By a vanishing-cycle bound, their conjugate orbits have degree seven, nine, or eleven. On a fixed sublevel above the stationary value, the transverse width is $t^{-1/2}$, and the rescaled transverse displacements can sweep a positive-dimensional family instead of converging to finitely many limits. For degree seven, the unresolved case reduces to a curve of genus two to four on which the relevant marked divisor class is non-torsion in the Jacobian, requiring the arithmetic of an abelian variety rather than a unit group. For degree nine, no stopping rule is yet known even for explicit examples with Galois group $S_9$, and whether a full-span degree-eleven orbit occurs at all remains open. Accordingly, we claim no decision procedure at recession rank six.
+
+\subsection{Encoding conventions and outline}
+
+An explicit rational instance consists of $A \in \Q^{m \times n}$, $b \in \Q^m$, and a sparse rational polynomial $f \in \Q[x_1,\ldots,x_n]$ of total degree at most three (together with a threshold $t \in \Q$ for the threshold problem). Each reduced rational $p/q$ ($\gcd(p,q) = 1$, $q > 0$) is encoded in signed binary with $\lceil \log_2(|p|+2) \rceil + \lceil \log_2(q+1) \rceil$ bits; $A$ and $b$ are encoded row by row, and $f$ is encoded as a list of nonzero terms $(\alpha, c_\alpha)$ with $|\alpha| \le 3$. The total binary input length is denoted $L$. Throughout, $\N = \{0, 1, 2, \ldots\}$. On a cell, we write $f = C + Q + \ell + c$ with $C, Q, \ell$ homogeneous of degrees three, two, and one, respectively, and $C(x) = T(x, x, x)$, $Q(x) = A_2(x, x)$ for the symmetric multilinear polarizations. For an integer vector $x \in \Z^n$, we distinguish its \emph{coordinate bit length} $\log_2(1 + \|x\|_\infty)$, its \emph{expanded binary output length} $\Theta(n \log_2(1 + \|x\|_\infty))$, and the size of a \emph{compressed certificate} (such as a norm-chain packet or straight-line program).
+
+\paragraph{Outline.}
+Part~I proves Theorem~\ref{thm:A}: Section~\ref{sec:reduction} reduces to $\N^5$, decides unboundedness, and removes rational degeneracies; Section~\ref{sec:face} treats a cubic norm face with two normal coordinates; Section~\ref{sec:interior} proves that an isolated full-span interior ray has degree five or nine; Sections~\ref{sec:unit} and~\ref{sec:three} bound translated quintic rays via thirty interpolation sections and a two-circle eliminant; Section~\ref{sec:nonic} resolves the degree-nine Perazzo case; Section~\ref{sec:assembly} assembles the decision procedure; and Section~\ref{sec:formal} describes the end-to-end Lean~4 formalization. Part~II establishes the complexity and geometric-structure results: Section~\ref{sec:witness} proves Theorem~\ref{thm:B} and Theorem~\ref{thm:C}(2); Section~\ref{sec:fiber} proves the global $243$-point bound, the rank-$17$ curve and twenty four-variable sections, and Theorem~\ref{thm:C}(1); Section~\ref{sec:hardness} establishes hardness lower bounds, the bounded-anchor obstruction, the linear-size DDH reduction, and the open complexity problems; and Section~\ref{sec:scripts} summarizes the reproducible verification scripts.
+
+\section{Reduction to five nonnegative coordinates and unboundedness}\label{sec:reduction}
+
+\subsection{Finite integral cell cover and bit-length budgets}
+
+By the Minkowski--Weyl theorem, a nonempty rational polyhedron $P = \{x \in \R^n : Ax \le b\}$ decomposes as $P = P_0 + D$, where $P_0$ is a rational polytope and $D = \rec(P)$ is generated by finitely many integral rays (including both $\pm v$ for each lineality generator). Any point of $D$ is a nonnegative real combination of a linearly independent sublist $v_1, \ldots, v_k$ of at most $\operatorname{rk}(P) \le 5$ generators. Subtracting the integer parts of the coefficients leaves a feasible integer remainder in the bounded set $P_0 + \sum_{i=1}^k [0, 1] v_i$. Enumerating all independent sublists and their feasible integer remainders yields a finite cover of $P \cap \Z^n$ by integral cells
+\[
+  a + \sum_{i=1}^k \N v_i \subseteq P, \qquad k \le 5.
+\]
+An empty cover certifies $P \cap \Z^n = \emptyset$. For any cell with $k \le 4$, we apply the rank-at-most-four decision procedure of~\cite{rank4}. Henceforth we work on a single five-ray cell, pulling $f$ back to $\N^5$ via $y \mapsto a + Vy$, where $V = [v_1 \cdots v_5] \in \Z^{n \times 5}$. Every attaining point on the cell maps back to the original coordinates via $a + Vy$.
+
+For quantitative estimates in Sections~\ref{sec:witness} and~\ref{sec:fiber}, note that the cell generators can be taken of short binary length. Passing to the homogenized cone $\{(x, x_0) \in \R^{n+1} : Ax - b x_0 \le 0,\ x_0 \ge 0\}$ and clearing row denominators, every extreme ray (at $x_0 = 0$ or $x_0 = 1$) is realized by active-row minors of size at most $n \times n$. By Hadamard's inequality, each feasible integer point lies in a feasible integral cell $a + V \N^k$ ($k \le \operatorname{rk}(P)$, $Aa \le b$, $AV \le 0$) whose anchor $a$ and columns $V$ have bit length bounded by $s$, where $s = O_n(L)$ when the ambient dimension $n$ is fixed and $s = \poly(L)$ uniformly in variable ambient dimension. This short-cell existence theorem is also formalized in Lean (\code{CubicSmallFeasibleCells.small_cell}). Pulling $f$ back along $x = a + Vy$ yields a cubic on $\N^k$ whose rational coefficients have bit length $O(s)$ and common denominator $q_f$ with $\log_2 q_f \le L$.
+
+\subsection{Detecting unboundedness}
+
+On $\N^5$, write $f = C + Q + \ell + c$ with $C(x) = T(x, x, x)$ and $Q(x) = A_2(x, x)$. A negative value of $C$ on $\R_{\ge 0}^5$ produces a negative rational ray, certifying unboundedness. If $C \ge 0$ on $\R_{\ge 0}^5$ and there exists $d \ge 0$ with $C(d) = 0$ and $Q(d) < 0$, then rounding $td$ within the supporting coordinate face of $d$ costs $O(t)$ in $C$ (because the gradient of $C$ restricted to the supporting face vanishes at $d$), so the negative quadratic term $t^2 Q(d)$ dominates and $f$ is unbounded below on $\N^5$. Both sign tests are effective by real quantifier elimination~\cite{bpr}.
+
+Afterward, $C \ge 0$ on $\R_{\ge 0}^5$ and $Q \ge 0$ on $\{d \ge 0 : C(d) = 0\}$. By Del Pia's integer-base ray characterization~\cite[Propositions~4 and~5]{dp}, the only remaining unbounded case is an integer-based ray $w + td$ ($w \in \N^5$, $d \in \R_{\ge 0}^5$) along which $f(w + td) \to -\infty$. Expanding in $t$ gives the exact condition
+\begin{equation}\label{eq:unbounded-ray}
+  C(d) = Q(d) = 0, \qquad \nabla C(d) \cdot w = 0, \qquad 3T(d, w, w) + 2A_2(d, w) + \ell(d) < 0.
+\end{equation}
+Indeed, at any feasible zero $d$ of $C \ge 0$, every coordinate partial derivative $\partial_j C(d)$ is nonnegative, so the coefficient $\nabla C(d) \cdot w + Q(d)$ of $t^2$ is nonnegative and vanishes precisely when $Q(d) = 0$ and $\nabla C(d) \cdot w = 0$.
+
+The integer base $w$ can be eliminated effectively. Fix the support of $w$ and the relative coordinate face of $d$. On the relative face of $d$, the zero set of $C$ is the intersection of the face with a linear subspace: any two distinct zeros $d_1, d_2$ give two double roots on the joining line, forcing the cubic $C$ to vanish identically on that line, and convexity plus polynomial identity extend vanishing to their linear span. Within this linear zero cone, $Q$ is nonnegative, so its interior zeros form the kernel of the restricted quadratic. Impose also $\partial_j C(d) = 0$ for each $j$ in the support of $w$; each such derivative is a nonnegative quadratic on the current zero cone, so taking its kernel on each relative face again yields a rational or semialgebraic cone whose closure has finitely many computable real algebraic generators. Since the final inequality in \eqref{eq:unbounded-ray} is linear in $d$, a negative value occurs at one of the generators while all equations and weak inequalities persist on the closure. For each fixed generator $d$, \eqref{eq:unbounded-ray} reduces to a single strict quadratic inequality in the integer vector $w$ of prescribed support. If its Hessian has a negative direction on that support, choose an integral direction $u$ with negative curvature; away from finitely many boundary coordinate layers both $w \pm u$ are feasible, so stepping in the direction of nonpositive first derivative either reaches a boundary layer (reducing dimension) or tends to $-\infty$ (certifying unboundedness). If the Hessian is positive semidefinite, the strict sublevel is convex semialgebraic and integer feasibility is decidable by Khachiyan--Porkolab~\cite{kp}, with real algebraic coefficients specified by isolating intervals. Thus unboundedness is decided completely before searching for a minimum.
+
+\subsection{Bounded-below reduction and rational degeneracies}
+
+Assume henceforth that $f$ is bounded below on $\N^5$. Clearing its fixed denominator shows that the minimum is attained. We seek a minimizer of least coordinate sum $\sum_{i=1}^5 x_i$, using $f(0)$ as an initial upper bound. Every escaping sequence in $\{x \in \N^5 : f(x) \le f(0)\}$ has all its unit-sphere limiting directions in the compact escape set
+\[
+  Z = \Big\{ d \in \R_{\ge 0}^5 : \sum_{i=1}^5 d_i = 1,\ C(d) = Q(d) = 0 \Big\}.
+\]
+Indeed, away from $C = 0$ cubic growth dominates, and near a cubic zero with $Q > 0$ quadratic growth suffices. Whenever we obtain an effective bound $|u \cdot x| \le M$ for a nonzero rational vector $u \in \Q^5$, the sublevel splits into finitely many proper rational affine slices of recession rank at most four, each enlarged to its intersection with $\R_{\ge 0}^5$ and solved by~\cite{rank4}.
+
+Two dimension-independent reductions come directly from~\cite[\S 2]{rank4}:
+\begin{itemize}
+\item \emph{Rational singular directions:} A nonzero integral direction $v \in \N^5$ with $\nabla C(v) = 0$ and $Q(v) = 0$ makes $j \mapsto f(x + jv)$ affine in $j$. Boundedness forces its slope to be nonnegative, so subtracting $v$ never increases $f$ while strictly decreasing the coordinate sum; hence a least-sum minimizer has at least one coordinate bounded by $\max_i v_i$, yielding finitely many proper coordinate slabs.
+\item \emph{Rational radical and reducibility:} A nonzero integral vector $v$ in the radical $\{v : T(v, \cdot, \cdot) = 0\}$ of $C$ makes $j \mapsto f(x + jv)$ quadratic with constant second difference. On a convex fiber, a minimizer either lies in a boundary coordinate slab or satisfies the straddling condition $f(x - v) \ge f(x) \le f(x + v)$, which bounds one rational affine linear form and again slices to rank at most four. The same reduction together with the factor and rational singular-stratum analysis of~\cite[\S 4]{rank4} (which is independent of dimension) disposes of every rationally reducible leading cubic $C$. Finally, if $C$ is irreducible over $\Q$ but reducible over $\C$, then $C$ is a product of three Galois-conjugate linear forms whose common kernel is a rational subspace of codimension at most three (hence of dimension at least two in $\R^5$), supplying a nonzero rational radical.
+\end{itemize}
+We may therefore assume henceforth that $C$ is absolutely irreducible and has trivial radical.
+
+\section{A cubic norm face with two normal coordinates}\label{sec:face}
+
+We first analyze the local model of a signature-$(1,1)$ cubic field norm coupled to two normal coordinates, and then show how every boundary face with irrational escaping directions reduces to it. Write $H_C$ for the Hessian of $C$.
+
+Let $V = \R^5 = E \oplus \Q^2$ be a rational splitting with $E$ contained in the span of the support of a direction $d \in Z$. Suppose that $d$ lies in the relative interior of its coordinate face, has rational envelope $E$ (meaning $E$ is the smallest rational subspace containing $d$), and is the real axis of a signature-$(1,1)$ cubic field on $E$. Assume that $C|_E$ is a nonzero multiple of the field norm, $Q(d) = 0$, and $\nabla C(d) = 0$ in all five variables. Write $z \in \R^2$ for the two quotient coordinates. The coordinate inequalities active at $d$ depend only on $z$ and cut out a rational polyhedral cone $\Gamma \subseteq \R^2$, while the remaining inequalities hold strictly throughout a narrow directional neighborhood of $d$.
+
+\begin{lemma}\label{lem:binary}
+Under the hypotheses above, if $H_C(d)$ is positive semidefinite, then a fixed sublevel near $d$ is effectively covered by a bounded set and finitely many proper rational affine slices, or $C$ has a nonzero rational radical.
+\end{lemma}
+\begin{proof}
+Introduce real and complex embeddings $(t, u) \in \R \times \C$ on $E$, oriented so that $t > 0$ at $d$ and $C|_E = \kappa t |u|^2$ with $\kappa > 0$. Every rational quadratic on $E$ vanishing on $d$ is a rational directional derivative of $C|_E$: in the three embedding coordinates it has no pure square terms, and its three pairwise cross terms match the three partial derivatives of $C|_E$, with uniqueness giving rational descent. In the mixed cubic terms linear in $z$, both quadratic coefficients in $E$ vanish at $d$ by full singularity $\nabla C(d) = 0$. A rational linear shear in $E$ depending on $z$ therefore eliminates those mixed terms, and a fixed rational translation in $E$ eliminates $Q|_E$ in the same way. In these coordinates, the objective takes the exact normal form
+\begin{align}
+  f &= \kappa t |u|^2 + t\,p(z) + \operatorname{Re}\!\big(\bar{u}\,P(z)\big) + g_3(z) + g_2(z) + g_1(z) + g_0, \label{eq:normal} \\
+  p(z) &= q(z) + \lambda(z) + D, \qquad P(z) = q'(z) + \lambda'(z) + D', \nonumber
+\end{align}
+where each $g_j$ is a rational homogeneous binary form of degree $j$. Each coefficient of $t$ and $u$ arises from a rational linear functional on $E$, hence from a trace pairing with the cubic field. With fixed embedding normalizations, each field coefficient in $q'$ is a fixed nonzero scalar multiple of the nonreal conjugate of the corresponding coefficient in $q$, and likewise for $\lambda, \lambda'$; this relation persists coefficientwise under any rational change of coordinates in $z$. In a narrow cone around $d$, we have $t \asymp \|x\|$, while $|u|/t$ and $\|z\|/t$ can be made arbitrarily small for large $x$. Positive semidefiniteness of $H_C(d)$ forces $q \succeq 0$ on $\R^2$.
+
+For every $z$ in the projected lattice satisfying the active inequalities $z \in \Gamma$, we claim that $p(z) \ge 0$. Indeed, the fiber over $z$ is a coset of a full lattice in $E$. Because $E$ is the rational envelope of $d$, the continuous line $\R d$ is dense modulo that lattice. Thus the fiber contains lattice points with arbitrarily large $t > 0$ and $|u|$ within any prescribed small radius of $0$, at which all inactive coordinate inequalities eventually hold. If $p(z) < 0$, taking $|u|$ sufficiently small contradicts lower boundedness of $f$ in \eqref{eq:normal}. Completing the square in $u$ now costs at most $K |P(z)|^2 / t$ for an effective constant $K > 0$.
+
+It suffices to consider unbounded $z$. If a unit limiting direction $k \in \Gamma$ satisfies $q(k) > 0$, then $p(z) \gg \|z\|^2$ in a narrow sector around $k$ for large $z$, and narrowing $\|z\|/t$ lets $t p(z)$ absorb the adverse terms $O(1 + \|z\|^3)$ and $O((1 + \|z\|)^4 / t)$, bounding $z$ on that sector. Suppose instead that $q(k) = 0$. Evaluating the leading cubic at $(t, 0, k)$ for large $t$ gives $g_3(k) \ge 0$ by feasibility. If $g_3(k) > 0$, then using $p(z) \ge 0$ on the lattice, $g_3(z) \gg \|z\|^3$ absorbs the lower-order terms and the square-completion error (since $q(k) = 0$ and $q \succeq 0$ imply $q'(k) = 0$ as shown next, or simply because on the sector $q'(z) = O(\|z\|^2)$ and $|P(z)|^2 / t = O(\|z\|^4 / t) \ll \|z\|^3$ upon narrowing $\|z\|/t$). If $g_3(k) = 0$, then the leading cubic vanishes at $(t, 0, k)$ for all sufficiently large $t$; small variations in $u$ with $z$ fixed remain feasible, so first-order optimality at this zero gives $q'(k) = 0$.
+
+We now show that only finitely many oriented rational rays $k \in \Gamma$ can satisfy $q(k) = g_3(k) = 0$. If $q$ has rank one, its kernel line is defined over the real cubic field and is also a zero of the conjugate rank-one form $q'$. A finite slope of this line is therefore an element of the cubic field whose nonreal embedding takes the same real value; since any irrational element generates the separable cubic field and has three distinct conjugates, the slope must be rational (and the vertical slope is already rational). If $q \equiv 0$, then $q' \equiv 0$ and $g_3 \ge 0$ throughout $\Gamma$; any interior zero of $g_3$ on $\Gamma$ is a repeated root of a rational binary cubic and is hence rational, while the boundary rays of $\Gamma$ are rational. If $g_3 \equiv 0$ as well, the leading cubic is independent of $z$ and every $z$-direction lies in the rational radical of $C$.
+
+Near one of these finitely many rational rays, choose rational coordinates $z = wk + hn$ with $w > 0$, $|h| \le \delta w$, and $w \le \epsilon t$. Then $q = \gamma h^2$ and $q' = \gamma' h^2$ (allowing $\gamma = \gamma' = 0$), and $\lambda = aw + bh$. Since the projected lattice contains arbitrarily large positive multiples of $k$ (the original domain is $\N^5$ containing $0$ and the projection is linear), $p(z) \ge 0$ forces $a \ge 0$. When $a = 0$, the trace pairing forces the $w$-coefficient of $\lambda'$ to vanish as well, and $g_2(k) \ge 0$: evaluating the original homogeneous quadratic at the feasible leading-cubic zeros $(t, 0, k)$ for large $t$ in sheared coordinates gives a nonnegative value, and the subsequent constant translation in $E$ shifts the quadratic only by an $E$-derivative of $C$, which vanishes at $(t, 0, k)$ since $q(k) = q'(k) = 0$, leaving $at + g_2(k) = g_2(k) \ge 0$.
+
+Since $g_3(k) = 0$, write $g_3(wk + hn) = c_1 w^2 h + c_2 w h^2 + c_3 h^3$. Fixing $w = 1$ and large $t$ with $u = 0$ and differentiating $tq + g_3$ at $h = 0$ shows that $c_1 h \ge 0$ on admissible sides, whence $g_3 \ge -K_1 w h^2$ locally.
+\begin{itemize}
+\item If $\gamma > 0$ and $a > 0$, then $p(z) \ge \frac{1}{2}(\gamma h^2 + aw) - O(1)$ for large $w$, and narrowing $\epsilon, \delta$ lets $tp(z)$ absorb $O(w h^2 + w^2 + 1)$ and the square-completion loss $O((h^4 + w^2 + 1)/t)$, bounding $w$.
+\item If $\gamma = 0$ and $a > 0$, then $p(z) \gg w$ near $k$, $g_3 \ge 0$, and $t p(z)$ absorbs $O(w^2 + 1)$ and $O((1 + w^2)/t)$, again bounding $w$.
+\item If $a = 0$ and $\gamma > 0$, then for large $|h|$ we have $p(z) \gg h^2$, $P(z) = O(1 + h^2)$, and the negative part of $g_2 + g_1$ is $O(w|h| + h^2 + w + 1)$ since $g_2(k) \ge 0$; together with $-K_1 w h^2$ and the square loss, all errors are absorbed by $t h^2$ upon narrowing, bounding $|h|$.
+\item If $a = 0$ and $\gamma = 0$, and $h = 0$ is a root of $g_3$ of order one or two, nonnegativity on the admissible side yields $g_3 \ge c w h^2$ for $|h| \le \delta w$ ($c > 0$). Here $p \ge 0$, $P(z) = O(1 + |h|)$, and the positive term $c w h^2$ dominates all negative errors for large $|h|$ and $w$, bounding $|h|$. A triple root leaves $g_3$ proportional to $h^3$, making $k$ a rational radical direction of $C$.
+\end{itemize}
+Every bound on $w$ or $|h|$ produces finitely many proper rational affine slices. All estimates are strict off the enumerated null rays, so their constants and angular neighborhoods are effectively verifiable by real quantifier elimination~\cite{bpr} incorporating the lattice-derived inequality $p(z) \ge 0$.
+\end{proof}
+
+\subsection{Which boundary faces give the norm model?}
+
+Let $d \in Z$ have at least one zero coordinate. If some inward partial derivative satisfies $\partial_j C(d) > 0$, integrate from $x_j = 0$ to $x_j$ inside a narrow cone around $d$: the integration segment stays inside a slightly larger cone where $C|_{x_j = 0} \ge 0$ and $\partial_j C \gg \|x\|^2$, whereas the lower-degree terms are $O(1 + \|x\|^2)$, bounding $x_j$ on the sublevel and producing coordinate slabs. Otherwise $\nabla C(d) = 0$ in all five variables (partials in the support of $d$ already vanish). If $H_C(d)$ has a negative eigenvalue, choose a fixed integer vector $v \in \Z^5$ with $v^\top H_C(d) v < 0$. Locally for large $x$,
+\[
+  f(x + v) + f(x - v) - 2f(x) = v^\top H_f(x) v < 0,
+\]
+so any global minimizer in this cone must lack one of the neighbors $x \pm v$, forcing $x_j < |v_j|$ for some $j$ and again producing coordinate slabs. This removes every direction of strictly negative curvature, leaving the positive semidefinite Hessian case.
+
+Whenever the zero set of $C$ on the supporting face lies in rational polyhedral pieces, refining at a relative interior point by imposing $Q = 0$ and the vanishing of each inward partial derivative iteratively takes kernels of nonnegative rational quadratics on relative faces, preserving rationality. A resulting nonzero cone supplies a rational singular direction with $Q = 0$, handled by Section~\ref{sec:reduction}. We classify by the support size of $d$:
+\begin{itemize}
+\item \emph{Supports of size $1$ and $2$:} Every interior zero cone is rational, because an irrational double root of a rational binary cubic would force a second double root, impossible in degree three.
+\item \emph{Supports of size $3$:} By~\cite{rank4}, either the zero cones are rational, or the restricted cubic is a ternary field norm of signature $(1,1)$ on its three-dimensional rational envelope $E$, putting $d$ directly into Lemma~\ref{lem:binary}.
+\item \emph{Supports of size $4$:} Let $C_F$ be the restriction of $C$ to the four-coordinate face. If $C_F \equiv 0$ or $C_F$ is rationally reducible, its face zero cones are rational by the sign-cone argument above. If $C_F$ is absolutely irreducible, then by~\cite[\S 4]{rank4} its only irrational interior zeros are isolated cubic-field rays whose rational envelope $E$ has dimension three; the three conjugate axes are independent and singular for $C_F$, so $C_F|_E$ is a multiple of their product, which cannot vanish since $E$ is a hyperplane and $C_F$ is absolutely irreducible. This again satisfies Lemma~\ref{lem:binary}.
+
+Finally, suppose $C_F$ is irreducible over $\Q$ but geometrically reducible. Then $C_F$ is a cubic field norm composed with a rational linear map of rank at most three. Rank at most two gives rational interior zero cones (passing to the rational image reduces to a binary cubic, which has no irrational repeated real root). For rank three, the image is locally open in $\R^3$; a totally real norm assumes both signs near every zero, so the signature must be $(1,1)$, and the only interior zeros have $u = 0$ and $t > 0$ (oriented). Let $h$ be the rational kernel coordinate on the face and $s \ge 0$ be the fifth (missing) coordinate, so that rationally
+\[
+  C = \kappa \Nm(y) + s\big\{B(y) + h\ell(y) + e h^2\big\} + s^2\big\{\ell_2(y) + bh\big\} + c s^3.
+\]
+On the relatively open zero plane $\{u = 0\}$ of the face, the bracket is a real binary quadratic $G(t, h) \ge 0$. Where $G > 0$, the inward derivative $\partial_s C > 0$ already bounds $s$. If $G \not\equiv 0$ has an interior zero with $t \ne 0$, then $G$ is rank-one semidefinite there and $e > 0$ (otherwise a nonzero multiple of $t^2$ cannot vanish at $t \ne 0$). The slope $h/t$ lies in the cubic field (determined by $e$ and the $th$-coefficient). By the trace pairing, there is a rational linear functional on $E \simeq K$ whose real-embedding value on $d$ equals $h/t$; its graph is a rational three-space containing the ray on which $C$ restricts to the same field norm, placing $d$ in Lemma~\ref{lem:binary}.
+
+If instead $G \equiv 0$, then $e = 0$, $\ell = 0$ by the trace pairing, and $B$ vanishes on the real axis, making $B$ a rational directional derivative of $\Nm$. A rational shear in $y$ by a multiple of $s$ yields
+\[
+  C = \kappa \Nm(y) + s^2\big\{\ell_*(y) + bh\big\} + c_* s^3.
+\]
+On $\{u = 0\}$, the linear coefficient $l_0(t, h)$ of $s^2$ is nonnegative on the open sector of the zero plane (by testing small $s > 0$). If $l_0$ vanishes at an interior point, then $l_0 \equiv 0$, forcing $b = 0$, $\ell_* = 0$, and the rational radical direction $h$. Otherwise $l_0(t, h) \ge c_0 t > 0$ locally, giving $C \gg t(|u|^2 + s^2)$; since $Q \ge 0$ on the feasible zero plane $\{u = s = 0\}$ and moving off it costs $O(t(|u| + s) + |u|^2 + s^2)$ in $Q$, the missing coordinate $s$ is locally bounded on the sublevel, yielding rational coordinate slabs.
+\end{itemize}
+
+\section{Isolated interior singular directions}\label{sec:interior}
+
+Now let $d \in Z$ be strictly interior ($d > 0$) with $C(d) = Q(d) = 0$, and let $W$ be the linear span of the local real zeros of $C$ near $d$. By the chord argument of Section~\ref{sec:reduction}, $C$ vanishes identically on $W$ and $\nabla C$ vanishes on its positive open part, so polarization gives $T(W, W, \R^5) = 0$. The Hessian $H_d = H_C(d)$ is positive semidefinite with kernel exactly $W$: any null vector $v$ satisfies $C(d + sv) = s^3 C(v)$, whose sign for small $\pm s$ forces $C(v) = 0$. Writing $x = w + y$ with $w \in W$ and $y$ in a fixed complement, in a narrow cone around $d$ we have $t = \|x\| \asymp \|w\|$, uniform transverse positivity $C(x) \ge c_1 t \|y\|^2$, and $Q(x) \ge -c_2(t\|y\| + \|y\|^2)$ (since $Q(w) \ge 0$). Thus $y$ is bounded on any fixed sublevel. If $W$ is contained in a proper rational subspace, this bounds a nonzero rational linear form and slices to rank at most four.
+
+Because the real zero patch and its span $W$ are semialgebraic over $\Q$, the equations defining $W$ are algebraic. For any two Galois conjugates $W_i, W_j$, polarization gives $C|_{W_i + W_j} = 0$. Absolute irreducibility of $C$ forbids a hyperplane in $W_i + W_j$, ruling out distinct conjugates of dimension at least three. If $\dim W = 2$, any two conjugates yield intersecting projective lines: either all conjugates are coplanar (impossible under full rational span), or they are concurrent at a single vector line, which then descends to $\Q$; contracting that line with every $W_i$ and an arbitrary vector vanishes, giving a rational radical under full span. Every full-envelope case is thus eliminated except $\dim W = 1$ with strictly positive transverse Hessian, i.e., an isolated ordinary node over $\C$, computable by polynomial elimination.
+
+\begin{lemma}\label{lem:node}
+The coordinate field of a full-span isolated interior node $d$ has exactly one real embedding and degree five or nine. In degree nine, the complex singular locus of $\{C = 0\} \subset \PP^4$ consists of exactly nine ordinary nodes.
+\end{lemma}
+\begin{proof}
+Normalize one coordinate of $d$ to $1$. Every Galois conjugate of $d$ is an ordinary node of $C$. Any real singular vector $v$ satisfies $T(d, v, v) = 0$; positive definiteness of $H_d$ transverse to $d$ forces $v \in \R d$. Hence the Galois orbit size $D = [\Q(d) : \Q]$ is odd and $\Q(d)$ has exactly one real embedding. Full rational span gives $D \ge 5$.
+
+Project the cubic threefold $\{C = 0\} \subset \PP^4$ from $[d]$. In suitable coordinates its equation is $X_0 q(Y) + h(Y) = 0$, where $q$ is a positive definite quadratic form in four variables and $q \nmid h$. On the smooth complex quadric surface $\{q = 0\} \simeq \PP^1 \times \PP^1$, the cubic $h$ cuts a divisor of bidegree $(3,3)$. Every singular point away from $[d]$ projects to a singularity of this divisor with a unique lift (since $dq \ne 0$): locally taking $q$ as one coordinate puts the threefold in the form $uv + g(z_1, z_2) = 0$, so ordinary nodes of the threefold correspond to ordinary double points of the reduced divisor. If the reduced support of the divisor has bidegree $(a, b)$ and $k$ irreducible components of normalized genera $g_i$, then the sum of its local delta invariants equals $(a - 1)(b - 1) + k - 1 - \sum_i g_i$. There are at most $k \le 5$ components: $k = 6$ would require three distinct lines in each ruling, whereas complex conjugation must preserve both rulings (otherwise a line meets its conjugate in a real point of $\{q = 0\}$, contradicting definiteness of $q$) and fixes no line (a conjugation-invariant line has real points), so a conjugation-stable set of lines in a preserved ruling has even cardinality and cannot have size three. Consequently the sum of local delta invariants is at most $(3 - 1)(3 - 1) + 5 - 1 = 8$. Equality forces full reduced bidegree $(3,3)$ and exhausts all singularities with the $8$ projected nodes (ruling out any further nonordinary lift by the local equation $uv + g = 0$). Hence $D \le 9$, with the stated conclusion at $D = 9$.
+
+It remains to exclude $D = 7$. Suppose $D = 7$ and set $K = \Q(d)$. The $\Q$-linear map $a \mapsto \Tr_{K/\Q}(ad)$ from $K$ to $\Q^5$ has kernel of dimension at least two. Pick $\Q$-independent $a, b$ in this kernel and set $\theta = b/a$. Since $7$ is prime, $\theta$ generates $K$; let $p \in \Q[X]$ be its minimal polynomial of degree $7$, and define
+\[
+  H(X) = \sum_{i=1}^7 a^{(i)} d^{(i)} \frac{p(X)}{X - \theta^{(i)}} \in \Q[X]^5.
+\]
+The two trace relations $\sum a^{(i)} d^{(i)} = \sum b^{(i)} d^{(i)} = 0$ cancel the coefficients of $X^6$ and $X^5$, so $\deg H \le 4$. At each root $\theta^{(i)}$ of $p$, the vector $H(\theta^{(i)}) = a^{(i)} p'(\theta^{(i)}) d^{(i)}$ is a nonzero multiple of a node, so $p(X)^2 \mid C(H(X))$. Since $\deg C(H(X)) \le 12 < 14 = \deg(p^2)$, we obtain $C(H(X)) \equiv 0$. Near the real root $\theta$, transverse definiteness of $H_d$ forces the real curve $H(X)$ to lie projectively on $[d]$; by polynomial identity, every coefficient vector of $H(X)$ lies in $\R d$, yielding a nonzero rational vector on $\R d$ and contradicting full rational span.
+\end{proof}
+
+Fix a rational transverse hyperplane and write $x = td + y$ with $y$ in that hyperplane. Expanding $f$ exactly yields
+\begin{equation}\label{eq:stationary}
+  f(td + y) = t\Big\{ \tfrac{1}{2} H_d[y, y] + 2A_2(d, y) + \ell(d) \Big\} + f(y).
+\end{equation}
+Since $H_d$ is positive definite on the hyperplane, the braced quadratic has a unique minimizer $a \in K^5$ (lying in the hyperplane) and minimum value $\rho \in K$. Because $d$ has full rational span, the continuous line $\R d$ is dense modulo $\Z^5$ by Weyl's equidistribution / character criterion on the torus $\R^5/\Z^5$. Every open neighborhood of $a$ modulo $\Z^5$ is therefore visited at arbitrarily large positive $t$, so $\rho < 0$ contradicts lower boundedness of $f$. We already know $y$ is bounded; if $\rho > 0$, then \eqref{eq:stationary} immediately yields an effective bound on $t$. At zero stationary drift $\rho = 0$, the sublevel satisfies the tube inequality
+\begin{equation}\label{eq:tube}
+  \|x - td - a\| \le B t^{-1/2}
+\end{equation}
+for an effective constant $B > 0$. In degree five, the five coordinates of $d$ form a $\Q$-basis of $K$; in degree nine, the Perazzo hyperplane provides a complementary coordinate model.
+
+\section{Arithmetic of a translated quintic ray}\label{sec:unit}
+
+Let $E/\Q$ be a finite Galois extension with Galois group $G = \Gal(E/\Q)$, equipped with a fixed complex embedding (called the \emph{displayed} embedding), and write $t \ge 2$ for a real height parameter. Suppose an algebraic evaluation $F(x)$, at rational lattice points $x$, has a fixed denominator and satisfies effective bounds
+\[
+  |g F(x)| \le C_g t^{v_g} \quad (g \in G), \qquad \sum_{g \in G} v_g = 0,
+\]
+where $g F(x)$ denotes conjugation of the algebraic value (obtained in applications by re-expanding each conjugate polynomial at the real ray, without conjugating any real inequality).
+
+\begin{lemma}\label{lem:weight}
+For $F(x) \ne 0$, each upper bound above has a matching effective lower bound $c_g t^{v_g}$. After clearing the fixed denominator, the norm belongs to a computable finite set of nonzero integers; the values lie in an effective fixed $S$-unit group of $E$ and have logarithmic height $O(1 + \log t)$. The same holds simultaneously for any finite list of such evaluations. For any fixed Laurent monomial $L(x)$ in its nonzero members, the weights add:
+\begin{enumerate}
+\item If every conjugate weight of $L(x)$ is zero, then $L(x)$ takes only finitely many effectively enumerable values.
+\item If the weight of $L(x)$ at the displayed embedding is zero and some conjugate weight is nonzero, then for any fixed algebraic $\alpha$ and effective $C, \epsilon > 0$, the inequality $|L(x) - \alpha| \le C t^{-\epsilon}$ implies an effective upper bound on $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Multiplying the upper bounds over all $g \in G$ and comparing with the integer norm lower bound after clearing the fixed denominator bounds the norm in a finite nonzero set; dividing the norm lower bound by the remaining upper bounds gives matching lower bounds $c_g t^{v_g}$ at every embedding (counting complex places twice via both embeddings). The numerator ideals divide one of finitely many bounded integers, so all finite valuations are uniformly bounded, also for any fixed Laurent monomial $L(x)$. When all weights of $L(x)$ vanish, all archimedean conjugates and finite denominators are bounded, giving finitely many effectively enumerable values.
+
+For (2), if $\alpha = 0$ the lower bound at the displayed embedding immediately bounds $t$. Otherwise adjoin $\alpha$ to $E$ and enlarge $S$ so that $L(x)/\alpha$ lies in a fixed computable $S$-unit group. Choosing a real left inverse of the logarithmic embedding on the free part of the $S$-unit group, the $O(1 + \log t)$ archimedean log bounds and bounded finite valuations force the exponents of $L(x)/\alpha$ in the $S$-unit basis to be $O(1 + \log t)$. Including $\log(-1)$ for the branch of the principal complex logarithm (whose integer coefficient satisfies the same $O(1 + \log t)$ bound), effective lower bounds for linear forms in logarithms~\cite{bw,matveev} yield
+\[
+  |L(x)/\alpha - 1| \ge c(2 + \log t)^{-C'} \qquad \text{whenever } L(x) \ne \alpha.
+\]
+Comparing with $C t^{-\epsilon}$ gives an effective cutoff on $t$. Exact equality $L(x) = \alpha$ fixes every conjugate of $L(x)$, contradicting the two-sided estimate at a conjugate of nonzero weight for large $t$.
+\end{proof}
+
+We also record two direct consequences used in Sections~\ref{sec:unit}--\ref{sec:three}:
+\begin{itemize}
+\item \emph{Unweighted $S$-unit proximity:} The same logarithmic proof shows that if $U, U^{-1}$ lie in a fixed number field with fixed denominator bounds and archimedean sizes $t^{O(1)}$, then power proximity $|U - \alpha| \le C t^{-\epsilon}$ to a nonzero algebraic number $\alpha$ forces either $U = \alpha$ or an effective cutoff on $t$, without prescribing conjugate weights.
+\item \emph{Effective semialgebraic compactness:} On a bounded semialgebraic box parameterized by $0 < s \le s_0$, take the closure of a semialgebraic condition and its fiber at $s = 0$. If a continuous semialgebraic function on the closure maps the $s = 0$ fiber into a finite algebraic set, then its distance to that set is $O(s^\epsilon)$ effectively for some rational $\epsilon > 0$, by real quantifier elimination~\cite{bpr} applied to the slice supremum followed by a univariate Puiseux expansion. An empty limiting fiber yields an effective cutoff on $s$. For a finite cover of the limiting fiber by closed algebraic pieces, assigning each nearby point to a nearest piece gives the same power-rate estimate on each piece.
+\end{itemize}
+
+For a signature-$(1,2)$ quintic field $K$, let $d^{(0)}, \ldots, d^{(4)}$ be the five conjugates of the basis vector $d$ (with $d^{(0)} = d$ real). Their matrix is invertible by the nonzero discriminant of $K$, so every $x \in \Q^5$ decomposes uniquely as $x = \sum_{i=0}^4 z_i d^{(i)}$, where $z_0, \ldots, z_4$ are the five conjugates of a single trace-dual field coordinate with uniformly bounded denominators on $\Z^5$. In the special case $a \in \Q^5 + \R d$, translating by the rational vector and shifting $t$ by a constant makes one conjugate coordinate $O(t)$ and the other four $O(t^{-1/2})$; their product is $O(t^{-1})$ with bounded denominator, hence vanishes for large $t$, forcing all five conjugates to vanish and contradicting $z_0 \asymp t$. This gives an effective Baker-free bound whenever $a \in \Q^5 + \R d$. We now treat arbitrary $a \in K^5$.
+
+\begin{lemma}[Two-coordinate equations]\label{lem:pair}
+On the quintic tube \eqref{eq:tube}, any nonzero polynomial equation of bidegree at most $(2, 2)$ in two distinct conjugate coordinates $z_i, z_j$ has an effective height bound for its lattice solutions.
+\end{lemma}
+\begin{proof}
+Because $z_0, \ldots, z_4$ are conjugates of a single trace-dual element with bounded denominator, specifying any single coordinate determines at most one rational point $x \in \Z^5$. Factor the equation over an explicitly enlarged normal field. Any one-variable factor gives finitely many solutions. Any two-variable irreducible factor defines a curve in $\PP^1 \times \PP^1$ of bidegree at most $(2, 2)$, hence of geometric genus at most $1$ by the adjunction formula.
+
+\emph{Genus one:} Write the equation as $A(Z) W^2 + B(Z) W + C_0(Z) = 0$. Completing the square and removing square factors from the discriminant gives $Y^2 = g(Z)$ with $g$ squarefree of degree $3$ or $4$, outside finitely many values of $Z$. Both $Z$ and $Y$ are $S$-integral for a fixed finite set of primes $S$. Split $g$ over an enlarged number field, include its denominators, leading coefficient, and all root differences in $S$, and denote its roots by $e_r$. Outside $S$, the ideals $(Z - e_r)$ are pairwise coprime, so each has even valuation at every prime outside $S$. Finitely many computable square classes (from the $2$-torsion of the $S$-class group and $S$-units modulo squares) realize all such elements, so in a fixed finite extension every $Z - e_r$ has a square root. For two distinct roots set $U = \sqrt{Z - e_1} + \sqrt{Z - e_2}$. Since $(\sqrt{Z - e_1} - \sqrt{Z - e_2}) U = e_2 - e_1$ is an $S$-unit, both $U$ and $U^{-1}$ have bounded denominators and archimedean sizes $t^{O(1)}$. Applying a field embedding sending $Z$ away from the real pole $z_0$, $Z$ approaches its prescribed algebraic center to error $O(t^{-1/2})$, so $\sqrt{Z - e_1}$ and $\sqrt{Z - e_2}$ approach finitely many algebraic limits to error $O(t^{-1/4})$. None of the resulting limits of $U$ vanishes (since $e_1 \ne e_2$), so unweighted $S$-unit proximity forces $U$ to equal one of those finitely many limits for large $t$, fixing $\sqrt{Z - e_1} - \sqrt{Z - e_2} = (e_2 - e_1)/U$ and hence $Z$.
+
+\emph{Genus zero:} Pass to the projective normalization of the curve. Moving the first coordinate to the real pole by conjugation, an unbounded tube sequence forces a point at infinity of the normalization where the first coordinate has a pole and the second is finite (otherwise real elimination bounds $t$ directly on the real curve); reversing the two coordinates yields a second distinct point at infinity where the second coordinate has a pole and the first is finite. Over a computable extension, the normalization is $\PP^1$; choose a coordinate parameter $U$ with a simple zero at the first point and a simple pole at the second. By finiteness of normalization, both $U$ and $U^{-1}$ are integral over the affine coordinate ring, giving monic equations whose coefficients yield fixed denominator bounds and $t^{O(1)}$ archimedean sizes away from finitely many singular pairs. Since $2/5 < 1$, transitivity of the Galois action provides an embedding sending both coordinates away from the real pole, where the coefficients of the monic equations converge to algebraic limits at power rate. Factoring the limiting monic polynomial and using the bound on $U^{-1}$ shows that $U$ is power-close to one of finitely many nonzero algebraic numbers; unweighted $S$-unit proximity forces $U$ to equal one of them above an effective height, determining the coordinate pair.
+\end{proof}
+
+\section{Thirty interpolation sections and a circle equation}\label{sec:three}
+
+Let $K$ be a signature-$(1,2)$ quintic field, let $v \in K^5$ have coordinates forming a $\Q$-basis of $K$, and let $w \in K^5$. In a normal closure $E/\Q$, write $x = \sum_{i=0}^4 z_i v^{(i)}$ and let $c_{ij}$ be the $j$-coordinate of the conjugate $w^{(i)}$ (so $c_{ij}$ is the limit of $z_j$ when site $i$ is sent to the real pole). At the real site $0$, the tube $\|x - tv - w\| \le B t^{-1/2}$ gives $z_0 = t + O(1)$. Set $s = z_0^{-1/2}$ and $z_j = c_{0j} + s Y_j$ for $j \ne 0$. The four displacements $Y_j$ lie in a fixed bounded box and form two complex conjugate pairs $u, \bar{u}$ and $v_*, \bar{v}_*$. Their pairwise products are $A = |u|^2$, $B_* = |v_*|^2$, $C_* = u v_*$, $D_* = u \bar{v}_*$, and $\bar{C}_*, \bar{D}_*$.
+
+For each site $i \in \{0, \ldots, 4\}$ and each unordered pair $\{j, k\} \subset \{0, \ldots, 4\} \setminus \{i\}$, consider triaffine polynomials in $(z_i, z_j, z_k)$ (eight coefficients) subject to seven homogeneous linear conditions:
+\begin{enumerate}
+\item At the distinguished site $i$, the slope $\partial_{z_i} F$ and both of its first derivatives $\partial_{z_i}\partial_{z_j} F$, $\partial_{z_i}\partial_{z_k} F$ vanish at $(c_{ij}, c_{ik})$ ($3$ conditions).
+\item At each of $j$ and $k$, the corresponding slope $\partial_{z_j} F$ (resp.\ $\partial_{z_k} F$) vanishes at the site-$j$ (resp.\ site-$k$) projected center ($2$ conditions).
+\item At the two omitted sites $m \notin \{i, j, k\}$, $F$ vanishes at the projected center $(c_{mi}, c_{mj}, c_{mk})$ ($2$ conditions).
+\end{enumerate}
+Every nonzero solution has the form
+\begin{equation}\label{eq:tria}
+  F_{i;jk}(z) = a z_i(z_j - c_{ij})(z_k - c_{ik}) + B_{i;jk}(z_j, z_k)
+\end{equation}
+with $B_{i;jk}$ biaffine. On the tube, $F_{i;jk}$ is $O(1)$ at its distinguished site $i$, $O(t^{1/2})$ at the other two selected sites $j, k$, and $O(t^{-1/2})$ at the two omitted sites—giving weights $(0, \frac{1}{2}, \frac{1}{2}, -\frac{1}{2}, -\frac{1}{2})$ in that order. Since every site occurs equally often in the Galois norm, Lemma~\ref{lem:weight} applies. At the distinguished site $i = 0$, the leading evaluation is
+\begin{equation}\label{eq:lead}
+  F_{0;jk}(z) = a Y_j Y_k + B_{0;jk}(c_{0j}, c_{0k}) + O(s).
+\end{equation}
+
+If any choice admits a nonzero section with $a = 0$, it involves only two variables; conjugating its distinguished site to $0$, its value approaches a fixed algebraic limit at power rate, so Lemma~\ref{lem:weight} forces it to vanish above an effective cutoff, and Lemma~\ref{lem:pair} bounds that branch. Subtracting two distinct normalized solutions with $a = 1$ likewise yields a nonzero section with $a = 0$. We may therefore assume every solution space is one-dimensional and normalize $a = 1$, producing $30$ Galois-equivariant sections $F_{i;jk}$. At a rational lattice point $x$, vanishing of one section forces all of its Galois conjugates to vanish.
+
+\begin{lemma}\label{lem:zero}
+The simultaneous zero locus of the thirty normalized sections has an effective height bound on the quintic tube.
+\end{lemma}
+\begin{proof}
+Fix a triple $I = \{i, j, k\}$ and compare the three normalized sections on $I$. If two of them are nonproportional, factor their greatest common divisor: any irreducible common factor uses at most two variables (a triaffine factor using all three variables leaves only constant multiples), so its vanishing gives a pair equation of bidegree at most $(1, 1)$. Off the common factors, the coprime quotients still vanish; if either is constant there are no solutions, if either omits a variable it is already a pair equation, and otherwise eliminating one variable between two linear polynomials in it yields a nonzero resultant of bidegree at most $(2, 2)$. Lemma~\ref{lem:pair} bounds every resulting branch.
+
+If all three normalized sections agree on every triple $I$, comparing the coefficients of $z_i z_j$ in $F_{i;jk}$ and $F_{j;ik}$ forces $c_{ik} = c_{jk}$ for all distinct $i, j, k$. Write $b_k$ for this common column value; Galois equivariance puts $(b_k)$ in $\Q^5$ in original coordinates. The conjugates of $z_0 - b_0$ are $O(t)$ at one site and $O(t^{-1/2})$ at the other four, so their product is $O(t^{-1})$ with bounded denominator, bounding $t$ unconditionally.
+\end{proof}
+
+\subsection{Repeated columns and elimination of all vanishing sections}
+
+A repeated off-diagonal entry in even a single column resolves the entire tube regardless of interpolation rank. Indeed, if $c_{ij} = b$ at $h \ge 2$ indices $i \ne j$, consider $z_j - b$: its pole has weight $1$, the $h$ coincident sites have weight $-1/2$, and the remaining sites have weight $0$. For $h \ge 3$ its norm decays to zero; for $h = 2$ another finite site with a different value gives a neutral nonzero algebraic limit (or if all four off-diagonal entries coincide, $h = 4$), so Lemma~\ref{lem:weight} bounds $t$ because exact vanishing $z_j = b$ contradicts the conjugate pole. Consequently, if even two sections with distinct distinguished sites on the \emph{same} triple vanish at a rational point, that branch is effectively bounded: nonproportional sections give a pair resultant, while proportional normalized sections share the coefficient of the product of their two distinguished coordinates, forcing a repeated off-diagonal entry in the third column.
+
+We now eliminate \emph{every} branch on which any single normalized section vanishes. Intersect the transitive quintic Galois group with $A_5$: this subgroup contains the complex-conjugation double transposition and a $5$-cycle. Either it has a unique Sylow $5$-subgroup (which conjugation normalizes and hence acts on by inversion, as the centralizer of a $5$-cycle is cyclic), or it has six Sylow $5$-subgroups and contains every $5$-cycle in $A_5$, including one inverted by conjugation. Labeling the sites by $\F_5$ so that $0$ is the real site and conjugation acts by $m \mapsto -m$, the two complex-conjugate pairs are $\{\pm 1\}$ and $\{\pm 2\}$. Every $3$-element subset of $\F_5$ is an arithmetic progression with a unique midpoint.
+\begin{itemize}
+\item For a mixed pair (one index from $\{\pm 1\}$ and one from $\{\pm 2\}$), site $0$ is an \emph{endpoint} of the progression. Reflection about the midpoint carries the section $F_{0;jk}$ to the section at the other endpoint of the very same triple. At a rational point, vanishing of one forces vanishing of both, which is already bounded above. Hence all four mixed-pair neutral sections are nonzero on every unbounded candidate branch, and constancy of any mixed product $u v_*$ or $u \bar{v}_*$ on a limiting component immediately bounds that component via Lemma~\ref{lem:weight}.
+\item For a conjugate-pair midpoint section $F_{0; h, -h}$, suppose it vanishes at a rational point. At a limiting point, \eqref{eq:lead} fixes $|Y_h|^2$ to an algebraic constant. Translating indices by $h$ in $\F_5$, the Galois conjugate $F_{h; 0, 2h}$ also vanishes. Its $z_0$-slope is $z_h(z_{2h} - c_{h, 2h}) + \beta z_{2h} + \delta$, whose constant term vanishes at the site-$0$ center, so the boundary limit of $s F_{h; 0, 2h} = 0$ yields
+\[
+  (c_{0, 2h} - c_{h, 2h}) Y_h + (c_{0h} + \beta) Y_{2h} = 0.
+\]
+The first coefficient is nonzero because column $2h$ has distinct off-diagonal entries. If $c_{0h} + \beta = 0$, then $Y_h = 0$ and both mixed products vanish; otherwise $Y_{2h}$ is a fixed multiple of $Y_h$, and since $2h \notin \{h, -h\}$ in $\F_5$, the mixed product $\overline{Y_h} Y_{2h}$ is fixed to a constant. Either way, a nonzero mixed-pair neutral section bounds the branch by Lemma~\ref{lem:weight}.
+\end{itemize}
+Thus every branch on which any of the thirty sections vanishes has an effective height bound.
+
+\subsection{Elimination on the two circles}
+
+\begin{theorem}\label{thm:full}
+Let $K$ be a number field of degree five and signature $(1,2)$, let $v \in K^5$ have coordinates forming a $\Q$-basis of $K$, and let $w \in K^5$. For any effective $B > 0$, one can compute $T > 0$ such that
+\[
+  x \in \Z^5,\quad t \ge 1,\quad \|x - tv - w\| \le B t^{-1/2} \quad \Longrightarrow \quad t \le T.
+\]
+The bound holds for every shift $w \in K^5$, including all vanishing-section cases.
+\end{theorem}
+\begin{proof}
+By Section~\ref{sec:three}, we may assume normalized sections ($a = 1$), distinct off-diagonal entries in every column, and that all thirty section values are nonzero on the candidate branch. Let $\{j, k\}$ be one complex-conjugate pair of small indices and let $\ell$ belong to the other pair. Define the four sections
+\[
+  P = F_{j; 0k}, \qquad Q = F_{k; 0j}, \qquad F = F_{0; j\ell}, \qquad G = F_{0; k\ell}.
+\]
+Writing $w(H) \in \Z^5$ for the doubled weight vector of a section (with entries in $\{0, \pm 1\}$ before repetition over embeddings), we have the exact identity
+\begin{equation}\label{eq:weightidentity}
+  w(P) - w(Q) = e_k - e_j, \qquad w(G) - w(F) = 2(e_k - e_j).
+\end{equation}
+Consequently $(G / F) / (P / Q)^2$ has weight zero in \emph{every} embedding, so by Lemma~\ref{lem:weight} it takes one of finitely many computable nonzero algebraic values $\kappa$. Likewise, $F \overline{F}$ and $G \overline{G}$ have all weights zero (the complement of a mixed pair is its conjugate mixed pair at site $0$), fixing their exact positive algebraic values $H, J$ to finitely many computable possibilities. These three identities hold exactly at the lattice points.
+
+Set $\tau = z_0^{-1/2}$. The four rescaled evaluations $\tau P, \tau Q, F, G$ extend polynomially to $\tau = 0$ in the bounded displacement coordinates $Y$, and all four are uniformly bounded away from zero on the lattice points by Lemma~\ref{lem:weight}. We may therefore include effective positive lower bounds for their moduli in the semialgebraic closure at $\tau = 0$. At a limiting displacement, set
+\[
+  X = Y_j Y_\ell, \qquad Y = Y_k Y_\ell, \qquad x' = X + c, \qquad y' = Y + d, \qquad S = \frac{y'}{x'},
+\]
+where $c, d$ are the constant terms in \eqref{eq:lead}. Then $|x'|^2 = H$ and $|y'|^2 = J$. Expanding the $z_0$-slopes of $P$ and $Q$ at the site-$0$ center (where their constant terms vanish) gives the linear leading terms
+\begin{equation}\label{eq:pq}
+  (\tau P)_0 = a Y_j + b Y_k, \qquad (\tau Q)_0 = g Y_j + h Y_k, \qquad a = c_{0k} - c_{jk} \ne 0, \qquad h = c_{0j} - c_{kj} \ne 0.
+\end{equation}
+Since $Y_j = \overline{Y_k}$ and $(\tau Q)_0 \ne 0$, we have $Y_k \ne 0$ on the limiting set. Putting $R = Y_j / Y_k$ gives $|R| = 1$ and $X = R Y$ (even if $Y_\ell = 0$). The exact weight identity yields
+\begin{equation}\label{eq:mobius}
+  S = \kappa \left( \frac{aR + b}{gR + h} \right)^2, \qquad gR + h \ne 0.
+\end{equation}
+
+We now show that $S$ takes only finitely many algebraic values on the limiting fiber. From $x' - c = R(y' - d)$ and its complex conjugate—substituting $\bar{x}' = H / x'$, $\bar{y}' = J / y' = J / (S x')$, and $\bar{R} = 1 / R$—we obtain
+\[
+  (1 - RS) x' = c - Rd, \qquad RH - \frac{J}{S} = (R\bar{c} - \bar{d}) x'.
+\]
+Eliminating $x'$ by cross-multiplication (without dividing by $1 - RS$) gives
+\begin{equation}\label{eq:obstruction}
+  (RHS - J)(1 - RS) = S (R\bar{c} - \bar{d})(c - Rd).
+\end{equation}
+If $(aR + b)/(gR + h)$ is constant, then $S$ is immediately fixed. Otherwise, substitute \eqref{eq:mobius} into \eqref{eq:obstruction} and clear $(gR + h)^4$. The resulting polynomial in $R$ has degree at most $6$ and is not identically zero: at the root $R_* = -b/a$ of $aR + b$ (where $gR_* + h \ne 0$ by nonconstancy), $S$ vanishes and the polynomial evaluates to
+\[
+  -J (gR_* + h)^4 \ne 0.
+\]
+Thus $R$, and hence $S$, belongs to a computable finite algebraic set, covering zero shifts $c, d$, circle tangencies, and reducible limiting fibers uniformly.
+
+By the effective semialgebraic compactness observation of Section~\ref{sec:unit}, the actual lattice quotient $G / F$ is power-close to one of these finitely many algebraic limits. Since $G / F$ has weight $0$ at site $0$ and nonzero full weight $2(e_k - e_j)$ in \eqref{eq:weightidentity}, Lemma~\ref{lem:weight} yields an effective height bound for each choice, completing the proof.
+\end{proof}
+
+\paragraph{A genuinely translated quintic example.}
+Take $\theta = \sqrt[5]{2}$, $d = (1, \theta, \theta^2, \theta^3, \theta^4)$, and $a = (0, \theta, 0, 0, 0)$. Here $K = \Q(\theta)$ has signature $(1,2)$, and $a \notin \Q^5 + \R d$ (if $a = q + \lambda d$, comparing the first and third coordinates forces $\lambda = 0$, contradicting $a_1 = \theta$). Writing $\theta_j = \zeta^j \theta$ ($\zeta = e^{2\pi i / 5}$), trace-dual inversion gives $z_j = \frac{1}{5}\sum_{m=0}^4 x_m \theta_j^{-m}$, whence $c_{ij} = \zeta^{i-j}/5$. All four off-diagonal entries in every column are distinct, so neither rational translation nor repeated columns apply, and Theorem~\ref{thm:full} governs the tube directly.
+
+\section{The degree-nine Perazzo arithmetic}\label{sec:nonic}
+
+\begin{proposition}\label{prop:nonic}
+At a full-span degree-nine interior node as in Lemma~\ref{lem:node}, any fixed lattice sublevel near the ray is effectively covered by a bounded region and finitely many proper rational affine slices.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:node}, the complex singular locus of $\{C = 0\} \subset \PP^4$ consists of exactly nine ordinary nodes. By Shepherd-Barron's Perazzo section theorem~\cite[Propositions~3.1--3.2]{sb}, the threefold is realized over $\Q$ as a hyperplane section of a Galois twist of the determinantal cubic $\{\prod_{i=1}^3 X_i - \prod_{j=1}^3 Y_j = 0\} \subset \PP^5$. Its six coordinate hyperplane sections are permuted by Galois in two unordered triples. Normalizing their defining linear forms to take value $1$ at a general rational vector gives six equivariant linear forms on $\R^5$. Their unique linear relation has all six coefficients nonzero: a vanishing coefficient would put a coordinate vertex (where three singular lines meet) inside the hyperplane section, contradicting the nine isolated grid nodes. The relation line descends to $\Q$ and admits an equivariant nonzero generator by linear descent; rescaling the six forms by its entries yields
+\[
+  \sum_{i=1}^3 X_i + \sum_{j=1}^3 Y_j = 0, \qquad C = \kappa_X \prod_{i=1}^3 X_i + \kappa_Y \prod_{j=1}^3 Y_j,
+\]
+where Galois permutes the two weighted products by uniqueness of their coefficients. The nine nodes are the lines $e_i - e_{3+j}$. Complex conjugation cannot swap the two triples (an involution swapping them would fix three grid nodes, whereas only one node is real), so conjugation acts as a transposition in each triple. Denote the two real coordinates by $X_1, Y_1$ and the two complex pairs by $X_2, \overline{X}_2$ and $Y_2, \overline{Y}_2$. Positive definiteness of the transverse Hessian at the real node makes the coefficients of $|X_2|^2$ and $|Y_2|^2$ near the real ray individually positive and comparable to height, with $X_1 \sim t$ and $Y_1 \sim -t$ after orienting the ray.
+
+\emph{Effective chart recovery.} The projective chart can also be reconstructed directly from the nine nodes over a splitting field. Take nonzero representatives $v_{ij}$ for the nine nodes and test the finitely many $3 \times 3$ grid labelings by solving the linear rectangle equations $s_{ij} v_{ij} - s_{i1} v_{i1} - s_{1j} v_{1j} + s_{11} v_{11} = 0$ for the nine scales $s_{ij}$. For the geometric labeling, no coordinate vanishes identically on the kernel; taking a kernel vector with nonzero $k$-th entry for each $k = 1, \ldots, 9$ and forming their linear combination with weights $1, t, \ldots, t^8$ produces a product of degree at most $72$, so one of the $73$ integers $t \in \{0, \ldots, 72\}$ has all nine scales nonzero. The five vectors with $i = 1$ or $j = 1$ then form a basis of $\C^5$ (up to a common factor, unique on the geometric labeling since each rectangle has a one-dimensional relation), and testing invertibility and the cubic identity recovers the chart effectively before equivariant descent.
+
+\emph{Quadratic reduction and logarithmic cutoff.} The rational quadratic $Q$ vanishes at all nine nodes. Average conjugates to choose a Galois-equivariant lift of $Q$ to six variables. Writing $a_i, b_j$ for the coefficients of $X_i^2, Y_j^2$, vanishing at each node $e_i - e_{3+j}$ fixes the cross coefficient of $X_i Y_j$ to $a_i + b_j$. Subtracting $(\sum X_i + \sum Y_j)(\sum a_i X_i + \sum b_j Y_j)$ leaves only within-triple pair products, which are precisely the first derivatives of the two ternary products under a Galois-equivariant translation. In the translated affine coordinates $Z_1, \ldots, Z_6$ satisfying $\sum_{r=1}^6 Z_r = h \in \Q$, we obtain
+\begin{equation}\label{eq:nonic-nf}
+  f = F_1 + F_2 + \ell(x) + c', \qquad F_1 = \kappa_X Z_1 Z_2 Z_3, \qquad F_2 = \kappa_Y Z_4 Z_5 Z_6,
+\end{equation}
+where $\ell$ is rational linear on the original variables. If $\ell(d) > 0$, positivity of $F_1 + F_2$ locally bounds the sublevel. If $\ell(d) < 0$, the line parallel to $d$ on which both nonreal pairs vanish in the translated coordinates has arbitrarily small neighborhoods on which $F_1 + F_2 \le \epsilon t$; by full rational span, lattice points visit every such neighborhood at arbitrarily large $t$, contradicting lower boundedness. If $\ell(d) = 0$, full rational span forces $\ell \equiv 0$.
+
+Now both $F_1$ and $F_2$ are nonnegative and bounded on the local sublevel. Since every Galois conjugate permutes $\{F_1, F_2\}$ and denominators are uniformly bounded, the pair $(F_1, F_2)$ lies in a computable finite set. If any $Z_r = 0$, expanding this proper algebraic affine equation in a field basis gives finitely many proper rational affine subspaces. Otherwise, the product $Z_1 \cdots Z_6$ lies in a computable finite nonzero set; clearing fixed denominators shows that every $Z_r$ belongs to a single fixed computable $S$-unit group in the normal closure, with all conjugates $O(t)$ and logarithmic heights $O(1 + \log t)$. From the bounded positive products $F_1, F_2$, the two complex pairs satisfy $|Z_2|, |Z_3|, |Z_5|, |Z_6| = O(t^{-1/2})$, so the affine hyperplane equation $\sum Z_r = h$ yields
+\[
+  \left| \frac{Z_1}{-Z_4} - 1 \right| \ll t^{-1}.
+\]
+In a computed $S$-unit basis, the exponents are $O(1 + \log t)$, so Baker--W\"ustholz~\cite{bw} gives $|Z_1/(-Z_4) - 1| \gg (2 + \log t)^{-C_0}$ whenever $Z_1 + Z_4 \ne 0$, yielding an effective height bound. Exact equality $Z_1 + Z_4 = 0$ is a proper affine equation in the original five-space, whose rational solutions lie in a computable proper rational affine slice by field-basis expansion. The same argument covers twists in which Galois swaps $F_1$ and $F_2$.
+\end{proof}
+
+\paragraph{Lattice return and a full-span degree-nine example.}
+To test membership in the original lattice directly from Perazzo coordinates, let $B$ be the rational six-coordinate étale algebra (product of the number fields of the Galois orbits on the six labels) and rescale so that $\Z^5$ maps into the maximal order $\OO \subset B$. The linear part embeds $\Z^5$ as a full-rank sublattice $M \subseteq N = \OO \cap \ker(\Tr_{B/\Q})$ of Smith-normal-form index $q = [N : M]$, and $z \in z_* + M$ on the affine hyperplane holds if and only if $(z - z_*) \bmod q\OO \in M \bmod q\OO$, since $N \cap q\OO = qN \subseteq M$.
+
+A concrete full-span degree-nine example arises from $K = \Q(\sqrt[3]{2})$ and $L = \Q(\sqrt[3]{3})$ via
+\[
+  V = \{(x, y) \in K \oplus L : \Tr_K(x) = \Tr_L(y)\}, \qquad C(x, y) = \Nm_K(x) + \Nm_L(y).
+\]
+Since $2$ ramifies in $K$ and is unramified in $L$ (discriminant $-243$), $[KL : \Q] = 9$; the ray with equal real entries and zero complex entries has positive transverse Hessian and nine conjugates spanning $V$, realized inside a narrow rational cone.
+
+\section{Assembly of the decision procedure}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Given $(A, b, f)$ with $\operatorname{rk}(P) \le 5$, construct the finite integral cell cover of Section~\ref{sec:reduction}; an empty cover certifies $P \cap \Z^n = \emptyset$. Test unboundedness on every cell using the effective procedure of Section~\ref{sec:reduction}; any unbounded cell certifies unboundedness of $f$ on $P \cap \Z^n$. On each bounded-below cell of at most four rays, run the decision procedure of~\cite{rank4}.
+
+On a bounded-below five-ray cell, retain a minimizer of least coordinate sum below $f(0)$. Every escaping direction lies in the compact normalized escape set $Z$. Every rational degeneracy (rational singular direction with $Q = 0$, nonzero rational radical, or reducibility) slices directly to rank at most four (Section~\ref{sec:reduction}). For an absolutely irreducible zero-radical leading cubic:
+\begin{itemize}
+\item Every boundary direction $d \in Z$ has a rational angular neighborhood covered by bounded coordinate slabs, negative-curvature neighbor elimination, or finitely many proper rational affine slices (Section~\ref{sec:face} and Lemma~\ref{lem:binary}).
+\item Every interior direction $d \in Z$ with proper rational envelope has bounded transverse displacement, giving finitely many proper rational slices; every full-span isolated interior node has degree five or nine (Lemma~\ref{lem:node}) and is effectively bounded or sliced by Theorem~\ref{thm:full} or Proposition~\ref{prop:nonic}.
+\end{itemize}
+
+For effectivity of the finite cover of $Z$, compute all isolated algebraic nodes by polynomial elimination and attach their arithmetic cutoffs on explicit rational angular neighborhoods where the local estimates hold. On the remaining locus, enumerate rational angular neighborhoods and proposed constants for the strict sign, curvature, and width inequalities; validity of each proposed patch is decidable by real quantifier elimination~\cite{bpr} (incorporating $p(z) \ge 0$ in Lemma~\ref{lem:binary} and feasible neighbor steps for negative curvature). Compactness of $Z$ guarantees that finitely many verified neighborhoods cover $Z$, and coverage of $Z$ is itself decidable by real elimination, so the enumeration terminates. On the closed complement of these neighborhoods, the accumulation argument of Section~\ref{sec:reduction} gives a computable bound on the real sublevel. Enumerating the resulting finite integer boxes, solving every proper rational affine slice on its intersection with $\R_{\ge 0}^5$ by~\cite{rank4} (enlarging slices retains feasibility and cannot lower the true minimum), comparing attained values across all cells, and mapping an attaining vector back via $a + Vy$ returns a global minimizer in the original coordinates. Strict positivity is equivalent to the absence of a feasible integer point with $f(x) \le 0$ (including when $P \cap \Z^n = \emptyset$), and threshold feasibility is equivalent to testing $\min f \le t$ or unboundedness.
+\end{proof}
+
+\section{Formal verification in Lean~4}\label{sec:formal}
+
+Theorem~\ref{thm:A} is formalized end to end in Lean~4.19.0 with a pinned revision of Mathlib in the accompanying frozen Lean workspace. The executable entry point \code{CubicFiveFuelSearch.solveRankFive A b cs} accepts a rational matrix \code{A}, a right-hand side \code{b}, and a sparse list \code{cs} of exponent vectors with rational coefficients, and searches successive fuel values $k = 0, 1, 2, \ldots$ until one run returns a verdict. Its top-level theorems (in \code{CubicFiveRankFiveUnconditional.lean}) read, lightly transliterated:
+\begin{small}
+\begin{verbatim}
+theorem solveRankFive_halts_unconditional
+    (A : Matrix (Fin m) (Fin n) Q) (b : Fin m -> Q) (cs : PolyCoeffs n)
+    (deg : ValidCubicCoeffs cs) (rank : recessionRank A <= 5) :
+  exists k, fromCoeffs A b cs k true = some (solveRankFive A b cs) /\
+            first (fun j => fromCoeffs A b cs j true) 0 =
+              some (solveRankFive A b cs)
+
+theorem solveRankFive_correct_unconditional
+    (A : Matrix (Fin m) (Fin n) Q) (b : Fin m -> Q) (cs : PolyCoeffs n)
+    (deg : ValidCubicCoeffs cs) (rank : recessionRank A <= 5) :
+  match solveRankFive A b cs with
+  | .empty     => forall x : Point n, realPoint x not-in realPolyhedron A b
+  | .unbounded => forall B : R, exists x : Point n,
+                    realPoint x in realPolyhedron A b /\ eval f x < B
+  | .minimum x => realPoint x in realPolyhedron A b /\
+                  forall y : Point n, realPoint y in realPolyhedron A b ->
+                    eval f x <= eval f y
+\end{verbatim}
+\end{small}
+Here \code{Point n} is $\Z^n$, \code{realPolyhedron A b} is $\{x \in \R^n : Ax \le b\}$, \code{recessionRank A} is \code{Module.finrank} of the real span of $\{v : Av \le 0\}$, and \code{ValidCubicCoeffs} asserts that every listed monomial has total degree at most three. Both $m$ and $n$ are unrestricted.
+
+\paragraph{Computability and formalized Baker's theorem.}
+The function \code{solveRankFive} is defined via \code{partial_fixpoint} over a computable step function; neither \code{solveRankFive} nor its step function is marked \code{noncomputable}, so Lean compiles it directly to executable code. Moreover, the analytic lower bound for linear forms in complex logarithms is proved inside the formalization rather than assumed as an axiom or parameter. Specifically, \code{CubicFiveBakerLower.principalLower} proves the uniform bound
+\[
+  \Big|\sum_{i=1}^k z_i \operatorname{Log} \alpha_i\Big| \ge \Big(2 + \sum_{i=1}^k |z_i|\Big)^{-E(k, d, h)}
+\]
+for nonzero algebraic numbers $\alpha_1, \ldots, \alpha_k$ of degree at most $d$ and minimal-polynomial height at most $2^h$ and integers $z_1, \ldots, z_k$ with $\sum z_i \operatorname{Log} \alpha_i \ne 0$, where $\operatorname{Log}$ is the principal complex logarithm. The proof adapts the explicit auxiliary-function proof of Baker's theorem formalized in HOL Light by Harrison and collaborators~\cite{hol-baker} and ported to Lean in the RiemannMasullo project~\cite{rm-baker} (Apache-2.0 license), clearing rational denominators (\code{CubicFiveBakerInput.data}), passing integer coefficients through auxiliary equations $X - b_i$ (\code{CubicFiveBakerIcc.bounded}), and eliminating bounded exact integer relations by finite descent (covering repeated logarithms, unity, roots of unity, zero coefficients, and the empty list). The executable stopping exponent is the maximum of the Baker--W\"ustholz majorant~\cite{bw} (compared in \code{CubicFiveBakerWustholzComparison}) and the recursive auxiliary-function exponent; \code{CubicFiveBakerExponent.exponent_single} proves that it remains singly exponential in $h$ at fixed degree $d$ and arity $k$.
+
+\paragraph{Trusted base and formalization scope.}
+The full workspace build and transitive axiom audit check $12{,}812$ kernel theorem declarations across $706$ modules, admitting only \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, with zero \code{sorry}, zero \code{native_decide}, zero \code{implemented_by}, and no added axioms. We emphasize the exact scope boundary: the Lean formalization establishes unconditional halting and correctness of Theorem~\ref{thm:A} (and also formalizes the small feasible cell cover \code{CubicSmallFeasibleCells.small_cell}), whereas it proves no bit-operation running-time bound for the fuel search. All witness-length, optimum-value, singleton-fiber, and hardness theorems in Sections~\ref{sec:witness}--\ref{sec:hardness} are proved on paper.
+
+\section{Doubly exponential minimizers and short optimum values}\label{sec:witness}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+
+Let $K = \Q(\theta)$ with $\theta = \sqrt[3]{2}$. Then $K$ has signature $(1,1)$, ring of integers $\OO_K = \Z[\theta]$, and fundamental unit $\varepsilon = 1 + \theta + \theta^2 > 1$, satisfying $\Nm_{K/\Q}(\varepsilon) = 1$ and $\varepsilon^{-1} = \theta - 1$.
+
+\begin{lemma}[Exact $3$-adic order of $\varepsilon$]\label{lem:hensel}
+For every integer $m \ge 1$, the multiplicative order of $\varepsilon = 1 + \theta + \theta^2$ in $(\OO_K / 3^m \OO_K)^\times$ is exactly $\ord_{3^m}(\varepsilon) = 3^m$.
+\end{lemma}
+\begin{proof}
+Direct expansion using $\theta^3 = 2$ yields
+\[
+  \varepsilon^3 = (1 + \theta + \theta^2)^3 = 19 + 15\theta + 12\theta^2 = 1 + 3\alpha_1, \qquad \alpha_1 = 6 + 5\theta + 4\theta^2.
+\]
+Modulo $3\OO_K$, we have $\varepsilon = 1 + \theta + \theta^2 \not\equiv 1$, $\varepsilon^3 \equiv 1$, and $\alpha_1 \equiv 2\theta + \theta^2 \not\equiv 0$, proving the case $m = 1$. Suppose inductively that for some $m \ge 1$, $u_m := \varepsilon^{3^m} = 1 + 3^m \alpha_m$ with $\alpha_m \in \OO_K$ and $\alpha_m \not\equiv 0 \pmod{3\OO_K}$. Cubing gives
+\[
+  u_m^3 = (1 + 3^m \alpha_m)^3 = 1 + 3^{m+1}\big(\alpha_m + 3^m \alpha_m^2 + 3^{2m-1} \alpha_m^3\big) =: 1 + 3^{m+1} \alpha_{m+1}.
+\]
+Because $m \ge 1$ implies $2m - 1 \ge 1$, we obtain $\alpha_{m+1} \equiv \alpha_m \not\equiv 0 \pmod{3\OO_K}$. Thus for every $m \ge 1$, $\varepsilon^{3^m} \equiv 1 \pmod{3^m\OO_K}$ while $\varepsilon^{3^{m-1}} \not\equiv 1 \pmod{3^m\OO_K}$ (for $m = 1$, since $\varepsilon \not\equiv 1 \pmod{3\OO_K}$; for $m \ge 2$, since $\alpha_{m-1} \not\equiv 0 \pmod{3\OO_K}$). As the order divides $3^m$, it equals $3^m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(1) Substituting $x = M - 1 + M X_0$, $y = 1 + M X_1$, and $z = M X_2$ into $\Nm_{K/\Q}(x + y\theta + z\theta^2) = x^3 + 2y^3 + 4z^3 - 6xyz$ gives a sparse integer polynomial $f_m$ with at most $17$ nonzero monomials and integer coefficients of magnitude $O(M^3)$, so $L_m = O(\log M) = O(m)$. Its leading homogeneous cubic is
+\[
+  C_m(X) = M^3\big(X_0^3 + 2X_1^3 + 4X_2^3 - 6 X_0 X_1 X_2 + X_3^2 X_0 + X_4^2 X_1\big) + X_3^3 + X_4^3.
+\]
+Setting $X_3 = X_4 = 0$ recovers $M^3 \Nm_{K/\Q}(X_0 + X_1 \theta + X_2 \theta^2)$, which is irreducible over $\Q$. Any factorization of $C_m$ over $\C$ into a linear form and a quadratic form would restrict on $X_3 = X_4 = 0$ to one of the three conjugate linear factors $L_j(X_0, X_1, X_2)$ of the norm, forcing a linear factor $L_j + \alpha X_3 + \beta X_4$ dividing $C_m$. Restricting to $X_0 = X_1 = X_2 = 0$ forces $(\alpha X_3 + \beta X_4) \mid (X_3^3 + X_4^3)$, whence $\alpha \ne 0$ and $\beta \ne 0$, and comparing the coefficients of $X_3 X_4^2$ and $X_3^2 X_4$ against the coupling $X_3^2 X_0 + X_4^2 X_1$ yields a contradiction (also confirmed symbolically by \code{verify_witness_family.py}). Since $C_m$ contains $X_3^3 + X_4^3$ together with the nondegenerate norm form in $(X_0, X_1, X_2)$, its radical is $\{0\}$.
+
+(2)--(3) For every $X \in \N^5$, we have $x \ge 2$, $y \ge 1$, and $z \ge 0$, so $(x, y, z) \in \N^3 \setminus \{0\}$. Because $\theta > 0$, we have $x + y\theta + z\theta^2 > 0$, and at the complex conjugate places $|x + y\theta' + z(\theta')^2|^2 > 0$ by $\Q$-linear independence of $1, \theta, \theta^2$. Hence $\Nm_{K/\Q}(x + y\theta + z\theta^2) \in \Z_{\ge 1}$. Every coupling term $M^2 X_3^2 x$, $M^2 X_4^2 y$, $X_3^3$, and $X_4^3$ is nonnegative on $\N^5$, so $f_m(X) \ge 1$ everywhere on $\N^5$.
+
+Therefore $f_m(X) \le 1$ holds if and only if $X_3 = X_4 = 0$ and $\Nm_{K/\Q}(x + y\theta + z\theta^2) = 1$. Since $\OO_K^\times = \{\pm \varepsilon^k : k \in \Z\}$ and $x + y\theta + z\theta^2 \ge 1$ on $\N^3 \setminus \{0\}$, the units with nonnegative coordinates are precisely $\varepsilon^k$ with $k \ge 0$ (every $\varepsilon^k$ for $k \ge 0$ has nonnegative coordinates because $\varepsilon = 1 + \theta + \theta^2$ and $\theta^3 = 2 > 0$, whereas $\varepsilon^k < 1$ for $k < 0$). By definition,
+\[
+  x + y\theta + z\theta^2 \equiv (M - 1) + \theta \equiv -1 + \theta = \varepsilon^{-1} \pmod{3^m \OO_K}.
+\]
+Hence $\varepsilon^k$ belongs to this coset if and only if $\varepsilon^{k+1} \equiv 1 \pmod{3^m \OO_K}$, which by Lemma~\ref{lem:hensel} holds if and only if $k \equiv -1 \pmod{3^m}$. For the minimal admissible exponent $k_0 = 3^m - 1$, write $\varepsilon^{k_0} = x_0 + y_0 \theta + z_0 \theta^2$ with $(x_0, y_0, z_0) \in \N^3$. Since $x_0 \ge 0$ and $x_0 \equiv M - 1 \pmod{M}$, automatically $x_0 \ge M - 1$; similarly $y_0 \ge 1$ and $z_0 \ge 0$. Thus $X^* = ((x_0 - (M - 1))/M, (y_0 - 1)/M, z_0/M, 0, 0) \in \N^5$ attains $f_m(X^*) = 1$, proving nonemptiness and exact minimum $1$.
+
+Finally, for any $X \in \N^5$ with $f_m(X) \le 1$, we have $k \ge 3^m - 1$, so
+\[
+  \varepsilon^k = x + y\theta + z\theta^2 \le (1 + \theta + \theta^2)\max(x, y, z) = \varepsilon \max(x, y, z),
+\]
+giving $\max(x, y, z) \ge \varepsilon^{k-1} \ge \varepsilon^{3^m - 2}$ and $\|X\|_\infty \ge \max(x, y, z)/3^m - 1$. Taking $\log_2$ proves (3). Setting $X_3 = X_4 = 0$ yields the identical bound on $\N^3$ for $g_m$.
+\end{proof}
+
+\begin{remark}[Compressed certificates and the boundary-versus-interior volume dichotomy]\label{rem:dichotomy}
+Theorem~\ref{thm:B} shows that doubly exponential coordinate lower bounds alone do not exclude $\SF{NP}$ membership: the family $f_m$ attains its minimum on a rank-three boundary norm face and admits a $\poly(m)$-bit compressed norm-chain certificate verifiable in deterministic $\poly(m)$ time~\cite{rank4}. Geometrically, doubly exponential witnesses occur naturally on the boundary norm face because its two real transverse coordinates contract as $t^{-1/2}$, so the tube volume integral $\int_1^T (t^{-1/2})^2\,dt = \log T$ diverges, reflecting the infinite unit orbit $\{\varepsilon^k\}_{k \ge 0}$. By contrast, on both genuinely interior rank-five tubes (translated quintic and degree-nine Perazzo), four real transverse coordinates contract as $t^{-1/2}$, so the tube volume integral $\int_1^T (t^{-1/2})^4\,dt = O(1)$ converges and the integer locus is finite.
+\end{remark}
+
+\subsection{Short binary optimum value: Proof of Theorem~\ref{thm:C}(2)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(2)]
+Let $q_f \in \Z_{>0}$ be the common denominator of the rational coefficients of $f$; then $\log_2 q_f \le L$ and $q_f v^* \in \Z$. By the small feasible cell cover of Section~\ref{sec:reduction} (formalized in \code{CubicSmallFeasibleCells.small_cell}), $P \cap \Z^n$ is covered by feasible integral cells $a + V \N^k$ ($k \le 5$) with $\operatorname{bits}(a, V) \le s$, where $s = O_n(L)$ at fixed $n$ and $s = \poly(L)$ in variable $n$. Evaluating $f$ at any feasible cell anchor $a$ gives the unconditional upper bound $v^* \le f(a) \le 2^{O(s)}$.
+
+For the lower bound, let $x^* = a + V y^*$ attain $v^*$ on a cell with cleared integer pullback $F(y) = q_f f(a + V y)$ of coefficient bit length $O(s)$. We inspect the exhaustive branch decomposition of Sections~\ref{sec:reduction}--\ref{sec:assembly}:
+\begin{enumerate}
+\item \emph{Bounded box:} If $\|y^*\|_\infty \le 2^{O(s)}$, then $|F(y^*)| \le 2^{O(s)}$ directly.
+\item \emph{Proper rational slices:} If $y^*$ lies on a proper rational affine slice of bit length $O(s)$ produced by a boundary or degeneracy reduction, induction reduces to recession rank at most four with bit length $s' = O(s)$. At the rank-at-most-three leaves, a bounded-below signature-$(1,1)$ ternary norm branch has the translated normal form $\kappa \Nm(z) + c$ with $\kappa > 0$ (any positive axial linear slope bounds the ray to $2^{O(s)}$, negative slope contradicts lower boundedness, and zero axial slope forces the linear part to vanish by the trace pairing). Since $\Nm(z) \ge 0$ on the positive-norm cone (while $\Nm(z) \le 0$ bounds $z$ to $2^{O(s)}$), we obtain $F(y^*) \ge q_f c \ge -2^{O(s)}$, including when $v^* < 0$.
+\item \emph{Translated quintic tube:} If $y^* = Td + a_0 + \eta$ lies on a zero-drift translated quintic tube with $\|\eta\| \le B T^{-1/2}$ ($B \le 2^{O(s)}$), then \eqref{eq:stationary} with $\rho = 0$ gives
+\[
+  F(y^*) = \tfrac{1}{2} T H_d[\eta, \eta] + F(a_0 + \eta).
+\]
+Since $H_d[\eta, \eta] \ge 0$ and $T\|\eta\|^2 \le B^2 \le 2^{O(s)}$ while $a_0 + \eta$ stays in a bounded ball of radius $2^{O(s)}$, we have $|F(y^*)| \le 2^{O(s)}$.
+\item \emph{Degree-nine Perazzo tube:} On a zero-drift degree-nine node, the normal form \eqref{eq:nonic-nf} has $\ell \equiv 0$ and $F_1, F_2 \ge 0$ on the local sublevel, so $F(y^*) \ge q_f c' \ge -2^{O(s)}$, where $c'$ is determined by fixed-size linear algebra over the $O(s)$-bit Perazzo chart.
+\end{enumerate}
+In every case $|q_f v^*| \le 2^{O(s)}$, so $v^* = (q_f v^*) / q_f$ has $O(s)$ bits.
+\end{proof}
+
+\begin{remark}[Audit status of Theorem~\ref{thm:C}(2)]\label{rem:opt-val-scope}
+While the upper bound $v^* \le 2^{O(s)}$ rests on the Lean-formalized short-cell theorem \code{CubicSmallFeasibleCells.small_cell} and the lower bounds on the bounded box, quintic tube, and nonic Perazzo tube are immediate from the normal forms \eqref{eq:stationary} and \eqref{eq:nonic-nf}, the full claim of Theorem~\ref{thm:C}(2) relies on uniform $2^{O(s)}$ height bounds for every proper rational slice generated by fixed-format real quantifier elimination across the boundary reductions (including negative optima). This slice-height verification is a paper argument and has not been formalized in Lean.
+\end{remark}
+
+\section{Geometry of the thirty-section fiber and asymptotic uniqueness}\label{sec:fiber}
+
+We now study the algebraic map $z \mapsto (F_{i;jk}(z))_{i;jk}$ defined by the thirty normalized triaffine sections of Section~\ref{sec:three}.
+
+\subsection{Global finiteness and conditional fiber inversion}
+
+\begin{proposition}[Global $243$-point fiber bound]\label{prop:fiber}
+Suppose the four off-diagonal centers in each quintic column are distinct and the thirty interpolation sections $F_{i;jk}$ are normalized ($a = 1$) as in Section~\ref{sec:three}. Then for any fixed nonzero values of all thirty sections, their common complex affine fiber in $\C^5$ has cardinality at most $3^5 = 243$.
+\end{proposition}
+\begin{proof}
+Suppose for contradiction that the affine fiber has positive dimension, so it contains an irreducible affine curve. At a place at infinity of its normalized projective completion, at least one coordinate $z_i$ has a pole.
+\begin{itemize}
+\item If three coordinates $z_i, z_j, z_k$ have poles, then in $F_{i;jk}$ the cubic product $z_i(z_j - c_{ij})(z_k - c_{ik})$ has strictly higher pole order than the biaffine remainder $B_{i;jk}(z_j, z_k)$, contradicting constancy.
+\item If exactly two coordinates $z_i, z_j$ have poles, then for every remaining finite coordinate $z_k$, constancy of $F_{i;jk}$ forces $z_k \to c_{ik}$ (otherwise the cubic term has pole order equal to the sum of the two pole orders, strictly exceeding the pole order of $B_{i;jk}(z_j, z_k)$). Interchanging $i$ and $j$ forces $z_k \to c_{jk}$, contradicting $c_{ik} \ne c_{jk}$.
+\item If a single coordinate $z_i$ has a pole, then for every pair $\{j, k\} \subset \{0, \ldots, 4\} \setminus \{i\}$, regularity of $B_{i;jk}(z_j, z_k)$ forces $(z_j - c_{ij})(z_k - c_{ik}) \to 0$. Hence at least three of the four finite coordinates $z_j$ tend to $c_{ij}$. Any section supported on those three coordinates vanishes at the site-$i$ center by its omitted-site vanishing condition, contradicting its prescribed nonzero value.
+\end{itemize}
+Thus the affine fiber is zero-dimensional. Intersecting five generic linear combinations of the thirty degree-$3$ equations and applying the affine B\'ezout inequality yields at most $3^5 = 243$ points.
+\end{proof}
+
+Nonzero section values have bounded numerator ideals after clearing denominators, so on each fixed principal-ideal branch every evaluation is a fixed generator times a unit in the normal closure $E$ (which has degree at most $120$, is totally imaginary, and has unit rank at most $59$, while the thirty labels fall into at most six Galois orbits).
+
+\begin{proposition}[Conditional deterministic fiber inversion]\label{prop:inversion}
+Fix the ambient dimension $n$. Suppose the field arithmetic and section coefficients of Proposition~\ref{prop:fiber} are given in fixed degree, a list of at most $2^{O(L)}$ unit descriptions is enumerated in time $2^{O(L)}$, and the evaluations and coefficients for each description have at most $2^{O(L)}$ bits and are produced in time $2^{O(L)}$. Then threshold feasibility on this list, and the best attained value on it, can be computed deterministically in $2^{O(L)}$ bit operations.
+\end{proposition}
+\begin{proof}
+Expand the thirty section equations in the original rational coordinates over a $\Q$-basis of the number field; for rational points, the component equations are equivalent to equality in the field, and their complex zero set is finite of size at most $243$ by Proposition~\ref{prop:fiber}. Since the numbers of variables, equations, and degrees are absolutely bounded, fixed-format polynomial elimination computes univariate coordinate polynomials for all isolated solutions in time polynomial in the coefficient bit length~\cite{bpr}. Isolating real roots, retaining integer roots, and testing the resulting finite list of integer tuples against the original inequalities and objective costs a fixed power of $2^{O(L)}$ per description, summing to $2^{O(L)}$ overall.
+\end{proof}
+
+\subsection{Characteristic-zero rank drops and twenty four-variable sections}
+
+Let $V$ be the $21$-dimensional vector space of squarefree polynomials of degree at most three in $z_0, \ldots, z_4$ ($1 + 5 + 10 + 10 = 26$ monomials) satisfying the five independent linear slope conditions $\partial_{z_i} P(c_i) = 0$ ($0 \le i \le 4$), where $c_i = (c_{ij})_{j \ne i}$. The constant $1$ and all thirty normalized sections $F_{i;jk}$ lie in $V$. Whenever $\{1\} \cup \{F_{i;jk}\}$ spans all of $V$, the identity $z_i F - Q_{ab} Q_{cd} \in V$ (for $Q_{ab} = (z_a - c_{ba})(z_b - c_{ab})$ and any normalized section $F$ supported on a triple omitting $i$, with $\{a, b, c, d\} = \{0, \ldots, 4\} \setminus \{i\}$) recovers every coordinate $z_i$ as a rational linear combination of section values divided by a single bounded-norm section $F$. For the pure quintic example $c_{ij} = \zeta^{i-j}/5$ of Section~\ref{sec:three}, reducing modulo $101$ with $\zeta \mapsto 95$ certifies full rank $21$ (\code{check_rank_five_section_span.py}). However, rank $21$ does not hold identically across all center arrays.
+
+\begin{proposition}[Rank-$17$ curve $P_4(t, u) = 0$ and twenty four-variable sections]\label{prop:rank-drop}
+Let $V$ be the $21$-dimensional space defined above.
+\begin{enumerate}
+\item For cyclic center arrays $c_{ij} = v_{(i-j) \bmod 5}$ normalized to $(v_1, v_2, v_3, v_4) = (0, 1, t, u)$, the $30$ normalized triaffine sections $F_{i;jk}$ together with $1$ drop to rank $17 < 21$ along the explicit characteristic-zero degree-four curve
+\[
+  P_4(t, u) = 2t^3 u - t^3 - 7t^2 u^2 + 8t^2 u - 3t^2 + 5t u^3 - 4t u^2 + tu - t - u^4 + u^2 - u = 0,
+\]
+where all $10$ triples satisfy a nontrivial linear relation $\lambda_i F_{i;jk} + \lambda_j F_{j;ik} + \lambda_k F_{k;ij} = 0$ with $\lambda_i + \lambda_j + \lambda_k = 0$. Over $\F_{31}$, this occurs at $(t, u) \in \{(2, 27), (3, 16), (6, 11)\}$.
+\item For every omitted site $m \in \{0, \ldots, 4\}$ and every pole site $\ell \ne m$, imposing $P(c_m) = 0$ ($1$ condition), $\partial_{z_\ell} P(c_\ell) = 0$ ($1$ condition), and vanishing of $\partial_{z_s} P$ to order at least $2$ at $c_s$ for each of the three remaining sites $s \notin \{m, \ell\}$ ($3 \times 4 = 12$ conditions) on the $15$ squarefree degree-$\le 3$ monomials in $\{z_j : j \ne m\}$ yields a nonzero four-variable bounded-norm section $G_{m;\ell} \in V$ of weight vector $(-1/2, 0, 0, 0, +1/2)$ (total weight sum $0$).
+\item Adjoining these $20$ sections $G_{m;\ell}$ strictly expands the rank-$21$ locus: over $\F_{31}$, the arrays $(t, u) \in \{(2, 12), (14, 17)\}$ have $30$-section rank $20$ but $50$-section rank $21$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+All symbolic derivations and finite-field rank checks are verified by \code{verify_section_rank_}\allowbreak\code{and_20_sections.py}. For~(2), $14$ homogeneous linear conditions on $15$ monomials guarantee a nonzero kernel element $G_{m;\ell} \in V$. At site $m$, $G_{m;\ell}$ omits $z_m$ and vanishes at $c_m$, giving weight $\le -1/2$; at each $s \notin \{m, \ell\}$, $\partial_{z_s} G_{m;\ell}$ vanishes to order at least $2$ at $c_s$, so $z_s \partial_{z_s} G_{m;\ell} = O(T \cdot T^{-1}) = O(1)$ (weight $\le 0$); at $\ell$, $\partial_{z_\ell} G_{m;\ell}(c_\ell) = 0$ gives weight $\le +1/2$. The weights sum to $0$, so Lemma~\ref{lem:weight} bounds the norm of $G_{m;\ell}(z^*)$.
+\end{proof}
+
+\subsection{Asymptotic Singleton-Fiber Theorem: Proof of Theorem~\ref{thm:C}(1)}
+
+Even along the rank-$17$ curve $P_4(t, u) = 0$, where all $50$ sections in $V$ span only $17$ dimensions, the $30$ normalized sections still cut out every sufficiently large tube point as a reduced singleton, with no rank-$21$ assumption.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(1)]
+The global $243$-point bound is Proposition~\ref{prop:fiber}. For asymptotic uniqueness, we separate the arithmetic bounds from a purely continuous complex assertion so that no lattice integrality predicate enters real quantifier elimination.
+
+Each normalized section has the form
+\[
+  F_{i;jk}(z) = z_i(z_j - c_{ij})(z_k - c_{ik}) + B_{i;jk}(z_j, z_k)
+\]
+with $B_{i;jk}$ biaffine and vanishing slope in each nondistinguished selected coordinate at its center. All coefficients lie in a bounded-degree number field with logarithmic height $O(s)$, determined by fixed-size linear interpolation systems. Incorporate the tube radius $B \le 2^{O(s)}$ into the chart budget. At the true lattice point $z^*$, write $z_0^* = T + O(2^{O(s)})$ and $z_j^* = c_{0j} + Y_j / \sqrt{T}$ ($1 \le j \le 4$), where $Y_2 = \overline{Y}_1$, $Y_4 = \overline{Y}_3$, and $|Y_j| \le 2^{O(s)}$.
+
+At the displayed embedding, assign $F_{i;jk}$ weight $0$ if $i = 0$, $+1/2$ if $0 \in \{j, k\}$, and $-1/2$ otherwise. By the slope and vanishing conditions, $|F_{i;jk}(z^*)| \le 2^{O(s)} T^{\mathrm{weight}}$, and permuting the real site across Galois conjugates yields weight sum $0$. Clearing a common denominator of size $2^{O(s)}$ and dividing the integer norm lower bound by the remaining upper bounds gives the matching lower bound $|F_{i;jk}(z^*)| \ge 2^{-O(s)} T^{\mathrm{weight}}$ whenever $F_{i;jk}(z^*) \ne 0$.
+
+Fix the chart and a common constant $M = 2^{O(s)}$ dominating all coordinate and two-sided section bounds, and allow \emph{all} complex points $z^*$ obeying these bounds and conjugacies. We first prove that the set of bad heights $T$ (those admitting either a distinct competing point $z' \in S(s)$ or a Jacobian rank defect at $z^*$) is bounded for fixed chart data. Suppose to the contrary that $T \to \infty$ along a bad sequence; pass to a subsequence with $Y \to y$. Expanding the $z_0$-slope of $F_{1;02}$ at the center gives
+\[
+  T^{-1/2} F_{1;02}(z^*) = a Y_1 + b Y_2 + O(T^{-1/2}),
+\]
+and analogously for $F_{3;04}$. The uniform two-sided section bounds and conjugacies force $a y_1 + b y_2 \ne 0$ and $y_j \ne 0$ for all $1 \le j \le 4$.
+
+Suppose distinct competing points $z' \in S(s)$ exist along a subsequence. Passing to a further subsequence, take limits of all five coordinates of $z'$ in the Riemann sphere $\PP^1(\C)$, and let $L \subseteq \{0, \ldots, 4\}$ be the set of indices tending to $\infty$:
+\begin{itemize}
+\item $L \ne \emptyset$, since $|F_{1;02}(z')| = |F_{1;02}(z^*)| \gg T^{1/2} \to \infty$. If $|L| \ge 3$, choose a section on three indices in $L$ with distinguished site $0$ if $0 \in L$ (so its value is $O(1)$ or $O(T^{-1/2})$); dividing by the product of the three coordinates shows the cubic monomial dominates, a contradiction.
+\item If $L = \{p, q\}$ excludes $0$, pick $r \notin \{0, p, q\}$. Dividing $F_{p;qr}$ and $F_{q;pr}$ (both $O(T^{-1/2})$) by $z'_p z'_q$ forces $z'_r \to c_{pr}$ and $z'_r \to c_{qr}$, contradicting distinctness in column $r$. If $L = \{0, q\}$, dividing $F_{0;qr}$ by $z'_0 z'_q$ forces $z'_r \to c_{0r}$ for each $r \notin \{0, q\}$; choosing two such indices $r, r'$ and dividing $F_{q; r r'}$ (which is $O(T^{-1/2})$) by $z'_q$ yields the nonzero limit $(c_{0r} - c_{qr})(c_{0r'} - c_{qr'}) \ne 0$, a contradiction.
+\item If $L = \{q\}$ with $q \ne 0$, then $q$ misses at least one growing section $F_{j; 0k}$ (which depends only on $\{0, j, k\}$), contradicting $|F_{j;0k}(z')| \to \infty$.
+\end{itemize}
+Hence $L = \{0\}$. Set $X_j = z'_j - c_{0j}$ for $1 \le j \le 4$. The neutral equations $F_{0;jk}(z') = O(1)$ give $X_j X_k = O(1/|z'_0|)$, so at most one $X_j$ can have a nonzero limit. If one has a nonzero limit, the other three satisfy $X_j = O(1/|z'_0|)$; for two of those three indices $j, k$, subtracting $B_{0;jk}(c_{0j}, c_{0k})$ from $F_{0;jk}(z') = F_{0;jk}(z^*)$ gives limit $0$ on the competing side versus $y_j y_k \ne 0$ on the true side, a contradiction. Therefore $X_j \to 0$ for all $1 \le j \le 4$.
+
+Choose $r$ with $r^2 = z'_0$ and set $U_j = r X_j$. Then $U_j U_k \to y_j y_k \ne 0$ for all $1 \le j < k \le 4$. For distinct $j, k, l$, we have $U_j^2 = (U_j U_k)(U_j U_l) / (U_k U_l) \to y_j^2$. Fixing the sign of $r$ so that $U_1 \to y_1$, the pairwise products force $U_j \to y_j$ for all $j = 1, \ldots, 4$. The growing equation $F_{1;02}(z') = F_{1;02}(z^*)$ now gives
+\[
+  r(a U_1 + b U_2) + O(1) = \sqrt{T}(a Y_1 + b Y_2) + O(1),
+\]
+whence $r / \sqrt{T} \to 1$.
+
+Introduce $\tau = 1 / \sqrt{T}$ and local holomorphic coordinates $(v, U_1, U_2, U_3, U_4)$ via $z_0 = v^2 / \tau^2$ and $z_j = c_{0j} + \tau U_j / v$ ($1 \le j \le 4$). The true point has $v^* = \sqrt{z_0^* / T} \to 1$ (on the branch near $1$) and $U^* = v^* Y \to y$, and the competing point $(r/\sqrt{T}, U)$ also converges to $(1, y)$. Consider the five-output map
+\[
+  \Psi(v, U, \tau) = \big(\tau F_{1;02},\ F_{0;12},\ F_{0;13},\ F_{0;23},\ F_{0;14}\big).
+\]
+By the slope conditions, $\Psi$ extends holomorphically to $\tau = 0$ near $(1, y, 0)$, where its value is
+\[
+  \Psi_0(v, U) = \big(v(a U_1 + b U_2),\ U_1 U_2 + \gamma_{12},\ U_1 U_3 + \gamma_{13},\ U_2 U_3 + \gamma_{23},\ U_1 U_4 + \gamma_{14}\big)
+\]
+for constants $\gamma_{jk} = B_{0;jk}(c_{0j}, c_{0k})$. Expanding the $5 \times 5$ Jacobian along the $v$-column and then the $U_4$-column (verified symbolically in \code{verify_singleton_fiber_jacobian.py}) gives
+\[
+  \det D_{(v, U)} \Psi_0(1, y) = -2 y_1^2 y_2 y_3 (a y_1 + b y_2) \ne 0.
+\]
+Adjoining $\tau$ as both input and output, the holomorphic inverse function theorem provides a single open neighborhood of $(1, y, 0)$ on which $(v, U, \tau) \mapsto (\Psi(v, U, \tau), \tau)$ is injective with full-rank Jacobian, contradicting both the competing sequence $z' \ne z^*$ and any rank-defect sequence at $z^*$. For $\tau \ne 0$, the coordinate change $(v, U) \mapsto z$ is locally biholomorphic, so the five independent differentials generate the maximal ideal of the local ring of $S(s)$ at $z^*$; by Nakayama's lemma, the local fiber has length $1$, proving both uniqueness and reducedness for all sufficiently large $T$.
+
+Finally, project the bad set onto $t = \sqrt{T} \ge 1$. Expressing real and imaginary parts of all coordinates, the coordinate bounds, conjugacies, two-sided section bounds (with powers $t^{-1}, 1, t$), and the disjunction of either a distinct complex point $z' \in S(s)$ or vanishing of all maximal Jacobian minors at $z^*$—squaring absolute values and clearing positive powers of $t$, with algebraic constants encoded by minimal polynomials and $O(s)$-bit isolating intervals in bounded degree—defines a fixed-format semialgebraic projection with no lattice constraint. By real quantifier elimination~\cite{bpr}, the projection is described by univariate sign conditions of bounded degree and $O(s)$ coefficient bits. Beyond the largest real root of all nonzero polynomials in this description, all truth values are constant; since the bad set is bounded, the Cauchy root bound forces $t \le 2^{O(s)}$ on the bad set, and squaring gives $T \le 2^{Cs}$.
+\end{proof}
+
+\begin{remark}[Algebraic trace recovery on a singleton fiber]
+When the affine fiber $S(s)$ is a single point $\{x^*\}$ (even if nonreduced), the zero-dimensional quotient algebra $A = \Q[x_1, \ldots, x_5] / I$ generated by expanding the thirty equations over a $\Q$-basis of $E$ has support $\{x^*\}$, so the multiplication operator $M_i$ of $x_i$ on $A$ has sole eigenvalue $x_i^*$ and recovers $x_i^* = \Tr_A(M_i) / \dim_\Q(A)$ rationally (checked in \code{verify_singleton_fiber_jacobian.py}, and illustrated on the rank-$17$ locus $(2, 27)$ over $\F_{31}$ in \code{verify_section_rank_and_20_sections.py}).
+\end{remark}
+
+\section{Complexity lower bounds, structural obstructions, and open problems}\label{sec:hardness}
+
+\subsection{Fixed- and variable-dimension \texorpdfstring{$\SF{NP}$}{NP}-hardness and bounded-anchor obstruction}
+
+\begin{proposition}[Fixed-dimension $\SF{NP}$-hardness]\label{prop:fixed-hard}
+For every fixed ambient dimension $d \ge 3$, threshold feasibility for rational cubic integer minimization at recession rank at most five is $\SF{NP}$-hard.
+\end{proposition}
+\begin{proof}
+Wei~\cite{wei} proves $\SF{NP}$-hardness of cubic threshold feasibility over $\Z_{\ge 0}^3$. Adjoining $d - 3$ coordinates constrained by $0 \le h_j \le 0$ preserves recession rank $3 \le 5$.
+\end{proof}
+
+\begin{proposition}[Variable-dimension $\SF{NP}$-hardness at exact recession rank five]\label{prop:np-base}
+In variable ambient dimension, binary threshold feasibility at exact recession rank five is $\SF{NP}$-hard.
+\end{proposition}
+\begin{proof}
+Given a $3$-CNF formula $\phi = \bigwedge_{j=1}^m (\ell_{j,1} \vee \ell_{j,2} \vee \ell_{j,3})$ on $N$ Boolean variables $y_1, \ldots, y_N$, set $P = [0, 1]^N \times \R_{\ge 0}^5$ (exact recession rank $5$, with $2N + 5$ inequalities). Put $\tilde{\ell} = 1 - y_i$ for $\ell = y_i$ and $\tilde{\ell} = y_i$ for $\ell = \neg y_i$, and set
+\[
+  f(y, h) = \sum_{j=1}^m \tilde{\ell}_{j,1}\tilde{\ell}_{j,2}\tilde{\ell}_{j,3} + \sum_{k=1}^5 h_k^3, \qquad t = 0.
+\]
+On $\{0, 1\}^N \times \N^5$, every summand is nonnegative, so $f(y, h) \le 0$ if and only if $h = 0$ and $\phi(y) = 1$. The binary encoding length is $L = O((N + m)\log(N + 2))$.
+\end{proof}
+
+A natural question is whether coupling polynomially many bounded variables $y \in P_0 \cap \Z^{n-5}$ to a single rank-five core $z \in \N^5$ can already encode hard numerical problems such as $\PosSLP$ or $\mathrm{SqrtSum}$~\cite{abkm}. The following structural obstruction explains why such couplings face a severe barrier.
+
+\begin{theorem}[Structural limitation of bounded-anchor rank-five couplings]\label{thm:obstruction}
+Consider any family of rational cubic instances on $P = P_0 \times \R_{\ge 0}^5$, where $P_0 \subset \R^{n-5}$ is a bounded rational polytope and $f(y, z) = C_3(z) + Q_2(y; z) + L_1(y; z) + c_0(y)$ has total degree at most three.
+\begin{enumerate}
+\item If the unbounded core $z$ has effective recession rank at most four (including all boundary signature-$(1,1)$ cubic norm cores), the threshold problem lies unconditionally in $\SF{NP}$ by~\cite{rank4}; hence no polynomial-time reduction from $\PosSLP$ or $\mathrm{SqrtSum}$ to such instances exists unless $\PosSLP \in \SF{NP}$ or $\mathrm{SqrtSum} \in \SF{NP}$.
+\item For a genuinely rank-five core, because $\deg(f) \le 3$, the leading homogeneous cubic $C_3(z)$ is completely independent of $y$. Consequently, every isolated interior node $d$, its coordinate field $K = \Q(d)$ ($\deg K \in \{5, 9\}$), and the transverse Hessian $H_d$ are fixed independently of $y$ and $n$. For each $y \in P_0 \cap \Z^{n-5}$, the stationary shift $a(y)$ is affine-linear in $y$ and the stationary drift $\rho(y)$ is quadratic in $y$ over $K$. Testing $\exists y \in P_0 \cap \Z^{n-5} : \rho(y) < 0$ (unboundedness) and testing feasibility with $\rho(y) > 0$ (which forces $\|z\|_\infty \le 2^{\poly(L)}$) both lie in $\SF{NP}$.
+\item Thus any super-$\SF{NP}$ hardness in $P_0 \times \R_{\ge 0}^5$ is confined to the exact zero-drift locus $\rho(y) = 0$ over a single fixed-degree ($\le 9$) number field $K$, where all $n - 5$ bounded anchor variables cannot store doubly exponential intermediate registers.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) follows immediately from the variable-dimension $\SF{NP}$ membership theorem for recession rank at most four~\cite{rank4}. For~(2), any monomial of degree $3$ in $z$ has degree $0$ in $y$, so $C_3(z)$ is independent of $y$. By Lemma~\ref{lem:node}, every full-span isolated interior node $d$ and its field $K = \Q(d)$ ($\deg K \in \{5, 9\}$) are fixed independently of $y$, as is the nonsingular transverse Hessian $H_d$. By \eqref{eq:stationary}, the stationary minimizer $a(y)$ solves $H_d a(y) + 2A_2(y; d, \cdot) = 0$ (affine-linear in $y$), and the stationary drift $\rho(y) = \frac{1}{2} H_d[a(y), a(y)] + 2A_2(y; d, a(y)) + L_1(y; d)$ is quadratic in $y$ with coefficients in $K$. Guessing $y \in P_0 \cap \Z^{n-5}$ of $\poly(L)$ bits, the sign of $\rho(y) \in K$ is decidable in deterministic $\poly(L)$ time by fixed-degree real algebraic sign evaluation. If $\rho(y) < 0$, the fiber is unbounded below (hence feasible for every threshold $t$); if $\rho(y) > 0$, \eqref{eq:stationary} forces $\|z\|_\infty \le 2^{\poly(L)}$, giving a short $\SF{NP}$ witness. Part~(3) summarizes the remaining zero-drift locus.
+\end{proof}
+
+\subsection{Linear-size safe-prime DDH reduction in fixed dimension}
+
+To obtain a self-contained conditional lower bound with \emph{linear} input blowup $L = O(\log p)$ in fixed ambient dimension $n \in \{3, 5\}$, we reduce the Decisional Diffie--Hellman (DDH) problem over safe primes $p = 2q + 1$ ($q$ prime, $G_q = (\F_p^\times)^2$ the prime-order-$q$ subgroup of quadratic residues) directly to cubic threshold feasibility and exact minimum value, without any floating-point approximation.
+
+\begin{theorem}[Linear-size safe-prime DDH reduction]\label{thm:ddh}
+There is a deterministic polynomial-time reduction mapping any safe-prime DDH instance $(p, g_1, g_2, h_1, h_2)$ with $p = 2q + 1 \ge 83$ ($q$ prime, $g_1, g_2, h_1, h_2 \in G_q$, and $g_1, g_2, g_3 := (g_1 g_2)^{-1}$ distinct modulo $p$) to a rational cubic threshold instance $(P, f, t = 1)$ in ambient dimension $n = 3$ and recession rank $r = 3$ (and, after adding $+ X_3^3 + X_4^3$ on $X_3, X_4 \ge 0$, in $n = r = 5$) with binary input length $L = O(\log p)$ such that
+\begin{align*}
+  (g_1, g_2, h_1, h_2) \text{ is a Diffie--Hellman tuple}
+  &\iff \exists X \in P \cap \Z^n,\ f(X) \le 1 \\
+  &\iff \min_{X \in P \cap \Z^n} f(X) = 1.
+\end{align*}
+Consequently, under the subexponential safe-prime DDH assumption (requiring time $2^{\Omega(\log^{1/3} p)}$), neither one-bit threshold decision nor exact optimum value computation admits a $2^{o(L^{1/3})}$-time algorithm in fixed dimension $n \ge 3$ and recession rank $r \ge 3$.
+\end{theorem}
+\begin{proof}
+Set $g_3 = (g_1 g_2)^{-1} \bmod p$ and $h_3 = (h_1 h_2)^{-1} \bmod p$. Let $s_1, s_2 \in \{0, \ldots, p - 1\}$ satisfy $s_1 \equiv g_1 + g_2 + g_3 \pmod{p}$ and $s_2 \equiv g_1 g_2 + g_1 g_3 + g_2 g_3 \pmod{p}$, and define
+\[
+  A = s_1 + p \in [p, 2p), \qquad B = s_2 + 4p^2 \in [4p^2, 5p^2), \qquad P(T) = T^3 - A T^2 + B T - 1 \in \Z[T].
+\]
+Then $P(T) \equiv (T - g_1)(T - g_2)(T - g_3) \pmod{p}$. Its discriminant satisfies
+\[
+  \Delta(P) = B^2(A^2 - 4B) - 4A^3 + 18AB - 27 < -3B^3 < 0,
+\]
+so $P$ has signature $(1, 1)$: one real root $\theta$ and two complex conjugate roots $\alpha, \bar{\alpha}$. Since $P(0) = -1 < 0$, $P(1) = B - A > 0$, and $P(-1) = -A - B - 2 < 0$, $P$ is irreducible over $\Q$ and $0 < \theta < 1$. Moreover $\theta^{-1} = \theta^2 - A\theta + B > B - A\theta > B - 1$, giving $0 < \theta < 1/(B - 1)$.
+
+Let $\varepsilon > 1$ be the fundamental unit of the order $\Z[\theta]$. Since $\theta^{-1} \in \Z[\theta]^\times$ satisfies $1 < \theta^{-1} < 5p^2$, we have $\theta^{-1} = \varepsilon^r$ for some integer $r \ge 1$. By Smyth's lower bound on nonreciprocal algebraic integers~\cite{smyth}, every unit $\varepsilon > 1$ of a signature-$(1,1)$ cubic field satisfies $\varepsilon > 1.3247$, whence
+\[
+  1 \le r = \frac{\log(\theta^{-1})}{\log \varepsilon} < \frac{\log(5p^2)}{\log(1.3247)} < q \qquad \text{for all } p = 2q + 1 \ge 83,
+\]
+forcing $\gcd(r, q) = 1$.
+
+Solve the invertible $3 \times 3$ Vandermonde system modulo $p$ for $a = (a_0, a_1, a_2) \in \{0, \ldots, p - 1\}^3$ satisfying $a_0 + a_1 g_i + a_2 g_i^2 \equiv h_i \pmod{p}$ ($i = 1, 2, 3$). Define the rational cone
+\[
+  C = \Big\{ (x, y, z) \in \R^3 : |x - Bz| \le \tfrac{1}{2} z,\quad |y + Az| \le \tfrac{1}{2} z \Big\},
+\]
+substitute $x = a_0 + p X_0$, $y = a_1 + p X_1$, $z = a_2 + p X_2$, define $P \subset \R^3$ by $(x, y, z) \in C$, and set $f(X) = \Nm_{\Q(\theta)/\Q}(x + y\theta + z\theta^2)$. Since $A, B, a_i, p$ have $O(\log p)$ bits and no root approximation is performed, $L = O(\log p)$.
+
+We check three properties of $C$:
+\begin{enumerate}
+\item For every $(x, y, z) \in C \setminus \{0\}$, we have $z > 0$, $x \ge (B - \frac{1}{2})z$, $y \ge -(A + \frac{1}{2})z$, and $\theta < 1/(B - 1)$, so $x + y\theta + z\theta^2 > (B - 1)z > 0$. Since $a \not\equiv 0 \pmod{p}$ excludes $(0, 0, 0)$, we have $f(X) \in \Z_{\ge 1}$ throughout $P \cap \Z^3$.
+\item For every $(x, y, z) \in (C \cap \Z^3) \setminus \{0\}$, $z \ge 1$ forces $x + y\theta + z\theta^2 > B - 1 > 1$, so no unit $\varepsilon^E$ with $E \le 0$ lies in $C$.
+\item Since $(T - \alpha)(T - \bar{\alpha}) = P(T)/(T - \theta) = T^2 + (\theta - A)T + \theta^{-1}$, the real axis ray is $d = (\theta^{-1}, \theta - A, 1)$, satisfying $|\theta^{-1} - B| = |\theta^2 - A\theta| < \frac{1}{2p}$ and $|(\theta - A) - (-A)| = \theta < \frac{1}{B - 1}$. As $E \to +\infty$, $\varepsilon^E$ approaches $\R_{>0} d$ to error $O(\varepsilon^{-E/2})$, so every sufficiently large power $\varepsilon^E$ lies in $C$.
+\end{enumerate}
+
+\emph{Equivalence.} If $(g_1, g_2, h_1, h_2)$ is a DH tuple, then $h_i \equiv g_i^k \pmod{p}$ for some $0 \le k < q$ (and hence $h_3 = (h_1 h_2)^{-1} \equiv g_3^k \pmod{p}$). Putting $k' = (q - k) \bmod q$ gives $(\theta^{-1})^{k'} \equiv (g_1^k, g_2^k, g_3^k) = (h_1, h_2, h_3) \pmod{p}$. Multiplying by $(\theta^{-1})^{2qm} \equiv (1, 1, 1) \pmod{p}$ for sufficiently large $m$ yields a unit $u = \varepsilon^{r(k' + 2qm)} \in C \cap (a + p\Z[\theta])$ of norm $1$, so $f(X) = 1$.
+
+Conversely, if $X \in P \cap \Z^3$ satisfies $f(X) \le 1$, then by~(1)--(2), $u = x + y\theta + z\theta^2 = \varepsilon^E$ for some $E \ge 1$, and $u \equiv (h_1, h_2, h_3) \pmod{p}$ in $\Z[\theta]/p\Z[\theta] \cong \F_p^3$. Squaring maps $(\F_p^\times)^3$ into $G_q^3$. Since $(\varepsilon^2)^r = (\theta^{-1})^2 \equiv (g_1^{-2}, g_2^{-2}, g_3^{-2}) \pmod{p}$ and $\gcd(r, q) = 1$, we have $\varepsilon^2 \in \langle (g_1, g_2, g_3) \rangle$ in $G_q^3$, whence $(h_1^2, h_2^2, h_3^2) \equiv (\varepsilon^2)^E \in \langle (g_1, g_2, g_3) \rangle$. Because $q$ is odd, squaring is an automorphism of $G_q^3$, so $(h_1, h_2, h_3) \in \langle (g_1, g_2, g_3) \rangle$, i.e., $(g_1, g_2, h_1, h_2)$ is a DH tuple. Adding $+ X_3^3 + X_4^3$ on $X_3, X_4 \ge 0$ lifts the reduction verbatim to $n = r = 5$. The reduction is verified numerically for $p \in \{83, 107, 167\}$ in \code{verify_ddh_reduction.py}.
+\end{proof}
+
+\subsection{Open problems}
+
+While Theorem~\ref{thm:A} resolves decidability at recession rank five unconditionally and Theorems~\ref{thm:B} and~\ref{thm:C} establish the coordinate-length lower bound and singleton-fiber geometry, several complexity and higher-rank problems remain open:
+\begin{enumerate}
+\item \emph{Exact upper complexity class for variable-dimension threshold feasibility at recession rank five.} Theorem~\ref{thm:C}(1) resolves geometric uniqueness on large translated quintic fibers, eliminating any need for rank-$21$ linear section-span assumptions. However, a completely audited end-to-end arithmetic-circuit and branch-certificate complexity analysis—bounding the circuit sizes of all section evaluations, denominator tests, and boundary slices across every branch, and thereby establishing membership in a concrete level of the counting hierarchy (such as $\SF{NP}^{\PosSLP, \DivSLP} \subseteq \SF{PH}^{\SF{C}_2\SF{P}}$, $\SF{NP}^{\PosSLP}$, or $\SF{NP}$)—remains open. In particular, it is open whether rank-five threshold feasibility lies in $\SF{NP}$ (as at rank four~\cite{rank4}) or strictly requires algebraic-circuit oracles.
+\item \emph{End-to-end single-exponential bit complexity in fixed dimension.} Proposition~\ref{prop:inversion} shows that once a short list of unit descriptions is produced, deterministic fiber inversion runs in $2^{O_n(L)}$ bit operations. Establishing an independently audited, end-to-end deterministic $2^{O_n(L)}$ bit-operation algorithm across all branches of recession rank five (matching the $\Omega(2^{\Omega(L)})$ lower bound of Theorem~\ref{thm:B} for expanded binary output) remains open.
+\item \emph{Doubly exponential witnesses on genuinely interior tubes.} Theorem~\ref{thm:B} achieves $\log_2(1 + \|X\|_\infty) = 2^{\Omega(L_m)}$ via a coupled boundary cubic norm face whose volume integral diverges (Remark~\ref{rem:dichotomy}). Whether an explicit family of genuinely interior rank-five tubes (translated quintic or degree-nine Perazzo, where $\int_1^T t^{-2}\,dt = O(1)$) can force $\log_2(1 + \|X\|_\infty) = 2^{\Omega(L_m)}$ remains open.
+\item \emph{Decidability at recession rank six.} As noted in Section~\ref{sec:intro}, resolving isolated interior rays of full rational span and degree seven, nine, or eleven is the primary obstacle to extending Theorem~\ref{thm:A} beyond recession rank five.
+\end{enumerate}
+
+\section{Reproducible computational certificates}\label{sec:scripts}
+
+Every concrete identity, rank computation, witness length, Jacobian determinant, and hardness reduction invoked in Sections~\ref{sec:witness}--\ref{sec:hardness} is verified by five self-contained Python scripts in the accompanying \code{scripts/} directory:
+\begin{itemize}
+\item \code{verify_witness_family.py}: Verifies $\varepsilon^3 = 1 + 3(6 + 5\theta + 4\theta^2)$, $\ord_{3^m}(\varepsilon) = 3^m$ for $m = 1, \ldots, 6$, irreducibility of the coupled leading cubic $C_m$, and exact minimal witness bit lengths ($2, 11, 45, 148$ bits for $m = 1, 2, 3, 4$) matching Theorem~\ref{thm:B}.
+\item \code{check_rank_five_section_span.py}: Verifies that the $30$ normalized sections and $1$ for the translated pure quintic $c_{ij} = \zeta^{i-j}/5$ satisfy all five slope identities and have exact rank $21$ over $\F_{101}$ ($\zeta \mapsto 95$).
+\item \code{verify_section_rank_and_20_sections.py}: Symbolically derives the characteristic-zero degree-$4$ rank-$17$ curve $P_4(t, u) = 0$, verifies rank-$20 \to 21$ lifting by the $20$ four-variable sections $G_{m;\ell}$ at $(2, 12)$ and $(14, 17)$ over $\F_{31}$, and confirms singleton Gr\"obner-basis fibers on the rank-$17$ locus $(2, 27)$ over $\F_{31}$ (Proposition~\ref{prop:rank-drop}).
+\item \code{verify_singleton_fiber_jacobian.py}: Symbolically verifies the $5 \times 5$ Jacobian determinant $\det D\Psi_0 = -2 Y_1^2 Y_2 Y_3 (a Y_1 + b Y_2)$, the pairwise-product square-recovery identities, and trace recovery $\Tr_A(M_i)/\dim(A)$ on a nonreduced singleton algebra (Theorem~\ref{thm:C}(1)).
+\item \code{verify_ddh_reduction.py}: Verifies $\Delta(P) < 0$, irreducibility, $r_{\mathrm{bound}} < q$, cone membership of $\theta^{-k}$ in $C$, unit norms, and YES/NO DDH equivalence for safe primes $p \in \{83, 107, 167\}$ (Theorem~\ref{thm:ddh}).
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{abkm} E.~Allender, P.~B\"urgisser, J.~Kjeldgaard-Pedersen, and P.~B.~Miltersen, On the complexity of numerical analysis, \emph{SIAM J. Comput.} \textbf{38} (2009), 1987--2006.
+\bibitem{adh} C.~Ari, A.~Del Pia, and R.~Hildebrand, Cubic integer programming: unboundedness and the size of optimal solutions, arXiv:2612.15838, 2026.
+\bibitem{ah} C.~Ari and R.~Hildebrand, Hidden convexity via symmetric displacement covers: mixed-integer quadratic programming and integer cubic programming in fixed dimension, arXiv:2609.18266, 2026.
+\bibitem{bw} A.~Baker and G.~W\"ustholz, Logarithmic forms and group varieties, \emph{J. Reine Angew. Math.} \textbf{442} (1993), 19--62.
+\bibitem{bpr} S.~Basu, R.~Pollack, and M.-F.~Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\bibitem{ddm} A.~Del Pia, S.~S.~Dey, and M.~Molinaro, Mixed-integer quadratic programming is in NP, \emph{Math. Program.} \textbf{162} (2017), 225--240.
+\bibitem{dp} A.~Del Pia, A geometric characterization of unbounded integer cubic optimization problems via thin rays, arXiv:2511.02983, revised 2026.
+\bibitem{dhwz} A.~Del Pia, R.~Hildebrand, R.~Weismantel, and K.~Zemmer, Minimizing cubic and homogeneous polynomials over integers in the plane, \emph{Math. Oper. Res.} \textbf{41} (2016), 511--530.
+\bibitem{rank4} J.~Gray and N.~Etz, Cubic integer minimization in recession rank four is in NP, 2026.
+\bibitem{hol-baker} J.~Harrison et al., Formalization of Baker's theorem in HOL Light, \url{https://github.com/jrh13/hol-light/tree/1a0c0e6/Baker}.
+\bibitem{jeroslow} R.~G.~Jeroslow, There cannot be any algorithm for integer programming with quadratic constraints, \emph{Oper. Res.} \textbf{21} (1973), 221--224.
+\bibitem{kp} L.~Khachiyan and L.~Porkolab, Integer optimization on convex semialgebraic sets, \emph{Discrete Comput. Geom.} \textbf{23} (2000), 207--224.
+\bibitem{lenstra} H.~W.~Lenstra, Jr., Integer programming with a fixed number of variables, \emph{Math. Oper. Res.} \textbf{8} (1983), 538--548.
+\bibitem{matiyasevich} Yu.~V.~Matiyasevich, Enumerable sets are Diophantine, \emph{Soviet Math. Dokl.} \textbf{11} (1970), 354--358.
+\bibitem{matveev} E.~M.~Matveev, An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers.~II, \emph{Izv. Math.} \textbf{64} (2000), 1217--1269.
+\bibitem{rm-baker} RiemannMasullo Project, Lean formalization of Baker's theorem, \url{https://github.com/mccorvie/riemann-masullo/tree/92d03a684e51c46cbe466ba47d71c1f8c3b335ac}.
+\bibitem{sb} N.~I.~Shepherd-Barron, The Hasse principle for 9-nodal cubic threefolds, arXiv:1210.5178, revised 2024.
+\bibitem{smyth} C.~J.~Smyth, On the product of the conjugates outside the unit circle of an algebraic integer, \emph{Bull. London Math. Soc.} \textbf{3} (1971), 169--175.
+\bibitem{wei} L.~Wei, Cubic optimization over three nonnegative integers is NP-hard, arXiv:2611.07269, 2026.
+\bibitem{wei-iqp} L.~Wei, Integer quadratic programming in fixed dimension is polynomial-time solvable, Optimization Online, 2026.
+\end{thebibliography}
+
+\end{document}

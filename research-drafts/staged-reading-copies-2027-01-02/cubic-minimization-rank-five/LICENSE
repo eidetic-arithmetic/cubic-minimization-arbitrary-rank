@@ -1,0 +1,47 @@
+Dual Licensing Notice
+=====================
+
+1. Code, Lean Formalization, and Verification Scripts (MIT License)
+-------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Jason Gray and Nick Etz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Paper Manuscript and PDF (CC BY 4.0)
+---------------------------------------
+
+The monograph under `papers/cubic-minimization-rank-five/` (LaTeX source and
+compiled PDF) is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+3. Third-Party Licenses (Baker's Theorem Formalization Port)
+------------------------------------------------------------
+
+The Baker's theorem modules inside `Lean/Canonical-Cubic-Lean-Workspace.zip`
+adapt the Lean formalization of Baker's theorem from the RiemannMasullo project
+(Apache License 2.0), which itself ports the HOL Light formalization of Baker's
+theorem by John Harrison and collaborators. Both original license texts and the
+attribution notice are preserved in:
+  - `Lean/Baker-Port-Attribution.md`
+  - `Lean/Baker-Port-Apache-2.0.txt`
+  - `Lean/Baker-Port-HOL-Light-License.txt`

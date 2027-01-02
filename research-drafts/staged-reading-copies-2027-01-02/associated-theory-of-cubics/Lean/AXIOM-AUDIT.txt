@@ -1,0 +1,73 @@
+'AssociatedTheoryOfCubics.CubicRingCotangent.disc_scale' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.CubicRingCotangent.hess_scale' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.CubicRingCotangent.hess_disc_syzygy' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.CubicRingCotangent.quantization_minors_eq_hessian' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.CubicRingCotangent.derivative_mul_matrix_det' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.CubicRingCotangent.derivative_adjugate_first_col' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.CubicRingCotangent.two_adic_block_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.CubicRingCotangent.witnessD23_same_disc_and_monogenic' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.CubicRingCotangent.witnessD23_non_monogenic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.deriv_matrix_det_eq_neg_disc' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.shift_one_preserves_disc' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.disc_49_adjacent_clock' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.UnitClocks.disc_697_adjacent_clock' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.UnitClocks.no_ordinary_triple_mod_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.no_ordinary_triple_mod_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.no_ordinary_triple_mod_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.no_ordinary_triple_mod_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.ordinary_triple_mod_5' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.ordinary_triple_mod_11' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.UnitClocks.obstructed_modulus_eq_546' does not depend on any axioms
+'AssociatedTheoryOfCubics.UnitClocks.delian_four_clocks_disc' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.DelianAction.unitShift_inv_left' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.DelianAction.unitShift_inv_right' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.DelianAction.delianNorm_unitShift' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.DelianAction.delianNorm_mod_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssociatedTheoryOfCubics.DelianAction.weightW_unitShift' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.DelianAction.supporting_plane_identities' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.DelianAction.eight_minimal_reduced_atoms' depends on axioms: [propext]
+'AssociatedTheoryOfCubics.AnalyticAndPhases.cube_trick_factorization' depends on axioms: [propext, Quot.sound]
+'AssociatedTheoryOfCubics.AnalyticAndPhases.cubic_unit_norm_trace_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.AnalyticAndPhases.binary_cubic_balanced_mod_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.AnalyticAndPhases.binary_cubic_balanced_mod_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.AnalyticAndPhases.binary_cubic_balanced_mod_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.AnalyticAndPhases.vieta_mod_two_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.AnalyticAndPhases.vieta_balanced_mod_2_r3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.BornGatesAndStabilizer.quartic_strip_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.BornGatesAndStabilizer.dual_cubic_discriminant_identity' depends on axioms: [propext,
+ Quot.sound]
+'AssociatedTheoryOfCubics.BornGatesAndStabilizer.dual_cubic_witness_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.BornGatesAndStabilizer.quaternion_spin_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AssociatedTheoryOfCubics.BornGatesAndStabilizer.canonical_three_output_gate_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

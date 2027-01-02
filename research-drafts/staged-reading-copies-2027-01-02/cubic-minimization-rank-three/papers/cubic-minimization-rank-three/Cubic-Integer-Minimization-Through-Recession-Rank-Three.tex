@@ -1,0 +1,633 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.0in,bottom=1.0in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,fancyhdr,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Computing Cubic Integer Minima on Polyhedra of Recession Rank at Most Three},
+  pdfauthor={Jason Gray and Nick Etz},
+  pdfsubject={Exact minimization of rational cubic polynomials on lattice points of rational polyhedra of recession rank at most three}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Computing Cubic Integer Minima Through Recession Rank Three}
+\fancyhead[R]{\small Jason Gray and Nick Etz}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheorem*{theoremA}{Theorem A (Exact Cubic Integer Minimization Through Recession Rank Three)}
+\newtheorem*{corollaryB}{Corollary B (Decidability of Strict Positivity)}
+\newtheorem*{theoremC}{Theorem C (Field Recovery at an Irrational Singular Ray)}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cO}{\mathcal{O}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\rec}{rec}
+\DeclareMathOperator{\spanop}{span}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\linespread{1.02}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begingroup
+\renewcommand{\thefootnote}{*}
+\begin{center}
+{\LARGE\bfseries Computing Cubic Integer Minima on Polyhedra\\[4pt]of Recession Rank at Most Three\par}
+\vspace{8pt}
+{\large Jason Gray and Nick Etz}\footnote{Assisted by OpenAI Astra and Anthropic Claude.}\par
+\vspace{4pt}
+{\small December 2026}
+\end{center}
+\endgroup
+
+\begin{abstract}
+Let $P \subseteq \R^n$ be a rational polyhedron whose recession cone spans a subspace of dimension at most three, and let $f \in \Q[X_1,\ldots,X_n]$ be a rational polynomial of total degree at most three. We give an unconditional algorithm that decides whether $P \cap \Z^n$ is empty, whether $f$ is unbounded below on $P \cap \Z^n$, or whether $f$ attains a global minimum on $P \cap \Z^n$, and in the third case returns an attaining lattice point in the original coordinates. In particular, strict positivity of a rational cubic polynomial on $P \cap \Z^n$ is decidable in arbitrary ambient dimension $n$. The decisive obstruction occurs on a three-dimensional recession orthant when the leading cubic form has an interior singular ray whose coordinates are rationally independent. We show that these coordinates form a rational basis of a non-totally-real cubic number field, that the leading form is a nonzero rational multiple of its field norm in rational trace coordinates, and that multiplication by a congruence-preserving norm-one unit from Dirichlet's unit theorem descends every lattice point into a finite union of polyhedra on which the cubic form is strictly positive in all recession directions. The complete algorithm, its lower-rank planar base case, the field-recovery theorem, and the strict-positivity corollary are formally verified in Lean~4.19.0 without custom axioms.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Integer polynomial optimization exhibits a sharp decidability boundary at degree three. If quadratic constraints are allowed, integer feasibility is already undecidable by Jeroslow~\cite{Jeroslow1973}. With linear constraints alone, degree four is undecidable even without constraints: a system of quadratic Diophantine equations $g_1(x) = \cdots = g_s(x) = 0$ has an integer solution if and only if the degree-four polynomial $\sum_{j=1}^s g_j(x)^2$ attains minimum zero, which is undecidable by Matiyasevich's negative resolution of Hilbert's tenth problem~\cite{Matiyasevich1970}. By contrast, linear integer programming in fixed dimension is solvable in polynomial time by Lenstra~\cite{Lenstra1983}, convex polynomial integer optimization in fixed dimension is solvable in polynomial time by Khachiyan and Porkolab~\cite{KhachiyanPorkolab2000} (see also De Loera, Hemmecke, K\"oppe, and Weismantel~\cite{DHKW2006}), and indefinite quadratic integer minimization on rational polyhedra is decidable and lies in $\mathsf{NP}$ in arbitrary dimension by Del Pia, Dey, and Molinaro~\cite{DDM2017}. Over the reals, every quadratic or cubic polynomial bounded below on a polyhedron attains its infimum~\cite{FrankWolfe1956,ABS1982,Klatte1992}. Over the integers in degree three, Wei~\cite{Wei2019} proved $\mathsf{NP}$-hardness already on $\N^3$, while Del Pia, Hildebrand, Weismantel, and Zemmer~\cite{DHWZ2016} established decidability in dimension two.
+
+In this paper we resolve exact rational cubic minimization over $P \cap \Z^n$ in arbitrary ambient dimension $n$ whenever the unbounded directions of the rational polyhedron $P$ span at most three dimensions. Formally, let $P = \{x \in \R^n : A x \le b\}$ with $A \in \Q^{m \times n}$ and $b \in \Q^m$. Its \emph{recession cone} is
+\[
+ \rec(P) = \{v \in \R^n : A v \le 0\},
+\]
+and its \emph{recession rank} is $\dim_{\R} \spanop_{\R}(\rec(P))$. Whenever $P$ is nonempty, $\rec(P)$ consists precisely of the directions $v \in \R^n$ such that $x + t v \in P$ for every $x \in P$ and every $t \ge 0$. Notice that bounded coordinates of $P$ contribute nothing to the recession rank, so $P$ can live in arbitrarily high ambient dimension $n$ while having recession rank at most three. After clearing denominators of $f \in \Q[X_1,\ldots,X_n]$, the values $f(x)$ for $x \in P \cap \Z^n$ lie in a discrete grid $\frac{1}{D}\Z$ ($D \in \Z_{>0}$); hence any nonempty set of lattice values that is bounded below attains a least element. The challenge is algorithmic recognition: even when the minimum is attained, the set of minimizers can be infinite and escape to infinity along an irrational ray (Example~\ref{ex:norm}).
+
+\begin{theoremA}
+Let $P = \{x \in \R^n : A x \le b\} \subseteq \R^n$ be a rational polyhedron of recession rank at most three, and let $f \in \Q[X_1,\ldots,X_n]$ have total degree at most three. There is an explicit computable algorithm that, given the rational inequalities $(A, b)$ and the rational coefficients of $f$, decides whether
+\begin{enumerate}
+ \item $P \cap \Z^n = \emptyset$,
+ \item $f$ is unbounded below on $P \cap \Z^n$, or
+ \item $f$ attains a global minimum on $P \cap \Z^n$,
+\end{enumerate}
+and in the third case returns a lattice point $x_* \in P \cap \Z^n$ in the original coordinates such that $f(x_*) \le f(y)$ for all $y \in P \cap \Z^n$.
+\end{theoremA}
+
+\begin{corollaryB}
+For every $n \ge 1$, every rational polyhedron $P \subseteq \R^n$ of recession rank at most three, and every rational polynomial $f \in \Q[X_1,\ldots,X_n]$ of total degree at most three, it is decidable whether $f(x) > 0$ for all $x \in P \cap \Z^n$.
+\end{corollaryB}
+
+Indeed, strict positivity holds vacuously when $P \cap \Z^n = \emptyset$, fails when $f$ is unbounded below on $P \cap \Z^n$, and otherwise holds if and only if $f(x_*) > 0$ at the returned minimizer $x_*$.
+
+The algebraic heart of Theorem~A is a structural characterization of the unique non-classical obstruction in three recession directions: a nonnegative rational ternary cubic form possessing an interior singular ray whose coordinates are $\Q$-linearly independent.
+
+\begin{theoremC}
+Let $C \in \Q[X_1,X_2,X_3]$ be a homogeneous cubic form that is nonnegative on the closed orthant $\R_{\ge 0}^3$, and let $d = (1,\alpha,\beta) \in \R_{>0}^3$ be a singular zero of $C$, meaning $C(d) = 0$ and $\nabla C(d) = 0$. Suppose that $1, \alpha, \beta$ are linearly independent over $\Q$ and that the first-polar map $v \mapsto D_v C$ is injective over $\Q$. Then:
+\begin{enumerate}
+ \item $K = \Q + \Q\alpha + \Q\beta \subseteq \R$ is a cubic number field of degree $[K : \Q] = 3$;
+ \item under the rational linear isomorphism $\Phi : K \xrightarrow{\sim} \Q^3$ given by $\Phi(z) = (\Tr_{K/\Q}(z b_j))_{j=1}^3$ for $(b_1, b_2, b_3) = (1, \alpha, \beta)$, one has
+ \[
+  C(\Phi(z)) = \kappa\,\Nm_{K/\Q}(z) \qquad \text{for all } z \in K,
+ \]
+ where $\kappa = C(\Phi(1)) \in \Q \setminus \{0\}$;
+ \item $K$ has signature $(1,1)$, that is, one real place and one pair of conjugate nonreal complex places; and
+ \item on $\R_{\ge 0}^3 \setminus \{0\}$, the zeros of $C$ are precisely the positive scalar multiples $\{t d : t > 0\}$.
+\end{enumerate}
+\end{theoremC}
+
+\paragraph{Relation to the series and lower-rank base cases.}
+In the cell-cover reduction of Section~\ref{sec:reduce}, cells of dimension $k \le 2$ reduce to cubic integer minimization on $\N^k$. The planar case $k \le 2$ is solved classically by Del Pia, Hildebrand, Weismantel, and Zemmer~\cite{DHWZ2016}, and is also proved directly and self-containedly in our accompanying Lean formalization (Section~\ref{sec:lean}), so that Theorem~A is completely self-contained both mathematically and formally. Theorem~A serves as the lower-dimensional engine for the companion papers extending exact cubic integer minimization to recession rank four (with $\mathsf{NP}$-completeness of the threshold problem)~\cite{GrayEtzRankFour} and to arbitrary recession rank~\cite{GrayEtzArbitraryRank}.
+
+\section{Ideas of the proof and worked examples}\label{sec:ideas}
+
+The proof of Theorem~A decomposes into four conceptual stages, each driven by a classical mechanism and a targeted departure where standard tools alone stop short:
+
+\begin{enumerate}
+ \item \textbf{Monoid cell cover and ternary copositivity (Section~\ref{sec:reduce}).} By recursively slicing along integral recession vectors, we cover $P \cap \Z^n$ by finitely many affine monoid cells $a + \N v_1 + \cdots + \N v_k$ with $k \le 3$ and $v_1,\ldots,v_k \in \Z^n$ linearly independent. Cells with $k \le 2$ are decided directly (by the binary solver or~\cite{DHWZ2016}), reducing the problem to minimizing $g = C + Q + L + c$ on $\N^3$, where $C, Q, L$ are homogeneous of degrees three, two, and one. If $C$ takes a negative value on $\R_{\ge 0}^3$, continuity yields a negative rational ray and hence unboundedness below. Deciding whether $C \ge 0$ on $\R_{\ge 0}^3$ is reduced to a finite rational grid test by projecting onto the one-parameter family of fibers $((1-r)w, rw, 1-w)$ and separating the roots of the resulting square-free comparison polynomial $R(r)$ via Bézout's identity $A_0 R + B_0 R' = 1$ and Rolle's theorem.
+
+ \item \textbf{Regular translation and rational-direction descent (Section~\ref{sec:rational}).} Normalize directions on $F = \{d \in \R_{\ge 0}^3 : \|d\|_\infty = 1\}$. Any direction $d \in F$ with $C(d) = 0$ is a local minimum of $C$ on $\R_{\ge 0}^3$, so its inward coordinate derivatives are nonnegative. Only \emph{critical directions} satisfying
+ \begin{equation}\label{eq:critical}
+  C(d) = 0, \qquad \nabla C(d) = 0, \qquad Q(d) \le 0
+ \end{equation}
+ obstruct coercive growth. When no direction satisfies~\eqref{eq:critical}, translating by $B(1,1,1)$ turns $Q_B = Q + B D_{(1,1,1)} C$ positive on all leading zeros; compactness yields an explicit rational grid bound $MC + s Q_B \ge \eta > 0$ on $F$, bounding the sublevel set to a finite box while finitely many binary slices handle coordinates below $B$. When a critical direction has a nontrivial rational linear relation among its coordinates, an algebraic multiplicity argument (a nonnegative binary cubic cannot have an irrational repeated root) produces a nonzero integral witness $v \in \N^3$ satisfying~\eqref{eq:critical}, which either certifies unboundedness ($Q(v) < 0$) or makes $t \mapsto g(x + tv)$ affine ($Q(v) = 0$) and reduces the problem to binary minimization on coordinate strips. Similarly, a nontrivial rational radical ($D_v C \equiv 0$) makes $g(x + v) - g(x)$ affine and reduces the problem to strips and a rank-at-most-two slab.
+
+ \item \textbf{Field recovery at an irrational singular ray (Section~\ref{sec:field}).} When a critical direction $d$ survives both rational descents, its coordinates are $\Q$-linearly independent (hence strictly positive) and $v \mapsto D_v C$ is injective over $\Q$. Theorem~C recovers a cubic field $K$ of signature $(1,1)$ directly from the six-dimensional linear isomorphism $(v, w) \mapsto D_v C + X_1(w \cdot X)$ on ternary quadratic forms, identifying $C$ with a nonzero scalar multiple of $\Nm_{K/\Q}$ in rational trace coordinates and showing that the ray through $d$ is the unique zero ray of $C$ in $\R_{\ge 0}^3 \setminus \{0\}$.
+
+ \item \textbf{Unit descent and sound certificates (Section~\ref{sec:unit}).} In the cubic-field case, if $Q(d) > 0$ the regular translation bound applies; if $Q(d) < 0$, lattice rounding along $td$ gives unboundedness (and can be certified soundly by pairing a grid for $MC - sQ > 0$ with an affine escape witness for $C - s$). If $Q(d) = 0$, the quadric isomorphism writes $Q = D_p C$ for a unique rational vector $p$, reducing $g$ to a translated norm plus a linear term: $g(x) = C(x + p) + \ell(x) + b_0$. By Dirichlet's unit theorem~\cite{Dirichlet1846}, $K$ has unit rank $1 + 1 - 1 = 1$, supplying a norm-one unit whose real embedding $a$ satisfies $0 < a < 1$. Passing to a congruence power modulo a full sublattice $m \cO_K$ preserves the translated lattice coset and induces an integral affine automorphism $U(x) = Bx + q$ preserving $C(x + p)$ with $Bd = a d$. When $\ell(d) \ge 0$, iterating $U$ descends every orthant point (without increasing $g$ and while strictly decreasing the coordinate sum $s(x)$) into four or five rational polyhedra whose recession cones all miss the unique zero ray $\R_{>0} d$, making $C$ strictly positive on their recession cones and bounding the search finitely. When $\ell(d) < 0$, a sufficiently high power of the inverse unit $D = B^{-1}$ contracts the complex conjugate directions and expands along $d$, mapping a shifted orthant $[H,\infty)^3$ into itself while strictly decreasing $\ell$, which certifies unboundedness. Crucially, the field and its units enter only the proof of termination: the algorithm itself searches over rational directions, integral affine maps, translates, and rational grids, checking all polynomial identities and grid bounds by exact rational arithmetic.
+\end{enumerate}
+
+We illustrate every stage on three concrete worked examples, all verified in exact rational arithmetic (see Section~\ref{sec:lean}).
+
+\begin{example}[Unbounded minimizer orbit, field recovery, and inverse-unit descent]\label{ex:norm}
+Let $\theta = \sqrt[3]{2}$ and $K = \Q(\theta)$. The homogeneous cubic
+\[
+ N(x, y, z) = x^3 + 2y^3 + 4z^3 - 6xyz
+\]
+is the field norm $\Nm_{K/\Q}(x + \theta y + \theta^2 z)$. Writing $\omega = -\tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i$, it factors over $\C$ as
+\[
+ N(x, y, z) = (x + \theta y + \theta^2 z)\,\bigl|x + \omega\theta y + \omega^2\theta^2 z\bigr|^2.
+\]
+Consider minimizing $N$ on the lattice points of $P = \{(x,y,z) \in \R^3 : x, y, z \ge 0,\; x + y + z \ge 1\}$. On $P \cap \Z^3$, the real factor $x + \theta y + \theta^2 z$ is strictly positive, and the complex factor vanishes only when $x = \theta y = \theta^2 z$, which has no nonzero integer solution because $1, \theta, \theta^2$ are $\Q$-linearly independent. Thus $N(x,y,z) \in \Z_{\ge 1}$ throughout $P \cap \Z^3$. At $(1,1,1)$ we have $N(1,1,1) = 1$, so the minimum is $1$.
+
+Multiplication by the norm-one unit $u = 1 + \theta + \theta^2$ in the basis $(1, \theta, \theta^2)$ acts by the unimodular matrix
+\[
+ D = \begin{pmatrix} 1 & 2 & 2 \\ 1 & 1 & 2 \\ 1 & 1 & 1 \end{pmatrix}, \qquad \det D = 1.
+\]
+Iterating $D$ from $(1,1,1)$ produces an infinite orbit of minimizers
+\[
+ (1,1,1) \longmapsto (5,4,3) \longmapsto (19,15,12) \longmapsto (73,58,46) \longmapsto (281,223,177) \longmapsto \cdots,
+\]
+with every coordinate tending to $+\infty$ while $N = 1$ throughout. Along this orbit, the real conjugate $x + \theta y + \theta^2 z$ tends to $+\infty$, whereas the squared modulus $|x + \omega\theta y + \omega^2\theta^2 z|^2 = (x + \theta y + \theta^2 z)^{-1}$ tends to $0$ as the points hug the irrational singular ray $d = (1, \theta^{-1}, \theta^{-2})$.
+
+In the monomial basis $(x^2, xy, xz, y^2, yz, z^2)$ of ternary quadratic forms, the six-dimensional rational map $(v, w) \mapsto D_v N + x(w_1 x + w_2 y + w_3 z)$ of Lemma~\ref{lem:quadrics} has matrix
+\[
+ \begin{pmatrix}
+  3 & 0 & 0 & 1 & 0 & 0 \\
+  0 & 0 & -6 & 0 & 1 & 0 \\
+  0 & -6 & 0 & 0 & 0 & 1 \\
+  0 & 6 & 0 & 0 & 0 & 0 \\
+  -6 & 0 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 12 & 0 & 0 & 0
+ \end{pmatrix},
+\]
+whose exact determinant is $-432 \neq 0$, confirming invertibility.
+
+For the descent of Section~\ref{sec:unit}, the inverse unit $u^{-1} = \theta - 1$ has real value $a = \theta - 1 \approx 0.25992 \in (0,1)$ and acts by
+\[
+ B = D^{-1} = \begin{pmatrix} -1 & 0 & 2 \\ 1 & -1 & 0 \\ 0 & 1 & -1 \end{pmatrix}, \qquad B d = (\theta - 1) d.
+\]
+Iterating $B$ pulls $(19,15,12)$ back through $(5,4,3)$ and $(1,1,1)$ to $(1,0,0)$, after which $B(1,0,0) = (-1,1,0)$ exits the orthant. Thus $(1,0,0)$ lies in the first boundary polyhedron $(Bx)_1 = -x + 2z \le -1$, whose recession cone misses $d$ because $(Bd)_1 = (\theta - 1) > 0$.
+\end{example}
+
+\begin{example}[Positive and negative linear perturbations of the norm]\label{ex:perturbed}
+Retain $N$, $D$, and $B$ from Example~\ref{ex:norm}.
+\begin{enumerate}
+ \item Let $g_+(x,y,z) = N(x,y,z) + x + 2y + 3z$ on $P = \{x, y, z \ge 0,\; x + y + z \ge 1\}$. Here $\ell(x,y,z) = x + 2y + 3z$ satisfies $\ell(d) = 1 + 2\theta^{-1} + 3\theta^{-2} > 0$, so the five-piece descent of Proposition~\ref{prop:unit-descent} applies. Along the inverse-unit chain $(19,15,12) \to (5,4,3) \to (1,1,1) \to (1,0,0)$, the norm stays $1$ while $g_+$ drops strictly through $86 \to 23 \to 7 \to 2$, attaining its unique global minimum $2$ at $(1,0,0)$ inside the boundary piece $(Bx)_1 \le -1$.
+ \item Let $g_-(x,y,z) = N(x,y,z) - (x + y + z)$ on $\N^3$. Here $\ell(d) = -(1 + \theta^{-1} + \theta^{-2}) < 0$. Already at $k = 1$, every entry of $D$ is strictly positive and the linear drop $\ell(Dx) - \ell(x) = -(2x + 3y + 4z)$ has all negative coefficients. Iterating $D$ from $(1,1,1)$ produces $g_-(u_k) = -2, -11, -45, -176, -680, \ldots \to -\infty$, certifying unboundedness below.
+\end{enumerate}
+\end{example}
+
+\begin{example}[One-parameter sign projection and root-separation mesh]\label{ex:projection}
+Consider $h(x,y,z) = (x + y)(x - y)^2 - xyz = x^3 - x^2 y - x y^2 + y^3 - xyz$ on $\N^3$. Substituting the normalized fiber parametrization $x = (1 - r)w$, $y = r w$, $z = 1 - w$ ($0 \le r \le 1$, $0 \le w \le 1$) of Section~\ref{sec:reduce} gives
+\[
+ h((1-r)w, rw, 1-w) = w^2\bigl((1 - 3r + 3r^2)w - r(1-r)\bigr).
+\]
+Since $1 - 3r + 3r^2 = 3(r - \tfrac{1}{2})^2 + \tfrac{1}{4} > 0$, this univariate cubic is nonnegative on $w \in [0,1]$ at the endpoints $r = 0$ and $r = 1$ (where it equals $w^3$), but becomes strictly negative at $r = \tfrac{1}{2}$, where $h(\tfrac{1}{4}, \tfrac{1}{4}, \tfrac{1}{2}) = -\tfrac{1}{32} < 0$. Correspondingly, along the integral diagonal $(t, t, t)$ we have $h(t, t, t) = -t^3 \to -\infty$. For the square-free comparison factor $R(r) = r(1-r)$, Bézout's identity $A_0 R + B_0 R' = 1$ holds with $A_0 = 4$ and $B_0 = 2r - 1$, giving $M(B_0) = 3$, $M(R'') = 2$, and mesh denominator $1 + \lceil 6 \rceil = 7$, whose step $\tfrac{1}{7}$ cleanly separates the roots $0$ and $1$ and samples the interior sign change.
+\end{example}
+
+\section{Field recovery at a singular ray}\label{sec:field}
+
+In Example~\ref{ex:norm}, the cubic field $K = \Q(\sqrt[3]{2})$ was given in advance and its norm supplied the cubic form. We now prove Theorem~C, which reverses this direction and recovers both the field structure and the norm representation purely from the existence of an irrational singular ray of a copositive rational ternary cubic form.
+
+Let $V_2(\Q)$ denote the six-dimensional $\Q$-vector space of homogeneous ternary quadratic forms in $X = (X_1, X_2, X_3)$. For a ternary cubic form $C \in \Q[X_1, X_2, X_3]$ and $v \in \Q^3$, write $D_v C = \sum_{j=1}^3 v_j \frac{\partial C}{\partial X_j} \in V_2(\Q)$ for the directional derivative (first polar).
+
+\begin{lemma}[Six-dimensional quadric isomorphism]\label{lem:quadrics}
+Let $C \in \Q[X_1, X_2, X_3]$ be a ternary cubic form, and let $d = (1, \alpha, \beta) \in \R^3$ satisfy $\nabla C(d) = 0$. Suppose that $1, \alpha, \beta$ are linearly independent over $\Q$ and that the linear map $v \mapsto D_v C$ from $\Q^3$ to $V_2(\Q)$ is injective. Then the rational linear map
+\begin{equation}\label{eq:quadrics}
+ \Psi : \Q^3 \oplus \Q^3 \longrightarrow V_2(\Q), \qquad (v, w) \longmapsto D_v C + X_1 (w \cdot X)
+\end{equation}
+is an isomorphism of six-dimensional $\Q$-vector spaces.
+\end{lemma}
+
+\begin{proof}
+Suppose $\Psi(v, w) = 0$ for some $(v, w) \in \Q^3 \oplus \Q^3$. Evaluating the quadratic form $D_v C + X_1 (w \cdot X)$ at $d = (1, \alpha, \beta)$ and using $\nabla C(d) = 0$ (hence $(D_v C)(d) = 0$) and $d_1 = 1$, we obtain
+\[
+ 0 = (D_v C)(d) + 1 \cdot (w \cdot d) = w_1 + w_2 \alpha + w_3 \beta.
+\]
+Since $1, \alpha, \beta$ are linearly independent over $\Q$, this forces $w = 0$. Hence $D_v C = 0$, and injectivity of $v \mapsto D_v C$ forces $v = 0$. Thus $\Psi$ is an injective linear map between two six-dimensional $\Q$-vector spaces, and is therefore an isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem C]
+Put $K = \Q + \Q\alpha + \Q\beta \subseteq \R$, and write $(b_1, b_2, b_3) = (1, \alpha, \beta)$.
+
+\emph{(1) Field structure.} By Lemma~\ref{lem:quadrics}, every rational quadratic form $q \in V_2(\Q)$ can be written as $q = D_v C + X_1(w \cdot X)$ for some $v, w \in \Q^3$. Evaluating at $d$ gives
+\[
+ q(d) = (D_v C)(d) + d_1(w \cdot d) = w_1 + w_2 \alpha + w_3 \beta \in K.
+\]
+Applying this to the quadratic monomials $X_2^2$, $X_2 X_3$, and $X_3^2$ shows that $\alpha^2, \alpha\beta, \beta^2 \in K$. Therefore $K$ is a three-dimensional commutative $\Q$-subalgebra of $\R$. Because $\R$ has no zero divisors, multiplication by any nonzero element of $K$ is an injective $\Q$-linear endomorphism of the finite-dimensional space $K$, hence surjective. Thus $K$ is a cubic subfield of $\R$ with $[K : \Q] = 3$.
+
+\emph{(2) Norm representation and nonvanishing of $\kappa$.} Since $K/\Q$ is a separable extension of degree three, there are three distinct embeddings $\sigma_1, \sigma_2, \sigma_3 : K \hookrightarrow \C$, where $\sigma_1$ is the inclusion $K \hookrightarrow \R \hookrightarrow \C$. For each embedding $\sigma$, define the conjugate direction vector $u_\sigma = (\sigma(b_1), \sigma(b_2), \sigma(b_3)) \in \C^3$. Because the trace pairing $(x, y) \mapsto \Tr_{K/\Q}(xy)$ is nondegenerate on $K$, the matrix $(\sigma_i(b_j))_{1 \le i, j \le 3}$ is invertible over $\C$, so $\{u_{\sigma_1}, u_{\sigma_2}, u_{\sigma_3}\}$ is a $\C$-basis of $\C^3$. Since $C$ has rational coefficients and $d = u_{\sigma_1}$ satisfies $C(d) = 0$ and $\nabla C(d) = 0$, applying each $\sigma_i$ shows that every $u_{\sigma_i}$ is a singular zero of $C$.
+
+Expand the homogeneous cubic polynomial $C(t_1 u_{\sigma_1} + t_2 u_{\sigma_2} + t_3 u_{\sigma_3})$ in the variables $t_1, t_2, t_3$. The coefficient of $t_i^3$ is $C(u_{\sigma_i}) = 0$, and the coefficient of $t_i^2 t_j$ ($i \neq j$) is $(D_{u_{\sigma_j}} C)(u_{\sigma_i}) = 0$ because $\nabla C(u_{\sigma_i}) = 0$. Consequently, the only monomial that can survive is $t_1 t_2 t_3$:
+\[
+ C(t_1 u_{\sigma_1} + t_2 u_{\sigma_2} + t_3 u_{\sigma_3}) = \kappa\, t_1 t_2 t_3
+\]
+for some $\kappa \in \C$. Now define the rational linear map $\Phi : K \to \Q^3$ by $\Phi(z) = (\Tr_{K/\Q}(z b_j))_{j=1}^3$. Nondegeneracy of the trace pairing implies that $\Phi$ is a $\Q$-linear isomorphism. For any $z \in K$,
+\[
+ \Phi(z) = \sum_{i=1}^3 \sigma_i(z)\, u_{\sigma_i},
+\]
+so substituting $t_i = \sigma_i(z)$ yields
+\[
+ C(\Phi(z)) = \kappa \prod_{i=1}^3 \sigma_i(z) = \kappa\,\Nm_{K/\Q}(z).
+\]
+Setting $z = 1$ gives $\kappa = C(\Phi(1)) \in \Q$. Moreover, $\kappa \neq 0$: if $\kappa = 0$, then $C(\Phi(z)) = 0$ for all $z \in K$, so $C$ would vanish identically on $\Q^3$ and hence on $\R^3$, contradicting injectivity of $v \mapsto D_v C$.
+
+\emph{(3) Signature $(1,1)$.} Suppose for contradiction that all three embeddings $\sigma_1, \sigma_2, \sigma_3$ were real. Then $u_{\sigma_1} = d$, $u_{\sigma_2}$, and $u_{\sigma_3}$ would all lie in $\R^3$. Since $d \in \R_{>0}^3$ is strictly interior to the orthant, for sufficiently small $t > 0$ both vectors $d + t u_{\sigma_2} + t u_{\sigma_3}$ and $d + t u_{\sigma_2} - t u_{\sigma_3}$ lie in $\R_{>0}^3$. Their values under $C$ are $+\kappa t^2$ and $-\kappa t^2$, respectively. Because $\kappa \neq 0$, one of these two values is strictly negative, contradicting copositivity of $C$ on $\R_{\ge 0}^3$. Thus $K$ cannot be totally real, so $\sigma_2$ and $\sigma_3 = \overline{\sigma_2}$ form a pair of conjugate nonreal complex embeddings, and $K$ has signature $(1,1)$.
+
+\emph{(4) Uniqueness of the zero ray in the nonzero orthant.} Absorbing $\kappa$ into the argument via $\Nm_{K/\Q}(\kappa z) = \kappa^3 \Nm_{K/\Q}(z)$ gives
+\[
+ C(\Phi(z)) = \frac{1}{\kappa^2}\,\Nm_{K/\Q}(\kappa z).
+\]
+In real embedding coordinates $(S(x), T(x)) \in \R \times \C$ defined by $S(\Phi(z)) = \sigma_1(\kappa z)$ and $T(\Phi(z)) = \sigma_2(\kappa z)$, the map $x \mapsto (S(x), T(x))$ is an $\R$-linear isomorphism $\R^3 \xrightarrow{\sim} \R \times \C$, and
+\[
+ C(x) = \frac{1}{\kappa^2}\, S(x)\,|T(x)|^2 \qquad \text{for all } x \in \R^3.
+\]
+Each standard basis vector $e_j \in \Q^3$ corresponds via $\Phi^{-1}$ to a nonzero element of $K$, so neither $S(e_j)$ nor $T(e_j)$ vanishes. Because $C(e_j) \ge 0$ and $|T(e_j)|^2 > 0$, we must have $S(e_j) > 0$ for $j = 1, 2, 3$. Consequently, $S(x) > 0$ for every nonzero $x \in \R_{\ge 0}^3$. Thus a nonzero $x \in \R_{\ge 0}^3$ satisfies $C(x) = 0$ if and only if $T(x) = 0$, which defines a one-dimensional real subspace of $\R^3$. Since $d \in \R_{>0}^3$ satisfies $T(d) = 0$, the zero set of $C$ in $\R_{\ge 0}^3 \setminus \{0\}$ is precisely $\{t d : t > 0\}$.
+\end{proof}
+
+\section{Polyhedral cell cover, lower-rank base cases, and ternary copositivity}\label{sec:reduce}
+
+Write $\N = \{0, 1, 2, \ldots\}$. We first reduce minimization on $P \cap \Z^n$ in arbitrary ambient dimension $n$ to minimization on standard integer orthants $\N^k$ with $k \le 3$.
+
+\begin{proposition}[Finite independent integral monoid cover]\label{prop:cover}
+Let $P = \{x \in \R^n : A x \le b\}$ be a rational polyhedron of recession rank $r \ge 0$. One can compute finitely many affine monoid cells
+\begin{equation}\label{eq:cell}
+ \mathcal{C}_j = a_j + \N v_{j,1} + \cdots + \N v_{j,k_j} \qquad (1 \le j \le N),
+\end{equation}
+with $a_j \in \Z^n$, $0 \le k_j \le r$, and $v_{j,1}, \ldots, v_{j,k_j} \in \Z^n$ linearly independent over $\R$, such that
+\[
+ P \cap \Z^n = \bigcup_{j=1}^N \mathcal{C}_j.
+\]
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on the recession rank $r$. Clear the denominators of each row of $(A, b)$ so that $A \in \Z^{m \times n}$ and $b \in \Z^m$. Test whether $\rec(P) = \{v \in \R^n : A v \le 0\}$ contains a nonzero vector by solving the $2n$ rational linear feasibility systems $A v \le 0$, $\pm v_i \ge 1$ ($1 \le i \le n$).
+
+If no such vector exists, then $r = 0$, so $P$ is either empty or bounded. Computing rational coordinate bounds via linear programming produces a finite integer box containing $P \cap \Z^n$; testing each integer point in the box yields finitely many $0$-dimensional cells $\{a_j\}$ (empty list if $P \cap \Z^n = \emptyset$).
+
+Suppose instead that a nonzero rational vector $v \in \rec(P)$ is found. Clearing denominators makes $v \in \Z^n \setminus \{0\}$. We consider two cases.
+
+\emph{Case 1: Some row $u$ of $A$ satisfies $u \cdot v < 0$.} Let $x \in P \cap \Z^n$. Since $u \cdot (x - t v) = u \cdot x - t (u \cdot v) \to +\infty$ as $t \to +\infty$, there is a largest integer $t \ge 0$ such that $x_0 = x - t v \in P \cap \Z^n$. Because $x_0 - v \notin P$, some row $u_i$ of $A$ with $u_i \cdot v < 0$ violates $u_i \cdot (x_0 - v) \le b_i$, while still satisfying $u_i \cdot x_0 \le b_i$. Hence the integral slack $e = b_i - u_i \cdot x_0$ satisfies $0 \le e < -u_i \cdot v$. For each choice of row $u_i$ with $u_i \cdot v < 0$ and each integer $0 \le e < -u_i \cdot v$, define the slice
+\[
+ P_{i,e} = P \cap \{x \in \R^n : u_i \cdot x = b_i - e\}.
+\]
+Because $v \in \rec(P)$ satisfies $u_i \cdot v \neq 0$, every recession vector of $P_{i,e}$ lies in $\rec(P) \cap \ker u_i$, so the recession rank of $P_{i,e}$ is strictly less than $r$. By induction, $P_{i,e} \cap \Z^n$ is covered by finitely many independent integral cells of dimension at most $r - 1$. Adjoining $+\N v$ to each cell covers $P \cap \Z^n$ (since $x = x_0 + t v$ with $x_0 \in P_{i,e} \cap \Z^n$ and $v \in \rec(P)$ preserves feasibility). The adjoined generator $v$ is linearly independent from the slice generators because all slice generators lie in $\ker u_i$ whereas $u_i \cdot v \neq 0$.
+
+\emph{Case 2: Every row of $A$ satisfies $u \cdot v = 0$.} Then both $v$ and $-v$ lie in $\rec(P)$. Replacing $v$ by $-v$ if necessary, choose a coordinate $j$ with $v_j > 0$. For any $x \in P \cap \Z^n$, Euclidean division writes $x_j = q v_j + \rho$ with $q \in \Z$ and $0 \le \rho < v_j$, so $x_0 = x - q v \in P \cap \Z^n$ lies in the hyperplane slice $P_\rho = P \cap \{y \in \R^n : y_j = \rho\}$. Each slice $P_\rho$ has recession rank strictly less than $r$ because $v_j \neq 0$. Recursively covering each $P_\rho \cap \Z^n$ and adjoining either $+\N v$ or $+\N(-v)$ to each resulting cell covers $P \cap \Z^n$ by independent cells of dimension at most $r$.
+\end{proof}
+
+Substituting~\eqref{eq:cell} into $f$ yields a rational polynomial $g_j(m_1, \ldots, m_{k_j}) = f(a_j + \sum_{i=1}^{k_j} m_i v_{j,i})$ of total degree at most three on $\N^{k_j}$, with $k_j \le 3$. If the cover is empty, then $P \cap \Z^n = \emptyset$. If any cell is unbounded below, then $f$ is unbounded below on $P \cap \Z^n$. Otherwise, each cell attains a minimum and the global minimum is the least attained value, lifted back to $\Z^n$ via $x_* = a_j + \sum_i m_i^* v_{j,i}$.
+
+\begin{remark}[Lower-rank base cases $k \le 2$]\label{rem:binary}
+For $k = 0$, the cell is a single point. For $k = 1$, minimizing a univariate rational cubic on $\N$ is elementary: inspect the leading nonzero coefficient and test the finitely many integer points near the real critical points. For $k = 2$, exact minimization of a rational cubic on $\N^2$ is decidable by Del Pia, Hildebrand, Weismantel, and Zemmer~\cite{DHWZ2016}. In addition, our accompanying Lean library proves both the $k = 1$ and $k = 2$ cases directly from first principles (Section~\ref{sec:lean}), separating pure-cube, degenerate, rational-ray, boundary, and coercive binary regimes. Consequently, every reduction to lower-rank slices ($k \le 2$) in Sections~\ref{sec:rational} and~\ref{sec:unit} is completely effective and formally verified.
+\end{remark}
+
+It remains to minimize a rational cubic polynomial
+\[
+ g(x) = C(x) + Q(x) + L(x) + c \qquad \text{on } \N^3,
+\]
+where $C, Q, L \in \Q[X_1, X_2, X_3]$ are homogeneous of degrees three, two, and one, and $c \in \Q$.
+
+If $C(d) < 0$ for some $d \in \R_{\ge 0}^3$, then by continuity $C(q) < 0$ for some $q \in \Q_{\ge 0}^3$; clearing denominators yields $v \in \N^3$ with $C(v) < 0$, so $g(t v) = t^3 C(v) + O(t^2) \to -\infty$ as $t \to \infty$. Thus the first step on a ternary cell is deciding whether $C$ is \emph{copositive}, meaning $C(x) \ge 0$ for all $x \in \R_{\ge 0}^3$.
+
+We establish an effective root-separation bound for univariate rational polynomials on $[0, 1]$. For $H(r) = \sum_{j=0}^d h_j r^j \in \Q[r]$, write $M(H) = \sum_{j=0}^d |h_j|$; note that $|H(r)| \le M(H)$ for all $r \in [0, 1]$.
+
+\begin{lemma}[B\'ezout--Rolle root separation mesh]\label{lem:mesh}
+Let $R \in \Q[r]$ be a nonconstant square-free polynomial, and let $A_0, B_0 \in \Q[r]$ satisfy the B\'ezout identity $A_0 R + B_0 R' = 1$. Let $N = 1 + \lceil M(B_0)\, M(R'') \rceil$. Then:
+\begin{enumerate}
+ \item Any two distinct real roots $u < v$ of $R$ in $[0, 1]$ satisfy $v - u \ge \frac{1}{M(B_0)\, M(R'')}$ (when $M(B_0) M(R'') > 0$, and $R$ has at most one root in $[0,1]$ when $R'' = 0$).
+ \item Every mesh subinterval $[\frac{j}{N}, \frac{j+1}{N}]$ ($0 \le j < N$) contains at most one real root of $R$.
+ \item If $H \in \Q[r]$ divides $R$ (or more generally has all its roots contained in the root set of $R$), then $H(r) \ge 0$ on $[0,1]$ if and only if $H(j/N) \ge 0$ at every mesh point $0 \le j \le N$ and at the midpoints $(j + \tfrac{1}{2})/N$ (in fact, at any nonroot point of each subinterval, every sign of $H$ agrees with at least one endpoint).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $u < v$ are distinct roots of $R$ in $[0, 1]$. By Rolle's theorem, there exists $\xi \in (u, v)$ with $R'(\xi) = 0$. Since $R(u) = 0$, evaluating the B\'ezout identity at $u$ yields $B_0(u) R'(u) = 1$. Applying the mean value theorem to $R'$ on $[u, \xi]$ gives some $\zeta \in (u, \xi) \subseteq [0, 1]$ with $R'(u) = R'(u) - R'(\xi) = R''(\zeta)(u - \xi)$. Taking absolute values yields
+\[
+ 1 = |B_0(u) R'(u)| = |B_0(u)|\,|R''(\zeta)|\,(\xi - u) \le M(B_0)\, M(R'')\,(v - u).
+\]
+In particular, $M(B_0) M(R'') > 0$ and $v - u \ge (M(B_0) M(R''))^{-1} > N^{-1}$. Therefore each subinterval $[j/N, (j+1)/N]$ of length $1/N$ contains at most one root of $R$. If $r \in [j/N, (j+1)/N]$ is not a root of $R$, then at least one of the two closed segments $[j/N, r]$ or $[r, (j+1)/N]$ contains no root of $R$, so the sign of any factor $H$ dividing $R$ is constant on that segment and matches that endpoint.
+\end{proof}
+
+\begin{proposition}[Effective ternary copositivity decision]\label{prop:copositive}
+Given the rational coefficients of a homogeneous ternary cubic form $C$, it is decidable whether $C(x) \ge 0$ for all $x \in \R_{\ge 0}^3$.
+\end{proposition}
+
+\begin{proof}
+By homogeneity, $C \ge 0$ on $\R_{\ge 0}^3$ if and only if $C \ge 0$ on the standard simplex $\{x \in \R_{\ge 0}^3 : x_1 + x_2 + x_3 = 1\}$. Parametrize every point of the simplex by
+\[
+ x(r, w) = \bigl((1 - r)w,\; r w,\; 1 - w\bigr), \qquad r \in [0, 1],\; w \in [0, 1].
+\]
+For each fixed $r \in [0, 1]$, the function $p_r(w) = C(x(r, w))$ is a univariate cubic in $w$ whose coefficients are rational polynomials in $r$. The minimum of $p_r$ on $[0, 1]$ occurs at an endpoint $w \in \{0, 1\}$ or at a real critical point $w \in (0, 1)$ where $p_r'(w) = 0$. Solving the quadratic (or linear, when the leading term degenerates) equation $p_r'(w) = 0$ via the quadratic formula, and clearing square roots by squaring while recording the signs of the linear numerators and denominators before squaring, expresses the predicate
+\[
+ \Phi(r) \;\;:\Longleftrightarrow\;\; \forall w \in [0, 1],\; p_r(w) \ge 0
+\]
+as a finite Boolean combination of sign conditions ($H_i(r) > 0$, $H_i(r) = 0$, $H_i(r) < 0$) on finitely many explicit rational polynomials $H_1, \ldots, H_s \in \Q[r]$, covering both the generic quadratic-derivative branch and the degree-drop branches.
+
+Let $R \in \Q[r]$ be the square-free part of the product of the nonzero polynomials among $H_1, \ldots, H_s$, computed via polynomial greatest common divisors in $\Q[r]$. Compute $A_0, B_0 \in \Q[r]$ with $A_0 R + B_0 R' = 1$ using the extended Euclidean algorithm, and set $N = 1 + \lceil M(B_0) M(R'') \rceil$. By Lemma~\ref{lem:mesh}, every nonroot $r \in [0, 1]$ of $R$ can be joined within its mesh interval $[j/N, (j+1)/N]$ to one of the two rational endpoints $j/N$ or $(j+1)/N$ without crossing any root of any $H_i$, so the sign vector of $(H_1, \ldots, H_s)$ at $r$ agrees with its sign vector at that endpoint. Therefore $\Phi(r)$ holds for all nonroots $r \in [0, 1]$ if and only if $\Phi(j/N)$ holds for all $0 \le j \le N$ (and on each open interval where $R$ has no root, checked at the mesh points and midpoints). By continuity of $C$, nonnegativity on the dense set of nonroot fibers extends to all $r \in [0, 1]$. Thus evaluating the finite rational sign formula at the mesh points decides copositivity of $C$.
+\end{proof}
+
+Henceforth we assume that $C(x) \ge 0$ for all $x \in \R_{\ge 0}^3$.
+
+\section{Regular translation and rational-direction descent}\label{sec:rational}
+
+Write $s(x) = x_1 + x_2 + x_3$ and normalize nonzero directions in $\R_{\ge 0}^3$ onto the compact face
+\[
+ F = \{d \in \R_{\ge 0}^3 : \|d\|_\infty = 1\}.
+\]
+At any zero $d \in F$ of the copositive cubic form $C$, every partial derivative satisfies $\partial_i C(d) \ge 0$: if $d_i > 0$ then $d \pm t e_i \in \R_{\ge 0}^3$ for small $t > 0$ forces $\partial_i C(d) = 0$, while if $d_i = 0$ then $C(d + t e_i) \ge 0$ for $t > 0$ forces $\partial_i C(d) \ge 0$. Set $e = (1, 1, 1)$, so $D_e C(d) = \partial_1 C(d) + \partial_2 C(d) + \partial_3 C(d) \ge 0$, with equality at a zero $d \in F$ if and only if $\nabla C(d) = 0$.
+
+\begin{proposition}[Regular translation and finite grid bound]\label{prop:regular}
+Suppose that no direction $d \in F$ satisfies the critical conditions~\eqref{eq:critical}, namely $C(d) = 0$, $\nabla C(d) = 0$, and $Q(d) \le 0$. Then there exist positive integers $B$, $M$, and $G$ and a positive rational $\eta > 0$ such that:
+\begin{enumerate}
+ \item Writing $Q_B = Q + B D_e C$ for the quadratic homogeneous part of the translated polynomial $g_B(x) = g(x + B e)$, the form $M C(x) + s(x) Q_B(x)$ satisfies a uniform lower bound $M C(d) + s(d) Q_B(d) \ge \eta > 0$ on $F$, certifiable by evaluating $M C + s Q_B$ on the uniform rational grid of step $1/G$ in $F$ and subtracting a coefficient Lipschitz bound.
+ \item For every $x \in \N^3$ with $s(x) \ge M$,
+ \[
+  C(x) + Q_B(x) \ge \frac{M C(x) + s(x) Q_B(x)}{s(x)} \ge \frac{\eta}{3} \|x\|_\infty^2.
+ \]
+ \item Consequently, $g_B$ is coercive on $\N^3$ (its sublevel set $\{x \in \N^3 : g_B(x) \le g_B(0)\}$ is contained in an explicit finite box), while the complement $\N^3 \setminus (B e + \N^3)$ is a finite union of $3B$ two-dimensional coordinate slices $x_i = r$ ($1 \le i \le 3$, $0 \le r < B$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $K_0 = \{d \in F : C(d) = 0 \text{ and } Q(d) \le 0\}$. Since $F$ is compact, $K_0$ is compact. By hypothesis, no $d \in K_0$ has $\nabla C(d) = 0$; since $\partial_i C(d) \ge 0$ at every zero $d \in F$ of $C$, we have $D_e C(d) > 0$ for all $d \in K_0$. By compactness of $K_0$, there is an integer $B \ge 0$ such that $Q_B(d) = Q(d) + B D_e C(d) > 0$ for every $d \in K_0$, and hence for every $d \in F$ with $C(d) = 0$.
+
+Now consider $W_M(d) = M C(d) + s(d) Q_B(d)$ on the compact set $F$. On $\{d \in F : C(d) = 0\}$, we have $s(d) \ge 1$ and $Q_B(d) > 0$, so $W_M(d) > 0$ uniformly on an open neighborhood $U \subseteq F$ of $\{d \in F : C(d) = 0\}$. On the compact complement $F \setminus U$, the continuous function $C$ attains a strictly positive minimum, so for sufficiently large $M \in \Z_{>0}$ we have $W_M(d) > 0$ on all of $F$. Let $2\eta > 0$ be a rational lower bound on $\min_{d \in F} W_M(d)$. Since $W_M$ is a polynomial of degree three with known rational coefficients, its first partial derivatives on $[0, 1]^3$ have an explicit rational upper bound $L_W$. Choosing an integer $G > 3 L_W / \eta$, every $d \in F$ lies within $\ell_\infty$-distance $1/(2G)$ of a point on the step-$1/G$ rational grid of $F$, so checking $W_M \ge 2\eta$ on that finite grid certifies $W_M(d) \ge \eta$ for all $d \in F$.
+
+For any $x \in \N^3$ with $s(x) \ge M$, we have $C(x) \ge 0$, so
+\[
+ C(x) + Q_B(x) = \frac{s(x) C(x) + s(x) Q_B(x)}{s(x)} \ge \frac{M C(x) + s(x) Q_B(x)}{s(x)}.
+\]
+Write $x = \|x\|_\infty d$ with $d \in F$. By homogeneity of $C$ (degree $3$) and $s Q_B$ (degree $3$),
+\[
+ \frac{M C(x) + s(x) Q_B(x)}{s(x)} = \frac{\|x\|_\infty^3 W_M(d)}{s(x)} \ge \frac{\eta \|x\|_\infty^3}{3 \|x\|_\infty} = \frac{\eta}{3} \|x\|_\infty^2,
+\]
+because $s(x) \le 3 \|x\|_\infty$. Since the affine part $L_B(x) + c_B$ of $g_B(x) = C(x) + Q_B(x) + L_B(x) + c_B$ satisfies $|L_B(x)| \le \Lambda \|x\|_\infty$, any $x \in \N^3$ with $g_B(x) \le g_B(0)$ satisfies either $s(x) < M$ or $\frac{\eta}{3}\|x\|_\infty^2 - \Lambda \|x\|_\infty + c_B \le g_B(0)$, yielding an explicit finite search box for the minimum of $g_B$ on $\N^3$. Finally, every $y \in \N^3 \setminus (B e + \N^3)$ has $y_i < B$ for some $i \in \{1, 2, 3\}$, reducing the complement to $3B$ binary slices.
+\end{proof}
+
+We now turn to the two ways in which a rational direction can simplify the ternary problem.
+
+\begin{lemma}[Integral witness from a rationally dependent critical direction]\label{lem:dependent}
+Suppose $d \in F$ satisfies~\eqref{eq:critical} and its coordinates $d_1, d_2, d_3$ satisfy a nontrivial $\Q$-linear relation. Then there exists a nonzero integral vector $v \in \N^3$ satisfying
+\[
+ C(v) = 0, \qquad \nabla C(v) = 0, \qquad Q(v) \le 0.
+\]
+\end{lemma}
+
+\begin{proof}
+If $d$ is proportional to a rational vector, clearing denominators directly yields $v \in \N^3 \setminus \{0\}$ satisfying~\eqref{eq:critical}. Otherwise, $d$ spans no rational line, so the unique rational plane $H = \{x \in \R^3 : w \cdot x = 0\}$ ($w \in \Q^3 \setminus \{0\}$) containing $d$ intersects $\R_{\ge 0}^3$ in a two-dimensional rational cone $\R_{\ge 0} r_1 + \R_{\ge 0} r_2$ with primitive generators $r_1, r_2 \in \N^3 \setminus \{0\}$, and $d$ lies in its relative interior: $d = \lambda(r_1 + \tau r_2)$ with $\lambda > 0$ and $\tau \in \R_{>0} \setminus \Q$.
+
+Consider the univariate rational cubic $p(t) = C(r_1 + t r_2) \in \Q[t]$. Because $C \ge 0$ on $\R_{\ge 0}^3$, we have $p(t) \ge 0$ for all $t \ge 0$. Since $p(\tau) = 0$ at an interior point $\tau > 0$, the irrational root $\tau$ must have multiplicity at least two in $p(t)$. Every Galois conjugate of $\tau$ over $\Q$ would likewise be a root of $p$ of multiplicity at least two; since $\tau \notin \Q$ has at least two conjugates, a nonzero polynomial $p$ would have degree at least four, a contradiction. Hence $p \equiv 0$, meaning $C$ vanishes identically on the cone $\R_{\ge 0} r_1 + \R_{\ge 0} r_2$.
+
+Next, consider the univariate rational quadratic $q(t) = (D_e C)(r_1 + t r_2) \in \Q[t]$. Because $C$ vanishes throughout the cone, every point of the cone is a zero of $C$ in $\R_{\ge 0}^3$, so $\partial_i C \ge 0$ and hence $q(t) \ge 0$ for all $t \ge 0$. At $t = \tau > 0$ we have $q(\tau) = 0$, so $\tau$ is again a repeated irrational root of a rational quadratic, forcing $q \equiv 0$. Since $\partial_i C \ge 0$ on the cone and their sum $D_e C$ vanishes identically there, we conclude that $\nabla C = 0$ identically on $\R_{\ge 0} r_1 + \R_{\ge 0} r_2$.
+
+Finally, restrict $Q$ to the cone by writing $Q(u r_1 + w r_2) = A u^2 + B' u w + E w^2$ with $A, B', E \in \Q$. If $A \le 0$ we take $v = r_1$, and if $E \le 0$ we take $v = r_2$. Otherwise $A > 0$ and $E > 0$. Since $A + B' \tau + E \tau^2 = \lambda^{-2} Q(d) \le 0$ with $\tau > 0$, the strictly convex quadratic $A + B' t + E t^2$ attains a nonpositive minimum at the rational point $t_* = -B'/(2E)$. Necessarily $B' < 0$, so $t_* > 0$. Clearing denominators in $r_1 + t_* r_2$ yields a nonzero $v \in \N^3$ in the cone with $Q(v) \le 0$, $C(v) = 0$, and $\nabla C(v) = 0$.
+\end{proof}
+
+\begin{proposition}[Affine fiber descent along an integral critical direction]\label{prop:fiber}
+Suppose $v \in \N^3 \setminus \{0\}$ satisfies $C(v) = 0$, $\nabla C(v) = 0$, and $Q(v) \le 0$.
+\begin{enumerate}
+ \item If $Q(v) < 0$, then $g(t v) = t^2 Q(v) + O(t) \to -\infty$ as $t \to \infty$, so $g$ is unbounded below on $\N^3$.
+ \item If $Q(v) = 0$, then for every $x \in \N^3$ the restriction $t \mapsto g(x + t v)$ is affine in $t$:
+ \[
+  g(x + t v) = g(x) + t\,\Delta_v g(x), \qquad \Delta_v g(x) = g(x + v) - g(x).
+ \]
+ Every point of $\N^3$ lies on a ray $x_0 + \N v$ whose initial point $x_0$ belongs to the finite union of coordinate strips $S_v = \bigcup_{i : v_i > 0} \{x \in \N^3 : 0 \le x_i < v_i\}$. Thus $g$ is unbounded below on $\N^3$ if and only if $\min_{x_0 \in S_v} \Delta_v g(x_0) < 0$, and otherwise $\min_{x \in \N^3} g(x) = \min_{x_0 \in S_v} g(x_0)$. Both problems are finite unions of binary minimization problems of degree at most three.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expand $g(x + t v)$ in powers of $t$:
+\[
+ g(x + t v) = t^3 C(v) + t^2\bigl((D_x C)(v) + Q(v)\bigr) + t\,\Delta_v^{(1)}(x) + g(x).
+\]
+Because $C(v) = 0$ and $\nabla C(v) = 0$, the cubic term vanishes and $(D_x C)(v) = \nabla C(v) \cdot x = 0$. (Note also that $(D_v C)(x)$ is the linear-in-$t$ coefficient of $C(x + tv)$, which contributes to the quadratic polynomial $\Delta_v g(x)$.) Thus the $t^2$-coefficient is simply $Q(v)$. If $Q(v) < 0$, setting $x = 0$ gives $g(t v) = t^2 Q(v) + t L(v) + c \to -\infty$. If $Q(v) = 0$, the $t^3$ and $t^2$ coefficients vanish identically, so $g(x + tv) = g(x) + t(g(x+v) - g(x))$ for all $x$ and $t$. Subtracting $v$ from any $x \in \N^3$ as long as the result remains in $\N^3$ terminates at a unique initial point $x_0 \in S_v$ with $x = x_0 + t v$ ($t \in \N$). Since $t \mapsto g(x_0 + t v)$ is affine with slope $\Delta_v g(x_0)$ (a quadratic polynomial in $x_0$), it is unbounded below if and only if $\Delta_v g(x_0) < 0$, and otherwise attains its minimum at $t = 0$. Each strip $\{x \in \N^3 : x_i = r\}$ ($0 \le r < v_i$) is an instance of $\N^2$, handled by Remark~\ref{rem:binary}.
+\end{proof}
+
+\begin{proposition}[Rational radical descent]\label{prop:radical}
+Suppose the first-polar map $v \mapsto D_v C$ is not injective over $\Q$, so there exists a nonzero integral vector $v \in \Z^3 \setminus \{0\}$ such that $D_v C \equiv 0$. Then the forward difference $\Delta_v g(x) = g(x + v) - g(x) = a \cdot x + b$ is affine in $x$, with constant second difference $h = a \cdot v \in \Q$, and minimizing $g$ on $\N^3$ reduces to finitely many problems of recession rank at most two.
+\end{proposition}
+
+\begin{proof}
+Since $D_v C \equiv 0$, we have $C(x + v) = C(x)$ identically, so $\Delta_v g(x) = Q(x + v) - Q(x) + L(v) = a \cdot x + b$ for explicit $a \in \Q^3$ and $b \in \Q$. Along any integral fiber $(x + t v) \cap \N^3$, the step difference increases by $h = \Delta_v g(x + v) - \Delta_v g(x) = a \cdot v$ at every step.
+
+Note that a fiber $(x + \Z v) \cap \N^3$ is either finite (if $v$ has entries of both signs) or one-sided infinite (if $v \in \N^3$ or $-v \in \N^3$; reversing $v \mapsto -v$ if necessary, we may assume $v \in \N^3$ in the one-sided case, so the fiber is $x_0 + \N v$ with $x_0$ in a bounded coordinate strip). Every endpoint of any fiber lies in the finite union of coordinate strips $E_v = \bigcup_{i : v_i \neq 0} \{x \in \N^3 : 0 \le x_i < |v_i|\}$.
+
+\emph{Case 1: $h > 0$.} The restriction of $g$ to each fiber is strictly convex with integer steps, so its minimum on the fiber is attained either at a fiber endpoint (in $E_v$) or at an interior point $x$ where $\Delta_v g(x - v) \le 0 \le \Delta_v g(x)$, that is, $0 \le a \cdot x + b \le h$. Because $a \cdot v = h \neq 0$, the slab $\{x \in \R_{\ge 0}^3 : 0 \le a \cdot x + b \le h\}$ has recession cone contained in $\ker(a \cdot -)$, hence recession rank at most two. Minimizing $g$ on $E_v$ and on this slab (via Proposition~\ref{prop:cover} and Remark~\ref{rem:binary}) gives the exact answer.
+
+\emph{Case 2: $h \le 0$.} On a finite fiber, the restriction of $g$ is concave, so its minimum occurs at one of its two endpoints in $E_v$. On a one-sided infinite fiber $x_0 + \N v$ ($v \in \N^3$, $x_0 \in E_v$), if $h < 0$ then $g(x_0 + t v) = \frac{h}{2} t^2 + O(t) \to -\infty$ immediately; if $h = 0$, the fiber is affine with slope $a \cdot x_0 + b$, so minimizing $a \cdot x_0 + b$ over $E_v$ decides unboundedness below, and otherwise every fiber attains its minimum at its endpoint $x_0 \in E_v$.
+\end{proof}
+
+\section{Unit descent in the cubic-field case and termination}\label{sec:unit}
+
+We now handle the remaining case: $C$ is copositive, there exists a critical direction $d \in F$ satisfying~\eqref{eq:critical}, neither Proposition~\ref{prop:fiber} nor Proposition~\ref{prop:radical} applies, and hence $d = (d_1, d_2, d_3)$ has $\Q$-linearly independent coordinates (in particular $d \in \R_{>0}^3$, so after normalizing we may assume $d_1 = 1$, $d = (1, \alpha, \beta)$) and $v \mapsto D_v C$ is injective over $\Q$. Theorem~C therefore applies: $K = \Q + \Q\alpha + \Q\beta$ is a cubic field of signature $(1,1)$, $C(\Phi(z)) = \kappa \Nm_{K/\Q}(z)$ with $\kappa \neq 0$, and the only zeros of $C$ in $\R_{\ge 0}^3 \setminus \{0\}$ form the open ray $\R_{>0} d$.
+
+\begin{lemma}[Translation reduction when $Q(d) = 0$]\label{lem:translate}
+In the cubic-field case of Theorem~C, if $Q(d) = 0$, then there exists a unique rational vector $p \in \Q^3$ such that $Q = D_p C$. Consequently,
+\begin{equation}\label{eq:translated}
+ g(x) = C(x + p) + \ell(x) + b_0
+\end{equation}
+for a unique rational linear form $\ell(x)$ and rational constant $b_0 \in \Q$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:quadrics}, the quadratic form $Q \in V_2(\Q)$ can be written uniquely as $Q = D_p C + X_1(w \cdot X)$ with $p, w \in \Q^3$. Evaluating at $d = (1, \alpha, \beta)$ and using $\nabla C(d) = 0$ and $Q(d) = 0$ gives $0 = w \cdot d$, whence $w = 0$ by $\Q$-linear independence of $1, \alpha, \beta$. Thus $Q = D_p C$. Expanding $C(x + p) = C(x) + (D_p C)(x) + (D_x C)(p) + C(p)$ shows that $g(x) - C(x + p)$ has degree at most one, giving~\eqref{eq:translated}.
+\end{proof}
+
+\begin{lemma}[Congruence-preserving norm-one unit automorphism]\label{lem:unit}
+In the setting of Lemma~\ref{lem:translate}, there exists an integral affine automorphism $U(x) = B x + q$ ($B \in \mathrm{GL}_3(\Z)$, $q \in \Z^3$) and a real number $a \in (0, 1)$ such that:
+\begin{enumerate}
+ \item $C(U(x) + p) = C(x + p)$ for all $x \in \R^3$;
+ \item $B d = a d$; and
+ \item in the embedding coordinates $(S, T)$ of Theorem~C, $S(B x) = a S(x)$ and $|T(B x)|^2 = a^{-1} |T(x)|^2$ for all $x \in \R^3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $K$ has signature $(1, 1)$, Dirichlet's unit theorem~\cite{Dirichlet1846} asserts that the unit group $\cO_K^\times$ has rank $r_1 + r_2 - 1 = 1 + 1 - 1 = 1$. Choose a unit $\varepsilon \in \cO_K^\times$ of infinite order. Replacing $\varepsilon$ by $\varepsilon^2$ ensures $\Nm_{K/\Q}(\varepsilon) = 1$ and $\sigma_1(\varepsilon) > 0$; replacing $\varepsilon$ by $\varepsilon^{-1}$ if needed ensures $0 < \sigma_1(\varepsilon) < 1$.
+
+Consider the lattice $\Lambda = \Phi^{-1}(\Z^3) \subseteq K$ and the rational translate $p_K = \Phi^{-1}(p) \in K$. Clear denominators by choosing an integer $M_0 \ge 1$ such that $M_0 \Lambda \subseteq \cO_K$ and $M_0 p_K \in \cO_K$. Because $M_0 \Lambda$ is a full-rank sublattice of $\cO_K$, its index $[\cO_K : M_0 \Lambda]$ is finite, so there exists an integer $m \ge 1$ with $m \cO_K \subseteq M_0 \Lambda$. The finite ring $\cO_K / m \cO_K$ has finite unit group, so some positive power $\eta = \varepsilon^r$ ($r \ge 1$) satisfies $\eta \equiv 1 \pmod{m \cO_K}$. Then $\eta \in \cO_K^\times$ still has $\Nm_{K/\Q}(\eta) = 1$ and real embedding $a = \sigma_1(\eta) \in (0, 1)$, and for every $z \in \Lambda$:
+\[
+ \eta (z + p_K) - (z + p_K) = (\eta - 1)(z + p_K) \in \frac{1}{M_0} m \cO_K \subseteq \Lambda,
+\]
+and likewise $\eta^{-1}(z + p_K) - (z + p_K) \in \Lambda$. Transporting multiplication by $\eta$ back via $\Phi$ gives an invertible integer matrix $B \in \mathrm{GL}_3(\Z)$ with $B(\Phi(z)) = \Phi(\eta z)$ and an integral shift $q = (B - I) p = \Phi((\eta - 1)p_K) \in \Z^3$, so that $U(x) = B x + q$ maps $\Z^3$ bijectively onto $\Z^3$ and satisfies $U(x) + p = B(x + p)$. Since $\Nm_{K/\Q}(\eta) = 1$, we have $C(U(x) + p) = C(B(x + p)) = C(x + p)$ identically.
+
+In the embedding coordinates $(S, T)$ of Theorem~C, multiplication by $\eta$ scales the real coordinate $S$ by $\sigma_1(\eta) = a$ and multiplies the complex coordinate $T$ by $\sigma_2(\eta)$, whose squared modulus is $|\sigma_2(\eta)|^2 = \Nm_{K/\Q}(\eta)/\sigma_1(\eta) = a^{-1}$. Because $d$ spans $\ker T$ and $B$ preserves $\ker T$, it follows that $B d = a d$.
+\end{proof}
+
+\begin{proposition}[Polyhedral unit descent and inverse-unit escape]\label{prop:unit-descent}
+In the setting of Lemmas~\ref{lem:translate} and~\ref{lem:unit}, write $g(x) = C(x + p) + \ell(x) + b_0$.
+\begin{enumerate}
+ \item \emph{Case $\ell(d) = 0$:} Then $\ell \equiv 0$. Define the four rational polyhedra $P_1, P_2, P_3, P_4 \subseteq \R_{\ge 0}^3$ by adjoining to $\R_{\ge 0}^3$ one of the four linear inequalities
+ \begin{equation}\label{eq:four}
+  (U x)_i \le -1 \quad (i = 1, 2, 3), \qquad s(U x) \ge s(x).
+ \end{equation}
+ Every lattice point $x \in \N^3$ descends under finitely many iterates of $U$ to a lattice point $y \in \bigcup_{j=1}^4 (P_j \cap \Z^3)$ with $g(y) = g(x)$. Each $P_j$ has recession cone missing $\R_{>0} d$, so $C$ is strictly positive on every nonzero recession direction of $P_j$ and $g$ attains its minimum on $\N^3$ inside a certifiable finite search over the cells of $P_1, \ldots, P_4$.
+
+ \item \emph{Case $\ell(d) > 0$:} Adjoin a fifth rational polyhedron $P_5 = \{x \in \R_{\ge 0}^3 : \ell(U x) \ge \ell(x)\}$. Every $x \in \N^3$ descends under iterates of $U$ to a point $y \in \bigcup_{j=1}^5 (P_j \cap \Z^3)$ with $g(y) \le g(x)$. All five polyhedra $P_1, \ldots, P_5$ have recession cones missing $\R_{>0} d$, so $C$ is strictly positive on their recession cones and $g$ attains its minimum on $\N^3$ inside a certifiable finite search.
+
+ \item \emph{Case $\ell(d) < 0$:} There exist integers $k \ge 1$ and $H \ge 0$ such that the inverse affine iterate $U^{-k}(x) = D^k x + r_k$ ($D = B^{-1}$) maps the shifted orthant $[H, \infty)^3$ into itself and satisfies $g(U^{-k}(x)) \le g(x) - 1$ for all $x \in [H, \infty)^3$. Iterating $U^{-k}$ from $(H, H, H)$ certifies that $g$ is unbounded below on $\N^3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First note that if $\ell(d) = 0$, then rational independence of the coordinates of $d = (1, \alpha, \beta)$ immediately forces $\ell \equiv 0$.
+
+\emph{Cases (1) and (2): $\ell(d) \ge 0$.} Take the union of the four polyhedra~\eqref{eq:four} when $\ell \equiv 0$, and include $P_5 = \{x \in \R_{\ge 0}^3 : \ell(U x) \ge \ell(x)\}$ when $\ell(d) > 0$. If a lattice point $x \in \N^3$ lies outside this union, then $(U x)_i \ge 0$ for all $i = 1, 2, 3$ (so $U x \in \N^3$), $s(U x) \le s(x) - 1$ (since $s(x)$ and $s(U x)$ are integers), and $\ell(U x) \le \ell(x)$ (with equality when $\ell \equiv 0$). Hence $g(U x) = C(U x + p) + \ell(U x) + b_0 = C(x + p) + \ell(U x) + b_0 \le g(x)$, while the nonnegative integer $s(x)$ strictly decreases. By well-foundedness of $\N$, repeated application of $U$ terminates at a lattice point $y$ in the union with $g(y) \le g(x)$.
+
+Now inspect the recession cones of $P_1, \ldots, P_5$. Any $v \in \rec(P_i)$ ($1 \le i \le 3$) satisfies $(B v)_i \le 0$, whereas $(B d)_i = a d_i > 0$, so $d \notin \rec(P_i)$. Any $v \in \rec(P_4)$ satisfies $s(B v) \ge s(v)$, whereas $s(B d) = a s(d) < s(d)$ because $a \in (0, 1)$ and $s(d) > 0$, so $d \notin \rec(P_4)$. When $\ell(d) > 0$, any $v \in \rec(P_5)$ satisfies $\ell(B v) \ge \ell(v)$, whereas $\ell(B d) - \ell(d) = (a - 1)\ell(d) < 0$, so $d \notin \rec(P_5)$. By Theorem~C(4), $\R_{>0} d$ is the unique zero ray of $C$ in $\R_{\ge 0}^3 \setminus \{0\}$. Therefore $C(v) > 0$ for every nonzero $v \in \rec(P_j)$ ($1 \le j \le 5$).
+
+Cover each $P_j \cap \Z^3$ by finitely many independent integral monoid cells $a' + \N v_1 + \cdots + \N v_m$ ($m \le 3$) using Proposition~\ref{prop:cover}. On each cell, the leading cubic form in the parameters $t = (t_1, \ldots, t_m) \in \R_{\ge 0}^m$ is $C(\sum_{i=1}^m t_i v_i)$. Because $v_1, \ldots, v_m \in \rec(P_j)$ are linearly independent, $\sum_{i=1}^m t_i v_i \neq 0$ for every $t$ on the compact unit face $\{t \in \R_{\ge 0}^m : \|t\|_\infty = 1\}$, so $C(\sum_{i=1}^m t_i v_i)$ has a strictly positive minimum $\delta > 0$ there. Just as in Proposition~\ref{prop:regular}, a sufficiently fine rational grid certifies a lower bound $\delta/2 > 0$, and cubic growth $\frac{\delta}{2}\|t\|_\infty^3$ dominates all lower-degree terms, bounding the minimizer search on every cell to a finite box.
+
+\emph{Case (3): $\ell(d) < 0$.} Let $D = B^{-1} \in \mathrm{GL}_3(\Z)$ and $h = a^{-1} > 1$. By Lemma~\ref{lem:unit}(3), we have $S(D x) = h S(x)$ and $|T(D x)|^2 = h^{-1} |T(x)|^2$. Thus for each standard basis vector $e_j$ ($j = 1, 2, 3$),
+\begin{align*}
+ S(h^{-k} D^k e_j) &= S(e_j) = S\!\left(\frac{S(e_j)}{S(d)}\, d\right), \\
+ |T(h^{-k} D^k e_j)|^2 &= h^{-2k} h^{-k} |T(e_j)|^2 = h^{-3k} |T(e_j)|^2 \longrightarrow 0
+\end{align*}
+as $k \to \infty$. Since $(S, T) : \R^3 \xrightarrow{\sim} \R \times \C$ is a linear isomorphism, it follows that
+\[
+ h^{-k} D^k e_j \longrightarrow \frac{S(e_j)}{S(d)}\, d \qquad \text{as } k \to \infty.
+\]
+From the proof of Theorem~C(4), $S(e_j) > 0$ and $S(d) > 0$, while $d \in \R_{>0}^3$ and $\ell(d) < 0$. Therefore, for all sufficiently large $k \ge 1$, every entry of the integer matrix $D^k$ is strictly positive (in fact $\ge 1$, and for $k$ large enough every row sum of $D^k$ exceeds $1$) and every coefficient of the linear form $\ell(D^k x) - \ell(x)$ is strictly negative. Write $U^{-k}(x) = D^k x + r_k$ with $r_k \in \Z^3$. Then
+\[
+ g(U^{-k}(x)) - g(x) = \bigl(\ell(D^k x) - \ell(x)\bigr) + \ell(r_k).
+\]
+Choosing an integer $H \ge 0$ sufficiently large guarantees both that $(D^k x + r_k)_i \ge H$ for all $x \in [H, \infty)^3$ and all $i = 1, 2, 3$ (since every row sum of $D^k$ is at least $2$ for large $k$), and that $(\ell(D^k x) - \ell(x)) + \ell(r_k) \le -1$ throughout $[H, \infty)^3$. Iterating $U^{-k}$ from $(H, H, H) \in \N^3$ keeps every iterate in $\N^3$ and decreases $g$ by at least $1$ at every step, proving unboundedness below.
+\end{proof}
+
+One remaining case in the cubic-field branch is $Q(d) < 0$. Rounding $t d$ to a lattice point as $t \to \infty$ immediately shows unboundedness below (since $C(t d + \delta) = O(t)$ while $Q(t d + \delta) = t^2 Q(d) + O(t)$), but we must ensure that our \emph{certificate} for $Q(d) < 0$ is sound without knowing the irrational vector $d$ explicitly.
+
+\begin{lemma}[Sound and complete negative-quadratic certificate]\label{lem:neg-quad}
+Let $C \ge 0$ on $\R_{\ge 0}^3$. The following pair of finite rational conditions is sound for unboundedness below of $g = C + Q + L + c$ on $\N^3$, and holds whenever $C$ is in the cubic-field case of Theorem~C with $Q(d) < 0$:
+\begin{enumerate}
+ \item There exist $M \in \Z_{>0}$ and a rational grid certifying $M C(u) - s(u) Q(u) \ge \eta > 0$ for all $u \in F$; and
+ \item There exists an integral affine map $W(x) = E x + r$ ($E \in \Z^{3\times 3}$, $r \in \Z^3$) and an integer $H \ge 0$ certifying that $C - s$ is unbounded below on $\N^3$ via $W([H, \infty)^3) \subseteq [H, \infty)^3$, $C(W(x)) = C(x)$, and $s(W(x)) \ge s(x) + 1$ on $[H, \infty)^3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Soundness.} Condition~(2) implies that $C - s$ is unbounded below on $\N^3$. This forces $C$ to have at least one zero $u \in F$: otherwise $C$ would attain a positive minimum $\delta > 0$ on the compact set $F$, whence $C(x) - s(x) \ge \delta \|x\|_\infty^3 - 3 \|x\|_\infty$ would be bounded below on $\N^3$. At this zero $u \in F$, Condition~(1) gives $-s(u) Q(u) = M C(u) - s(u) Q(u) \ge \eta > 0$, so $Q(u) < 0$. Because $C \ge 0$ on $\R_{\ge 0}^3$ and $C(u) = 0$, every partial derivative satisfies $\partial_i C(u) \ge 0$. For each integer $t \ge 1$, round each coordinate $t u_i$ down to $\lfloor t u_i \rfloor \in \N$, so the rounding error $\delta_i = \lfloor t u_i \rfloor - t u_i \in (-1, 0]$ satisfies $\delta_i \partial_i C(u) \le 0$. Expanding $g(t u + \delta)$ gives
+\[
+ C(t u + \delta) = t^3 C(u) + t^2 \sum_{i=1}^3 \delta_i \partial_i C(u) + O(t) \le O(t),
+\]
+while $Q(t u + \delta) = t^2 Q(u) + O(t)$ and $L(t u + \delta) + c = O(t)$. Hence $g(t u + \delta) \le t^2 Q(u) + O(t) \to -\infty$ as $t \to \infty$, proving that $g$ is unbounded below on $\N^3$ even if $u$ lies on the boundary of $F$.
+
+\emph{Completeness in the cubic-field case.} Suppose $C$ is in the cubic-field case with unique zero $d \in F$ and $Q(d) < 0$. Then $-s(d) Q(d) > 0$ at the unique zero of $C$ on $F$, so compactness and a grid bound (identical to Proposition~\ref{prop:regular}) yield Condition~(1). Meanwhile, applying Proposition~\ref{prop:unit-descent}(3) to the polynomial $C(x) - s(x)$ (which has $p = 0$ and $\ell = -s$, so $\ell(d) = -s(d) < 0$) produces the exact affine map $W = U^{-k}$ and threshold $H$ of Condition~(2).
+\end{proof}
+
+We now assemble the complete algorithm and prove Theorem~A and Corollary~B.
+
+\begin{proof}[Proof of Theorem A and Corollary B]
+Given rational inequalities $(A, b)$ of recession rank at most three and rational cubic coefficients for $f$, compute the finite independent monoid cover $P \cap \Z^n = \bigcup_{j=1}^N \mathcal{C}_j$ by Proposition~\ref{prop:cover}. Each cell $\mathcal{C}_j$ has dimension $k_j \le 3$. Cells with $k_j \le 2$ are decided directly (Remark~\ref{rem:binary}). On each ternary cell ($k_j = 3$), let $g = C + Q + L + c$ on $\N^3$.
+
+\emph{Step 1: Copositivity test.} Run Proposition~\ref{prop:copositive} on $C$. If $C$ is not copositive, return \texttt{unbounded}.
+
+\emph{Step 2: Concurrent certificate search.} When $C$ is copositive, run a dovetailed enumeration over all finite rational candidates for the following six verifiable certificates, stopping as soon as one passes exact rational verification:
+\begin{enumerate}
+ \item \emph{Regular translation certificate} (Proposition~\ref{prop:regular}): integers $B, M, G \ge 1$ and $\eta \in \Q_{>0}$ such that the step-$1/G$ grid certifies $M C + s Q_B \ge \eta$ on $F$. Compute the minimum of $g_B$ over its finite sublevel box and combine with the $3B$ binary slices $x_i < B$.
+ \item \emph{Rational critical witness certificate} (Proposition~\ref{prop:fiber}): a nonzero $v \in \N^3$ satisfying $C(v) = 0$, $\nabla C(v) = 0$, and $Q(v) \le 0$. Return \texttt{unbounded} if $Q(v) < 0$, or run the binary strip reductions on $S_v$ if $Q(v) = 0$.
+ \item \emph{Rational radical certificate} (Proposition~\ref{prop:radical}): a nonzero $v \in \Z^3$ with $D_v C \equiv 0$. Run the binary strip and rank-at-most-two slab reductions.
+ \item \emph{Negative-quadratic certificate} (Lemma~\ref{lem:neg-quad}): a grid bound $M C - s Q \ge \eta > 0$ on $F$ together with an integral affine map $W(x) = E x + r$ and threshold $H \ge 0$ verifying $W([H,\infty)^3) \subseteq [H,\infty)^3$, $C(W(x)) = C(x)$, and $s(W(x)) \ge s(x) + 1$ on $[H,\infty)^3$. Return \texttt{unbounded}.
+ \item \emph{Unit-descent minimum certificate} (Proposition~\ref{prop:unit-descent}(1)--(2)): a rational vector $p \in \Q^3$ verifying $Q = D_p C$ by coefficient comparison (giving $g(x) = C(x+p) + \ell(x) + b_0$), an integral affine map $U(x) = B x + q$ verifying $C(U(x)+p) = C(x+p)$ by coefficient comparison, and positive grid bounds for $C$ on the monoid cells of the four polyhedra~\eqref{eq:four} (if $\ell \equiv 0$) or of the five polyhedra $P_1, \ldots, P_5$ (if $\ell \not\equiv 0$). Search the resulting finite sublevel boxes on those cells and return the least attained lattice point.
+ \item \emph{Inverse-unit escape certificate} (Proposition~\ref{prop:unit-descent}(3)): a rational vector $p \in \Q^3$ verifying $Q = D_p C$, an integral affine map $W(x) = E x + r$ verifying $C(W(x)+p) = C(x+p)$, and an integer $H \ge 0$ verifying $W([H,\infty)^3) \subseteq [H,\infty)^3$ and $\ell(W(x)) \le \ell(x) - 1$ on $[H,\infty)^3$. Return \texttt{unbounded}.
+\end{enumerate}
+
+\emph{Soundness.} Every one of the six certificates is checked purely by exact rational arithmetic (polynomial coefficient identities, linear inequalities, and finite grid bounds), and each is unconditionally sound for the answer it produces by Propositions~\ref{prop:regular}, \ref{prop:fiber}, \ref{prop:radical}, and~\ref{prop:unit-descent}, and Lemma~\ref{lem:neg-quad}.
+
+\emph{Termination.} If no direction $d \in F$ satisfies~\eqref{eq:critical}, Certificate~(1) exists by Proposition~\ref{prop:regular}. If some $d \in F$ satisfies~\eqref{eq:critical} and has $\Q$-linearly dependent coordinates, Certificate~(2) exists by Lemma~\ref{lem:dependent}. If $v \mapsto D_v C$ is not injective over $\Q$, Certificate~(3) exists by Proposition~\ref{prop:radical}. Otherwise Theorem~C applies with unique zero ray $\R_{>0} d$. If $Q(d) > 0$, no direction satisfies~\eqref{eq:critical} (contradicting the case), so in fact $Q(d) \le 0$. If $Q(d) < 0$, Certificate~(4) exists by Lemma~\ref{lem:neg-quad}. If $Q(d) = 0$, Lemma~\ref{lem:translate} and Lemma~\ref{lem:unit} apply, and Proposition~\ref{prop:unit-descent} supplies Certificate~(5) when $\ell(d) \ge 0$ and Certificate~(6) when $\ell(d) < 0$. Hence the search always terminates.
+
+Combining the answers over the finite cover $\mathcal{C}_1, \ldots, \mathcal{C}_N$ and lifting any attaining point $m_* \in \N^{k_j}$ back to $x_* = a_j + \sum_{i=1}^{k_j} m_{*,i} v_{j,i} \in P \cap \Z^n$ proves Theorem~A. Corollary~B follows immediately: $f > 0$ on $P \cap \Z^n$ holds if the algorithm returns \texttt{empty}, fails if it returns \texttt{unbounded}, and holds if and only if $f(x_*) > 0$ when it returns a minimizer $x_*$.
+\end{proof}
+
+\section{Formal verification in Lean}\label{sec:lean}
+
+The complete proof of Theorem~A, Corollary~B, Theorem~C, and the worked examples of Section~\ref{sec:ideas} is formally verified in Lean~4.19.0 with pinned Mathlib in the accompanying standalone package \code{Lean/}. The formalization forms a self-contained closure of $76$ Lean modules with zero \code{sorry}, zero custom axioms, and zero \code{native\_decide}. All audited declarations depend solely on the three standard Lean axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, and all $76$ modules pass independent kernel replay via \code{Lean.Replay}.
+
+The top-level formal interface consists of two modules:
+\begin{itemize}\sloppy
+ \item \code{RankThreePaper.lean} exports the solver specifications \code{RankThreePaper.\allowbreak exactMinimum}, \code{RankThreePaper.\allowbreak strictPositivity}, and \code{RankThreePaper.\allowbreak checkedAnswer}, together with the executable example \code{RankThreePaper.\allowbreak exampleForm} matching Example~\ref{ex:projection}.
+ \item \code{EndToEndManuscriptVerification.lean} connects these results directly to standard Mathlib types (\code{Matrix}, \code{MvPolynomial (Fin n) $\Q$}, \code{IntermediateField $\Q$ $\R$}, and \code{NumberField.\allowbreak InfinitePlace}). It exports the computable coefficient-level theorems \code{solveFromCoeffs\_\allowbreak correct} and \code{strictlyPositiveFromCoeffs\_\allowbreak correct}; the \code{MvPolynomial} theorems \code{main\_theorem\_\allowbreak mvPolynomial}, \code{strictPositivity\_\allowbreak decidable\_\allowbreak mvPolynomial}, and \code{strictPositivity\_\allowbreak three\_cases}; the complete Field Lemma \code{Section2FieldLemma.\allowbreak field\_lemma} (Theorem~C); and the formal verification of Example~\ref{ex:norm} (\code{Section1And5Example.\allowbreak opening\_\allowbreak minimum\_\allowbreak is\_one}, \code{successive\_\allowbreak minimizers\_\allowbreak and\_\allowbreak divergence}, \code{orbit\_\allowbreak conjugates\_\allowbreak asymptotics}, and \code{section5\_\allowbreak inverse\_\allowbreak unit\_descent}).
+\end{itemize}
+
+{\sloppy The lower-rank base cases $k \le 2$ are formalized directly inside the same $76$-module closure (\code{IntegerLineOptimizer.lean} and \code{BinaryCubicOptimizer.lean}, Theorem \code{BinaryCubicOptimizer.\allowbreak solve\_correct}), without assuming any external planar oracle. A complete claim-by-claim map between the theorems of this paper and their Lean declarations is provided in \code{PROOF-AUDIT.md}, and the exact arithmetic computations of Examples~\ref{ex:norm}--\ref{ex:projection} are reproduced by \code{scripts/worked\_example.py}.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABS1982}
+V.~G.~Andronov, E.~G.~Belousov, and V.~M.~Shironin,
+\emph{On solvability of the problem of polynomial programming},
+Izv. Akad. Nauk SSSR Tekhn. Kibernet. \textbf{4} (1982), 194--197.
+
+\bibitem{DHKW2006}
+J.~A.~De Loera, R.~Hemmecke, M.~K\"oppe, and R.~Weismantel,
+\emph{Integer polynomial optimization in fixed dimension},
+Math. Oper. Res. \textbf{31} (2006), 147--153.
+
+\bibitem{DDM2017}
+A.~Del Pia, S.~S.~Dey, and M.~Molinaro,
+\emph{Mixed-integer quadratic programming is in NP},
+Math. Program. \textbf{162} (2017), 225--240.
+
+\bibitem{DHWZ2016}
+A.~Del Pia, R.~Hildebrand, R.~Weismantel, and K.~Zemmer,
+\emph{Minimizing cubic and homogeneous polynomials over integers in the plane},
+Math. Oper. Res. \textbf{41} (2016), \href{https://doi.org/10.1287/moor.2015.0738}{511--530}.
+
+\bibitem{Dirichlet1846}
+P.~G.~L.~Dirichlet,
+\emph{Zur Theorie der complexen Einheiten},
+Verhandl. Kgl. Preuss. Akad. Wiss. Berlin (1846), 103--107.
+
+\bibitem{FrankWolfe1956}
+M.~Frank and P.~Wolfe,
+\emph{An algorithm for quadratic programming},
+Naval Res. Logist. Quart. \textbf{3} (1956), 95--110.
+
+\bibitem{GrayEtzRankFour}
+J.~Gray and N.~Etz,
+\emph{Decidability and NP-Completeness for Cubic Integer Minimization in Recession Rank Four},
+companion manuscript, 2026.
+
+\bibitem{GrayEtzArbitraryRank}
+J.~Gray and N.~Etz,
+\emph{Decidability of Rational Cubic Integer Minimization in Arbitrary Rank},
+companion manuscript, 2026.
+
+\bibitem{Jeroslow1973}
+R.~G.~Jeroslow,
+\emph{There cannot be any algorithm for integer programming with quadratic constraints},
+Oper. Res. \textbf{21} (1973), 221--224.
+
+\bibitem{KhachiyanPorkolab2000}
+L.~Khachiyan and L.~Porkolab,
+\emph{Integer optimization on convex semialgebraic sets},
+Discrete Comput. Geom. \textbf{23} (2000), 207--224.
+
+\bibitem{Klatte1992}
+D.~Klatte,
+\emph{On the existence of optimal solutions in cubic programming},
+Optimization \textbf{24} (1992), 201--212.
+
+\bibitem{Lenstra1983}
+H.~W.~Lenstra, Jr.,
+\emph{Integer programming with a fixed number of variables},
+Math. Oper. Res. \textbf{8} (1983), 538--548.
+
+\bibitem{Matiyasevich1970}
+Yu.~V.~Matiyasevich,
+\emph{Enumerable sets are Diophantine},
+Dokl. Akad. Nauk SSSR \textbf{191} (1970), 279--282.
+
+\bibitem{Wei2019}
+Z.~Wei,
+\emph{On the complexity of cubic integer programming},
+Oper. Res. Lett. \textbf{47} (2019), 501--506.
+
+\end{thebibliography}
+
+\end{document}

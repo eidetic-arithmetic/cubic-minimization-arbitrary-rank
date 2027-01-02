@@ -1,0 +1,47 @@
+Dual Licensing Notice
+=====================
+
+1. Code, Lean Formalization, and Verification Scripts (MIT License)
+-------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Jason Gray and Nick Etz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Paper Manuscript and PDF (CC BY 4.0)
+---------------------------------------
+
+The monograph under `papers/one-versus-two-squares/` (LaTeX source and
+compiled PDF) is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+3. Third-Party Licenses (DPRM Formalization Port)
+-------------------------------------------------
+
+The 46 DPRM modules under `Lean/ArithRenorm/BookSpine/DPRM/` bundle the exact
+import closure of Cameron Freer's Lean formalization of Hilbert's tenth problem
+(`cameronfreer/hilbert10`, commit `53313aa90c6b75c43eb3b16b64ad32fce33042cf`),
+ported to Lean 4.36.0 and Mathlib v4.36.0. Those upstream files are distributed
+under the Apache License 2.0; their original copyright headers are preserved,
+and the full license text and attribution notice are provided in:
+  - `Lean/DPRM-Apache-2.0.txt`
+  - `Lean/DPRM-Attribution.md`

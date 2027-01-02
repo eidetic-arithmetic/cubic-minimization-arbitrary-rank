@@ -1,0 +1,1183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in,top=0.88in,bottom=0.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,enumitem,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!40!black,citecolor=blue!45!black,pdftitle={Algebraic, Analytic, and Operational Structures of Cubic Forms: Ring Stratifications, Unit Clocks, Consecutive Cubic Norms, and Stabilizer Gates},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{headline}{Theorem}
+\renewcommand{\theheadline}{\Alph{headline}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\cont}{cont}
+\DeclareMathOperator{\tors}{tors}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Fitt}{Fitt}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\SNF}{SNF}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\edim}{edim}
+\DeclareMathOperator{\cx}{cx}
+\DeclareMathOperator{\relint}{relint}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title{\bfseries Algebraic, Analytic, and Operational Structures of Cubic Forms:\\[4pt]
+\large Ring Stratifications, Unit Clocks, Consecutive Cubic Norms, and Stabilizer Gates}
+\author{Jason Gray and Nick Etz\footnote{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Degree three is the lowest degree at which a polynomial form carries a nonconstant Hessian, a nontrivial ring-gluing geometry, and an obstruction to quadratic Gaussian elimination. This monograph develops a unified, self-contained theory of the algebraic, analytic, and operational structures of cubic forms, complementing \emph{Cubic Arithmetic Beyond Minimization} and \emph{The Born Rule from Cubic Arithmetic} in three parts.
+
+\textbf{Part~I} establishes closed-form algebraic and geometric invariants of cubic rings, unit clocks, positive rays, jets, and descent actions: the exact Smith normal form of the K\"ahler differentials $\Omega^1_{R_f/\Z}$ and relative cotangent homology $H_1(\LL_{\cO/R_f})$ for every nondegenerate binary cubic form $f = gf_0$, together with exact $p$-adic gluing-index Euler products, quantization--cotangent fusion, and a universal blowup identity $|T(Q)| = I^2 \iff \edim(Q) \le 2$ for arbitrary $1$-dimensional local orders; the Exact Two-Discriminant Cubic Unit Clock Theorem showing that adjacent cubic unit markings switch first-shell character generation solely at discriminants $49$ and $697$, together with the exact cyclic trace-loss spectrum $\gcd(n, 546) = 1$ under arbitrary integer unit translations; the exact one-real-embedding converse for isolated positive zero rays of copositive $d$-variable rational cubics (with an explicit local quintic certificate at $2^{1/5}$), B\'ezoutian divided-difference product-depth bounds at ordinary nodes, pointed and unpointed third-jet reconstruction of multi-axis Euler polynomials, and linear-rank bounds for free cubic tests at strict alternating-form records below $3n/8$; and necessity results showing that noncollapsing polynomial descent forces contracting unit multiplication, computing the exact three-plane Delian variational norm action, pricing winner exchanges across shrinking tubes at $\lceil \theta^{-q}\rceil$, and classifying anonymous split-prime cubic class groups with exact one-pair-bit recovery.
+
+\textbf{Part~II} develops the analytic theory of simultaneous cubic fibres, consecutive cubic norms, and cubic exponential phases: unconditional $\gg_m X^{1/3}$ local solubility on the consecutive three-fibre cubic via $t = 1 + 2u^3$, cubic-unit constructions for root pairs, full local classification at inert primes, sieve bounds with at most six inert divisors above $X^{1/10}$, and single-exception milestones for three consecutive Delian cubic norms at $X^{1/5}$, $X^{0.319}$, $X^{2/5}$, and $X^{5/14}$, alongside the sharp companion order $Y/(\log Y)^{5/3}$, the sharp $1/\log 3$ divisor-clustering threshold, and forced Kummer and three-bit information lower bounds (while keeping the full lower bound $C \gg X/\log X$ explicitly open); and a complete classification of balanced binary cubics over $\F_p$ (equivalent to a good permutation direction iff $p > 7$, with exact exceptions at $p = 3, 5, 7$) together with all-modulus cancellation $S_m(V) = 0 \iff m \equiv 2 \pmod 4$ for coupled cubic Vieta phases.
+
+\textbf{Part~III} establishes the operational and computational frontier of cubics: exact stabilizer rank bounds $\frac{\kappa}{\sqrt{342}}\sqrt{r(P)} \le \log_2 \chi((-1)^P) \le r(P)$ for Boolean cubics with deterministic polynomial-time certificate extraction and fixed-degree polynomial equivalence to quadratic observation complexity; the sharp complexity transition showing that attaining-lift testing for bounded nonnegative readouts is deterministic polynomial-time through degree $3$ and $\mathsf{NP}$-complete at degree $4$; and the exact reduction of $3$-output forcing Born gates over any mixed cubic order $\cO$ to the single ternary cubic $ND\Nm(\alpha) + \Tr(\alpha) = 0$ on $\cO^\vee$ (leaving the fixed-order decision problem explicitly open), the exact $\{3, 4, 6\}$-output classification excluding $5$, causal-history uniqueness, unary-exchange rigidity, and sharp $\min(1, \delta\log n)$ Born stability under approximate local conservation with circuit memory.
+
+Core algebraic and arithmetic identities across all three parts are formally verified in Lean~4.36.0 with Mathlib~v4.36.0 using only standard axioms, accompanied by a zero-dependency exact Python verification suite.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction, Main Results, and Open Problems}\label{sec:intro}
+
+Cubic forms sit at a sharp structural crossroads across algebra, analytic number theory, and operational complexity. Over $\Z$, binary cubic forms parametrize cubic rings via the Delone--Faddeev correspondence~\cite{df1964,ggs2002,bhargava2004hcl2}; their Hessians and third derivatives simultaneously govern K\"ahler differentials, gluing torsion, and finite-modulus quantization. In geometry and optimization, a ternary cubic has a linearly varying Hessian that can synthesize a cubic number field at an isolated positive ray, yet in higher dimensions copositive cubic rays escape field norms while preserving exact real-embedding rigidity~\cite{grayetz2026beyond}. In analytic number theory, simultaneous local solubility of three shifted cubic norms encounters the parity barrier of sieve theory at fixed spacing, forcing rich algebraic, Kummer-theoretic, and information-theoretic obstructions. In quantum computation and operational probability, Boolean cubic phases mark the exact boundary where stabilizer rank becomes nontrivial, exact attaining-lift verification transitions from polynomial time at degree~$3$ to $\mathsf{NP}$-completeness at degree~$4$, and forcing Born gates over mixed cubic orders reduce directly to integral points on a single ternary cubic norm-trace hypersurface~\cite{grayetz2026born}.
+
+This monograph brings together these algebraic, analytic, and operational theories into a single self-contained reference organized in three parts. Every result stated as a theorem is proved in full (citing only classical published theorems, OpenAI preprints where explicitly noted, and the two sibling monographs~\cite{grayetz2026beyond,grayetz2026born}). Every open problem at the frontier of the theory is stated explicitly and kept strictly separate from proved theorems.
+
+\subsection{Headline Theorems}\label{sec:headline}
+
+\begin{headline}[Closed-Form Cotangent and Gluing Stratification of Cubic Rings]\label{thm:A}
+Let $f(x, y) = ax^3 + bx^2y + cxy^2 + dy^3 = g f_0(x, y)$ be a nondegenerate integral binary cubic form with $g = \cont(f)$, $f_0$ primitive, $D = \Disc(f) = g^4 D_0 \neq 0$, Hessian $H(f_0) = (P_0, Q_0, R_0)$, $\eta(f_0) = \gcd(2P_0, Q_0, 2R_0)$, $h(f_0) = \gcd(P_0, Q_0, R_0)$, and $\varepsilon(f_0) = 3$ if $f_0 \equiv \ell^3 \pmod 3$ for a linear form $\ell$ (and $\varepsilon(f_0) = 1$ otherwise). Let $R_f$ be the Delone--Faddeev cubic ring, $\cO$ the maximal order of $R_f \otimes \Q$, $I = [\cO : R_f] = m_1 m_2$ ($m_1 \mid m_2$), and $T = \tors(\cO \otimes_{R_f} \cO)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $g = 1$, then $\Omega^1_{R_f/\Z} \cong R_f^\#/R_f \cong \Z/\varepsilon(f) \oplus \Z/(\eta(f)/\varepsilon(f)) \oplus \Z/(|D|/\eta(f))$ in exact Smith normal form. For $g \ge 1$ and $v = v_p(g) \ge 1$, writing $(e_1, e_2, e_3)$ for the $p$-exponents of $\Omega^1_{R_{f_0}/\Z}$ and $h_2 = v_2(h(f_0))$, the $p$-primary Smith exponents of $\Omega^1_{R_f/\Z}$ are $(v + e_1, 2v + e_2, 2v + e_3)$ for odd $p$ and $(1, 1, v, 2v - 1 + h_2, 2v - 1 + v_2(D_0) - h_2)$ for $p = 2$. In particular, $|\Omega^1_{R_f/\Z}| = g|D|$, and $R_f$ is Gorenstein $\iff g = 1 \iff |\Omega^1_{R_f/\Z}| = |D| \iff \Omega^1_{R_f/\Z} \cong R_f^\#/R_f$.
+\item Relative to $\cO$, we have $g \mid m_1$, $m_1^2 \mid g m_2$, $T \cong (\Z/m_1)^4 \oplus (\Z/(g m_2 / m_1))^2$, $|T| = g^2 I^2 \in [I^2, I^3]$ (attaining $I^2$ iff $R_f$ is Gorenstein and $I^3$ iff $R_f = \Z + g\cO$), $|\Omega^1_{R_f/\Z} \otimes_{R_f} \cO| = g^2 |D|$, and an exact $\cO$-module isomorphism
+\[
+H_1(\LL_{\cO/R_f}) \;\cong\; \cO/g\cO \;\oplus\; \cO/\bigl(g\,\mathfrak{f}(R_{f_0})\,\mathfrak{d}_K(\cO/R_f)\bigr),
+\qquad |H_1(\LL_{\cO/R_f})| = g^2 I^2 |\Omega^1_{\cO/R_f}|.
+\]
+\item Among irreducible cubic rings ordered by $|D|$, the proportion of non-Gorenstein rings is $1 - 90/\pi^4$, the mean Gorenstein--K\"ahler defect is $\zeta(3)/\zeta(4)$, and the local gluing-index generating series $E_p(x, y)$ is an explicit rational function with no pole at $x = p^2$. The third-derivative quantization matrix $A(f)$ has Smith invariants $s_1 = 2g\varepsilon(f_0)$ and $s_1 s_2 = 4g^2 h(f_0)$. Global monogenicity is invisible to all local cotangent, trace, and gluing invariants (first instance $D = -23$).
+\item For every $1$-dimensional reduced complete local order $(Q, \mathfrak{m}, \F_q)$ of arbitrary rank with finite normalization $\cO$, the gluing torsion satisfies the exact blowup product $|T(Q)| = \prod_P q_P^{e_P(e_P - 1)}$ and the unconditional Complexity--Gluing Equivalence $|T(Q)| = I^2 \iff \edim(Q) \le 2 \iff \cx_Q(\cO) \le 1$, while quartic Gorenstein rings decouple both $\Omega^1_Q \cong Q^\#/Q$ and $|T| = I^2$ in embedding dimension~$2$.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Exact Two-Discriminant Cubic Unit Clock Theorem and Cyclic Trace-Loss Spectrum]\label{thm:B}
+For a degree-$d$ order $\cO = \Z[x]$ generated by a marked unit $x$, let $L_x = \{(\Tr(zx^j))_{0 \le j < d} : z \in \cO\} \subset \Z^d$, $\Lambda_x = L_x^*$, and $C_x = \Lambda_x/\Z^d$. Call the first-shell invisible index $I_x = [C_x : V_{\mathrm{first}}(x)]$ the \emph{loss}; first-shell generation holds iff $I_x = 1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For every cubic order $\cO = \Z[x]$ where both $x$ and $x + 1$ are units, changing the clock between $x$ and $x + 1$ changes the first-shell generation verdict at \textbf{exactly two discriminants}: $\Delta = 49$ (with losses $1$ and $7$) and $\Delta = 697$ (with losses $1$ and $17$).
+\item On every nonaxial rational coefficient line $(a, b) = (a_0 + ut, b_0 + vt)$ ($uv \neq 0$, $\gcd(f_0, q) = 1$), the eventual shortest dual pair is $\pm q(x)/f_t'(x)$ with $I(t) = |g(t)|h(t)$, where $h$ is periodic and $g$ has one simple complex root for each triple-root cubic on the line. In arbitrary fixed degree~$d$, one shortest representative per nonzero class in $\Lambda/2\Lambda$ determines every subgroup threshold, rendering first-shell generation eventually periodic on every one-parameter polynomial family.
+\item Allowing arbitrary integer translations $y = x + h$ of a cubic unit generator with cyclic ambient character group $C_x$, there exists a pair with $I_x = 1$ and $I_{x+h} = n$ \textbf{if and only if} $\gcd(n, 546) = 1$ ($546 = 2 \cdot 3 \cdot 7 \cdot 13$). Every permitted $n$ occurs at infinitely many discriminants with coefficient height $O((1 + n\rad n)^8)$ and two-threshold squared-length ratio approaching any prescribed $\Gamma \in [1, 25/4]$.
+\item In the Delian benchmark $\Z[\sqrt[3]{2}]$, the blind squared first-shell minimum $1/18$ forces exactly four marked unit classes ($\pm \varepsilon, \pm \varepsilon^{-1}$), all sharing the exact same trace lattice $L = 6\Z^3 + \Z(3, 3, 3)$ and separated first at individual power-trace time~$3$; at stride~$2$ ($u = \varepsilon^2$), length-$2$ trace blocks leave the index-$5$ suborder $R_5$ indistinguishable from $\Z[\varepsilon]$, whereas a single length-$3$ block separates all four intermediate orders.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Positive Cubic Rays, Node-Product Depth, Third-Jet Reconstruction, and Free Cubic Tests]\label{thm:C}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Exact Converse for Positive Cubic Rays:} A number field $K$ of degree $d \ge 3$ arises as the normalized coordinate span of an isolated positive zero ray of a $d$-variable rational cubic form nonnegative on $\R_{\ge 0}^d$ \textbf{if and only if} $K$ has \textbf{exactly one real embedding}. The cubic can be chosen with exactly $d$ complex ordinary double points (geometrically irreducible for $d \ge 5$). For $K = \Q(2^{1/5})$, an explicit integer quintic-ray cubic $F(X)$ satisfies $F(X) \ge (1536/\sqrt{5})\sqrt{x_0}$ on all integral points in the cone $\norm{E}_\infty \le x_0/512$.
+\item \emph{Node-Product Depth:} At an ordinary projective double point $p = (1, u)$ of a rational degree-$d$ form $F$ in $m + 1 \ge 3$ variables ($K = \Q(u)$, $V = \operatorname{span}_\Q(1, u)$, $D = m(d - 2)$), the B\'ezoutian divided-difference identity $J(V^k)^\perp \subseteq \{a \in K : aV \subseteq V^{D - k - 1}\}$ forces $V^{D - 1} = K$ locally (and $V^{\lfloor D/2 \rfloor} = K$ when all complex singularities are ordinary double points, sharp at $\lfloor m/2 \rfloor$ for cubics).
+\item \emph{Pointed and Unpointed Third-Jet Reconstruction:} For multi-axis real Euler polynomials $\chi$ on $n \ge 3$ axes, the pointed logarithmic third jet $(g, T) = (-D^2 \log \chi(e), \frac{1}{2} D^3 \log \chi(e))$ intrinsically recovers the Hilbert completion, width space via the compactness law $W^\perp = \{x : L_x \text{ is compact}\}$, individual axis lines, edge spaces, ordered path products, and full polynomial $\chi$ (whereas the second jet fails for $n \ge 3$ and $n = 2$ fails intrinsically). Unpointed reconstruction from the raw polynomial $\chi$ classifies all residual symmetries up to axis scaling and block $*$-isomorphisms.
+\item \emph{Free Cubic Tests at Strict Records:} Over an odd finite field $F$, at a strict record for triples of alternating forms on $F^n$ with linear shortfall $c < 3/8$, every nonzero free polynomial $P(T, S)$ of degree at most~$3$ in the associated operators has linear rank cost $a + \rank P(T, S) \ge \delta n$; this extends to $c < (3 - \sqrt{5})/2$ for non-cube leading tensors and to all $c < 2/5$ for reversal-symmetric cubics with leading part $XYX$, single-$Y$ $YX^2$, or mixed-lower $X^3$.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Variational, Descent, and Exchange Necessity for Cubics, and Anonymous Class Groups]\label{thm:D}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Polynomial Descent Rigidity and Coset Acceleration:} In a mixed cubic field $K$ with full rational lattice coset $\Lambda$, if a finite menu of finite-to-one rational polynomial maps achieves infinitely many noncollapsing, sector-preserving descents ($0 < N(F(z_n)) \le c$ and $0 < S(F(z_n)) < S(z_n)$) on each of infinitely many positive norm levels, then some menu member is globally multiplication by a fixed contracting norm-one unit $a$ ($0 < S(a) < 1$) preserving $\Lambda$ bijectively. For algebraic correspondences achieving $\log S(y) \le \theta \log S(x) + O(1)$, the exact minimum geometric degree is given by a finite weighted residue covering problem, exhibiting an unbounded $B^3$ vs.\ $B^2$ separation between congruence cosets and maximal orders.
+\item \emph{Delian Variational Action:} For ordered $m$-step histories $x_1, \dots, x_m \in \Z_{\ge 0}^3 \setminus \{0\}$ summing to $\epsilon^t$ ($\epsilon = 1 + \theta + \theta^2$, $\theta = \sqrt[3]{2}$) under the additive norm action $E = \sum_{i=1}^m N(x_i)$, the exact least action $E_t(m)$ is given across all feasible lengths $1 \le m \le A(\epsilon^t)$ by three supporting planes of slopes $1$, $6/5$, and $3$ with exact rounding to $1 \pmod 6$, controlled by the eight minimal reduced atoms $\{001, 010, 011, 100, 101, 110, 121, 321\}$.
+\item \emph{Exact Label Price of Winner Exchanges:} When competitive returns in shrinking tubes around irrational lines satisfy $M_j(t) = c_j(\log t)^q + O((1 + \log t)^{q-1})$ across finitely many exact score classes, any return-and-label scheme compressing height to $H(y) = O((1 + H(x))^\theta)$ ($0 < \theta \le 1$) requires and attains exact minimum label count $\lceil \theta^{-q}\rceil$, even with arbitrary exchanges between ends.
+\item \emph{Anonymous Cubic Class Groups:} For non-Galois cubic fields $K$, the full supply of anonymous completely split rational primes with norm-representability tests on finite batches of arbitrary size determines $(G, D_0)$ (where $G = \Cl(\cO_K)$ and $3G \le D_0 \le G$) only up to the two reversible identifications $0 \leftrightarrow C_2$ and $C_4 \leftrightarrow C_2 \oplus C_2$ (realized at discriminants $-31, -283, -1371, -65543$). Adding the single binary pair predicate $3 \nmid \#\{\text{successful selections on } p, q\}$ recovers the full abstract class group $G$, even when normality of $K$ is unknown.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Simultaneous Local Solubility on Integral Cubic Fibres]\label{thm:E}
+Let $F(t, x, y)$ be an integral polynomial of total degree~$3$ with smooth projective top form, irreducible binary cubic $G = F_3(0, x, y)$ of root field $K$, regular integral witness at $t_0$, and reduced discriminant-locus polynomial $D(t)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For the consecutive three-fibre cubic $x^3 - 2y^3 = -t(t-1)(t-2)/6$, the injective cube family $t = 1 + 2u^3$ is locally accepted at every place iff $u = 0$ or $u \equiv \pm 1, \pm 4 \pmod 9$, yielding $\gg_m X^{1/3}$ locally accepted parameters $|t| \le X$ in every progression $t \equiv 3 \pmod m$.
+\item When $D$ has two distinct geometric roots $a, b$ neither of which is the midpoint of the other and $t_0$, cubic units yield $\gg (\log X)^{r_K}$ locally accepted parameters $|t| \le X$ in every progression through $t_0$ (and $\gg X^{1/3}$ when $2t_0 = a + b$), via the norm-trace identity $\Nm(x - uT) = N + uT(uvT^2 - E)$.
+\item At good inert primes $p \mid D(t)$ with root lift $\lambda \in \Z_p$, local acceptance is completely classified: never for a triangle of lines, $3 \mid v_p(t - \lambda)$ for concurrent lines with $c \neq 0$, and always for concurrent lines with $c = 0$. Letting $\kappa \in [0, 2]$ be the Frobenian inert-root density, the count of locally accepted $|t| \le X$ is $\ll X(\log X)^{-\kappa}$, and unconditionally $\asymp X(\log X)^{-\kappa}$ integers $t \in (X, 2X]$ in each progression through $t_0$ have all inert divisors of $D_*(t)$ exceeding $X^{1/10}$ and numbering at most six.
+\item For $D(t) = t(t-1)(t-2)/6$ on $t \equiv 3 \pmod M$ ($M = \operatorname{lcm}(108, m)$) and $z = X^{1/5}$, the alternating sieve yields $2C + S_1 \ge 0.23385 H$ ($H \asymp_m X/\log X$), where $C$ counts fully clean triples and $S_1$ counts triples with at most one inert exception above $X^{1/5}$.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Milestones, Thresholds, and Obstructions for Three Consecutive Cubic Norms]\label{thm:F}
+Consider three consecutive Delian norms $N(v_0) - N(v_1) = N(v_1) - N(v_2) = 1$ with $N(v_0) = t \in (X, 2X]$, $t \equiv 3 \pmod M$ ($M = \operatorname{lcm}(108, m)$). While the matching lower bound $C \gg_m X/\log X$ for full acceptance remains open, the following unconditional results hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The smooth cubic surface $S : 6(x^3 - 2y^3) = u(w - u)(w + u)$ has geometric line orbits of sizes $3, 3, 3, 18$ and rational Picard rank~$1$, admitting no morphism to a curve with general geometric fibre a conic.
+\item Pushing the single-exception threshold gives $2C + S(0.319) \ge 0.0005 H_4$ (single inert exception above $X^{0.319}$), $G_i > 0.0105 H_{5/2}$ (one clean position and at most one simple inert exception above $X^{2/5}$ at each neighbour), and $\sum_{\mathrm{rows}} \min(T_{\mathrm{split}}, T_{\mathrm{inert}}) > 0.001 H_{14/5}$ (paired split/inert cells with all neighbour exceptions above $X^{5/14}$).
+\item Counting from a specified divisor in the box yields the exact sharp order $N_D \asymp_\delta Y/(\log Y)^{5/3}$ for distinct truncated integers.
+\item For arbitrary independent prime selections with $\pi_p \le C/p$, almost-sure finiteness of the unrestricted divisor-cluster maximum $H(\infty) < \infty$ holds iff $\sup_{n \ge 1}((\log 3)N_n - n) < \infty$, equivalent deterministically to $\sum_{k \ge 0} b_k < \infty$ for Poisson crossing probabilities $b_k$ at the sharp critical intensity $1/\log 3$.
+\item On the array populations forced by hypothetical failure $C = o(X/\log X)$, outside $o(G)$ arrays every cubic-character word occurs and the radical extension has full Kummer degree $[K(\sqrt[3]{B} : B \in \mathcal{B}) : K] = 3^N$, while the three-bit local-acceptance law $P$ incurs a strict three-way interaction deficit $I_3(P) > 1.3 \cdot 10^{-7}$ ($O - E > 5 \cdot 10^{-9}$) and mutual information $\liminf I(B, R) \ge 2(0.004)^2$ against every conditional pair model.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Cubic Exponential Phases, Binary Balance, and Vieta Cancellation]\label{thm:G}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Let $F \in \F_p[x, y]$ have total degree at most~$3$. For every prime $p > 7$, $F$ is balanced ($\sum_{x, y \in \F_p} e(F(x, y)/p) = 0$) \textbf{if and only if} there is a nonzero direction $v \in \F_p^2$ along which every parallel line restriction $t \mapsto F(x + tv)$ is a permutation of $\F_p$. For all primes $p$, balance is completely decided by explicit normal forms; the sole directionless balanced binary cubics occur at $p = 3$, $p = 5$ (nonsplit Hessian, $\Tr_{25/5}(az^3 + hz)$ with $h^6 = -\Tr_{25/5}(a^2)$), and $p = 7$ (double root $x^2y + ry^2 + cx$ with $r \neq 0$, $-4rc = \pm 3$). For every $p > 7$ with $p \equiv 2 \pmod 3$, the least dimension of a directionless balanced cubic is~$3$, and the family $F_h = X^3 + XU_1^2 + \sum_{i=1}^h U_i V_i + \sum_{i=1}^{h-1} V_i U_{i+1}^2$ requires arbitrary elimination depth~$h$.
+\item Let $r \ge 1$, let $a_1, \dots, a_r$ be nonzero odd squarefree integers such that $|a_i - a_j|$ is a power of~$2$ for all $i \neq j$, let $8 \mid B$, and let $c \in \Z$. Then the complete exponential sum of the coupled cubic Vieta polynomial
+\[
+V(t, w) = -t^2 - c + \sum_{i=1}^r (Bt + a_i) w_i^2
+\]
+satisfies $S_m(V) = \sum_{t, w \bmod m} e^{2\pi i V(t, w)/m} = 0$ \textbf{if and only if} $m \equiv 2 \pmod 4$.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Binary Cubic Stabilizer Rank and the Degree-$3$ vs.\ Degree-$4$ Lifting Dichotomy]\label{thm:H}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Let $P : \F_2^n \to \F_2$ be a Boolean polynomial of degree at most~$3$, let $f_P = (-1)^P$, let $\chi(f_P)$ be its exact stabilizer rank over any field of characteristic $\neq 2$, and let $r(P)$ be the fewest binary linear measurements making $P$ quadratic on every fibre. Setting $\kappa = \frac{3}{4}\log_2(8/5) - \frac{1}{2} > 0$,
+\[
+\frac{\kappa}{\sqrt{342}}\sqrt{r(P)} \;\le\; \log_2 \chi(f_P) \;\le\; r(P).
+\]
+Moreover, given $P$ alone, a deterministic algorithm running in time $n^{O(1)}\chi(f_P)^{O(1)}$ outputs $t \ge 0$, an injective linear substitution on $3t$ bits reducing $P$ to $\sum_{i=1}^t x_i y_i z_i$ modulo quadratics (certifying $\chi(f_P) \ge 2^{\kappa t}$), and at most $342 t^2$ linear measurements quadraticizing $P$. For every fixed degree $d \ge 1$, there is a polynomial $p_d$ such that $\log_2 \chi((-1)^P) \le \lambda(P) \le p_d(1 + \log_2 \chi((-1)^P))$, where $\lambda(P)$ is the minimum number of degree-$\le 2$ binary observations determining $P$.
+\item For bounded rational polyhedral carriers $P_Y, P_X$ at fixed lattice ranks with affine report $\pi : P_Y \to P_X$ and calibrated nonnegative excess $G = f_Y - a f_X \circ \pi - b \ge 0$, deciding whether a specified native target $x \in N_X$ has an attaining integer lift ($y \in N_Y$, $\pi(y) = x$, $G(y) = 0$) is in \textbf{deterministic polynomial bit time} for $\deg G \le 3$, whereas at \textbf{degree~$4$} it is \textbf{$\mathsf{NP}$-complete} even for the fixed score $(u^2 - z)^2$ and fixed projection at ranks $4 \to 1$ (or at ranks $3 \to 1$ with varying affine report), while $1$-dimensional fibres remain tractable at every fixed degree.
+\end{enumerate}
+\end{headline}
+
+\begin{headline}[Ternary-Cubic Born Gates, $\{3, 4, 6\}$-Output Classification, and Memory-Tolerant Stability]\label{thm:I}
+Let $\cO$ be an order of discriminant $-D < 0$ in a mixed cubic field $K$ (one real embedding $\sigma$ and conjugate pair $\tau, \bar\tau$).
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For a primitive slope $p \in \Z^2$ with both entries nonzero and $N = p^t p$, forcing $3$-output Born gates $R$ over $\cO$ with $Rp \in \Z^3$ correspond bijectively (up to signed output permutations, subject to the prime-support test bounded away from matching directions by $J(p, w) = \gcd(w_1 w_2 w_3, E_w - E_p)$) to nonzero integral points $\alpha \in \cO^\vee$ ($\sigma \alpha > 0$) of the \textbf{single ternary cubic}
+\[
+N D \Nm(\alpha) + \Tr(\alpha) = 0,
+\]
+with unique recovered coefficient order $B$ of index $d = D\Nm(\alpha) = k^3 \delta$ given by two explicit trace congruences. Via a quaternion spin representation on the smooth $6$-quadric $n(a) = n(b)$, every bounded-degree homogeneous relation on $(p, w)$ beyond $|p|^2 = |w|^2$ forces $H \le (dA)^C$, and $r$ pairwise nonproportional linear forms satisfy $\log\rad|\prod_{j=1}^r L_j(p, w)| \ge (r/2 - \varepsilon)\log H$ for $H > (dA)^{C_\varepsilon}$.
+\item Across all mixed cubic orders $\cO$, the minimum output count of a forcing scalar Born gate is \textbf{always $3$, $4$, or $6$} (never~$5$): failing the mod-$4$ local test forces~$6$; passing gives~$4$ whenever $2 \mid D$, $3 \mid D$, or $2$ splits completely in $\cO$; and passing otherwise gives $3$ or $4$. Every passing order admits a $4$-output forcing gate $R = (w - 3z, z)$ with $w = (1, 1, 2, 2)^t$.
+\item For the canonical $3$-output gate $G(X, Y) = (aSX + bRY, bSX + aRY, c(SX - RY))$ over $\Z[\theta]$ ($\theta^3 = \theta^2 + 1$, $a = \theta^3$, $b = -\theta^2$, $c = \theta^4$), the vector Born law holds uniquely even when the apparatus retains full causal circuit memory; matrix labels are classified by history-indexed Hermitian forms constant on protected continuations (with $I_d$ admitting two branches reconciled by $d^2 - 1$ final readings); bounded-degree unary exchange vanishing $\prod_{i=1}^k E_{t_i}(a_i, b_i) f = 0$ forces the exact Born law; and under $\delta$-approximate local combined conservation $P_{igH}(A' \cup i') \in e^{\pm\delta}(P_H(A) + p_H(i))$ with circuit memory, matched-generation stability yields the \textbf{sharp} bound
+\[
+\norm{p - q}_{\mathrm{TV}} \;\le\; C_d \min(1, \delta \log n)
+\]
+for every list of $n \ge 2$ nonzero entries.
+\end{enumerate}
+\end{headline}
+
+\subsection{Explicitly Open Problems}\label{sec:open}
+
+Three concrete questions remain genuinely open at the boundary of the present results and are not claimed proved anywhere in this monograph:
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Full acceptance lower bound for three consecutive cubic norms (Part~II, Section~\ref{sec:consecutive}):} Proving $C \gg_m X/\log X$ for triples $(t, t - 1, t - 2)$ simultaneously represented by the Delian norm $N(a, b, c) = a^3 + 2b^3 + 4c^3 - 6abc$ at fixed spacing remains open; the current unconditional frontier is a single inert prime exception above $X^{0.319}$, $X^{2/5}$, or $X^{5/14}$ (Theorem~\ref{thm:F}(ii)).
+\item \textbf{Fixed-order $3$-output Born-gate decision problem (Part~III, Section~\ref{sec:born}):} While Theorem~\ref{thm:I}(i) reduces $3$-output forcing gates over any mixed cubic order $\cO$ to nonzero integral points of $N D \Nm(\alpha) + \Tr(\alpha) = 0$ on $\cO^\vee$, obtaining a terminating decision procedure (or stopping bound on $N$ and $\alpha$) for a \emph{specified} order $\cO$ with $\gcd(D, 6) = 1$ and $2$ not splitting completely remains open.
+\item \textbf{Low-rank cubic relations from alternating-form deficits (Part~I, Section~\ref{sec:rays}):} Theorem~\ref{thm:C}(iv) rules out low-rank free cubic relations at strict records below slope $3/8$, but whether a linear deficit forces such a low-rank relation remains open. Likewise, in Section~\ref{sec:lifting}, closing the complexity gap between $\mathsf{DP}$-hardness and $\Pi_2^p$-membership for universal bounded quartic exactness remains open.
+\end{enumerate}
+
+\subsection{External Theorems and Verification Summary}\label{sec:deps}
+
+The monograph is mathematically unconditional apart from explicitly identified external theorems: classical results of Delone--Faddeev~\cite{df1964}, Davenport--Heilbronn~\cite{dav1951,dh1971}, Bhargava~\cite{bhargava2004hcl2,bhargava2004hcl3}, Evertse--Gy\H{o}ry~\cite{eg2024}, Bogart--Goodrick--Woods~\cite{bgw2020}, Dimca--Sticlaru~\cite{ds2011,dimca2013}, Aka--Luethi--Michel--Wieser~\cite{almw2020}, Einsiedler--Lindenstrauss--Michel--Venkatesh~\cite{elmv2011}, Lenstra~\cite{lenstra1983}, Manders--Adleman~\cite{ma1978}, Chen--Ye~\cite{cy2026}, and the OpenAI results on synthetic arithmetic cohomology, effective truncated Vojta, and matrix-multiplication/spectral-copying lower bounds~\cite{openai2026vojta,openai2026sac,openai2026mm} (treated as true under their stated hypotheses). The companion Lean~4.36.0 + Mathlib~v4.36.0 package in \texttt{Lean/} verifies the core exact algebraic, arithmetic, and finite-field identities across all three parts with zero \texttt{sorry} and standard axioms only, and the standalone exact Python suite in \texttt{scripts/} verifies every computational certificate.
+
+% ==============================================================================
+\part{Algebraic and Geometric Invariants of Cubic Rings, Rays, and Jets}
+% ==============================================================================
+
+\section{Closed-Form Cotangent and Gluing Stratification of Cubic Rings}\label{sec:cotangent}
+
+Every nondegenerate integral binary cubic form $f(x, y) = ax^3 + bx^2y + cxy^2 + dy^3$ with discriminant $D = \Disc(f) = b^2 c^2 - 4ac^3 - 4b^3 d - 27a^2 d^2 + 18abcd \neq 0$ corresponds under the Delone--Faddeev--Gan--Gross--Savin--Bhargava bijection~\cite{df1964,ggs2002,bhargava2004hcl2} to a unique isomorphism class of cubic rings $R_f = \Z \oplus \Z w \oplus \Z t$ with normalized multiplication table
+\begin{equation}\label{eq:df-table}
+w^2 = -ac + bw - at, \qquad wt = -ad, \qquad t^2 = -bd + dw - ct,
+\end{equation}
+and $\Disc(R_f) = D$. The group $\GL_2(\Z)$ acts by $f^\gamma(x, y) = (\det\gamma)^{-1} f((x, y)\gamma)$. Write $g = \cont(f) = \gcd(a, b, c, d)$ and let
+\[
+H(f) = (P, Q, R) = (b^2 - 3ac,\; bc - 9ad,\; c^2 - 3bd)
+\]
+be the Hessian covariant, satisfying $H(f^\gamma) = H(f) \circ \gamma$. Define the $\GL_2(\Z)$-invariants
+\[
+\eta(f) = \gcd(2P, Q, 2R), \qquad h(f) = \gcd(P, Q, R),
+\]
+and set $\varepsilon(f) = 3$ if $f \equiv \ell^3 \pmod 3$ for a linear form $\ell$ (equivalently $3 \mid b, c$), and $\varepsilon(f) = 1$ otherwise. Recall three foundational facts~\cite{ggs2002,bhargava2004hcl2}: (F1) $R_{gf} = \Z + gR_f$; (F2) $R_f$ is Gorenstein iff $g = 1$; (F3) for $\theta = n + xw + yt$, $[R_f : \Z[\theta]] = |f(x, y)|$, so $R_f$ is monogenic iff $f$ represents $\pm 1$.
+
+\begin{lemma}[Local structure and Smith-adapted sublattices]\label{lem:cubic-local}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Let $f$ be primitive and $p$ prime. Either $f$ represents a $p$-adic unit, in which case $R_f \otimes \Z_p = \Z_p[\theta]$ is monogenic, or $p = 2$, $f \equiv xy(x + y) \pmod 2$, $2 \nmid D$, and $R_f \otimes \Z_2 \cong \Z_2^3$.
+\item Let $R \subset S = R_{f'}$ be cubic rings and let $m_1 \mid m_2$ be the Smith invariants of $R/\Z \hookrightarrow S/\Z$. After a $\GL_2(\Z)$ change on $f' = (a', b', c', d')$ with normalized basis $1, \omega_1, \omega_2$ of $S$,
+\[
+R = \Z + \Z m_1\omega_1 + \Z m_2\omega_2, \qquad f_R \sim \Bigl(\frac{a' m_1^2}{m_2},\; b' m_1,\; c' m_2,\; \frac{d' m_2^2}{m_1}\Bigr), \qquad [S : R] = m_1 m_2.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) If $f(x_0, y_0) \in \Z_p^\times$, move $(x_0, y_0)$ to $(1, 0)$ via $\GL_2(\Z_p)$ so $a \in \Z_p^\times$; then $\theta = w$ has index $|a|_p^{-1} = 1$ by~(F3). A nonzero binary cubic over $\F_p$ has at most three roots in $\PP^1(\F_p)$, so $p + 1 \ge 4$ forces a unit value; at $p = 2$ the unique cubic vanishing on $\PP^1(\F_2)$ is $xy(x + y)$, whose ring is $\F_2^3$, lifting by Hensel's lemma since $2 \nmid D$. (ii) Diagonalizing $R/\Z \hookrightarrow S/\Z$ and renormalizing $1, \omega_1, \omega_2$ puts $\rho_i = m_i \omega_i$; then $\rho_1 \rho_2 = -m_1 m_2 a' d' \in \Z$, and expanding $\rho_1^2, \rho_2^2$ via~\eqref{eq:df-table} reads off $f_R$.
+\end{proof}
+
+\subsection{Exact Smith Normal Form of \texorpdfstring{$\Omega^1_{R_f/\Z}$}{Omega}}
+
+From~\eqref{eq:df-table}, $R_f = \Z[w, t]/(p_1, p_2, p_3)$ with $p_1 = w^2 - bw + at + ac$, $p_2 = wt + ad$, $p_3 = t^2 + ct - dw + bd$, so $\Omega^1_{R_f/\Z} = \coker(R_f^3 \xrightarrow{J} R_f^2)$ where
+\begin{equation}\label{eq:jacobian}
+J = \begin{pmatrix} 2w - b & t & -d \\ a & w & 2t + c \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Exact Smith form of $\Omega^1_{R_f/\Z}$ for primitive and imprimitive forms]\label{thm:cotangent-snf}
+Let $f = g f_0$ be nondegenerate with $f_0$ primitive and $D_0 = \Disc(f_0)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $g = 1$, then as abelian groups,
+\[
+\Omega^1_{R_f/\Z} \;\cong\; R_f^\#/R_f \;\cong\; \Z/\varepsilon(f) \;\oplus\; \Z/(\eta(f)/\varepsilon(f)) \;\oplus\; \Z/(|D|/\eta(f)),
+\]
+with $\varepsilon(f) \mid (\eta(f)/\varepsilon(f)) \mid (|D|/\eta(f))$.
+\item If $v = v_p(g) \ge 1$, write $(e_1, e_2, e_3)$ for the $p$-exponents of $\Omega^1_{R_{f_0}/\Z}$ from~(i) and $h_2 = v_2(h(f_0))$. Then the $p$-primary Smith exponents of $\Omega^1_{R_f/\Z}$ are
+\[
+(v + e_1,\; 2v + e_2,\; 2v + e_3) \quad (p \text{ odd}), \qquad
+(1,\; 1,\; v,\; 2v - 1 + h_2,\; 2v - 1 + v_2(D_0) - h_2) \quad (p = 2).
+\]
+\item Consequently, $|\Omega^1_{R_f/\Z}| = g|D|$, $|R_f^\#/R_f| = |D|$, and the following are equivalent: $R_f$ is Gorenstein; $g = 1$; $|\Omega^1_{R_f/\Z}| = |D|$; $\Omega^1_{R_f/\Z} \cong R_f^\#/R_f$. Moreover, $\Omega^1_{R_f/\Z} \otimes \Z_p$ requires five generators iff $p = 2 \mid g$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Localize at $p$. In the \'etale $2$-adic case of Lemma~\ref{lem:cubic-local}(i), $2 \nmid D$ and $Q = bc - 9ad$ is odd, so both groups vanish at~$2$ and $2 \nmid \eta(f)$. Otherwise $R_p = \Z_p[\theta]$ with minimal polynomial $F$ and $\Omega^1_{R_p} \cong R_p/F'(\theta)R_p \cong R_p^\#/R_p$ by Euler's lemma ($R_p^\# = F'(\theta)^{-1}R_p$). Normalizing $a \in \Z_p^\times$ and setting $\theta = w$ gives $F(X) = X^3 - bX^2 + acX - a^2 d$ and $\delta = F'(w)$. The multiplication matrix of $\delta$ in the basis $(1, w, w^2)$ has columns $(ac, -2b, 3)$, $(3a^2 d, -2ac, b)$, $(a^2 bd, 3a^2 d - abc, b^2 - 2ac)$ and determinant $-a^2 D$. Its adjugate represents $N(\delta)/\delta = \delta'\delta''$, with first column
+\begin{equation}\label{eq:adj-col}
+\bigl(a^2 R - ac P,\;\; 2bP - aQ,\;\; -2P\bigr).
+\end{equation}
+Thus the Smith invariants are $d_1 = \cont(\delta) = \gcd(ac, 2b, 3) = \varepsilon(f)_p$, $d_1 d_2 = \cont(\delta'\delta'')$, and $d_1 d_2 d_3 = |D|_p^{-1}$. Since $a \in \Z_p^\times$, $(2P, 2bP - aQ, a^2 R - acP) = (2P, Q, a^2 R - acP)$, which equals $(P, Q, R) = (\eta)$ for odd $p$. For $p = 2$, $3a \in \Z_2^\times$ allows translating $x \mapsto x + ky$ to set $b = 0$, leaving $P = -3ac$, $Q = -9ad$, $R = c^2$; both $(2P, Q, a^2 R - acP)$ and $(2P, Q, 2R)$ equal $(2c, d)$.
+
+(ii) For odd $p$, $2 \in \Z_p^\times$: eliminating $w\,dt = -t\,dw$, $2w\,dw = b\,dw - a\,dt$, and $2t\,dt = d\,dw - c\,dt$ from~\eqref{eq:jacobian} leaves the three generators $(dw, t\,dw, dt)$ with $3 \times 4$ relation matrix
+\[
+N(f) = \begin{pmatrix} b^2 - 4ac & -3ad & -bd & -cd \\ -6a & -2b & -2c & -6d \\ -ab & -ac & -3ad & c^2 - 4bd \end{pmatrix}.
+\]
+Because the middle row is linear in $(a, b, c, d)$ and the outer rows are quadratic, $N(g f_0) = g \operatorname{diag}(g, 1, g) N(f_0)$. In $N(f_0)$, an entry $x$ of minimal $p$-adic valuation always lies in the middle row (a unit for $p \ge 5$ or $3 \nmid b_0 c_0$; valuation~$1$ from $-6a_0$ or $-6d_0$ when $3 \mid b_0, c_0$). Pivoting on $x$ in $\operatorname{diag}(p^v, 1, p^v) N(f_0)$ isolates $x \oplus p^v B$, shifting $(e_1, e_2, e_3)$ to $(e_1, v + e_2, v + e_3)$, and scaling by $g$ adds $v$ to each exponent.
+
+For $p = 2$ and $f_0$ representing an odd integer, put $a_0$ odd, $b_0 = 0$, so $R_{f_0, 2} = \Z_2[\theta]$ with $\theta^3 + \alpha\theta + \beta = 0$ ($\alpha = a_0 c_0$, $\beta = -a_0^2 d_0$). Setting $X = g\theta$, $Y = g\theta^2$ gives $X^2 = gY$, $XY = -g\alpha X - g^2\beta$, $Y^2 = -g\alpha Y - g\beta X$. Eliminating $X\,dY = -Y\,dX - g\alpha\,dX$, shifting $E_3' = Y\,dX + \frac{g\alpha}{3} dX$ and $E_6' = Y\,dY - g\beta\,dX$ splits off $\Z/g$ via $E_3'$, and clearing the two entries equal to~$2$ leaves $\Z/2 \oplus \Z/2 \oplus \coker M_2$ where
+\[
+M_2 = \frac{g^2}{2}\begin{pmatrix} 3\beta & \tfrac{4}{3}\alpha^2 \\ \alpha & -3\beta \end{pmatrix}, \qquad \det M_2 = \frac{g^4}{12}(-4\alpha^3 - 27\beta^2) = \frac{g^4}{12}\Disc(\theta).
+\]
+Since $v_2(\frac{4}{3}\alpha^2) > v_2(\alpha)$, the content of $M_2$ has $2$-valuation $2v - 1 + \min(v_2(\alpha), v_2(\beta)) = 2v - 1 + h_2$, and $\det M_2$ determines the final exponent $2v - 1 + v_2(D_0) - h_2$. In the remaining case $f_0 \equiv xy(x + y) \pmod 2$, $R_2 = \Z_2 + g\Z_2^3$ has $X^2 = gX$, $Y^2 = gY$, $XY = 0$, whose direct elimination gives $\Z/g \oplus (\Z/2)^2 \oplus (\Z/(g^2/2))^2$, matching $h_2 = v_2(D_0) = 0$.
+
+(iii) Summing exponents gives $5v + v_p(D_0) = v_p(g) + v_p(D)$ since $D = g^4 D_0$. The remaining equivalences follow directly from~(i), (ii), and~(F2).
+\end{proof}
+
+Note that the $2$-part of $\Omega^1_{R_{f_0}}$ does not determine that of $\Omega^1_{R_{2f_0}}$: for $f_0 = (1, 0, 1, 4)$ ($h_2 = 0$) and $f_0 = (1, 0, 2, 2)$ ($h_2 = 1$), both have $\SNF_2(\Omega^1_{R_{f_0}}) = (2, 2)$, yet $\SNF_2(\Omega^1_{R_{2f_0}})$ is $(2, 2, 2, 2, 8)$ versus $(2, 2, 2, 4, 4)$.
+
+\subsection{Relative Laws, \texorpdfstring{$H_1(\LL_{\cO/R_f})$}{H1}, Class~II Invisibility, and Quantization Fusion}
+
+\begin{theorem}[Relative cotangent and gluing laws]\label{thm:cubic-rel}
+Let $R_f \subset \cO$ be a nondegenerate cubic order inside its maximal order $\cO$ (with adapted form $f' = (a', b', c', d')$), index $I = [\cO : R_f] = m_1 m_2$ ($m_1 \mid m_2$, $k = m_2/m_1$), $g = \cont(f)$, $f = g f_0$, and $T = \tors(\cO \otimes_{R_f} \cO)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $g = m_1 \gcd(k, a') / k$, so $g \mid m_1$ and $m_1^2 \mid g m_2$.
+\item $T \cong (\Z/m_1)^4 \oplus (\Z/(g m_2 / m_1))^2$; hence $I^2 \le |T| = g^2 I^2 \le I^3$, with $|T| = I^2 \iff R_f$ is Gorenstein and $|T| = I^3 \iff R_f = \Z + g\cO$.
+\item $|\Omega^1_{R_f/\Z} \otimes_{R_f} \cO| = g^2 |D| = g^2 I^2 |\Disc(\cO)|$.
+\item Setting $n_i = m_i/g$, the conductor of $R_{f_0}$ is $\mathfrak{f}(R_{f_0}) = n_2\Z + n_1^2 \Z\omega_1 + n_2 \Z\omega_2$ (and $\mathfrak{f}(R_f) = g \mathfrak{f}(R_{f_0})$ has index $I^2/g$ in $\cO$), and as an $\cO$-module
+\[
+H_1(\LL_{\cO/R_f}) \;\cong\; \cO/g\cO \;\oplus\; \cO/\bigl(g\,\mathfrak{f}(R_{f_0})\,\mathfrak{d}_K(\cO/R_f)\bigr),
+\qquad |H_1(\LL_{\cO/R_f})| = g^2 I^2 |\Omega^1_{\cO/R_f}| = |T|\cdot|\Omega^1_{\cO/R_f}|.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Maximality of $\cO$ implies $f'$ is primitive and never satisfies $p^2 \mid a'$ with $p \mid b'$ (else $(a'/p^2, b'/p, c', pd')$ defines an index-$p$ overorder by Lemma~\ref{lem:cubic-local}(ii)). Taking $p$-valuations in Lemma~\ref{lem:cubic-local}(ii) yields $v_p(g) = v_p(m_1) + \min(0, v_p(a') - v_p(k))$, proving $g = m_1 \gcd(k, a')/k$ and $n_1 = m_1/g = k/\gcd(k, a') \mid k$, hence $m_1^2 \mid g m_2$.
+
+(ii) Multiplication splits $\cO \to \cO \otimes_{R_f} \cO \to \cO \otimes_{R_f}(\cO/R_f) \to 0$, so $T \cong \cO \otimes_{R_f} (\cO/R_f)$. On $\cO/R_f = (\Z/m_1)\bar e_1 \oplus (\Z/m_2)\bar e_2$, the ring generators $u = m_1\omega_1$ and $v = m_2\omega_2$ act by $u\bar e_1 = -m_1 a'\bar e_2$, $u\bar e_2 = 0$, $v\bar e_1 = 0$, $v\bar e_2 = m_2 d'\bar e_1$. The resulting relation lattice in $\cO\bar e_1 \oplus \cO\bar e_2$ is $m_1(\cO\bar e_1 \oplus \mathfrak{n}\bar e_2)$ with $\mathfrak{n} = (k, a', \omega_1)\cO = e\Z + \Z\omega_1 + e\Z\omega_2$, $e = \gcd(k, a')$. Thus $T \cong \cO/m_1\cO \oplus \cO/m_1\mathfrak{n} \cong (\Z/m_1)^4 \oplus (\Z/m_1 e)^2$, and $m_1 e = g m_2/m_1$. Since $g \le m_1 \le m_2$, $g^2 \le m_1 m_2 = I$, with equality iff $g = m_1 = m_2$, i.e., $R_f = \Z + g\cO$.
+
+(iii) Over the Dedekind ring $\cO$, $|\Omega^1_{R_f/\Z} \otimes_{R_f} \cO| = [\cO : \mathfrak{d}_K(R_f)\cO]$, where $\mathfrak{d}_K(R_f)$ is generated by the $2 \times 2$ minors of~\eqref{eq:jacobian}:
+\[
+\lambda_1 = bw - 3at - 2ac, \qquad \lambda_2 = 2cw - 2bt - bc - 3ad, \qquad \lambda_3 = 3dw - ct - 2bd.
+\]
+Scaling $f = g f_0$ multiplies each $\lambda_i$ by $g^2$, multiplying the index in $\cO$ by $g^6$. For primitive $f_0$, Lemma~\ref{lem:cubic-local}(i) gives $[\cO : \mathfrak{d}_K(R_{f_0})\cO] = |D_0|$, so $|\Omega^1_{R_f/\Z} \otimes \cO| = g^6 |D_0| = g^2 |D|$.
+
+(iv) The conductor formula follows directly from the multiplication table of $\cO$ using $n_2 \mid a' x_1 \iff n_1^2 \mid x_1$. At each prime $\mathfrak{p}$ of $\cO$, the $2 \times 3$ presentation matrix $E(f) = g E(f_0)$ over the DVR $\cO_\mathfrak{p}$ has Smith form $\operatorname{diag}(g, g\delta_0)$ with $\delta_0 \cO_\mathfrak{p} = \mathfrak{D}_{\cO/\Z, \mathfrak{p}}\,\mathfrak{f}(R_{f_0})_\mathfrak{p}$ by Dedekind's conductor--different formula. Since $\varphi : \Omega^1_{R_f} \otimes \cO_\mathfrak{p} \to \Omega^1_{\cO_\mathfrak{p}} \cong \cO_\mathfrak{p}/\mathfrak{D}_\mathfrak{p}$ factors through $\Omega^1_{R_{f_0}} \otimes \cO_\mathfrak{p}$ (killing $\cO_\mathfrak{p}/g\cO_\mathfrak{p}$) with cokernel $\cO_\mathfrak{p}/\mathfrak{d}_K(\cO/R_f)_\mathfrak{p}$, its kernel $H_1(\LL_{\cO/R_f})_\mathfrak{p}$ equals $\cO_\mathfrak{p}/g\cO_\mathfrak{p} \oplus \cO_\mathfrak{p}/(g\mathfrak{f}(R_{f_0})\mathfrak{d}_K(\cO/R_f))_\mathfrak{p}$ by exactness of the Jacobi--Zariski sequence ($H_1(\LL_{\cO/\Z}) = 0$). Taking orders yields $|H_1(\LL_{\cO/R_f})| = g^2 I^2 |\Omega^1_{\cO/R_f}|$.
+\end{proof}
+
+\begin{theorem}[Invisibility of Class~II monogenicity]\label{thm:invisible}
+The full vector of local cotangent, trace, and gluing invariants
+\[
+\bigl(D,\; g,\; I,\; (m_1, m_2),\; \SNF\Omega^1_R,\; \SNF R^\#/R,\; \SNF\Omega^1_\cO,\; \SNF\Omega^1_{\cO/R},\; \SNF H_1(\LL_{\cO/R}),\; \SNF T\bigr)
+\]
+does not determine whether a Gorenstein cubic ring is monogenic. The smallest separating pair has $D = -23$: $f_1 = (-1, 1, -2, 1)$ defines the monogenic cubic field ring ($f_1(1, 0) = -1$), whereas $f_2 = (0, -1, 1, -6) = y(-x^2 + xy - 6y^2)$ defines the non-monogenic maximal order $\Z \times \cO_{\Q(\sqrt{-23})}$ (since $-x^2 \pm x - 6 \neq \pm 1$ for all $x \in \Z$). Both share $I = 1$, $\Omega^1 \cong R^\#/R \cong \Z/23$, and trivial relative invariants.
+\end{theorem}
+\begin{proof}
+Direct evaluation gives $\Disc(f_1) = \Disc(f_2) = -23$, which is squarefree, forcing $I = 1$, $g = 1$, and $\Omega^1 \cong R^\#/R \cong \Z/23$. For $f_2(x, y) = \pm 1$, we must have $y = \pm 1$, reducing to $-x^2 \pm x - 6 = \pm 1$, i.e., $x^2 \mp x + 6 = \mp 1$; since $(2x \mp 1)^2 + 23 = \mp 4$ has no real solution, $f_2$ never represents $\pm 1$.
+\end{proof}
+
+\begin{theorem}[Global densities, Gluing--Index Euler product, and quantization fusion]\label{thm:dens-fusion}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Among irreducible $\GL_2(\Z)$-classes ordered by $|D|$, the proportion of content~$k$ is $k^{-4}/\zeta(4) = 90/(\pi^4 k^4)$ (hence non-Gorenstein proportion $1 - 90/\pi^4 = 0.07609\ldots$), the mean defect $\mathbb{E}[|\Omega^1|/|R^\#/R|]$ is $\zeta(3)/\zeta(4)$, and the mean gluing excess $\mathbb{E}[|T|/I^2]$ is $\zeta(2)/\zeta(4) = 15/\pi^2$.
+\item At each prime $p$, the bivariate local Gluing--Index generating series
+\[
+E_p(x, y) = \sum_{0 \le \nu \le a_1 \le a_2} \mu_p\bigl((m_1, m_2, g)_p = (p^{a_1}, p^{a_2}, p^\nu)\bigr) x^{a_1 + a_2} y^\nu
+\]
+is an exact rational function with no pole at $x = p^2$:
+\[
+E_p(x, y) = \frac{(p - 1)^2 (p + 1)(p^2 + x)(p^4 + p^3 + p^2 + px + x^2)}{(p^4 - x^2 y)(p^5 - x^3)}.
+\]
+\item The third-derivative Heisenberg--Weyl quantization matrix
+\[
+A(f) = \begin{pmatrix} f_{xxx} & f_{xxy} & f_{xyy} \\ f_{xxy} & f_{xyy} & f_{yyy} \end{pmatrix} = \begin{pmatrix} 6a & 2b & 2c \\ 2b & 2c & 6d \end{pmatrix}
+\]
+has Smith invariants $(s_1, s_2)$ satisfying $s_1 = 2g\varepsilon(f_0)$ and $s_1 s_2 = 4g^2 h(f_0)$. Thus the quantization dimension $D_m(f) = \frac{m}{\gcd(m, s_1)}\cdot\frac{m}{\gcd(m, s_2)}$ detects non-Gorensteinness ($D_p = 1 \iff p \mid g$) and singular Hessian ($D_p = p \iff p \nmid g, p \mid h(f_0)$) at every $p \ge 5$, while $D_{2^k}(f)$ recovers the exact pair $(v_2(g), v_2(h(f_0)))$ governing the five-generator $2$-adic jump in Theorem~\ref{thm:cotangent-snf}(ii).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Scaling $f_0 \mapsto k f_0$ multiplies $D$ by $k^4$ and preserves irreducibility, so Davenport's count $N^\pm(X) = c^\pm X + O(X^{15/16})$~\cite{dav1951} and M\"obius inversion give $N_1^\pm(X) = c^\pm X/\zeta(4) + O(X^{15/16})$; dominated convergence yields the moments for $s = 1, 2$.
+(ii) Decomposing $\Z_p^4 \setminus \{\Disc = 0\}$ over left cosets $M \in \GL_2(\Z_p)\backslash M_2(\Z_p)$ of Smith type $(p^{a_1}, p^{a_2})$ (of count $C_p(a_1, a_2) = 1$ if $a_1 = a_2$ and $(p + 1)p^{a_2 - a_1 - 1}$ if $a_1 < a_2$, with $p$-adic Jacobian $p^{-2(a_1+a_2)}$) and computing the Davenport--Heilbronn~\cite{dh1971} maximal measures $\mu_{\max, p}(r) = \mu_p(\mathcal{U}_{\max} \cap \{p^r \mid a'\})$ gives $\mu_{\max, p}(0) = (1 - p^{-2})(1 - p^{-3})$, $\mu_{\max, p}(1) = (p + 1)(p - 1)(p^2 - 1)p^{-5}$, and $\mu_{\max, p}(r) = (p - 1)(p^2 - 1)p^{-(r+3)}$ for $r \ge 2$. Summing the geometric series in $x/p^2$ and $x^3/p^5$ cancels $(1 - x/p^2)$ identically and yields $E_p(x, y)$.
+(iii) We have $s_1 = \gcd(6a, 2b, 2c, 6d) = 2g\gcd(3a_0, b_0, c_0, 3d_0) = 2g\varepsilon(f_0)$, and the three $2 \times 2$ minors of $A(f)$ are $12ac - 4b^2 = -4P$, $36ad - 4bc = -4Q$, and $12bd - 4c^2 = -4R$, whose gcd is $s_1 s_2 = 4\gcd(P, Q, R) = 4g^2 h(f_0)$.
+\end{proof}
+
+\subsection{Quartic Decoupling and Universal \texorpdfstring{$1$}{1}-Dimensional Gluing Rigidity}
+
+In degree~$4$, Bhargava's parametrization~\cite{bhargava2004hcl3} attaches to each quartic order $Q$ a pair of ternary quadratic forms $(A, B) \in (\Sym^2\Z^3)^2$. Here Gorensteinness is equivalent to $(A, B) \bmod p$ forming a regular sequence at every prime $p$ (and to being a local complete intersection, hence to $|\Omega^1_{Q/\Z}| = |Q^\#/Q| = |\Disc Q|$ and $|\Omega^1_Q \otimes_Q \cO| = |\Disc Q|$), with exact modulo-$p$ densities $\mu_p^{\mathrm{Gor}} = (p - 1)^2(p + 1)(p^2 + p + 1)(p^5 + p^3 + p^2 - 1)/p^{10}$ and $\mu_p^{\mathrm{ed2}} = (p^3 - 1)(p^2 - 1)/p^9$. However, in embedding dimension~$2$, both $\Omega^1_Q \cong Q^\#/Q$ and $|T| = I^2$ decouple from Gorensteinness: for $Q = \Z[2\zeta_5, 2\zeta_5^2] \subset \Z[\zeta_5]$ ($I = 16$), $Q$ is Gorenstein LCI yet $T \cong (\Z/2)^{12}$ has $|T| = 4096 = 16 I^2 > I^2$. The true universal mechanism governing $|T| = I^2$ across all ranks is embedding dimension~$2$:
+
+\begin{theorem}[Universal blowup product and Complexity--Gluing Equivalence]\label{thm:universal-gluing}
+Let $(Q, \mathfrak{m}, \F_q)$ be any $1$-dimensional reduced complete local order (equal or mixed characteristic, arbitrary rank and branch count) with finite normalization $\cO$, index $I = [\cO : Q]$, multiplicity $e = e(Q)$, and gluing torsion $T(Q) = \tors(\cO \otimes_Q \cO)$. Let $\{P\}$ be the finite tree of infinitely near points in the iterated blowup $Q = Q_0 \subset Q_1 \subset \dots \subset Q_N = \cO$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Passing to a minimal reduction $x \in \mathfrak{m}$ (over an unramified extension if needed), $\beta_i^Q(\cO) = e \cdot \beta_i^{Q/(x)}(\F_q)$ for all $i \ge 0$, so $\cx_Q(\cO) \le 1 \iff \edim(Q) \le 2$.
+\item For the first blowup $Q_1 = Q[\mathfrak{m}/x]$, $|T(Q)| = |T(Q_1)| \cdot q^{e(e - 1)}$, hence $|T(Q)| = \prod_P q_P^{e_P(e_P - 1)}$.
+\item With Hilbert--Samuel function $H_{Q_P}(n) = \ell(\mathfrak{m}_P^n/\mathfrak{m}_P^{n+1})$,
+\[
+\frac{|T(Q)|}{I^2} \;=\; \prod_P q_P^{\,2\sum_{n \ge 0}(H_{Q_P}(n) - \min(n + 1, e_P))} \;\ge\; q^{2\max(0, \edim(Q) - 2)} \;\ge\; 1.
+\]
+In particular, unconditionally in every rank, $|T(Q)| = I^2 \iff \edim(Q) \le 2 \iff \cx_Q(\cO) \le 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Since $\cO$ is a finite product of DVRs, every ideal is integrally closed, so $\mathfrak{m}\cO = x\cO$, $\cO/x\cO \cong \F_q^{\oplus e}$, and base change modulo the non-zerodivisor $x$ gives $\operatorname{Tor}_i^Q(\cO, \F_q) \cong \operatorname{Tor}_i^{Q/(x)}(\F_q, \F_q)^{\oplus e}$. The Tate--Gulliksen--Avramov theorem then identifies $\cx_Q(\cO) \le 1$ with $\edim(Q) \le 2$.
+
+(ii) After a faithfully flat unramified base change splitting $\cO = \prod_{j=1}^b \cO_j$ with $e_j = v_{\cO_j}(x_j)$ ($\sum e_j = e$), on each diagonal pair $(j, j)$ the $2$-dimensional regular UFD $A_{jj} = \cO_{j, v}[[u_j]]$ presents $T_{jj}(Q) \cong A_{jj}/((g_{x_j}) + x_j(v_j) G_{jj}(Q_1))$ and $T_{jj}(Q_1) \cong A_{jj}/G_{jj}(Q_1)$, where $g_f(u, v) = (f(u) - f(v))/(u - v)$ (using the lifted Eisenstein unit identity in mixed characteristic). Because $g_{x_j}(u_j, 0) = x_j(u_j)/u_j$ has order $e_j - 1$, $x_j(v_j)$ is a non-zerodivisor on $A_{jj}/(g_{x_j})$ and Weierstrass preparation gives $|T_{jj}(Q)|/|T_{jj}(Q_1)| = q'^{e_j(e_j - 1)}$. On each off-diagonal pair $(j, m)$ ($j \neq m$), $A_{jm} = \cO_m[[u_j]]$ similarly yields $|T_{jm}(Q)|/|T_{jm}(Q_1)| = q'^{e_j e_m}$. Multiplying gives $|T(Q)|/|T(Q_1)| = q'^{(\sum e_j)^2 - \sum e_j} = q'^{e(e - 1)}$, and iterating through $Q_N = \cO$ ($T(\cO) = 0$) gives the blowup product.
+
+(iii) Northcott's identity $\ell(Q_1/Q) = \sum_{n \ge 0}(e - H_Q(n))$ subtracted from $\binom{e}{2} = \sum_{n \ge 0}(e - \min(n + 1, e))$ yields $\binom{e}{2} - \ell(Q_1/Q) = \sum_{n \ge 0}(H_Q(n) - \min(n + 1, e))$. Every summand is nonnegative by Macaulay's theorem (if $H_Q(n) = k_0 \le \min(n, e - 1)$, Macaulay bounds force $H_Q(m) \le k_0 < e$ for all $m \ge n$, contradicting $\lim H_Q(m) = e$). Isolating $n = 1$ gives $\ge \max(0, \edim(Q) - 2)$, proving $|T(Q)| > I^2$ whenever $\edim(Q) \ge 3$. Conversely, when $\edim(Q) \le 2$, $Q = R[y]/(f)$ is monogenic over a DVR $R$, and Dedekind's conductor formula $f'(y)\cO = \mathfrak{f}\,\mathfrak{D}_K(\cO/R)$ applied to $\Delta_y = y \otimes 1 - 1 \otimes y$ gives $|T(Q)| = [\ker(\Delta_y|_{\cO \otimes_R \cO}) : \ker(\Delta_y|_{Q \otimes_R Q})]/I = ([\cO : \mathfrak{f}]\cdot I)/I = I^2$.
+\end{proof}
+
+% ==============================================================================
+\section{Cubic Unit Clocks, Two Exceptional Discriminants, and Cyclic Trace-Loss Spectrum}\label{sec:clocks}
+% ==============================================================================
+
+Let $\cO = \Z[x]$ be an order of degree $d \ge 2$ generated as a ring by a marked unit $x$ with monic irreducible minimal polynomial $f(X) = X^d + a_1 X^{d-1} + \dots + a_d$, $a_d = \pm 1$. Observing a native state $z \in \cO$ at times $0, 1, \dots, d - 1$ gives the integral trace vector $T_d(z) = (\Tr(zx^j))_{0 \le j < d} \in \Z^d$, spanning the record lattice $L_x = H\Z^d \subset \Z^d$ with trace Gram matrix $H = (\Tr(x^{i+j}))_{0 \le i, j < d}$ and $|\det H| = |\disc(f)|$. With the standard Euclidean metric in time coordinates, let $\Lambda_x = L_x^*$ be the dual lattice and $C_x = \Lambda_x/\Z^d \cong \widehat{\Z^d/L_x}$ the character group. At squared cutoff $s$, let $V_s$ be the subgroup of $C_x$ generated by characters with Euclidean representative of squared length at most~$s$; the \emph{first shell} comprises the shortest nonzero vectors of $\Lambda_x$, and its \emph{loss} (or invisible index) is $I_x = [C_x : V_{\mathrm{first}}]$.
+
+\begin{proposition}[Coefficient classification and cubic derivative matrix]\label{prop:clock-coeff}
+Let $N = |\det H|$ and let $e$ be the least positive integer with $eH^{-1}$ integral. Put $C_f = \ker(H \bmod e) \subset (\Z/e)^d$, $w(c) = \sum_{j=0}^{d-1} \min(r_j, e - r_j)^2$ ($0 \le r_j < e$, $r_j \equiv c_j \pmod e$), $h = \min(\{e^2\} \cup \{w(c) : 0 \neq c \in C_f\})$, $W = \{0 \neq c \in C_f : w(c) = h\}$, and let $g_W$ be the gcd of the $d \times d$ minors of $[eI_d \mid B_W]$. Then the first squared length is $h/e^2$, the loss is $N g_W / e^d$, and first-shell generation holds iff $N g_W = e^d$.
+
+In degree~$3$, write $f(X) = X^3 + aX^2 + bX + c$ ($c = \pm 1$) and let $M = M_{f'}$ be the multiplication matrix of $f'(x)$ in the basis $(1, x, x^2)$:
+\begin{equation}\label{eq:M-deriv}
+M = \begin{pmatrix} b & -3c & ac \\ 2a & -2b & ab - 3c \\ 3 & -a & a^2 - 2b \end{pmatrix},
+\qquad \Delta = \disc(f) = a^2 b^2 - 4b^3 - 4a^3 c + 18abc - 27 = -\det M.
+\end{equation}
+Then $\Lambda_x = M^{-1}\Z^3$ in coefficient coordinates, identifying $C_x \cong \Z^3/M\Z^3$ as the additive group of $S = \Z[X]/(f, f')$. For any primitive column $q \in \Z^3$ and surjection $P : \Z^3 \to \Z^2$ with $\ker P = \Z q$ (rows oriented with cross product $q$), setting $E = PM$ and $w = E_1 \times E_2$ gives $w = (\det M) M^{-1} q$ and $[C_x : \langle M^{-1} q\rangle] = \gcd(w_1, w_2, w_3)$. If $\norm{E_i}\norm{w} < |\Delta|$ for $i = 1, 2$, then the full first shell is $\{\pm M^{-1} q\}$.
+\end{proposition}
+\begin{proof}
+The map $c \mapsto c/e \bmod \Z^d$ identifies $C_f$ with $\Lambda_x/\Z^d$, and the preimage of $\langle W\rangle$ in $\Z^d$ is the column lattice of $[eI_d \mid B_W]$ of index $g_W$, giving $|\langle W\rangle| = e^d/g_W$ and loss $N g_W/e^d$. In degree~$3$, Lagrange interpolation at the roots of $f$ shows that $\Tr(g(x)/f'(x))$ extracts the $X^2$-coefficient of $g \bmod f$; pairing against $(1, X, X^2)$ produces a unimodular anti-triangular matrix $J$, so $H = J M$ and $\Lambda_x = M^{-1}\Z^3$. The cross-product identity is the cofactor identity, the cokernel $\Z^2/E\Z^3$ has order $\gcd(w_1, w_2, w_3)$, and if $\norm{E_i}\norm{w} < |\Delta|$ then every $v \in \Lambda_x$ with $\norm{v} \le \norm{w}/|\Delta|$ satisfies $|E_i \cdot v| < 1$, forcing $Ev = 0$ by integrality and hence $Mv \in \Z q$.
+\end{proof}
+
+\subsection{The Exact Two-Discriminant Theorem for Adjacent Cubic Unit Clocks}
+
+Both $x$ and $x + 1$ are units in $\Z[x]$ precisely when $c = f(0) \in \{\pm 1\}$ and $s = f(-1) \in \{\pm 1\}$, which forces $b = a + k$ with $k = c - 1 - s$. Each of the four pencils consists entirely of irreducible cubics (since $f(1) = 2a + 2c - s$ is odd and $f(-1) = s = \pm 1$). Changing to $y = -x - 1$ preserves Euclidean lengths (up to sign reflection of the odd coordinate) and acts as the involution $(a, c, s) \mapsto (3 - a, -s, -c)$.
+
+\begin{theorem}[Exact Two-Discriminant Cubic Unit Clock Theorem]\label{thm:two-disc}
+For every integer $a$ and each of the four adjacent unit pencils $(c, s) \in \{\pm 1\}^2$, the first-shell loss $I(a)$ for the marking $x$ is given exactly by:
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$c$ & $s$ & Default rule & Exact exceptions \\
+\midrule
+$1$ & $1$ & $I = 7$ if $a \equiv 6 \pmod 7$, else $1$ & $I(8) = 17$ \\
+$1$ & $-1$ & $I = 7$ if $a \equiv 5 \pmod 7$, else $1$ & $I(7) = 17$ \\
+$-1$ & $-1$ & $I = 7$ if $a \equiv 4 \pmod 7$, else $1$ & $I(-3) = I(4) = 1$ \\
+$-1$ & $1$ & $I = a^2 - 3a + 9$ & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently, changing the clock between the adjacent unit generators $x$ and $x + 1$ switches first-shell character generation at \textbf{exactly two discriminants}: $\Delta = 49$ (with losses $1$ and $7$, e.g., $x^3 - x^2 - 2x + 1$ vs.\ $y^3 - 4y^2 + 3y + 1$) and $\Delta = 697$ (with losses $1$ and $17$, e.g., $x^3 - 4x^2 - 3x + 1$ vs.\ $y^3 - 7y^2 + 8y - 1$).
+\end{theorem}
+\begin{proof}
+Set $q = (0, 1, 1)^t$ (representing $X(X + 1)$) and let the rows of $P$ be evaluation at $0$ and $-1$. Then $E = PM$ has rows
+\[
+E_1 = (a + k, -3c, ac), \qquad E_2 = (3 - a + k,\; a + 2k - 3c,\; (c - k - 2)a + 3c - 2k).
+\]
+For $|a| \ge 40$, substituting $a = 40 + u$ and $a = -40 - u$ into $\Delta^2 - \norm{E_i}^2 \norm{w}^2$ produces polynomials with strictly positive constant terms and all coefficients nonnegative in every one of the eight sign-and-row combinations, so Proposition~\ref{prop:clock-coeff} certifies $\{\pm M^{-1} q\}$ as the unique shortest pair on both tails. On the fourth pencil $(c, s) = (-1, 1)$, all three cofactors of $w$ equal $\pm(a^2 - 3a + 9)$. On the other three pencils, the gcd of the three pairwise polynomial resultants of $(w_1, w_2, w_3)$ is $112 = 16 \cdot 7$, at least one cofactor is odd for every $a \in \Z$, and simultaneous vanishing modulo~$7$ occurs precisely on the listed residue class.
+
+For the $316$ finite inputs $-39 \le a \le 39$, let $B$ be a reduced column basis of $\adj(H)^t\Z^3$, $G = B^t B$, $m = \min_i G_{ii}$; by Cauchy--Schwarz every vector $Bz$ of squared norm $\le m$ lies in the exact integer box $|z_i| \le \lfloor \sqrt{m (G^{-1})_{ii}}\rfloor$. Exhaustive exact enumeration of this box across all $316$ triples recovers the exact four overrides $I(8) = 17$ at $(1, 1)$, $I(7) = 17$ at $(1, -1)$, and $I(-3) = I(4) = 1$ at $(-1, -1)$. Applying the involution $(a, c, s) \mapsto (3 - a, -s, -c)$ preserves the default rules, so the only disagreements occur at $(1, 1)$ with $a \in \{-1, 6, 8\}$, $(1, -1)$ with $a \in \{-4, 7\}$, and $(-1, -1)$ with $a \in \{-5, -3, 4\}$; evaluating $\Delta$ yields exclusively $49$ and $697$.
+\end{proof}
+
+\subsection{Rational Coefficient Lines, Parity Representatives, and Eventual Periodicity}
+
+\begin{theorem}[Triple-root line law and all-degree eventual periodicity]\label{thm:line-period}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Fix $c = \pm 1$ and a primitive line $(a, b) = (a_0 + ut, b_0 + vt)$ with $uv \neq 0$ and $\gcd(f_0, q) = 1$, where $q = uX^2 + vX$. For all sufficiently large $|t|$, the shortest dual pair is $\pm q(x)/f_t'(x)$ and the loss has the form $I(t) = |g(t)| h(t)$ where $h$ is positive bounded periodic and $g \in \Z[t]$ is primitive with precisely one simple complex root for each parameter at which the line meets a triple-root cubic $(a, b) = (-3r, 3r^2)$, $r^3 = -c$.
+\item In any rank-$d$ Euclidean lattice $\Lambda$, choosing one shortest representative $w_p$ from each nonzero parity class $p \in \Lambda/2\Lambda$ generates the exact subgroup of vectors of norm at most~$r$ at every cutoff~$r$. Consequently, for any integral polynomial $d \times d$ matrix $H(t)$ with $\det H(t) \not\equiv 0$, on each class of a finite residue partition for large $t > 0$ (and $t < 0$) the number of strict threshold jumps is constant, their squared lengths are rational functions of~$t$, the invariant factors of visible and invisible groups are polynomials in~$t$, and first-shell generation is eventually periodic.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Taking $P$ with rows $(1, 0, 0)$ and $(0, u, -v)$, both rows of $E = PM$ are affine in~$t$ (because $u(ab - 3c) - v(a^2 - 2b) = a(ub - va) + 2vb - 3uc$ has constant $ub - va$), so $\deg w \le 2$ while $\deg \Delta = 4$ with leading term $u^2 v^2 t^4$. Thus Proposition~\ref{prop:clock-coeff} holds on both tails. Factoring $w_i = g h_i$ with coprime $h_i \in \Z[t]$, an integral B\'ezout combination produces a nonzero constant $m$, making $h(t) = \gcd(m, h_1(t), h_2(t), h_3(t))$ periodic modulo $|m|$. Over $\C$, a double root $r$ leaves $M$ with image of codimension~$1$ mapping onto the quotient modulo $q$ (since $q(r) \neq 0$), whereas a triple root $r$ gives $M$ rank~$1$ with Smith exponents $(0, 1, 1)$ over $\C[[t - t_0]]$, yielding valuation~$1$ for the maximal determinantal divisor of~$E$.
+
+(ii) By induction on lengths: any even $v \in 2\Lambda$ is $2(v/2)$, and any odd $v \neq \pm w_p$ of parity $p$ splits as $v = \frac{v + w_p}{2} + \frac{v - w_p}{2}$ with both summands in $\Lambda$ strictly shorter than $v$ by the triangle inequality. For a polynomial family $H(t)$, applying the parametric closest-vector theorem of Bogart--Goodrick--Woods~\cite{bgw2020} to the $2^d - 1$ coset problems in $2 N(t) H(t)^{-t} \Z^d$ makes every $w_p(t)$ eventually quasi-polynomial; refining progressions stabilizes norm ordering and determinantal-divisor Smith factors.
+\end{proof}
+
+\subsection{The Exact Spectrum of Cyclic Trace Losses Coprime to \texorpdfstring{$546$}{546}}
+
+When the translation length $h$ is allowed to vary freely with the cubic order, arbitrarily large cyclic subgroups can be concealed at one marking while the translated marking resolves every class.
+
+\begin{theorem}[Exact cyclic trace-loss spectrum]\label{thm:546}
+Let $n \ge 1$. There exist an irreducible cubic unit polynomial $f$, an integer translate $y = x + h$ that is also a unit generator, and a cyclic full character group $C_x$ such that $I_x = 1$ and $I_y = n$ \textbf{if and only if} $\gcd(n, 546) = 1$, where $546 = 2 \cdot 3 \cdot 7 \cdot 13$. Every permitted $n$ occurs at infinitely many distinct discriminants with coefficient height at most $C(1 + n\rad n)^8$ (optimal binary description size $\Theta(\log n)$). Moreover, for any $n > 1$ coprime to $546$, $\Gamma \in [1, 25/4]$, and $\eta \in (0, 1]$, one may choose the witness so that the outer marking has exactly two thresholds $s_1 < s_2$ with $|s_2/s_1 - \Gamma| \le \eta$ and coefficient height $O((1 + n\rad n)^8 \eta^{-4})$.
+\end{theorem}
+\begin{proof}
+\emph{Necessity.} Write $c = f(0) = \pm 1$ and $s = f(-h) = \pm 1$. If $s = -c$, then $h \mid 2$, so up to sign $h \in \{1, 2\}$ and $b = ha - h^2 + 2c/h$. Using $q = (0, h, 1)^t$, the tail certificate of Proposition~\ref{prop:clock-coeff} holds for $|a| \ge 100$ (so for $|a| > 106$ both $x$ and $x + h$ share numerator $x(x + h)$ and agree on generation). Exhaustive exact box enumeration across the $850$ irreducible oriented inputs with $|a| \le 106$ yields only four asymmetric pairs: $(h, c, a) = (1, 1, -4)$ and $(1, 1, 7)$ ($\Delta = 697$, losses $1$ and $17$, cyclic), and $(2, -1, 2)$ and $(2, -1, 4)$ ($\Delta = 49$, losses $1$ and $7$, noncyclic group $(\Z/7)^2$).
+
+If $s = c$, then $f(X) = X(X + h)(X + j) + c$. Under ambient cyclicity, any prime $p \mid n$ has $\deg\gcd(\bar f, \bar f') = 1$ over $\F_p$, forcing a rational ordinary double root $r \in \F_p$. Setting $(u, v, w) = (r, r + h, r + j)$ (and negating if $c = -1$) yields
+\begin{equation}\label{eq:elliptic-obstr}
+uvw = -1, \qquad uv + vw + wu = 0, \qquad u + v + w \neq 0 \pmod p,
+\end{equation}
+where $u + v + w = \frac{1}{2} f''(r) \neq 0$ excludes triple roots. Passing to reciprocals $U = u^{-1}$, $V = v^{-1}$ turns~\eqref{eq:elliptic-obstr} into the smooth elliptic curve $UV(U + V) = 1$ minus the six triples with $u + v + w = 0$ (permutations of the roots of $T^3 + 1$, occurring when $p \equiv 1 \pmod 3$). Direct counting over $\F_p$ gives $0$ ordinary solutions at $p \in \{2, 3, 7, 13\}$ (the affine point counts are $0, 1, 6, 6$ while all solutions at $3, 7, 13$ satisfy $u + v + w = 0$), and $3, 9$ ordinary solutions at $p = 5, 11$; for $p \ge 17$, the Hasse bound leaves at least $p + 1 - 2\sqrt{p} - 3 - 6 > 0$ ordinary affine triples. Thus $\gcd(n, 546) = 1$ is necessary.
+
+\emph{Sufficiency and independent spacing.} Fix $n$ coprime to $546$ and take $f(X) = X(X + h)(X + A - h) + 1$ and $f_o(Y) = Y(Y - h)(Y + A - 2h) + 1$ ($Y = X + h$). For each $p^e \Vert n$, lift an ordinary solution of~\eqref{eq:elliptic-obstr} (which has rank-$2$ Jacobian) modulo $p^{e+1}$, keep $(A, h)$ fixed, and perturb $r \mapsto r + p^e$, forcing $p^e \mid f_o(r)$ and $v_p(f_o'(r)) = e$. Combine by CRT with $A \equiv 1, h \equiv 0 \pmod 6$ (and $A \equiv h \equiv 0 \pmod 5$ if $5 \nmid n$), letting $T = 25m \ll 1 + n\rad n$. Choose $J \in [10, T + 10]$ with $J \equiv 30h_0 - A_0 - 25r_0 \pmod T$, and set $r = (30h - A - J)/25$, $\ell = -r$.
+
+Subtracting $\ell$ times row~$3$ from row~$2$ of the outer derivative matrix (and adding $(A - 1)/2$ times row~$3$ to row~$2$ centrally), for any $0 \le d < d_* = \sqrt{21}/25$ in the metric window $|h - \frac{9A^2}{5(J + 25d)}| \le A$, as $A \to \infty$ the rescaled central matrix tends to $\left(\begin{smallmatrix} 1 & 0 & 0 \\ 0 & -2 & 1 \\ 0 & 0 & -2 \end{smallmatrix}\right)$ (unique shortest numerator $\pm X$) and the rescaled outer matrix tends to $\left(\begin{smallmatrix} 2 & 0 & 0 \\ 0 & -2/5 & 5d \\ 0 & 0 & 5 \end{smallmatrix}\right)$ (unique shortest numerator $\pm Y(Y - r)$ and first independent numerator $\pm 1$, with squared-length ratio tending to $G(d) = \frac{1/4}{1/25 + 25d^2/4} \in (1, 25/4]$). The integer resultant $R_J(A) = \operatorname{Res}_h(25^3 f_o(r), 25^2 f_o'(r))$ is not identically zero (since $-4u + 28v + w = -J$ cuts the irreducible curve~\eqref{eq:elliptic-obstr} finitely) and satisfies $|R_J(A)| \ll (1 + |A| + |J|)^{12}$. Choosing $A \asymp T^2/\eta$ outside the $\le 15$ zeros of $R_J(A)(A^3 - 27)$ and sieving $h$ in the window of length $2A$ against the at most $b_p \le 5$ bad residues at each prime $p \mid |R_J(A)(A^3 - 27)|$ outside $T$, inclusion--exclusion gives $H \prod_p(1 - b_p/p) + O(6^{\omega(W)}) \gg \sqrt{A}/(1 + \log A)^5 > 0$ valid $h$. Since $C_x$ is cyclic and $Y$ is a unit, $S/(Y(Y - r)) \cong \Z/\gcd(f_o(r), f_o'(r))\Z \cong \Z/n\Z$, while central numerator $X$ is a unit and generates $C_x$. Both coefficient heights are $O(h^2) = O(A^4) = O((1 + n\rad n)^8 \eta^{-4})$.
+\end{proof}
+
+\subsection{The Delian Blind Fiber and Stride-Two Suborder Calibration}
+
+In $\Z[\theta]$ ($\theta^3 = 2$), the fundamental unit $\varepsilon = 1 + \theta + \theta^2$ ($\varepsilon^{-1} = \theta - 1$, $\varepsilon^3 = 3\varepsilon^2 + 3\varepsilon + 1$) generates $\Z[\varepsilon] = \Z[\theta]$ with trace Gram matrix
+\[
+H = \begin{pmatrix} 3 & 3 & 15 \\ 3 & 15 & 57 \\ 15 & 57 & 219 \end{pmatrix},
+\qquad L = 6\Z^3 + \Z(3, 3, 3), \qquad \det H = -108, \qquad 6\Lambda = D_3.
+\]
+Its first shell consists of the twelve signed permutations of $(1, 1, 0)/6$ of squared length $\rho = 1/18$, which generate $C_\varepsilon$.
+
+\begin{theorem}[Delian blind fiber and stride-two suborder ambiguity]\label{thm:delian-blind}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item In general degree~$d$, for any squared minimum $\rho > 0$, the set of monic irreducible unit markings achieving $\rho$ is effectively finite (bounded via $|\Delta| \le 2^d / (v_d \rho^{d/2})$ and Evertse--Gy\H{o}ry monic reduction~\cite{eg2024}). In degree~$3$ at $\rho = 1/18$, without using multiplicity, there are \textbf{exact four} marked isomorphism classes, namely $\varepsilon, -\varepsilon^{-1}, -\varepsilon, \varepsilon^{-1}$ in $\Z[\sqrt[3]{2}]$ with polynomials $(a, b, c) = (-3, -3, -1)$, $(-3, 3, 1)$, $(3, -3, 1)$, $(3, 3, -1)$. All four share the exact same trace lattice $L$; their power sums $(s_1, s_2, s_3)$ are $(3, 15, 57)$, $(3, 3, -3)$, $(-3, 15, -57)$, and $(-3, 3, 3)$, so time~$3$ is the first individual time separating all four.
+\item Observing the slowed Delian clock $u = \varepsilon^2$ ($B = \Z[u] = \Z + 10\Z\varepsilon + \Z\varepsilon^2$, $[\Z[\varepsilon] : B] = 10$), the suborders indistinguishable on the orbit of~$1$ are the four divisor orders $R_q = \Z + q\Z\varepsilon + \Z\varepsilon^2$ ($q \mid 10$). Letting $M_k(R_q) = T_{u, k}(R_q)$, the index $[M_k(\Z[\varepsilon]) : M_k(R_q)]$ is $1$ at $k = 1$ for all $q$, equals $\gcd(q, 2)$ at $k = 2$ (leaving $R_5$ completely indistinguishable from $\Z[\varepsilon]$ under arbitrarily many length-$2$ trace blocks), and equals $q$ at $k = 3$ (certified by the single record $(3, 57, 843)$ of $\varepsilon$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) The volume bound gives $|\Delta| \le 6 \cdot 18^{3/2}/\pi < 160$. Writing $f = X^3 + aX^2 + bX + c$ and arranging $A = |a| \ge |b|$ via the reciprocal polynomial $(bc, ac, c)$, the discriminant identity $\Delta = a^2(b^2 - 4ac) - 4b^3 + 18abc - 27$ forces $A < 10^4$ and $|b^2 - 4ac| < 9$ for $A \ge 100$ (if $A \ge 10^4$, $|b^2 - 4ac| < 1$ forces $b^2 = 4ac$ and $\Delta = b^3/2 - 27$, giving $|b| \le 7$, impossible). Enumerating this finite box yields $124$ irreducible unit cubics with $|\Delta| \le 160$, of which precisely the four Delian clocks satisfy $18h = e^2$. (ii) Direct computation of the $3 \times 3$ stride-$2$ matrix $A = \left(\begin{smallmatrix} 3 & 3 & 15 \\ 15 & 57 & 219 \\ 219 & 843 & 3243 \end{smallmatrix}\right)$ ($|\det A| = 1080$) on $A \operatorname{diag}(1, q, 1)$ gives row-1 gcd~$3$, two-row minor gcd $18\gcd(q, 2)$ (with second minus $5\times$ first coordinate divisible by~$12$ iff $2 \mid q$), and three-row determinant $1080q$.
+\end{proof}
+
+% ==============================================================================
+\section{Isolated Positive Cubic Rays, Node-Product Depth, Third-Jet Reconstruction, and Free Cubic Tests}\label{sec:rays}
+% ==============================================================================
+
+\subsection{Exact Converse for Isolated Positive Cubic Rays}
+
+In three variables, an isolated irrational stationary ray of a copositive ternary cubic automatically synthesizes a signature-$(1, 1)$ cubic number field and forces the cubic to be a scalar multiple of the field norm~\cite{grayetz2026beyond}. In dimension $d \ge 5$, field norms have degree $d > 3$, yet copositive rational cubics still realize \emph{every} number field with a unique real embedding:
+
+\begin{theorem}[Exact converse for positive cubic rays]\label{thm:pos-rays}
+Let $K$ be a number field of degree $d \ge 3$. There exists a rational cubic form $F \in \Q[X_0, \dots, X_{d-1}]$, nonnegative on $\R_{\ge 0}^d$ and vanishing there precisely on one ray $\R_{\ge 0} p$ in $\R_{> 0}^d$ whose normalized coordinates $(1, p_1/p_0, \dots, p_{d-1}/p_0)$ form a $\Q$-basis of a copy of $K$, \textbf{if and only if} $K$ has \textbf{exactly one real embedding}. Moreover, $F$ can be chosen with exactly $d$ complex singular points (all ordinary double points in one Galois orbit), and geometrically irreducible for $d \ge 5$.
+\end{theorem}
+\begin{proof}
+\emph{Necessity.} At an isolated locally nonnegative zero in an affine chart $X_0 = 1$, the affine Hessian is positive definite: it is positive semidefinite at a local minimum, and along any null vector the cubic restricts to either a sign-changing pure cubic or identically zero, both excluded. Moving the zero to $(1, 0, \dots, 0)$ over $\R$ writes $F = x_0 Q(y) + R(y)$ with $Q$ positive definite. Any real singular point satisfies $Q(y) = \partial_{x_0} F = 0$, hence $y = 0$. Since every real embedding of $K$ yields a distinct real singular point of $F$, $K$ must have a unique real embedding.
+
+\emph{Sufficiency.} Fix a $\Q$-basis $(1, b_1, \dots, b_{d-1})$ of $K$ and set $p_\sigma = (1, \sigma(b_1), \dots, \sigma(b_{d-1}))$ for all $d$ complex embeddings $\sigma : K \hookrightarrow \C$. The $p_\sigma$ form a basis of $\C^d$ by separability. The $\Q$-subspace $W$ of rational cubics with $\nabla F(p_0) = 0$ (at the unique real embedding $\sigma_0$) base-changes to the space of complex cubics singular at all $p_\sigma$: in dual embedding coordinates $(z_\sigma)$, this deletes $z_\sigma^3$ and $z_\sigma^2 z_\tau$, leaving precisely the $\binom{d}{3}$-dimensional space of squarefree cubics. Because $\sigma_0$ is the unique real embedding, $z_0$ is real and the remaining $z_\sigma$ pair into conjugates, so $G_0 = z_0 \sum_{\{\sigma, \bar\sigma\}} z_\sigma z_{\bar\sigma} \in W \otimes \R$ has positive definite transverse Hessian at $p_0$. The base locus of squarefree cubics is the union of coordinate lines, where requiring all squarefree coefficients nonzero eliminates singularities; at the vertices $p_\sigma$ the all-ones cubic has nondegenerate transverse Hessian (eigenvalues $d - 2$ and $-1$). By Bertini's theorem in characteristic~$0$, a nonempty Zariski-open subset of $W \otimes \C$ has singular locus exactly $\{p_\sigma\}$ (all ordinary double points), hence meets the open real cone of positive definite transverse Hessian at $p_0$, and therefore contains a rational cubic $F \in W$. For $d \ge 5$, geometric reducibility would produce a positive-dimensional singular locus by the projective dimension theorem, contradiction. Finally, enclosing $p_0$ in a sufficiently small rational simplex inside the nonnegativity neighborhood in $X_0 = 1$ and mapping that simplex to the standard orthant via an invertible rational projective transformation yields a copositive rational cubic vanishing on $\R_{\ge 0}^d$ precisely on the image ray, whose normalized coordinate span remains $K$.
+\end{proof}
+
+\begin{proposition}[Explicit local quintic certificate and trace-dual lattice cutoff]\label{prop:quintic-cert}
+For $K = \Q(\alpha)$ with $\alpha = 2^{1/5}$ and $p = (1, \alpha, \alpha^2, \alpha^3, \alpha^4)$, define the integer cubic
+\[
+F(X) = \sum_{0 \le i, j, k \le 4} (5\ind_{j=k} - 1)\,2^{2 - q} t_r X_i X_j X_k,
+\qquad i + j + k = 5q + r \;\; (0 \le r < 5),
+\]
+with $t = (4096, 3565, 3104, 2702, 2352)$, where $t_r = \lfloor 4096 \alpha^{-r}\rfloor$. Then $\nabla F(p) = 0$ identically, $F$ has a strict local minimum at $p$ in $X_0 = 1$, and for every integral $X = (x_0, \dots, x_4) \in \Z^5$ with $q = x_0 \ge 1$ and $E = (X_i/\alpha^i - q)_{i=1}^4$ in the cone $\norm{E}_\infty \le q/512$,
+\[
+F(X) \;\ge\; \frac{1536}{\sqrt{5}} \sqrt{q}.
+\]
+\end{proposition}
+\begin{proof}
+Replacing $2^{2-q} t_r$ by $2^{-q}\alpha^{-r}$ gives, in $w_i = X_i/\alpha^i$, the form $G = 5(\sum w_i)(\sum w_i^2) - (\sum w_i)^3 = 250 z_0(z_1 z_4 + z_2 z_3) \in W \otimes K$; expanding in $(\alpha^{-r})_{r=0}^4$ places each coefficient form in $W$, so rationalizing by $t_r/4096$ preserves $\nabla F(p) = 0$ identically. At $w = (1, \dots, 1)$ in $w_0 = 1$, $\Hess G = 50I - 10\mathbf{1}\mathbf{1}^t$ has smallest eigenvalue $10$, and the relative truncation error $< 2/4096$ perturbs the rescaled Hessian of $F/(4 \cdot 4096)$ by row-sum $< 4 \cdot 6 \cdot 250 \cdot 2/4096 < 3$, leaving Hessian $> 7I$. The residual cubic in $E$ is at most $251 \norm{E}_\infty \norm{E}_2^2$, so for $\norm{E}_\infty \le q/512$ homogeneity gives $F(X) \ge 16384 \cdot 3q \norm{E}_2^2$ (since $7/2 - 251/512 > 3$). The trace-dual algebraic integer $10\xi = 2x_0 + \sum_{i=1}^4 x_i \alpha^{5-i} \neq 0$ has real embedding $t = \sum w_i/5 \le 2q$ and complex embeddings bounded by $(2/5)\norm{E}_2$ by Cauchy--Schwarz, so $10^{-5} \le |\Nm(\xi)| \le 2q (2/5)^4 \norm{E}_2^4$, giving $\norm{E}_2^2 \ge 1/\sqrt{5120 q}$ and $F(X) \ge 49152 q / \sqrt{5120 q} = \frac{1536}{\sqrt{5}}\sqrt{q}$.
+\end{proof}
+
+More generally, on any full rational lattice coset $\xi_0 + \Lambda$ in a degree-$r$ field $K$ with unique real embedding ($s = (r - 1)/2$), the exact homogeneous lower-envelope exponent $1 - 1/s = 1 - 2/(r - 1)$ holds with no $\varepsilon$-loss by $|\Nm(\xi)| \ge M^{-r}$, and is attained on fixed multiplicative height bands by Dirichlet unit balancing.
+
+\subsection{B\'ezoutian Node-Product Depth}
+
+\begin{theorem}[Node-product depth at ordinary double points]\label{thm:node-depth}
+Let $F$ be a homogeneous rational form of degree $d \ge 3$ in $m + 1 \ge 3$ variables with an ordinary projective double point $p = (1, u)$. Set $K = \Q(u)$, $V = \operatorname{span}_\Q(1, u_1, \dots, u_m) \subseteq K$, $V^k$ the span of products of at most $k$ elements of $V$, and $D = m(d - 2)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Under the local hypothesis alone (allowing arbitrary singularities elsewhere), setting $J = \det \Hess f(u) \in K^\times$ for $f(X) = F(1, X)$ and taking trace orthogonals in $K/\Q$, for every $0 \le k \le D - 1$,
+\[
+J (V^k)^\perp \;\subseteq\; \{a \in K : aV \subseteq V^{D - k - 1}\}.
+\]
+In particular $V^{D - 1} = K$ (so $V^{m - 1} = K$ for cubics), and when $D \ge 3$ the last defect $\dim_\Q(K/V^{D-2})$ is either $0$ or $[H : \Q]$, where $H = \{a \in K : aV \subseteq V\}$ is the stabilizer subfield.
+\item If all complex singularities of $F$ are ordinary double points, then $V^{\lfloor D/2 \rfloor} = K$ (for cubics, $V^{\lfloor m/2 \rfloor} = K$, attained sharply by $a$ shared-coordinate cubic norm blocks of field degree $3^a$ in $m = 2a$ affine variables).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Form the symmetric divided-difference Hessian $M(X, Y) = \int_0^1 \Hess f(Y + t(X - Y))\,dt$ (for cubics, $\Hess f(\frac{X + Y}{2})$), which satisfies $M(X, Y)(X - Y) = \nabla f(X) - \nabla f(Y)$. Its determinant $B(X, Y) = \det M(X, Y)$ has total degree $\le D$, vanishes on all off-diagonal pairs of distinct conjugates of~$u$, and equals $\sigma(J)$ on the diagonal $(\sigma(u), \sigma(u))$. For $a \in (V^{D - k - 1})^\perp$, taking $\Tr_{K/\Q}$ of the $Y$-coefficients of $a B(X, u)$ kills every term of $X$-degree $> k$ (whose $Y$-degree is $\le D - k - 1$), leaving a rational polynomial of degree $\le k$ evaluating at $u$ to $J a$; thus $J(V^{D-k-1})^\perp \subseteq V^k$, and dualizing gives $J(V^k)^\perp \subseteq V^{D-k-1}$. Changing affine chart by any rational linear form $L$ with $\ell = L(p) \neq 0$ transforms $V \mapsto V/\ell$, $((V/\ell)^k)^\perp = \ell^k (V^k)^\perp$, and $J_L = \det(T)^{-2} \ell^{2 - D} J$ (since $\operatorname{adj}(\Hess F(p)) = J p p^t$), yielding $J(V^k)^\perp \subseteq \ell^{-1} V^{D - k - 1}$ for all $0 \neq \ell \in V$, which is the stated inclusion. At $k = D - 1$, $aV \subseteq \Q$ forces $a = 0$ unless $\dim V = 1$, proving $V^{D - 1} = K$. At $k = D - 2$, $(V^{D-2})^\perp \subseteq J^{-1} H$ is an $H$-subspace of the $1$-dimensional $H$-space $J^{-1} H$.
+
+(ii) By the nodal interpolation theorems of Dimca--Sticlaru~\cite{ds2011} (even $m$) and Dimca~\cite{dimca2013} (odd $m$), the set of complex nodes imposes independent conditions on homogeneous forms of degree $\lfloor D/2 \rfloor$; restricting to the Galois orbit of $p$ gives surjectivity onto $K \otimes_\Q \C$, hence $V^{\lfloor D/2 \rfloor} = K$. Taking $a$ shared-coordinate cubic norm blocks with distinct Eisenstein primes gives field degree $3^a$ where products of $a$ distinct block radicals cannot lie in $V^{a - 1}$.
+\end{proof}
+
+\subsection{Pointed and Unpointed Third-Jet Reconstruction of Multi-Axis Euler Polynomials}
+
+Consider a real multi-axis Euler polynomial $\chi(w, M) = \lambda \mathcal{Z}_I(w, M)$ on $n \ge 3$ axes $I = \{1, \dots, n\}$ built from adjusted width increments $w_i = 1 + u_i$ and Hermitian seam packets $X_{ij} = M_{ij}$ ($X_{ji} = X_{ij}^*$) in an infinite-dimensional weighted real Hilbert sum $\bigoplus_b \mathrm{Mat}_{d_b}(\mathbb{D}_b)$ ($\mathbb{D}_b \in \{\R, \C, \mathbb{H}\}$ with positive integer weights $\beta_b$ and $h_\xi \ge 1/2$), where $\mathcal{Z}_I$ expands over disjoint simple directed cycles with sign $(-1)^{l + 1}$ on each $l$-cycle (following the synthetic arithmetic cohomology cycle expansion~\cite{openai2026sac}). At the marked unit rectangle $e$ ($w_i = 1$, $X_{ij} = 0$), define the pointed logarithmic second and third jets
+\[
+g = -D^2 \log \chi(e), \qquad T = \tfrac{1}{2} D^3 \log \chi(e).
+\]
+
+\begin{theorem}[Pointed and unpointed third-jet reconstruction]\label{thm:jet-recon}
+For $n \ge 3$ and $\lambda > 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The pointed third jet $(g, T)$ intrinsically determines the Hilbert completion $V = W \oplus \bigoplus_{i < j} E_{ij}$, the individual width lines and unit vectors $e_i \in W$ up to permutation, the edge spaces $E_{ij}$ with endpoints $\{i, j\}$, the ordered bilinear path products $E_{ij} \times E_{jk} \to E_{ik}$, and the entire degree-$n$ polynomial $\chi$. By contrast, the pointed second jet cannot separate $W$ from edge directions for any $n \ge 3$, and for $n = 2$ even the entire polynomial cannot separate them.
+\item Given only the unpointed polynomial $P = \chi$ on the abstract real vector space (with no norm, splitting, or marked rectangle), the Hilbert topology, width space $W$, individual axis lines, edge spaces, and weighted real matrix blocks are all intrinsic; two such polynomials agree up to axis permutation, width scaling $w_i' = c_i w_i$ (all $c_i$ of common sign $s$, $\lambda' \prod c_i = \lambda$), and blockwise $*$-isomorphisms $M'_{ij, \sigma(b)} = s\sqrt{|c_i c_j|} v_{i, b} \alpha_b(M_{ij, b}) v_{j, b}^*$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Expanding $\log \mathcal{Z}_I(e + x)$ gives
+\[
+g(x, x) = \sum_i u_i^2 + 2\sum_{i < j} \norm{X_{ij}}^2, \qquad
+T(x, x, x) = \sum_i u_i^3 + 3\sum_{i < j}(u_i + u_j)\norm{X_{ij}}^2 - 6\sum_{i < j < k} \langle X_{ij} X_{jk}, X_{ik}\rangle.
+\]
+Quotienting the radical of $g$ and completing yields $V = W \oplus \bigoplus_{i < j} E_{ij}$. Define the bounded self-adjoint operator $L_x$ by $g(L_x y, z) = T(x, y, z)$. For pure edge vectors $x \in E_{ij}$, $L_x$ has finite-rank components touching $W$ and acts on other edges by left/right multiplication by a fixed Hilbert--Schmidt packet family, which is compact since the tail operator norm vanishes as $h_\xi \ge 1/2$. For $u \in W$, $L_u|_W = \operatorname{diag}(u_i)$ and $L_u|_{E_{ij}} = \frac{1}{2}(u_i + u_j)\operatorname{id}$. Because every $E_{ij}$ is infinite-dimensional, $L_u$ is compact iff $u_i + u_j = 0$ for all $i < j$; for $n \ge 3$ this forces $u = 0$, proving the intrinsic law
+\[
+W^\perp = \{x \in V : L_x \text{ is compact}\}.
+\]
+Taking $W = (W^\perp)^\perp$, the primitive nonzero idempotents of $(u, v) \mapsto L_u v$ on $W$ recover $\{e_1, \dots, e_n\}$, their joint $1/2$-eigenspaces in $W^\perp$ recover the individual edges $E_{ij}$, and $(X, Y) \mapsto -2\operatorname{proj}_{E_{ik}} L_X Y$ recovers the ordered triangle product $X_{ij} Y_{jk}$, hence every cycle trace and the full polynomial $\chi$. For $n = 2$, $\chi/\lambda = ((w_1 + w_2)/2)^2 - ((w_1 - w_2)/2)^2 - \norm{X_{12}}^2$ is invariant under orthogonal rotations mixing $w_1 - w_2$ with $E_{12}$.
+
+(ii) The greatest equivalence class among positive definite forms $-D^2 \log|P|(a)$ recovers the Hilbert topology on the translation-radical quotient. Taking scalar components of $x \mapsto [D^2 Q(x)]$ modulo compact bilinear forms drops degree by~$2$ via $[D^2 \mathcal{Z}_J] = -2\sum_{\{i, j\} \subset J} \mathcal{Z}_{J \setminus \{i, j\}} [B_{ij}]$. Iterating reaches either $\mathcal{P}_2 = \operatorname{span}\{w_i w_j - \norm{X_{ij}}^2\}$ (even $n$, whose extreme rays of forms negative semidefinite modulo compact recover $q_{ij}$, $E$, and $W$) or $\mathcal{P}_1 = \operatorname{span}\{w_i\}$ and $\mathcal{P}_3$ (odd $n$, where $E = \mathcal{P}_1^\perp$ and $W$ is spanned by points $x$ admitting $Q \in \mathcal{P}_3$ with $DQ(x)|_E = 0$ and $D^2 Q(x)|_E \le -\delta\norm{\cdot}^2$). Choosing $a \in W$ with $P(a) > 0$ and $-D^2\log|P|(a) > 0$ reduces to~(i); tracking $c_0$-sums of opposite matrix algebras from $R_z^* R_y$ and the triangle path law $A_{ik}(xy) = A_{ij}(x) A_{jk}(y)$ classifies all residual symmetries.
+\end{proof}
+
+\subsection{Linear Rank of Free Cubic Tests at Strict Alternating-Form Records}
+
+Fix an odd finite field $F$, and let $g(n)$ be the minimum over all triples of alternating bilinear forms on $F^n$ of the maximum dimension of a common isotropic subspace ($g(0) = 0$). For a slope $1/3 < c < 2/5$, a \emph{strict record} attains $g(n)$ with $cn - g(n) > cj - g(j)$ for all $0 \le j < n$. Given any invertible $\overline{F}$-recombination $(B, C, D)$ (padded by one zero coordinate if $n$ is odd), symplectic replacement $B_0$ at rank cost $a = \rank(B - B_0)$, and operators $T, S$ defined by $C = B_0(T\cdot, \cdot)$ and $D = B_0(S\cdot, \cdot)$, a free polynomial $P$ is a \emph{positive test} if $a + \rank P(T, S) \ge \delta n$ for some $\delta > 0$ at all large records uniformly over all geometric charts.
+
+\begin{theorem}[Free cubic tests below $3n/8$]\label{thm:cubic-tests}
+For nonzero free polynomials $P(T, S)$ of degree at most~$3$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Every nonzero $P$ is a positive test whenever $c < 3/8$.
+\item Every nonzero $P$ whose cubic leading tensor is not a scalar multiple of the cube of a single linear form is a positive test whenever $c < (3 - \sqrt{5})/2$.
+\item For every $c < 2/5$, every polynomial of degree $\le 2$, every reversal-asymmetric polynomial ($P \neq P^*$), and every reversal-symmetric cubic whose leading part (in invertible affine coordinates $X, Y$) is $XYX$, has nonzero $YX^2$ with at most one $Y$ per word, or is $X^3$ with at least one mixed lower term, is a positive test.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Set $\lambda = 1/c - 1 > 3/2$. At a strict record, every nonzero common isotropic subspace $E$ defined over $F$ satisfies $\dim(\mathcal{A} E) > \lambda \dim E$ (by passing to $E^\perp/E$), and Galois descent via uniqueness of the largest maximizer of $\lambda \dim E - \dim(\mathcal{A} E)$ extends this to $\overline{F}$-subspaces inside the scalar extension. If a test fails ($a + \rank P = o(n)$), passing to a bounded-degree algebraic point via polynomial rank sampling on the irreducible parameter variety yields (via Chevalley--Warning on boundedly many homogeneous quadratics) a nonzero seed $v$ annihilating $P$ on all bounded-length suffixes and obeying the word-expansion law $\dim(U + XU + YU) > \lambda \dim U$ for every nonzero subspace $U$ in its word span.
+
+We then refute every cubic normal form by word-growth bounds:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Bounded $X$-runs after separators:} If words with $\le j$ letters $Y$ and length $\le j + l$ reduce to $X^{e_0} Y X^{e_1} \cdots Y X^{e_k}$ with $e_i < B$ ($i > 0$), then $d_{j, l} \le (j + l + 1)\sum_{k=0}^j B^k$; telescoping log-ratios gives a layer $l$ contradicting expansion whenever $\lambda > 2 - 1/B$. For a univariate cubic in $X$, $B = 3$ requires $\lambda > 5/3$, i.e., $c < 3/8$. For a symmetric cubic with $YX^2$ and $\le 1$ letter $Y$ per word, $B = 2$ requires $\lambda > 3/2$, i.e., $c < 2/5$.
+\item \emph{Leading word $XYX$:} Translating $X, Y$ yields $XYX = a_2 Y^2 + bX + c_1 Y + d$, forcing $[X, f(Y)] = 0$ for $f(Y) = a_2 Y^3 + c_1 Y^2 + dY$. If $f \neq 0$, avoiding $XYX$ and $XY^3$ bounds word growth by $O((3/2)^j)$, contradicting $\lambda > 3/2$; if $f = 0$, $XYX = 0$ on $U_j = E_j \oplus Y E_j$ ($E_j = \langle Xv, \dots, X^j v\rangle$, $Xv \neq 0$) forces $\dim(U_j + XU_j + YU_j) \le \frac{3}{2}\dim U_j + 1$, contradicting $\lambda > 3/2$.
+\item \emph{Mixed leading tensors:} Evaluating a reversal-symmetric cubic tensor $H$ on scalar variables gives a binary cubic $h$. If some projective root $v$ of $h$ has $H(v, v, -) \neq 0$, placing $v$ on the $X$-axis forbids $X^2 Y$, reducing normal words to Fibonacci growth $O(\varphi^j)$ ($\varphi = (1 + \sqrt{5})/2$), contradicting $\lambda > \varphi$, i.e., $c < (3 - \sqrt{5})/2$. Remaining root configurations reduce to $XYX$ (two roots), $YX^2$ (one root with nonzero $YX^2$), or pure cube $X^3$ (where any mixed lower term yields a low-rank commutator contradicting reversal-asymmetric tests).
+\end{itemize}
+\end{proof}
+
+% ==============================================================================
+\section{Variational, Descent, and Exchange Necessity for Cubics, and Anonymous Class Groups}\label{sec:necessity}
+% ==============================================================================
+
+\subsection{Polynomial Descent Rigidity and Coset Acceleration Cost}
+
+Let $K$ be a mixed cubic field with real embedding $S$, complex embedding $T$, and norm $N(z) = S(z)|T(z)|^2$. Let $\Lambda \subset K$ be a full rational lattice coset, $\epsilon \in \cO_K^\times$ a positive norm-one unit ($S(\epsilon) > 1$) preserving $\Lambda$, $z_0 \in \Lambda$ with $S(z_0) > 0$, $c = N(z_0) > 0$, and $z_n = \epsilon^n z_0$. Fix a sector $|T(z)| \le C_0 S(z)$. Call a map $F : K \to K$ a \emph{successful descent} at $z_n$ if $F(z_n) \in \Lambda$ lies in the sector with $0 < N(F(z_n)) \le c$ and $0 < S(F(z_n)) < S(z_n)$.
+
+\begin{theorem}[Polynomial descent rigidity and coset acceleration cost]\label{thm:poly-descent}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Let $F : K \to K$ have rational polynomial coordinates. If $F$ produces successful descents with infinitely many distinct outputs along $z_n$, then on the entire norm surface $N(z) = c$, $F(z) = a_c z$ for a unique $a_c \in K$ with $0 < S(a_c) < 1$ and $0 < N(a_c) \le 1$. If a finite menu of finite-to-one rational polynomial maps supplies infinitely many descents on each of infinitely many positive norm levels, some menu member is globally multiplication by one fixed $a \in K$ ($0 < S(a) < 1$, $0 < N(a) \le 1$); if every menu member maps $\Lambda$ into $\Lambda$, then $a$ is a norm-one unit of the multiplier order preserving $\Lambda$ bijectively.
+\item Let $\eta$ generate the positive units of $\cO_K$ ($S(\eta) > 1$) with $\eta^j \Lambda = \Lambda$, and require on $x_n = z_0 \eta^{jn}$ a return $y \in \Lambda$ in the positive cone with $0 < N(y) \le c$, $S(y) \to \infty$, and $\log S(y) \le \theta \log S(x_n) + O(1)$ ($0 < \theta < 1$). Charging a generically finite algebraic correspondence on $N(x) = c$ by the total generic degree over $x$ of its dominating components, setting $B = \lceil 1/\theta\rceil$ and listing the finitely many positive output orbit representatives $w_i$ with residue sets $R_i = \{k \bmod j : w_i \eta^k \in \Lambda\}$, the exact minimum cost equals the minimum weighted cover of all residues (modulo the lcm of candidate $b$'s) by subsets
+\[
+\bigl\{n = r + lq : k + \tfrac{aj}{\gcd(b, j)} q \bmod j \in R_i\bigr\} \qquad \bigl(\gcd(a, b) = 1,\; a/b \le \theta,\; b^2 \le B^3,\; l = b/\gcd(b, j)\bigr)
+\]
+of weight $b^2$. For $\Lambda = 1 + m\cO_K$ ($z_0 = 1$, $j = \operatorname{ord}_m(\eta)$, $B = j$), the minimum cost is $B^3$ versus $B^2$ on $\cO_K$, yielding an unbounded separation at identical field, score, and inputs.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Bounded denominators on $\Lambda$ allow passing to an infinite subsequence of constant output norm $c' > 0$. Because $\Gal(\widetilde{K}/\Q) = S_3$, no nontrivial ratio $\epsilon_1^a \epsilon_2^b$ of conjugates is a root of unity, so the Skolem--Mahler--Lech theorem implies every infinite subsequence of $z_n$ is Zariski dense in $N(z) = c$. The split coordinates of $F$ are therefore units in the Laurent coordinate ring $\C[t_1^{\pm 1}, t_2^{\pm 1}]$, hence scalar monomials; Galois symmetry fixes the first coordinate as $a_1 t_1^j$. Noncollapse excludes $j = 0$, the sector bound excludes $j < 0$ (where complex coordinates blow up), and $S(F(z_n)) < S(z_n)$ excludes $j > 1$, leaving $j = 1$ and $F(z) = a_c z$. For a finite menu on infinitely many levels, pigeonholing selects one $F$, grouping monomials modulo $(1, 1, 1)$ gives $F(z) = A(N(z)) z$ with $A \in K[X]$, and boundedness of $\Nm(A(c))$ on escaping levels forces $A$ constant; coset invariance gives $|\det| = N(a) = 1$.
+
+(ii) Clearing denominators bounds $(Dy)$ to finitely many principal ideal norms $\le D^3 c$, giving the finite list $w_i$. By Laurent's theorem on the $4$-dimensional torus (the product of two norm-one tori) and irreducibility of the sum-zero plane under $S_3$, every dominating component of the closure of selected pairs is a translate of $t \mapsto (t^b, t^a)$ of geometric degree $b^2$, satisfying $y^b = h x^a$ with $0 < a/b \le \theta$. Comparing two uses forces $l \mid (n - n')$ and membership in $R_i$, yielding the exact covering problem; conversely, translates through $(x_r, w_i \eta^k)$ achieve the cover, and $B$ components of slope $1/B$ give the upper cutoff $B^3$. On $\Lambda = 1 + m\cO_K$ with $c = 1$, only unit exponents $j\Z$ are legal, so each component covers at most one class mod~$b$, forcing cost $B^3$ vs.\ $B^2$ on $\cO_K$.
+\end{proof}
+
+\subsection{The Exact Delian Variational Norm Action}
+
+In $\cO = \Z[\theta]$ ($\theta = \sqrt[3]{2}$, $\epsilon = 1 + \theta + \theta^2$, $\epsilon^{-1} = \theta - 1$), identify $x = a + b\theta + c\theta^2$ with $(a, b, c) \in C = \Z_{\ge 0}^3 \setminus \{0\}$ and define the norm $N(x) = a^3 + 2b^3 + 4c^3 - 6abc$, weight $W(x) = a + 2b + 4c$, and unit shift $U(a, b, c) = (a + 2b + 2c, a + b + 2c, a + b + c)$ with $U^{-1}(a, b, c) = (2c - a, a - b, b - c)$. Call $v \in C$ \emph{reduced} if $U^{-1} v \notin C$. Consider ordered $m$-step histories $x_1, \dots, x_m \in C$ summing to $\epsilon^t$ ($t \ge 0$) with additive action $E = \sum_{i=1}^m N(x_i)$. Write $\epsilon^t = u + v\epsilon + w\epsilon^2$ ($u, v, w \ge 0$ from $\epsilon^3 = 1 + 3\epsilon + 3\epsilon^2$), $L(a, b, c) = a - 4b + 4c$, $Q(a, b, c) = 2a + b - c$, $A(a, b, c) = a + b + c$, $\ell = u + v + w = L(\epsilon^t)$, $B = \ell + 5w$, $A_t = A(\epsilon^t) = \ell + 2v + 11w$, and let $[z]_6$ be the least integer $\ge z$ congruent to $1 \pmod 6$.
+
+\begin{theorem}[Three supporting planes of the Delian norm action]\label{thm:delian-action}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For all $x \in \cO$, $N(x) \equiv W(x) \equiv W(Ux) \pmod 6$. On reduced $v \in C$, $N(v) \ge W(v)$, with equality if and only if
+\[
+v \in \{001,\; 010,\; 011,\; 100,\; 101,\; 110,\; 121,\; 321\}.
+\]
+\item The feasible step counts are $1 \le m \le A_t$, and the exact least action is
+\[
+E_t(m) = \begin{cases}
+[m]_6, & 1 \le m \le \ell, \\
+\ell + 6\lceil(m - \ell)/5\rceil, & \ell \le m \le B, \\
+\ell + 6w + 6\lceil(m - B)/2\rceil, & B \le m \le A_t,
+\end{cases}
+\]
+with unrounded slopes $1, 6/5, 3$ and equality alphabets $\{\epsilon^i : i \ge 0\}$, $\{1, \theta, \epsilon, \epsilon^2\}$, and $\{1, \theta, \theta^2, \epsilon\}$, respectively.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) The congruence follows from $n^3 \equiv n \pmod 6$ and $W(Ux) - W(x) = 6(a + b + c)$. Let $d$ be the spread of $(a, \theta b, \theta^2 c)$; then $|T|^2 \ge 3d^2/4$, so $d \ge 2$ implies $N = S|T|^2 \ge 3S > W$. When $d < 2$, reduction ($a > 2c$ or $b > a$ or $c > b$) bounds $0 \le a, b, c \le 6$, and checking $a(a^2 - 1) + 2b(b^2 - 1) + 4c(c^2 - 1) - 6abc$ on the finite box yields minimum~$0$ solely at the eight displayed triples.
+
+(ii) On $C$, the three local facet inequalities $N(x) \ge 1$, $5N(x) + L(x) \ge 6$, and $N(x) + Q(x) \ge 3$ hold by~(i) together with the exact linear identities $5W + L = 6a + 6b + 24c$, $W + Q = 3A$, $Q(Uy) = 2a_y + 4b_y + 5c_y$, and $L(U^2 z) = W(z) \ge 1$. Summing over $m$ steps and using $E \equiv W(\epsilon^t) \equiv 1 \pmod 6$ gives the lower bound $E_t(m)$ (switching planes at $\ell$ and $B$ since $Q(\epsilon^t) = 2\ell + 9w$). Attainment follows by explicit replacements: $\epsilon^s = 3\epsilon^{s-1} + 3\epsilon^{s-2} + \epsilon^{s-3}$ reaches $\ell$ leaves (with intermediate remainders $r \in \{1, \dots, 5\}$ absorbed by grouping $r + 1$ leaves into norms $2, 3, 4, 5, 6$), $\epsilon^2 = 2 + 3\epsilon + \theta$ adds $5$ places at cost~$6$ (with partial splits at cost~$7$), and $\epsilon = 1 + \theta + \theta^2 = (1 + \theta) + \theta^2$ exhausts $B \le m \le A_t$.
+\end{proof}
+
+\subsection{Exact Label Price of Winner Exchanges Across Shrinking Tubes}
+
+Suppose a competitive return set $K \subset \Z^d$ approaches a finite union of irrational real lines through the origin (distance tending uniformly to zero outside bounded sets, no line containing a nonzero lattice point).
+
+\begin{theorem}[Shrinking-tube exclusion and exact winner-exchange label price]\label{thm:exchange-price}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For every $0 \neq h \in \Z^d$, $\lim_{N \to \infty} \frac{1}{N} \#\{1 \le k \le N : kh \in K - K\} = 0$, and $K \cap (K - h)$ is finite. Consequently, any return rule preserving the minimum under block replacement must be linear on totals, and any interchangeable partial-total record on an escaping tail must be injective.
+\item Suppose height balls are finite, $K$ splits into finitely many nonempty exact score classes obeying the one-insertion injectivity test, and each infinite score class~$j$ satisfies
+\[
+M_j(t) = \#\{x \text{ of score } j : H(x) \le t\} = c_j(\log t)^q + O_j((1 + \log t)^{q - 1}) \qquad (t \ge 2)
+\]
+with common $q \ge 1$ and $c_j > 0$. For $0 < \theta \le 1$, any return-and-label scheme compressing height to $H(y) = O((1 + H(x))^\theta)$ with no score increase (allowing arbitrary exchanges between ends) requires and attains exact minimum label count $\lceil \theta^{-q}\rceil$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) If $x - y = kh$ with $k \to \infty$, both endpoints escape and approach some pair of lines $(L, M)$, forcing $h = u - v$ ($u \in L, v \in M$) uniquely and $x = ku + o(1)$, $y = kv + o(1)$. Because $L$ is irrational, some coordinate $\alpha$ of $u$ is irrational, so $\norm{k\alpha}_{\R/\Z} \to 0$; for any $m > 1$, consecutive $m$-blocks contain at most one such $k$, forcing density~$0$. Likewise $x - y = h$ with $x, y \to \infty$ forces both onto the same line, putting $h$ on that irrational line, impossible.
+(ii) Summing counts across classes and using injectivity gives $M(t) \le k M(C(1 + t)^\theta)$, whose leading $(\log t)^q$ coefficients force $1 \le k \theta^q$, hence $k \ge \lceil \theta^{-q}\rceil$. Conversely, ordering each infinite class by height and sending rank $n$ to $(\lfloor n/k\rfloor, n \bmod k)$ (keeping finite classes fixed with label~$0$) achieves output rank $\le c_j(\log t)^q/k + O((\log t)^{q - 1})$, which is dominated by the count through $e^D t^\theta$ for fixed $D$ large enough, and preserves score and exact decoding.
+\end{proof}
+
+\subsection{Anonymous Split-Prime Cubic Class Groups and One-Pair-Bit Recovery}
+
+Let $K$ be a non-Galois cubic field with $S_3$ normal closure $F$ and class group $G = \Cl(\cO_K)$. Each rational prime $p$ splitting completely in $K$ supplies an anonymous token; the observer may test on any finite set $P$ of distinct tokens whether $\exists x \in \cO_K$ with $|\Nm(x)| = \prod_{p \in P} p$ (equivalently, whether one ideal class from each hidden triple sums to~$0$ in~$G$).
+
+\begin{theorem}[Anonymous cubic class group classification and one-pair-bit repair]\label{thm:anon-class}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item There is a canonical subgroup $3G \le D_0 \le G$ (the coordinate-difference image of $\Gal(M/F) \hookrightarrow G^3$ for the compositum $M$ of $F$ with the three conjugate Hilbert class fields of $K$) such that the triples occurring (each infinitely often by Chebotarev) are exactly $\{(x, y, z) \in G^3 : x + y + z = 0,\; x \equiv y \equiv z \pmod{D_0}\}$.
+\item Singleton and pair tests already determine the isomorphism type of the entire batch experiment of arbitrary size. Putting $V = G/D_0$, they determine $(G, D_0)$ up to isomorphism with \textbf{exactly two reversible ambiguities} (both with $G \cong D_0 \oplus V$ and equal $\dim V$):
+\[
+D_0 = 0 \;\longleftrightarrow\; D_0 = C_2, \qquad\qquad D_0 = C_4 \;\longleftrightarrow\; D_0 = C_2 \oplus C_2.
+\]
+Both ambiguities occur in genuine non-Galois cubic fields with $V = 0$, witnessed by $X^3 + bX^2 + aX - 1$ at $(a, b) = (1, 0)$ ($\disc = -31$, $G = 1$), $(4, 0)$ ($\disc = -283$, $G = C_2$), $(8, 4)$ ($\disc = -1371$, $G = C_4$), and $(26, 3)$ ($\disc = -65543$, $G = C_2^2$).
+\item Adding the single binary pair predicate
+\[
+3 \;\nmid\; \#\{\text{successful selections of one prime ideal over } p \text{ and one over } q \text{ whose product is principal}\}
+\]
+recovers the full abstract class group $G$, including when it is unknown whether $K$ is cyclic or non-Galois. One bit and arity~$2$ are both minimal in the worst case.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Because the quadratic resolvent of $F/\Q$ ramifies at a finite prime, $F/K$ is ramified and meets the Hilbert class field only in $K$. Hence $\Gal(M/F) \le G^3$ surjects onto each factor and is $S_3$-invariant; subtracting transposed triples generates the sum-zero plane over $D_0$, forcing $3G \le D_0$.
+
+(ii) Tokens in a coset $v \in V$ correspond to unordered supports $\{x, y, h - x - y\}$ ($h = -3a$) in $D_0$; pair success across opposite cosets detects block intersection. For $m = |D_0| \ge 20$, every point lies on $\ge 10$ blocks while disjoint blocks have $\le 9$ common neighbours, recovering the point-block incidence system; an affine rigidity argument ($|2D_0| \ge 3$ via $(x + d, z)$ vs.\ $(x, z + d)$; $|2D_0| \le 2$ via the $x \mapsto -2x$ tree) recovers $D_0$ and the $\Aut(D_0)$-orbit of $h \bmod 3D_0$. For $m < 20$, direct computation of the reduced central matrix $(r, \#\text{ones})$ separates every group except $1 \leftrightarrow C_2$ (both $(1, 1)$) and $C_4 \leftrightarrow C_2^2$ (both $(3, 7)$). The four polynomial witnesses are certified by Minkowski bounds ($< 2, 4, 10, 72$), explicit resultant relation matrices, and root-interpolation boxes excluding norms $2$, $4$, and $\{5, 7, 35\}$ respectively.
+
+(iii) On the identifiable central coset: in $1$ vs.\ $C_2$, two copies give $9$ vs.\ $5$ successful pairs ($3 \mid 9$, $3 \nmid 5$). In $C_4$ vs.\ $C_2^2$, singleton counts $(3, 1, 0)$ agree, so arity~$1$ cannot separate them, whereas on the non-universal singleton-zero type $C$ (multisets $(1, 1, 2), (3, 3, 2)$ in $C_4$ vs.\ $\{e_1, e_2, e_1 + e_2\}$ in $C_2^2$), two $C$-tokens yield $1$ or $5$ successful pairs in $C_4$ (not divisible by~$3$) versus exactly $3$ in $C_2^2$ (divisible by~$3$). For cyclic cubics, pair and triple orbit tables already recover the abstract group, and overlap with the non-Galois model occurs only for trivial kernel (fixed orbits, pair counts $0$ or $9$), which the same mod-$3$ bit separates from $C_2$.
+\end{proof}
+
+% ==============================================================================
+\part{Analytic Cubic Norms, Consecutive Shifts, and Cubic Exponential Phases}
+% ==============================================================================
+
+\section{Simultaneous Local Solubility on Integral Cubic Fibres}\label{sec:fibres}
+
+Let $F(t, x, y) \in \Z[t, x, y]$ have total degree~$3$ with smooth projective top form and irreducible binary cubic $G(x, y) = F_3(0, x, y)$ of root field $K$. Fix an integral parameter $t_0$ admitting an integral witness $(x_0, y_0)$ regular in $(x, y)$. Call an integer $t$ \emph{locally accepted} if $F(t, x, y) = 0$ has a solution over $\R$ and over $\Z_p$ for every prime $p$. Writing $G = g\prod_{i=1}^3 L_i$ over $\overline{\Q}$ (with $x$-coefficients~$1$), unique affine forms $c_i(t)$ absorb the quadratic terms in $(x, y)$ into $P = g\prod (L_i + c_i)$, leaving
+\[
+F(t, x, y) = P(t, x, y) + A(t)x + B(t)y + C(t), \qquad D(t) = \gcd(A, B, C) \in \Z[t],
+\]
+with $D$ primitive of degree at most~$3$ and $D(t_0) \neq 0$. A good prime $p$ is \emph{inert} if Frobenius acts as a $3$-cycle on the roots of $G$; outside a fixed finite set $S$ of bad primes, every local failure occurs at an inert prime dividing $D(t)$ (otherwise the reduced fibre has a multiplicity-$1$ geometrically irreducible component defined over $\F_p$, which has a smooth point by Lang--Weil and Hensel lifts).
+
+\subsection{The Consecutive Three-Fibre Cube Trick}
+
+\begin{theorem}[Consecutive three-fibre cube family]\label{thm:cube-trick}
+For $D(t) = t(t - 1)(t - 2)/6$ and the cubic $x^3 - 2y^3 = -D(t)$, every arithmetic progression $t \equiv 3 \pmod m$ contains $\gg_m X^{1/3}$ locally accepted integers $|t| \le X$. Specifically, on the injective family $t = 1 + 2u^3$ ($u \in \Z$), local acceptance holds if and only if $u = 0$ or $u \equiv \pm 1, \pm 4 \pmod 9$, giving count $\frac{2R_m}{L}(X/2)^{1/3} + O_m(1)$ with $L = \operatorname{lcm}(9, m)$ and $R_m$ counting the lifts of $\{\pm 1, \pm 4\} \bmod 9$ to $2(u^3 - 1) \equiv 0 \pmod m$.
+\end{theorem}
+\begin{proof}
+For any integer $A \neq 0$ with $e = v_p(A)$, the local solubility criteria for $x^3 - 2y^3 = A$ over $\Z_p$ are: (a) at $p \ge 5$, every unit is represented by Hasse--Weil (and direct check at $p = 5, 7$); if $2$ is a cube modulo $p$, the smooth nonzero zero of $x^3 - 2y^3$ lifts for every $p \mid A$; if $2$ is a noncube modulo $p$ (inert), $3 \mid e$ is necessary and sufficient; (b) at $p = 2$, $e \equiv 0, 1 \pmod 3$ is necessary and sufficient (all odd units are cubes); (c) at $p = 3$, primitive pairs represent $\pm 1, \pm 2, \pm 3 \pmod 9$, so $e \equiv 1 \pmod 3$ always works, $e \equiv 0 \pmod 3$ works iff the $3$-adic unit part is $\pm 1, \pm 2 \pmod 9$, and $e \equiv 2 \pmod 3$ fails.
+
+Substituting $t = 1 + 2u^3$ gives the algebraic identity
+\begin{equation}\label{eq:cube-trick-id}
+D(1 + 2u^3) = \frac{u^3(4u^6 - 1)}{3} = \frac{u^3(2u^3 - 1)(2u^3 + 1)}{3}.
+\end{equation}
+At every prime $p \ge 5$ dividing $2u^3 \pm 1$, we have $2 \equiv (\mp u^{-1})^3 \pmod p$, so $p$ is never inert! Meanwhile the factor $u^3$ contributes only multiples of~$3$ to every valuation. At $p = 2$, $v_2(D) = 3v_2(u)$ passes. At $p = 3$, $3 \mid u$ ($u \neq 0$) gives $v_3(D) = 3v_3(u) - 1 \equiv 2 \pmod 3$ (fails), while for $3 \nmid u$ the unit $(4u^6 - 1)/3 \bmod 9$ equals $1, 4, 7$ for $u \equiv \pm 1, \pm 2, \pm 4 \pmod 9$ respectively, passing iff $u \equiv \pm 1, \pm 4 \pmod 9$. Taking $u \equiv 1 \pmod{9m}$ places $t$ in $3 \pmod m$ and gives $\gg_m X^{1/3}$.
+\end{proof}
+
+\subsection{All Root Pairs via Cubic Units and Exact Local Classification}
+
+\begin{theorem}[Two fibres by cubic units]\label{thm:two-fibres-units}
+Suppose $D(t)$ has two distinct geometric roots $a, b$ such that neither is the midpoint of the other and $t_0$. Then every arithmetic progression through $t_0$ contains $\gg (\log X)^{r_K}$ locally accepted integers $|t| \le X$, where $r_K \in \{1, 2\}$ is the unit rank of $K$. When $2t_0 = a + b$, the lower bound sharpens to $\gg X^{1/3}$.
+\end{theorem}
+\begin{proof}
+Write $A = t_0 - a$ and $B = t_0 - b$, and pick nonzero integral $\alpha \in K$ with $\Tr(\alpha) = 0$. If $A + B = 0$, $f(z) = \Nm_{K/\Q}(z + \alpha)$ satisfies $f(z) + f(-z) = 2f(0)$; setting $t = a + A f(z)/f(0)$ gives $t - b = B f(-z)/f(0)$ (taking $z \in M'\Z$ for rational $a, b$ and $z = (a - b)n$ for conjugates), ensuring both norms are nonzero modulo every good inert prime and giving $\gg X^{1/3}$.
+
+If $A + B \neq 0$, put $u = B/(A + B)$ and $v = A/(A + B)$ so $u + v = 1$ and $Au = Bv$. For $x \in K$ with $T = \Tr(x)$, $E = \sum_{i < j} x_i x_j$, and $N = \Nm(x)$, expanding the characteristic polynomial yields the exact norm-trace identities
+\begin{equation}\label{eq:norm-trace-uv}
+\Nm(x - uT) = N + uT(uvT^2 - E), \qquad \Nm(x - vT) = N + vT(uvT^2 - E).
+\end{equation}
+Thus $t = t_0 + \frac{AB}{A + B} \frac{T(uvT^2 - E)}{N}$ satisfies $t - a = A \Nm(x - uT)/N$ and $t - b = B \Nm(x - vT)/N$. Setting $x = \alpha \epsilon$ for totally positive norm-one units $\epsilon$ congruent to~$1$ modulo a deep modulus at $S$ and $m$ keeps $t \in \Z$ and $t \equiv t_0 \pmod M$. At any good inert prime $p \mid D(t)$, vanishing of $\Nm(x - uT)$ or $\Nm(x - vT)$ over the cubic residue field $\F_{p^3}$ forces $x - uT = 0$ or $x - vT = 0$ mod~$p$; the linear maps $x \mapsto x - u\Tr(x)$ and $x \mapsto x - v\Tr(x)$ have determinants $1 - 3u$ and $1 - 3v$, which are nonzero precisely by the midpoint exclusions ($2a \neq b + t_0$, $2b \neq a + t_0$), forcing $x \equiv 0 \pmod p$, impossible since $p \nmid N(\alpha)$. Taking Dirichlet unit boxes $|z_0 - H|, |z_1 + H/2| \le H/100$ with $H = (\log X)/4$ gives $\gg (\log X)^{r_K}$ distinct parameters (equality of two parameters forces $|\Nm(\eta - 1)| < 1$ for their quotient unit $\eta$, hence $\eta = 1$).
+\end{proof}
+
+\begin{theorem}[Exact inert-prime test, sieve exponent, and at most six large inert exceptions]\label{thm:six-exceptions}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item At each geometric root $\lambda$ of $D$ of multiplicity $e$, either the fibre splits into a triangle of three lines or three lines through a common point (where $F = g\prod(L_i(w) + z d_i) + z^e U(z)(c + L(w) + dz)$ with $z = t - \lambda$, $U(0) \neq 0$). At a good inert prime $p \mid D(t)$ with root lift $\lambda \in \Z_p$ and $t \neq \lambda$, local acceptance holds: \emph{never} for a triangle; iff $3 \mid v_p(t - \lambda)$ for concurrent lines with $c \neq 0$; and \emph{always} for concurrent lines with $c = 0$.
+\item Letting $\Lambda$ be the set of active roots (triangles and concurrent roots with $c \neq 0$) and $\Gamma$ the Galois group of the joint splitting field of $G$ and $D_{\mathrm{sf}}$, put $\kappa = |\Gamma|^{-1}\sum_{\gamma|_G \text{ a } 3\text{-cycle}} \#\operatorname{Fix}_\Lambda(\gamma) \in [0, 2]$. In every progression through $t_0$, the count of locally accepted $|t| \le X$ is $\ll X(\log X)^{-\kappa}$ (and $\asymp X(\log X)^{-\kappa}$ when primes up to $X^\delta$ are tested).
+\item Unconditionally, in every progression through $t_0$, there are $\asymp X(\log X)^{-\kappa}$ integers $t \in (X, 2X]$ for which every inert prime divisor of the active part $D_*(t)$ (outside fixed primes dividing $D_*(t_0)$) exceeds $X^{1/10}$ and there are \textbf{at most six} such inert divisors (counted without multiplicity, and occurring simply when $D_*$ splits into rational linear factors).
+\item For $D(t) = t(t - 1)(t - 2)/6$ on $t \in (X, 2X]$, $t \equiv 3 \pmod M$ ($M = \operatorname{lcm}(108, m)$), putting $z = X^{1/5}$ and $H = (X/M)\prod_{p \le z, \, p \in \mathcal{P}}(1 - 3/p) \asymp_m X/\log X$, let $C$ count fully clean triples and $S_1$ count triples with exactly one inert factor (with multiplicity) above $z$. Then for sufficiently large $X$,
+\[
+2C + S_1 \;\ge\; 0.23385\, H.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) At an inert prime, any point on one line lies on all three by Frobenius; in the triangle case there is no common point, while in the concurrent case $w \equiv 0 \pmod p$ and valuation balance between $3v_p(w)$ and $e v_p(z)$ forces $3 \mid v_p(z)$ when $c \neq 0$ (lifting by Hasse--Weil and Hensel), whereas $c = 0$ gives $e = 1$, $L \neq 0$, and $w = zW$ lifts linearly.
+(ii) Chebotarev gives $\sum_{p \le z} b_p/p = \kappa \log\log z + C + o(1)$; the fundamental lemma of the combinatorial sieve~\cite{fi2010} at level $X^{1/4}$ gives both bounds.
+(iii) Using the Selberg $\Lambda^2$ upper sieve controlled by the Poisson distribution $F_2$ of intensity $2\,du/u$ on $(0, 1]$, Buchstab iteration to $Z = X^{1/10}$ retains proportion $\ge 0.95$ of $YV(Z)$. Attaching Richert weights $13/4 - \sum_{Z \le p < X^{0.8}}(1 - \log p/(0.8\log X))$ kills every survivor with $\ge 7$ inert divisors above $Z$ (since $7 - \log|D_*(t)|/(0.8\log X) \ge 13/4 - o(1)$), and directed-rounding evaluation of the delay-differential equation $xF_2'(x) = 2(F_2(x) - F_2(x - 1))$ bounds the subtracted integral below $2.77$, leaving net density $\ge 0.95 \cdot \frac{13}{4} - 2.77 - o(1) > 0.31 > 0$.
+(iv) On triples avoiding $\mathcal{P}$ through $z = X^{1/5}$, weighting by $2 - \sum_i \ind_{j_i \ge 1} - \sum_i \ind_{j_i \ge 2} W_i$ (where $W_i$ requires the other two shifts to avoid $\mathcal{P}$ through $X^{1/4}$) is $\le 2C + S_1$; applying the linear lower sieve factor $0.997625$ and the alternating dimension-$2/3$ upper sieve multipliers $1.060178$ and $1.039203$ at level $X^{1/2 - o(1)}$ gives $\liminf (2C + S_1)/H \ge 2(0.997625) - 3(1.060178\sum_{j \ge 1} B_j + 1.039203\sum_{j \ge 2} B_j) > 0.23385$.
+\end{proof}
+
+% ==============================================================================
+\section{Three Consecutive Cubic Norms: Milestones, Thresholds, and Obstructions}\label{sec:consecutive}
+% ==============================================================================
+
+Restricting Theorem~\ref{thm:cube-trick} to $\mathcal{T} = \{t \in (X, 2X] : t \equiv 3 \pmod M\}$ ($M = \operatorname{lcm}(108, m)$) with $n_i = t - i$ ($i = 0, 1, 2$), the Delian field $K = \Q(\sqrt[3]{2})$ has class number~$1$, maximal order $\Z[\sqrt[3]{2}]$ (discriminant $-108$), and norm $N(a, b, c) = a^3 + 2b^3 + 4c^3 - 6abc$. Since $\binom{t}{3} \equiv 1 \pmod{18}$ passes at $2$ and $3$, local acceptance of $x^3 - 2y^3 = -\binom{t}{3}$ is equivalent to $3 \mid v_p(n_i)$ for all inert $p > 3$ and $i \in \{0, 1, 2\}$, which by unique ideal factorization is equivalent to simultaneous representability $N(v_0) = t$, $N(v_1) = t - 1$, $N(v_2) = t - 2$ by integral vectors $v_0, v_1, v_2 \in \Z^3$.
+
+\begin{remark}[Honest status of the fixed-spacing lower bound]
+Proving the conjectured full-acceptance lower bound $C \gg_m X/\log X$ remains \textbf{open}. The theorems below establish the exact algebraic geometry of the ambient cubic surface, push the unconditional single-exception barrier to $X^{0.319}$, $X^{2/5}$, and $X^{5/14}$, establish the sharp companion order $Y/(\log Y)^{5/3}$ and the sharp $1/\log 3$ divisor-clustering transition, and quantify the Kummer and information-theoretic structure that any hypothetical failure $C = o(X/\log X)$ must sustain.
+\end{remark}
+
+\subsection{Geometry of the Cubic Surface and Single-Exception Milestones}
+
+\begin{theorem}[Line orbits and Picard rank of the three-shift cubic surface]\label{thm:cubic-surface}
+With $u = t - 1$, the smooth cubic surface $S : 6(x^3 - 2y^3) = u(w - u)(w + u) \subset \PP^3$ has geometric line Galois orbits of sizes $3, 3, 3, 18$ and rational Picard rank $\rank \Pic(S)^{\Gal} = 1$. In particular, $S$ admits no morphism over $\Q$ to a curve whose general geometric fibre is a conic.
+\end{theorem}
+\begin{proof}
+Putting $\alpha = \sqrt[3]{2}$, $\omega = e^{2\pi i/3}$, and $L_i = x - \alpha\omega^i y$ ($i \in \Z/3$), setting $L_i = 0$ together with one of $u, w - u, w + u = 0$ yields $9$ lines in three Galois orbits of size~$3$. The remaining $18$ lines are the graphs $u = c L_i$, $w - u = 2cr L_j$, $w + u = -2cr^2 L_k$ ($r = \omega^{j - i}$, $c^3 = -3/2$) over all $6$ permutations $(i, j, k)$ and $3$ cube roots $c$. Over $\Q(\omega)$, $2$ and $-3/2$ are independent modulo cubes (by valuations at $3$ and $2$), so $\Gal$ acts transitively on all $18$ graphs. Since the $27$ lines sum to $9H_S$ and each size-$3$ orbit is a hyperplane section ($H_S$), the size-$18$ orbit sums to $6H_S$; Galois averaging leaves $\Pic(S_{\overline{\Q}})^{\Gal} \otimes \Q = \Q H_S$, which has no nonzero square-zero class ($H_S^2 = 3$).
+\end{proof}
+
+\begin{theorem}[Single-exception milestones at $X^{0.319}$, $X^{2/5}$, and $X^{5/14}$]\label{thm:milestones}
+Put $H_s = (X/M)\prod_{p \in \mathcal{P},\; p \le X^{1/s}}(1 - 3/p) \asymp_m X/\log X$. For all sufficiently large $X$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Threshold $X^{0.319}$:} Writing $S(y)$ for the count of triples in $\mathcal{T}$ with exactly one inert factor from $\mathcal{P}$ across all three positions (with multiplicity) and that factor exceeding $X^y$,
+\[
+2C + S(0.319) \;\ge\; 0.0005\, H_4.
+\]
+\item \emph{Threshold $X^{2/5} = X^{0.4}$ with one clean anchor:} For any prescribed position $i \in \{0, 1, 2\}$, letting $G_i$ count triples in $\mathcal{T}$ avoiding $\mathcal{P}$ through $X^{2/5}$ that are completely clean at position~$i$ and have at most one simple inert exception exceeding $X^{2/5}$ at each of the other two positions,
+\[
+G_i \;>\; 0.0105\, H_{5/2}.
+\]
+\item \emph{Threshold $X^{5/14}$ on paired split/inert cofactors:} Partitioning $(X^{5/14}, X^{1 - \eta}]$ into short intervals $J$ of length $O(X/(\log X)^B)$ and counting split vs.\ inert primes $p \in J$ in class $b \equiv 1 \pmod 3$ on clean cofactors $a$ (free of split primes $> X^{5/14}$) whose two neighbours at $t = ap + i$ avoid $\mathcal{P}$ through $X^{5/14}$ with at most one exception each above $X^{5/14}$,
+\[
+\sum_{\mathrm{rows}} \min(T_{\mathrm{split}}, T_{\mathrm{inert}}) \;>\; 0.001\, H_{14/5}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Starting at $w = X^{1/4}$ ($s = 4$) and weighting by $2 - \sum_i(\ind_{j_i \ge 1} + \ind_{j_i \ge 2} + \ind_{j_i = 1,\; p_i \le X^y})$, the linear lower sieve factor $f(4) = \frac{1}{2} e^\gamma \log 3$ and the alternating dimension-$2/3$ upper factor $< 1.206$ yield $\liminf (2C + S(y))/H_4 \ge 2f(4) - 3(1.206)(B_1 + 2B_2 + 2B_3) - 1.206 b_0 \int_{1/4}^y \frac{du}{u(1 - u)^{1/3}}$ with $b_0 = e^{\gamma/3} 4^{-1/3}/\Gamma(2/3) < 0.563921$. Outward numerical integration gives $2f(4) - 3(1.206)(B_1 + 2B_2 + 2B_3) > 0.1858356$ and the integral cost on $[1/4, 0.319]$ below $0.1852403$, leaving $> 0.0005$.
+
+(ii) At $s = 5/2$ ($z = X^{2/5}$), three inert factors at one shift are impossible by size ($3 \cdot 2/5 > 1$), so $G_i \ge A_i - \sum_{h \neq i} D_h$, where $A_i$ counts clean position~$i$ and $D_h$ counts two inert factors at position~$h$. Weighting clean $n_i$ by $(\log X)^{-1}\sum_{p \mid n_i, \, X^\epsilon < p \le X^{1 - \epsilon}} \log p$ brings bilinear distribution at level $X^{1/2 - o(1)}$ to bear, giving $\liminf A_i/H_{5/2} \ge (1 - l(5/4))B_0(5/2) > 0.0440787$ and $\limsup D_h/H_{5/2} \le (1 + u(5/4))B_2(5/2) < 0.0167551$; subtracting twice the latter leaves $> 0.0105$.
+
+(iii) Selecting the smaller of $T_{\mathrm{split}}, T_{\mathrm{inert}}$ on each row before sieving the neighbours is bounded below by $(1 - o(1))$ times the all-split count (since inert density is twice split density), contributing $(B_1(s) - B_2(s))/2$ at $s = 14/5$. Because each integer $n_i$ has a unique prime $> X^{5/14}$ congruent to $1 \pmod 3$, double failures at either neighbour are charged only once across both types, giving net lower limit $(1 - l(7/5))\frac{B_1(14/5) - B_2(14/5)}{2} - 2(1 + u(7/5))B_2(14/5) > 0.001115$.
+\end{proof}
+
+\subsection{Sharp Companion Order \texorpdfstring{$Y/(\log Y)^{5/3}$}{Y/(log Y)\^{}(5/3)} and the \texorpdfstring{$1/\log 3$}{1/log 3} Clustering Threshold}
+
+When consecutive norm candidates are parametrized through determinant matrices $ad - bc = 1$ with a specified divisor in the box, two competing phenomena govern distinct integer counts: counting from a specified divisor eliminates worst-interval multiplicity blowup, while unrestricted divisor clustering exhibits a sharp phase transition at intensity $1/\log 3$.
+
+\begin{theorem}[Sharp companion order and $1/\log 3$ divisor-clustering threshold]\label{thm:clustering}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Specified-divisor tightness and sharp order $Y/(\log Y)^{5/3}$:} Independently at each prime $p \ge 5$, output absent, bit~$0$, or bit~$1$ with total selection probability $\pi_p \le C/p$ and intensity $\lambda < 1/\log 2$. Letting $M_z$ be the selected product, $D_z$ the bit-$1$ product, and $U_z = \#\{d \mid M_z : |\log(d/D_z)| \le 1\}$, there exist $c, K > 0$ such that $\Pr(\sup_z U_z > x) \le K x^{-c}$, and $U_z$ stabilizes almost surely. Applying this twice (to $n = ad$ and $n - 1 = bc$, each of intensity $4/3 < 1/\log 2$) yields bounded matrix multiplicity and the exact sharp order
+\[
+N_D \;\asymp_\delta\; \frac{Y}{(\log Y)^{5/3}}
+\]
+for distinct truncated integers in the fixed-shared-product box.
+\item \emph{Sharp $1/\log 3$ threshold for unrestricted divisor clustering:} For independent prime selections with $\pi_p \le C/p$, write $N_n$ for the count of selected primes through physical time $\log\log p \le n$, $A(n) = \sum_{\log\log p \le n} \pi_p$, and $H(\infty)$ for the supremum of the number of divisors of the selected product inside any unit log-interval. Then almost surely
+\[
+H(\infty) < \infty \;\Longleftrightarrow\; \sup_{n \ge 1}\bigl((\log 3) N_n - n\bigr) < \infty.
+\]
+Deterministically, letting $P$ be a rate-$1$ Poisson process and $b_k = \Pr\{\exists n \in [2^k, 2^{k+1}) \cap \Z : (\log 3) P(A(n)) \ge n\}$, tightness holds if and only if $\sum_{k \ge 0} b_k < \infty$. In particular, for asymptotic intensity $\lambda$, the critical clustering threshold is $\lambda_c = 1/\log 3 \approx 0.9102$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Choose $\lambda < \lambda' < 1/\log 2$. The event $N_n > \lambda' n$ has probability $O(e^{-c_1 n})$ by exponential Markov. For any companion $d \neq D_z$, let $p$ in bin $(n - 1, n]$ be the largest prime where its bit differs from $D_z$. Deleting this pivot leaves at most $2^{\lambda' n}$ flip choices on earlier primes; each confines $\log p$ to an interval of length~$2$, costing $\sum_{p \in I} 2C/p = O_C(e^{-n})$. Summing over $2^{\lambda' n} e^{-n} = e^{-(1 - \lambda'\log 2)n}$ proves exponential decay of the last difference beyond bin $m$, giving $\Pr(\sup_z U_z > x) \le K x^{-c}$. On the determinant box ($ad - bc = 1$), comparing refined records via the level-of-distribution sieve yields $\gg S$ good matrices with bounded companion counts $U_y \le K$ for both $n$ and $n - 1$, giving $O_\delta(K^2)$ multiplicity per integer and hence $N_D \asymp_\delta Y/(\log Y)^{5/3}$.
+
+(ii) For an unrestricted pair of close divisors $(d_1, d_2)$ in a unit log-interval, each earlier prime can be placed in $d_1$, in $d_2$, or in neither/both ($3$ signed roles $\{-1, 0, +1\}$ rather than $2$), replacing $2^{N_n}$ by $3^{N_n}$. A union bound over the last differing prime in bin $n$ gives cost $\ll 3^{N_n} e^{-n} = \exp((\log 3)N_n - n)$, proving finiteness when $\sup_n((\log 3)N_n - n) < \infty$; conversely, when $(\log 3)N_n - n \to \infty$, pigeonholing the $3^{N_n}$ signed combinations into $O(e^n)$ unit bins forces collisions on disjoint prime sets with summable log widths, making $H(\infty) = \infty$. Coupling $N_n$ to $P(A(n))$ on dyadic blocks $[2^k, 2^{k+1})$ via Borel--Cantelli yields the deterministic criterion $\sum_{k \ge 0} b_k < \infty$.
+\end{proof}
+
+\subsection{Kummer Independence and Three-Bit Information Deficit Forced by Failure}
+
+\begin{theorem}[Kummer degree and information lower bounds forced by $C = o(X/\log X)$]\label{thm:kummer-info}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item On any array population of $k$ rows $(x_j)$ and $d$ columns $(y_v)$ from Theorem~\ref{thm:milestones}(iii) (of size $G$), let $\mathcal{B} = \{x_j, y_v, x_j y_v + i - i'\}$ ($N = k + d + 2kd$ integers) and let $\mathcal{L}$ be any predetermined set of $R$ primes $l \equiv 1 \pmod 3$ up to $X^{\delta/(2b)}$. With $T_\omega = R^{-1}\sum_{l \in \mathcal{L}} \ind\{(\chi_l(B))_{B \in \mathcal{B}} = \omega\}$ for cubic characters $\chi_l$,
+\[
+\sum_{\mathrm{arrays}} \max_{\omega \in \mu_3^N} |T_\omega - 3^{-N}|^{2b} \;\ll_b\; G R^{-b}.
+\]
+Consequently, outside $o(G)$ arrays (including on the abundant failure-forced split arrays if $C = o(X/\log X)$), every word $\omega \in \mu_3^N$ occurs at both inert and split primes below any $Y(X) \to \infty$, and Kummer theory yields full radical degree
+\[
+\bigl[K(\sqrt[3]{B} : B \in \mathcal{B}) : K\bigr] \;=\; 3^N, \qquad K = \Q(e^{2\pi i/3}, \sqrt[3]{2}).
+\]
+\item Let $P$ be the joint law of the three local-acceptance bits $B = (B_0, B_1, B_2) \in \{0, 1\}^3$ on the sifted population of three consecutive shifts, write $p = P(000)$, $O = P(100)P(010)P(001)P(111)$, $E = P(000)P(110)P(101)P(011)$, and define the three-bit pairwise-model entropy deficit $I_3(P) = \max_{R : R_{ij} = P_{ij}\,(i < j)} (H(R) - H(P))$. Whenever $p \le 10^{-8}$ (in particular along any sequence with $C = o(X/\log X)$),
+\[
+I_3(P) \;>\; 1.3 \cdot 10^{-7}, \qquad O - E \;>\; 5 \cdot 10^{-9},
+\]
+and for any strictly positive pairwise log-linear model $Q$, $D_{\mathrm{KL}}(P \Vert Q) \ge I_3(P)$. Moreover, if an auxiliary record $R$ makes the conditional law $P_R$ approach the closure of pairwise models while $p = o(1)$, then the mutual information satisfies $\liminf I(B, R) \ge 2(0.004)^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) At each prime $l \in \mathcal{L}$, expanding the word indicator in cubic characters and averaging a row variable containing a shifted factor last gives a non-cube polynomial; the classical Weil bound yields $\mu_l(\omega) = 3^{-N} + O(l^{-1/2})$. Applying an upper $\beta$-sieve weight to the $2b$-th moment of the centered sums kills tuples with a singleton prime and leaves $O_b(R^b)$ paired tuples, giving total bound $\ll_b G R^{-b}$. Taking $b = 1$ forces all $3^N$ words to appear outside $o(G)$ arrays, ruling out any nontrivial cube relation among $2$ and $\mathcal{B}$ and giving Kummer degree $3^N$.
+
+(ii) The feasible laws sharing all pairwise marginals with $P$ form the segment $P_t(x) = P(x) + (-1)^{|x|} t$, with $\frac{d}{dt} H(P_t) = \log(O_t/E_t)$. On the sifted population each singleton has mass $> 0.004 - p$ and the sum of $P(111)$ and singletons exceeds $0.09$; thus for $0 < t \le 10^{-7}$, $O_t \ge (0.00399)^3 (0.08999)$ while $E_t \le (p + t)(0.91/3)^3$ by AM--GM, so $O_t/E_t > 2 \cdot 10^{-7}/(10^{-8} + t)$. Integrating $\log(O_t/E_t)$ from $0$ to $10^{-7}$ yields $I_3(P) > 1.3 \cdot 10^{-7}$ and $O - E > 5 \cdot 10^{-9}$. Since $\mathbb{E}_P[\log Q] = \mathbb{E}_R[\log Q]$ for pairwise log-linear $Q$, $D_{\mathrm{KL}}(P \Vert Q) - D_{\mathrm{KL}}(R \Vert Q) = H(R) - H(P)$, giving $D_{\mathrm{KL}}(P \Vert Q) \ge I_3(P)$. Finally, any law in the closure of pairwise models obeys $O = E$, so when $P_R(000) = o(1)$ some odd atom has conditional mass $o(1)$ against marginal mass $\ge 0.004 - o(1)$, and Pinsker's inequality gives $\liminf I(B, R) \ge 2(0.004)^2$.
+\end{proof}
+
+% ==============================================================================
+\section{Cubic Exponential Phases, Binary Balance, and Vieta Cancellation}\label{sec:phases}
+% ==============================================================================
+
+Write $e_m(a) = \exp(2\pi i a/m)$ and $S_m(F) = \sum_{x \in (\Z/m\Z)^n} e_m(F(x))$. Over a prime field $\F_p$, $F : \F_p^n \to \F_p$ is \emph{balanced} (every residue occurs $p^{n-1}$ times) iff $S_p(F) = 0$. Call a nonzero vector $v \in \F_p^n$ a \emph{good direction} for $F$ if every parallel line restriction $t \mapsto F(x + tv)$ permutes $\F_p$. Every good direction immediately forces balance; the next theorem determines exactly when the converse holds.
+
+\begin{theorem}[Complete classification of balanced binary cubics over $\F_p$]\label{thm:binary-balance}
+Let $F \in \F_p[x, y]$ have total degree at most~$3$. For every prime $p > 7$, $F$ is balanced \textbf{if and only if} $F$ admits a good direction. Across all primes $p$ (up to invertible affine changes in $(x, y)$, nonzero scalar multiplication, and additive constants), balance is completely decided as follows (writing $C$ for the homogeneous cubic part when $p > 3$):
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $C = 0$, balance holds iff the linear part is nonzero on the radical of the quadratic part.
+\item If $C$ has three distinct roots in $\PP^1(\overline{\F}_p)$, diagonalizing over $\overline{\F}_p$ and translating writes $A X^3 + B Y^3 + bXY + cX + dY$ ($AB \neq 0$). When the two Hessian lines are $\F_p$-rational (split), balance holds iff $p \equiv 2 \pmod 3$, $b = 0$, and $cd = 0$. When they are conjugate over $\F_{p^2}$ (nonsplit), balance holds iff $p = 5$, $b = 0$, and writing $\Tr_{25/5}(az^3 + hz)$ ($z \in \F_{25}$), $h^6 = -\Tr_{25/5}(a^2)$.
+\item If $C$ has a double root and a simple root, normal form $x^2 y + ry^2 + cx + dy$: for $r = 0$, iff $-d$ is a nonsquare in $\F_p^\times$; for $r \neq 0$, iff $p = 7$, $d = 0$, and $-4rc = \pm 3$.
+\item If $C$ has a triple root, normal form $x^3 + bxy + ry^2 + cx + dy$: for $r = 0$, iff ($b = 0$ and $d \neq 0$) or ($b = d = 0$ and $x^3 + cx$ permutes $\F_p$); for $r \neq 0$, iff $x^3 + cx - (bx + d)^2/(4r)$ permutes $\F_p$ (i.e., $p \equiv 2 \pmod 3$ and the depressed linear term vanishes).
+\item For $p = 3$, reducing $x^3 = x, y^3 = y$ puts any remaining cubic in form $x^2y + ry^2 + cx + dy$, which is balanced iff ($r = 0$ and $-d$ nonsquare) or ($r \neq 0$, $1 + 2d = 0$, $c \neq 0$). For $p = 2$, reducing squares requires a nonconstant affine function.
+\end{enumerate}
+The \textbf{sole} balanced binary cubics without a good direction are the nonsplit exception at $p = 5$ and the double-root $r \neq 0$ cases at $p = 3$ and $p = 7$.
+\end{theorem}
+\begin{proof}
+By the Hermite--Dickson criterion, $F$ is balanced over $\F_p$ iff $\sum_{x, y} F(x, y)^k = 0$ in $\F_p$ for all $k \ge 1$, where only monomials $x^u y^v$ with $u, v \in (p - 1)\Z_{>0}$ contribute; for degree $< 3(p - 1)$ the unique contributing coefficient $[x^{p-1} y^{p-1}] F^k$ is invariant under geometric $\GL_2(\overline{\F}_p)$ changes because $(x^p, y^p)$ is invariant.
+
+\emph{Three distinct roots.} The Hessian factors give the diagonalizing coordinates $(X, Y)$, rational or $\F_{p^2}$-conjugate. For $p = 3j + 1$, $[X^{p-1} Y^{p-1}] F^{2j} = \binom{2j}{j} A^j B^j \neq 0$, ruling out balance. For $p = 3j + 2$, power $2j + 1$ gives $(2j + 1)! A^j B^j b / (j!)^2 = 0$, forcing $b = 0$; power $2j + 2$ forces $cd = 0$ for all $p > 5$ (and also in the split case at $p = 5$). In the split case, $b = 0, cd = 0, p \equiv 2 \pmod 3$ gives a coordinate good direction. In the nonsplit case for $p > 5$, $cd = 0$ forces $c = d = 0$, and $A X^3 + B Y^3$ has $0$ or $3$ rational zeros, giving zero-count $1$ or $1 + 3(p - 1) \neq p$. At $p = 5$, summing fourth powers of $\Tr_{25/5}(az^3 + hz)$ yields $a^6(a^{10} + a^2 + h^6) = 0$, equivalent to $h^6 = -\Tr_{25/5}(a^2)$, and checking the two orbit representatives $(a, h) = (1, w)$ and $(1 + w, 2)$ ($w^2 = 2$) confirms exact $5$-fold multiplicity of every residue.
+
+\emph{Repeated roots.} For $r = 0$, counting $x$ where the $y$-coefficient vanishes gives balance iff it never vanishes (or always vanishes and the remaining $x$-polynomial permutes). For $r \neq 0$, completing the square in $y$ multiplies by a nonzero Gauss sum and reduces to univariate permutation of $x^3 + cx - (bx + d)^2/(4r)$ (triple root, supplying a good direction) or $x^4 + 2dx^2 - 4rcx$ (double root). For the quartic, power $(p - 1)/4$ rules out $p \equiv 1 \pmod 4$; for $p = 4j + 3$, power $j + 1$ forces $d = 0$, and for $j > 1$ power $j + 2$ forces $c = 0$ (impossible since $x^4$ is not a permutation). Direct check at $p = 7$ leaves $x^4 \pm 3x$, i.e., $-4rc = \pm 3$. At $p = 3$, reducing $x^4 = x^2$ gives $1 + 2d = 0, c \neq 0$. Finally, a good direction $v$ with $C(v) \neq 0$ must annihilate the Hessian of $C$, impossible in the nonsplit $p = 5$ case; at $p = 3, 7$ with $r \neq 0$, every line direction retains a nonzero quadratic coefficient on some parallel line.
+\end{proof}
+
+\begin{theorem}[Multi-variable elimination depth and dimension-$3$ failure]\label{thm:elim-depth}
+For any cubic $F = C + Q + L + c$ over $\F_p$ ($p > 3$), let $K = \{v : D_v C = 0\}$ and $R = \operatorname{rad}(Q|_K)$. Summing over $R$ enforces affine constraints $A(u) = 0$ and completing squares over a complement $W$ of $R$ in $K$ reduces $S_p(F) = 0$ equivalently to $S_p((G - \frac{1}{4} B H^{-1} B^t)|_{A(u) = 0}) = 0$. Iterating this reduction terminates in dimension $\le 2$ whenever $\operatorname{codim} K \le 2$, deciding balance for all rational cubics of remainder dimension $\le 2$ (yielding prime cancellation densities exclusively in $\{0, 1/4, 1/2, 1\}$). Conversely, for every $p > 7$ with $p \equiv 2 \pmod 3$, dimension~$3$ is the minimum dimension of a directionless balanced cubic, and for every $h \ge 1$ the $(2h + 1)$-variable cubic
+\[
+F_h = X^3 + X U_1^2 + \sum_{i=1}^h U_i V_i + \sum_{i=1}^{h - 1} V_i U_{i + 1}^2
+\]
+is balanced ($S_p(F_h) = p^h \sum_X e_p(X^3) = 0$), has no good direction, and requires exact elimination depth~$h$.
+\end{theorem}
+\begin{proof}
+Each step uses orthogonality on $R$ and nonvanishing of the nondegenerate quadratic Gauss sum on $W$. For $F_h$, $K = R = \langle V_h\rangle$, so summing $V_h$ forces $U_h = 0$ and reduces $F_h$ to $F_{h - 1}$ down to $F_0 = X^3$; meanwhile any good direction $v$ with $C(v) \neq 0$ satisfies $3C(v) D_v F_h(x) = (\frac{1}{2} D_v^2 C(x) + Q(v))^2$, forcing $v$ along the $X$-axis where $XU_1^2$ blocks permutation when $U_1 \neq 0$.
+\end{proof}
+
+\begin{theorem}[All-modulus Vieta cancellation]\label{thm:vieta-cancel}
+Let $r \ge 1$, let $a_1, \dots, a_r$ be nonzero odd squarefree integers such that $|a_i - a_j|$ is a power of~$2$ for all $i \neq j$, let $8 \mid B$, and let $c \in \Z$. Set
+\[
+V(t, w) = -t^2 - c + \sum_{i=1}^r (Bt + a_i) w_i^2.
+\]
+Then the complete exponential sum $S_m(V)$ vanishes \textbf{if and only if} $m \equiv 2 \pmod 4$.
+\end{theorem}
+\begin{proof}
+By CRT, $S_m(V) = 0$ iff some prime-power factor $S_{p^k}(V) = 0$.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Case $p = 2$:} For every $t$, $(Bt + a_i)/a_i \equiv 1 \pmod 8$, hence is a $2$-adic square unit; rescaling $w_i$ diagonalizes $V$ to $-t^2 - c + \sum_{i=1}^r a_i w_i^2$ with all $a_i$ odd. Since $G_k(a) = \sum_{x \bmod 2^k} e_{2^k}(a x^2)$ vanishes iff $k = 1$ (for odd $a$), $S_{2^k}(V) = 0 \iff k = 1$.
+\item \emph{Case $p$ odd, $p \mid B$:} Putting $W = \sum w_i^2$ and completing the square in $t$ yields $\sum_i a_i w_i^2(1 + B^2 W/(4a_i))$. Since $v_p(a_i) \le 1$ and $v_p(B) \ge 1$, the map $w_i \mapsto w_i\sqrt{1 + B^2 W/(4a_i)}$ is a $p$-adic isometry (bijection mod $p^k$), reducing $S_{p^k}(V)$ to a nonvanishing diagonal product of odd-prime Gauss sums.
+\item \emph{Case $p$ odd, $p \nmid B$, $k \ge 2$:} Because $|a_i - a_j|$ is a power of~$2$, all $a_i$ are distinct modulo $p$. The critical equations $(Bt + a_i)w_i = 0$ and $2t = BW$ therefore force the origin to be the unique critical residue mod~$p$ with $t \equiv 0$, giving unique critical phase $-c \pmod p$ separated from all other critical residues $-c - t^2 \not\equiv -c \pmod p$. On the origin class $w = pz$, the same square-root isometry yields a nonzero contribution that cannot cancel against any other residue class of $V \bmod p$.
+\item \emph{Case $p$ odd, $p \nmid B$, $k = 1$:} Let $\chi$ be the Legendre symbol, $G = \sum_x e_p(x^2)$, $h(t) = \prod_i(Bt + a_i)$, $t_i = -a_i/B$, $b_i = \chi(\prod_{j \neq i}(Bt_i + a_j)) \in \{\pm 1\}$, and $A(t) = \chi(h(t))$ for $t \neq t_i$ ($0$ at $t_i$). Summing $w$ first yields
+\[
+\frac{e_p(c) S_p(V)}{G^r} = \sum_t A(t) e_p(-t^2) + \chi(-1) G \sum_{i=1}^r b_i e_p(-t_i^2).
+\]
+Expanding $G = \sum_s \chi(s) e_p(s)$, vanishing forces the integer coefficients $d_s = \sum_{-t^2 = s} A(t) + \chi(-1)\sum_i b_i \chi(s + t_i^2)$ to be constant in $s$. Since $|\sum_s d_s| = |\sum_t A(t)| \le p - r < p$, every $d_s$ must vanish. For even $r$, $\sum_s d_s$ is a sum of $p - r$ signs (odd), impossible; for odd $r$, choosing $s$ with $-s$ a nonsquare empties the first sum and leaves $d_s$ a sum of $r$ odd signs (odd), again impossible.
+\end{itemize}
+Thus $S_{p^k}(V) = 0$ occurs solely at $p^k = 2$, i.e., $m \equiv 2 \pmod 4$.
+\end{proof}
+
+% ==============================================================================
+\part{Binary Cubic Stabilizer Rank, Degree-3 Exact Lifting, and Ternary-Cubic Born Gates}
+% ==============================================================================
+
+\section{Binary Cubic Stabilizer Rank and Higher-Degree Quadratic Observations}\label{sec:stabilizer}
+
+Work on $V = \F_2^n$, write a Boolean function $P : V \to \F_2$ in unique multilinear form, and set $f_P = (-1)^P$. Over any coefficient field of characteristic $\neq 2$ (allowing coefficients in its algebraic closure), define the \emph{exact stabilizer rank} $\chi(f)$ to be the minimum number of stabilizer atoms
+\[
+c \, \ind_A(x) \, \iota^{Q(x)}, \qquad Q(x) = \sum_i a_i x_i + 2\sum_{i < j} b_{ij} x_i x_j \pmod 4, \qquad \iota^2 = -1
+\]
+($A \subseteq V$ affine, $a_i \in \Z/4\Z$, $b_{ij} \in \F_2$) summing to $f$. For a cubic or lower $P$, let $r(P)$ be the minimum number of binary linear measurements after which $P$ is quadratic on every fibre. Equivalently, letting $T(x, y, z) = \Delta_x \Delta_y \Delta_z P(0)$ be the alternating trilinear third difference of $P$, $r(P) = \min_{T|_{W^3} = 0} \operatorname{codim} W$.
+
+\begin{theorem}[Exact stabilizer rank of binary cubic phases]\label{thm:cubic-stab}
+Let $\kappa = \frac{3}{4}\log_2(8/5) - \frac{1}{2} > 0$. For every Boolean polynomial $P : \F_2^n \to \F_2$ of degree at most~$3$ and every coefficient field of characteristic $\neq 2$,
+\[
+\frac{\kappa}{\sqrt{342}}\sqrt{r(P)} \;\le\; \log_2 \chi(f_P) \;\le\; r(P).
+\]
+Moreover, given $P$ alone (with no proposed stabilizer decomposition), a deterministic algorithm running in time $n^{O(1)}\chi(f_P)^{O(1)}$ outputs an integer $t \ge 0$ and two polynomial-time checkable binary linear-algebra certificates:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item an injective linear substitution on $3t$ bits under which $P = \sum_{i=1}^t x_i y_i z_i$ modulo quadratics, certifying $\chi(f_P) \ge 2^{\kappa t}$;
+\item at most $342 t^2$ binary linear measurements making $P$ quadratic on every fibre, certifying $r(P) \le 342 t^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The upper bound $\chi(f_P) \le 2^{r(P)}$ follows immediately by summing the quadratic phase atoms across the $2^{r(P)}$ affine fibres of the $r(P)$ measurements.
+
+For the lower bound and deterministic extraction, maintain an ordered list of $t$ disjoint triples of vectors on whose span $U$ ($k = 3t$, basis $u_1, \dots, u_k$) $T$ is the direct sum of $t$ volume forms. Put $W = \{v : T(u_i, u_j, v) = 0\;\forall i, j\}$ (codimension $\le \binom{k}{2}$, $U \cap W = 0$) and $B_i(y, z) = T(u_i, y, z)|_{W^2}$, $B_a = \sum_i a_i B_i$. Any triple $(x, y, z) \in W^3$ with $B(x, y) = B(x, z) = B(y, z) = 0$ and $T(x, y, z) = 1$ extends the list to $t + 1$.
+
+If some $x \in W$ satisfies $\rank(T_x + B_a) > 3k$ for every $a \in \F_2^k$ (where $T_x = T(x, \cdot, \cdot)|_{W^2}$), then on $D = \ker B(x, \cdot) \subset W$ (codimension $\le k$) each $(T_x + B_a)|_{D^2}$ has rank $> k$, so its radical has density $< 2^{-k}$; the method of conditional expectations finds deterministically (in time $2^{O(k)} n^{O(1)}$) a vector $y \in D$ avoiding all $2^k$ radicals, and solving linear equations yields $z \in D$ extending the list.
+
+Otherwise set $V_1 = W$ and iterate for $i = 1, 2, \dots$: if $\{T_x|_{V_i^2} : x \in V_i\} \subseteq \operatorname{span}\{B_j|_{V_i^2}\}$, then the kernel of $x \mapsto T_x|_{V_i^2}$ has codimension $\le k$ in $V_i$ and $T$ vanishes identically on it, terminating. Otherwise pick $x_i \in V_i$ witnessing failure; if $x_i$ satisfies the rank condition $> 3k$ we extend immediately; else pick $a_i$ with $\rank(S_i) \le 3k$ ($S_i = T_{x_i} + B_{a_i}$), pick $y_i, z_i \in V_i$ with $S_i(y_i, z_i) = 1$, and set $V_{i+1} = V_i \cap \rad_W(S_i)$ (losing $\le 3k$ dimensions). After $m = 12k$ such steps, for independent uniform binary $c_i$ and any fixed $a \in \F_2^k$, exposing $c_m, \dots, c_1$ in reverse order grows the trailing principal submatrix of $[(B_a + \sum_i c_i S_i)(y_p, z_q)]$; because $c_i$ modifies only the corner $(i, i)$ by~$1$, the rank increases by at least~$1$ with probability $\ge 1/2$ at each step, stochastically dominating $\operatorname{Bin}(12k, 1/2)$. Hence $\Pr(\rank \le 3k) \le 2^{-12k(1 - H_2(1/4))} < 2^{-k}$, so a union bound over all $2^k$ translates $a$ guarantees a choice $x = \sum c_i x_i$ satisfying $\rank(T_x + B_a) > 3k$ for every $a$, found deterministically in time $2^{O(k)} n^{O(1)}$.
+
+Upon termination with $t > 0$, the vanishing subspace has codimension at most $\binom{k}{2} + 12k \cdot 3k + k \le 38k^2 = 342 t^2$. Restricting $P$ to $U$ and removing the quadratic part preserves stabilizer atoms and yields $t$ disjoint copies of the non-atom $(-1)^{xyz}$, whence the tensor-power stabilizer rank lower bound (combining the Pauli-orbit framework with OpenAI's matrix-multiplication and spectral-copying bounds~\cite{openai2026mm}) yields $\chi(f_P) \ge 2^{\kappa t}$, establishing both inequalities and the $n^{O(1)}\chi(f_P)^{O(1)}$ runtime.
+\end{proof}
+
+At higher degree $d \ge 4$, a special characteristic-$2$ obstruction arises: the divided square $\Gamma(H) = \sum_{\{\{i, j\}, \{k, l\}\}} H(x_i, x_j) H(x_k, x_l)$ of an alternating bilinear form $H$ has partition rank $\le 3$, yet integrating it as $(-1)^{G + R} \iota^{S \bmod 2} = \xi^{2S + 4R}$ (a nonclassical cubic phase mod~$8$) applies the extraction algorithm of Theorem~\ref{thm:cubic-stab} to $H(x, y) = T(x, x, y)$, forcing $\rank H \le 76(1 + 3(s + b + 1)/\kappa)^2$. Combining this with the analytic-rank to partition-rank theorem of Chen--Ye~\cite{cy2026} yields a complete fixed-degree characterization:
+
+\begin{theorem}[Fixed-degree equivalence with quadratic observation complexity]\label{thm:higher-stab}
+For a Boolean polynomial $P : \F_2^n \to \F_2$, let $\lambda(P)$ be the smallest number of binary polynomials of degree at most~$2$ whose values determine $P$. For every fixed degree $d \ge 1$, there exists a polynomial $p_d$ such that for every Boolean polynomial $P$ of degree at most~$d$ and every field of characteristic $\neq 2$,
+\[
+\log_2 \chi((-1)^P) \;\le\; \lambda(P) \;\le\; p_d\bigl(1 + \log_2 \chi((-1)^P)\bigr),
+\]
+with decoding polynomial of weighted degree at most~$d$ (weight~$1$ for linear, weight~$2$ for quadratic observations).
+\end{theorem}
+\begin{proof}
+Fourier expansion on the $\lambda(P)$ observations gives $\chi((-1)^P) \le 2^{\lambda(P)}$. Conversely, induct on $d$ (using Theorem~\ref{thm:cubic-stab} at $d = 3$). For $d \ge 4$, maximizing disjoint $d$-blocks and reducing to cubics via $d - 3$ differences bounds every $j$-slot contraction's partition rank ($3 \le j \le d$) by $O_d((1 + s)^{j - 1})$ via Chen--Ye~\cite{cy2026}. Splitting blocks of size $\ge 3$ expresses $D^d P$ as a polynomial number of products on blocks of sizes $1$ and $2$. Killing linear factors and low-rank combinations in the bilinear span leaves alternating forms $B_1, \dots, B_b$ of rank $> M$; the nonclassical-cubic divided-square bound kills every repeated-label coefficient $c_{\mathcal{M}}$, so on a subspace $W$ of codimension $(1 + s)^{O_d(1)}$, $P|_W = \sum_{2|J| = d} c_J \prod_{i \in J} Q_i + P_{< d}$ with $\log_2 \chi(f_{P_{< d}}) \le s + b$. Expanding $P(x + \sum u_i e_i)$ in the complementary basis and applying the induction hypothesis to each lower-degree coefficient finishes the proof.
+\end{proof}
+
+% ==============================================================================
+\section{The Degree-\texorpdfstring{$3$}{3} vs.\ Degree-\texorpdfstring{$4$}{4} Exact Lifting Dichotomy}\label{sec:lifting}
+% ==============================================================================
+
+Let $P_Y \subset \R^{d_Y}$ and $P_X \subset \R^{d_X}$ be bounded rational polytopes of fixed lattice ranks $d_Y, d_X$ with native integer lattices $N_Y, N_X$, rational affine report $\pi : P_Y \to P_X$ sending $N_Y \to N_X$, and calibrated nonnegative polynomial excess $G = f_Y - a f_X \circ \pi - b \ge 0$ on $P_Y$ ($a > 0$). An \emph{attaining lift} of $x \in N_X$ is $y \in N_Y$ with $\pi(y) = x$ and $G(y) = 0$. Condition~M4 asks whether every $x \in N_X$ admits an attaining lift.
+
+\begin{theorem}[Exact lifting is polynomial-time through degree $3$ and $\mathsf{NP}$-complete at degree $4$]\label{thm:lifting-dichotomy}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Cubic tractability:} When $\deg G \le 3$ at fixed ranks, deciding whether a specified native target $x \in N_X$ admits an attaining lift (and producing one when it exists) lies in \textbf{deterministic polynomial bit time}. Testing universal exactness (M4) belongs to $\mathsf{coNP}$ (already $\mathsf{coNP}$-complete for fixed quadratic excess at ranks $4 \to 1$).
+\item \emph{Quartic $\mathsf{NP}$-completeness:} At degree~$4$, testing whether a specified native target admits an attaining lift is \textbf{$\mathsf{NP}$-complete}, even for the fixed score $G = (u^2 - z)^2$ and fixed projection at ranks $4 \to 1$ (and for the same fixed score at ranks $3 \to 1$ with two hidden real dimensions when the affine report varies). Both constructions preserve universal attaining real lifts and universal ordinary native lifts.
+\item \emph{One-dimensional fibre tractability:} At any fixed degree~$d$, testing a specified fibre of real affine dimension at most~$1$ is in deterministic polynomial bit time.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) On the relative interior $\relint(F)$ of any face $F$ of $P_Y$, if $G$ vanishes at two distinct points, its restriction to the line through them has two interior zeros of even multiplicity (by nonnegativity); since $\deg G \le 3$, $G$ vanishes identically on the entire line. Hence $Z_F = \{y \in \relint(F) : G(y) = 0\}$ is convex and equals $L_F \cap \relint(F)$ for its affine hull $L_F$. Enumerating the polynomially many faces at fixed rank $d_Y$, for each $F$ test $k = \dim F + 1, \dots, 1$ for $k$ points in $\relint(F)$ with $G = 0$ and positive Gram determinant using fixed-dimensional real algebraic sampling~\cite{bpr2006} (polynomial bit time, bounded algebraic degree). Computing affine equations of $L_F$ in the resulting number field and expanding in a $\Q$-basis produces rational linear equations defining $L_F$ exactly. Replacing strict integer inequalities $Ay < c$ by $Ay \le c - 1$ yields polynomially many integer polyhedra; adjoining $\pi(y) = x$ and running Lenstra's fixed-dimensional integer programming algorithm~\cite{lenstra1983} decides existence and constructs a witness in deterministic polynomial bit time.
+
+(ii) Reduce from Manders--Adleman's $\mathsf{NP}$-complete bounded square congruence~\cite{ma1978}: given $0 \le A < B$, $C \ge 2$, decide if $\exists u \in \Z$, $0 < u < C$, with $u^2 \equiv A \pmod B$. Put $M = C^2 + B + 1$ and define the $3$-dimensional rational polytope
+\[
+\tfrac{1}{2} \le u \le C - \tfrac{1}{2}, \qquad -M \le v \le M, \qquad 0 \le z \le M, \qquad |z - A - Bv| \le \tfrac{1}{4}.
+\]
+Take target $[0, 1]$, source $[0, 1] \times P_{\mathrm{hid}}$, projection $\pi$ onto the first coordinate, and fixed excess $G = (u^2 - z)^2$. Every real target has attaining real lift $(1, (1 - A)/B, 1)$ and ordinary native lift $(1, 0, A)$. On any integer point $(u, v, z)$, $|z - A - Bv| \le 1/4$ forces $z = A + Bv$, and $(u^2 - z)^2 = 0$ forces $u^2 = z = A + Bv$ with $1 \le u \le C - 1$, matching the input congruence identically. For ranks $3 \to 1$, keep $P_{\mathrm{hid}}$ as source, set $\pi(u, v, z) = z - A - Bv$, target $[-1/4, 1/4]$ (sole native target~$0$), and $G = (u^2 - z)^2$.
+
+(iii) If the rational affine hull of $\pi^{-1}(x) \cap P_Y$ has dimension $\le 1$, linear Diophantine elimination parametrizes its native points as $p + kq$ ($k \in [k_{\min}, k_{\max}] \cap \Z$). Restricting $G$ to $k$ yields a univariate polynomial of fixed degree; isolating its real roots to intervals of length $< 1$~\cite{bpr2006} and checking integer points in each interval decides existence in polynomial time.
+\end{proof}
+
+Combining the quadratic $\mathsf{coNP}$-complete progression-coverage readout with the quartic strip $(u^2 - z)^2$ on a product source gives $\mathsf{DP}$-hardness for universal bounded quartic exactness at ranks $7 \to 1$ (lying in $\Pi_2^p$).
+
+% ==============================================================================
+\section{Ternary-Cubic Born Gates, \texorpdfstring{$\{3, 4, 6\}$}{\{3, 4, 6\}}-Output Classification, and Memory-Tolerant Stability}\label{sec:born}
+% ==============================================================================
+
+In \emph{The Born Rule from Cubic Arithmetic}~\cite{grayetz2026born}, invariance under an integral splitter over a mixed cubic order $\cO$ (signature $(1, 1)$: real embedding $\sigma$ and complex conjugate pair $\tau, \bar\tau$) forces the Born probability law $P(x)_i = |\tau(x_i)|^2 / \sum_j |\tau(x_j)|^2$ uniquely. We now classify the exact minimum output counts, ternary-cubic parametrization, prime-support rigidity, causal-history invariance, and sharp approximate stability of forcing Born gates across all mixed cubic orders.
+
+\subsection{Reduction of \texorpdfstring{$3$}{3}-Output Forcing Born Gates to One Ternary Cubic}
+
+Let $\cO$ be any order of discriminant $-D < 0$ ($D > 0$) in a mixed cubic field $K$, with trace dual $\cO^\vee = \{y \in K : \Tr(y\cO) \subseteq \Z\}$. Fix a primitive slope $p = (p_1, p_2)^t \in \Z^2$ with $p_1 p_2 \neq 0$ and $N = p^t p = p_1^2 + p_2^2$. We seek a forcing $3$-output integral Born gate $R \in M_{3 \times 2}(\cO)$ with $Rp = w \in \Z^3$.
+
+\begin{theorem}[Ternary-cubic parametrization and unique order recovery for $3$-output gates]\label{thm:dual-cubic}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Forcing $3$-output gates $R$ over $\cO$ with $Rp \in \Z^3$ correspond bijectively (up to signed output permutations, subject to the finite prime-support test below) to nonzero integral points $\alpha \in \cO^\vee$ with $\sigma(\alpha) > 0$ on the \textbf{single ternary cubic}
+\begin{equation}\label{eq:dual-cubic}
+N D \Nm(\alpha) + \Tr(\alpha) = 0.
+\end{equation}
+\item For each such $\alpha$, put $d = D\Nm(\alpha) \in \Z_{> 0}$ and $g = \alpha/d$. Writing $\alpha = k\eta$ with content $k > 0$ in $\cO^\vee$ and $\delta = D\Nm(\eta)$ ($d = k^3 \delta$), the coefficient order $B \subseteq \cO$ of the gate has index $d$ and is uniquely determined by the two trace congruences
+\[
+P = \{x \in \cO : \Tr(\eta x) \equiv 0 \pmod{\delta}\}, \qquad
+B = \Z\cdot 1 + k\{x \in P : \Tr(\eta x)/\delta \equiv 0 \pmod k\}.
+\]
+The candidate gate survives precisely if its reduction at every prime of $B$ dividing $p_1 p_2 D d$ has at least three nonzero entries. Setting $w = Rp \in \Z^3$, $E_p = p_1^2 p_2^2$, $E_w = \sum_{i < j} w_i^2 w_j^2$, and $J(p, w) = \gcd(w_1 w_2 w_3, E_w - E_p)$, every bad reduction prime $\ell$ divides $J(p, w)$ (which is nonzero unless $w$ is a signed permutation of $(p_1, p_2, 0)^t$).
+\item Via the quaternion spin map $(P_1, P_2, U_1, U_2) = ab$, $U_3 = n(a) = n(b)$, and $W = (\bar{a} i a + b i \bar{b})/2$ on the smooth $6$-quadric $V : n(a) = n(b) \subset \PP^7$ (satisfying $|W|^2 = P_1^2 + P_2^2$ identically), combining the unit-families theorem with OpenAI's effective truncated Vojta theorem~\cite{openai2026vojta} yields: for any candidate $(p, w)$ of height $H = \max(2, \norm{\alpha})$ and index $d$, (a) any homogeneous integral relation of bounded degree and coefficient size $\le A$ on $(p, w)$ not divisible by $|p|^2 - |w|^2$ forces $H \le (dA)^C$; and (b) for any $r$ pairwise nonproportional linear forms $L_j(p, w)$ of coefficients $\le A$ and any $\varepsilon > 0$,
+\[
+\log\rad\left|\prod_{j=1}^r L_j(p, w)\right| \;\ge\; (r/2 - \varepsilon)\log H \qquad \bigl(H > (dA)^{C_\varepsilon}\bigr).
+\]
+In particular, the product of all rational primes over which $R$ reduces to a subpermutation is at most $H^\varepsilon$ for $H > (2d)^{C_\varepsilon}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i)--(ii) Given a forcing $3$-output gate $R$, its coefficient order $B$ of index $d = [\cO : B]$ carries a dual generator $g$ with $gB = B^\vee$, $\sigma(g) > 0$, $\Tr(g) = -N$, and $D d^2 \Nm(g) = 1$. Since $d\cO \subset B$, $\alpha = dg \in \cO^\vee$ satisfies $D\Nm(\alpha) = D d^3 \Nm(g) = d$ and $ND\Nm(\alpha) + \Tr(\alpha) = d(N + \Tr(g)) = 0$. Conversely, given a nonzero $\alpha = k\eta \in \cO^\vee$ solving~\eqref{eq:dual-cubic}, in a basis $(1, u_1, u_2)$ of $\cO$ the Gram matrix $M = (\Tr(\alpha u_i u_j))$ satisfies $\det M = -D\Nm(\alpha) = -d$, so $\delta = D\Nm(\eta)$ is a positive integer. Defining $S(x, y) = \Tr(\eta xy)$ and $C_0 = S/\delta$, we have $\det S = -\delta$, $S(1, 1) = -k^2 N\delta$, and $S(1, \cdot)$ primitive, making $C_0$ integral unimodular on $P$ (at each $q \mid \delta$, extending $1$ to a local basis $1, f, u$ with $S(1, f) = 1, S(1, u) = 0$ forces $\delta \mid S(u, u)$). Any self-dual lattice for $C = C_0/k^2$ in $\cO$ containing $1$ lies in $P$; at $q \mid k$, splitting a unimodular plane $\langle 1, f'\rangle$ orthogonal to $u'$ forces local basis $\langle 1, k^2 f', k u'\rangle$, proving uniqueness of $B$ (which is an order since $3 \nmid N$ by primitivity of $p$). From $R^t R = I + g^{-1}(-p_2, p_1)^t(-p_2, p_1)$ we get $R^t w = p$; if $\bar R$ is a subpermutation mod~$\ell$, the squares $(w_1^2, w_2^2, w_3^2)$ permute $(p_1^2, p_2^2, 0)$ mod~$\ell$, forcing $\ell \mid J(p, w)$.
+
+(iii) Scaling $g_0 = g/x^2$ by a positive real unit $x \in \cO^\times$ with $\sigma(x) \asymp H^{-1}$ produces an integral isometry $A_0 : (xB, C_0) \to I_{2, 1}$ of height $O(1 + \log d)$. Writing $Q = p_1 + p_2 i + Y_1 j + Y_2 k$ ($n(Q) = m^2$, $A_0 x = (Y_1, Y_2, m)$), Minkowski's theorem on the lattice $\{b : Q\bar{b} \equiv 0 \pmod m\}$ factors $Q = ab$ with $n(a) = n(b) = m$, and $\Phi(v) = \operatorname{Im}(\bar{a} v \bar{b})/m$ maps $(Q, m)^\perp$ isometrically onto pure integer quaternions, giving $w = (\bar{a} i a + b i \bar{b})/2$ up to signed permutation. On the $6$-quadric $V$, the sextic $D_0 = \{\Nm(A_0^{-1} U) = 0\}$ is anticanonical ($K_V = -6\cO_V(1)$) and yields a logarithmic volume $\Omega$ off the codimension-$\ge 2$ base locus $F$. Applying the unit-families theorem on the norm-one torus $T$ and contracting $\Omega$ with the four vertical Lie-algebra fields of $(a, b) \mapsto (u a v^{-1}, v b u)$ into effective truncated Vojta~\cite{openai2026vojta} bounds $H \le (dA)^C$ on any extra equation and yields the radical bound~\eqref{eq:dual-cubic} across $r$ linear forms.
+\end{proof}
+
+\begin{remark}[Open fixed-order $3$-output decision problem]
+Normalizing~\eqref{eq:dual-cubic} to $\Nm(\alpha) - \Tr(c\alpha) = 0$ ($c = -1/(ND)$) gives $\Q(\sqrt{\Delta H}) = \Q(\sqrt{-N})$, which admits no nonconstant regular map over $\Q$ from any algebraic torus. Deciding whether a \emph{fixed} mixed cubic order $\cO$ (with $\gcd(D, 6) = 1$ and $2$ not splitting completely) admits a $3$-output forcing gate remains \textbf{open}.
+\end{remark}
+
+\subsection{Exact \texorpdfstring{$\{3, 4, 6\}$}{\{3, 4, 6\}}-Output Classification: Five Is Never the Minimum}
+
+\begin{theorem}[Exact minimum-output classification]\label{thm:four-or-six}
+Let $\cO$ be any order in a mixed cubic field $K$. Call $\cO$ \emph{mod-$4$ passing} if it passes the local parity test at~$2$ (equivalently, $\cO/2\cO$ is not totally split or admits a power suborder $B = \Z[\beta]$ of repeated-root type $b \equiv 2 \pmod 4$, $2 \mid c$ or inert type $\F_8$).
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Every mod-$4$ passing order admits a forcing $4$-output gate of the form $R = (w - 3z, z)$ with $w = (1, 1, 2, 2)^t$ and $z \in \cO^4$.
+\item Consequently, the minimum output count of a forcing Born gate over $\cO$ is \textbf{always $3$, $4$, or $6$} (five is never the minimum), and all three values occur:
+\begin{itemize}[leftmargin=1.5em]
+\item failing the mod-$4$ test gives \textbf{exact minimum~$6$};
+\item passing gives \textbf{exact minimum~$4$} whenever $2 \mid D$, $3 \mid D$, or $2$ splits completely;
+\item passing with $\gcd(D, 6) = 1$ and $2$ not splitting completely gives minimum~$3$ or~$4$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Construct a sequence of positive $\lambda = u_0 + u_1\beta + u_2\beta^2 \in B$ of prime norm $\ell \equiv 3 \pmod 8$ ($\ell > 11$) via ray-class primes and even powers of a congruence unit so that $H = (\Tr(g v v^t))^{-1} \simeq \langle 1, 1, -\ell\rangle$ over $\Q$ (with $g = 1/(\lambda f'(\beta))$), $A = -\ell C_{00} \to +\infty$, $A \equiv 2 \pmod 8$, $A \equiv -1 \pmod{5 \cdot 7 \cdot 11}$, and $(A/\ell) = 1$.
+
+Set $N = 10$, $D_0 = N\ell$, $U = \langle 1, D_0, D_0\rangle$, pick a primitive vector $\xi \in \Lambda$ (in the genus of $\Lambda_0 = \Z^3$) of norm $A$, and define the rank-$3$ positive definite space $W$ as the quotient of $U \otimes V$ ($V = (\Q^3, H)$) by the radical of the bilinear form
+\[
+(T_h(v_0), T_k(v_1)) = \frac{A[h, k] - [\xi, h][\xi, k]}{D_0} v_0^t H v_1 + \frac{[h, k] l(v_0) l(v_1)}{N} + \det(\xi, h, k)\det(R_0, v_0, v_1).
+\]
+Then $W \perp \Q w$ ($w^t w = 10$) is rationally $I_4$, and every rotation $t \in \mathrm{SO}(U, \xi)$ induces a rotation $t' \in \mathrm{SO}(W, Y)$ ($Y = T_\xi(e)$) with $T_{th}(v_0) = t' T_h(v_0)$ under the common quadratic torus of $F = \Q(\sqrt{-A})$. Enlarging the locally integral lattice generated by $w$ and $T_h(v_0) + \frac{3h_0}{N} l(v_0) w$ to a unimodular $4$-lattice $M \supset \Z w$, the two quaternion algebras $(-1, -N\ell)$ and $(-1, -N)$ are distinct (ramifying vs.\ splitting at $\ell \equiv 3 \pmod 4$), both $7$ and $11$ split in $F$, and the packet discriminants grow as $\gg A$~\cite{elmv2011}. By the simultaneous equidistribution theorem of Aka--Luethi--Michel--Wieser~\cite{almw2020}, for sufficiently large $A$ there exists an adelic rotation $(t, t')$ landing simultaneously in $t\Lambda \simeq \Lambda_0$ and $(t'M, w) \simeq (\Z^4, (1, 1, 2, 2)^t)$. Setting $Z(v_0) = T_h(v_0) + 3 l(v_0) w/10$ at the first standard unit vector $h$ of $t\Lambda$ yields an integral $4 \times 3$ matrix with $Z^t w = 3e$, $Z^t Z = ee^t + nH$ ($A = X^2 + 10\ell n$), and $z = Zv \in \cO^4$ satisfying $w^t z = 3$ and $s(z)^t t(z) = 1$ for distinct embeddings $s \neq t$, with three rows primitive at every prime (verified at $2$ in both repeated-root and inert cases), forcing the Born rule. For instance, at $D = 23$ ($f = T^3 - 2T^2 - 3T - 1$, inert at~$2$), $\ell = 83$, $\lambda = 137 + 456\beta + 423\beta^2$, $A = 1026 = 14^2 + 830$ ($n = 1$) yields an explicit $4$-output gate.
+\end{proof}
+
+\subsection{Causal-History Uniqueness, Unary Exchanges, and Sharp \texorpdfstring{$\min(1, \delta\log n)$}{min(1, delta log n)} Stability}
+
+Fix the mixed cubic order $\cO = \Z[\theta]$ where $\theta > 1$ solves $\theta^3 = \theta^2 + 1$, nonreal embedding $\tau$, $a = \theta^3$, $b = -\theta^2$, $c = \theta^4$, and on $d \times r$ matrices over $\cO$ let $S$ cyclically shift rows and $R$ negate row~$1$. Define the canonical $3$-output gate
+\begin{equation}\label{eq:canon-gate}
+G(X, Y) = \bigl(aSX + bRY,\;\; bSX + aRY,\;\; c(SX - RY)\bigr).
+\end{equation}
+Because $|\tau|^2 = \sigma^{-1} = r$ satisfies $r + r^3 = 1$, we have the exact algebraic identities
+\[
+|a|^2 + |b|^2 + |c|^2 = r^3 + r^2 + r^4 = r + r^3 = 1, \qquad
+a\bar{b} + b\bar{a} = -r^2(\tau + \bar{\tau}) = r - r^2 = r^4 = |c|^2,
+\]
+making $G$ an exact isometry for every Hermitian form $H_q(X) = \sum_i q(\tau X_{i, *})$ on $\tau W$.
+
+Consider a \emph{causal-history} probability assignment: distributions are indexed by circuits (identifying only interchanges of disjoint gates and reordering/padding of zero wires, with \emph{no} identification of distinct circuits ending at the same multiset), subject to simultaneous equality of identical labels present together and the local combined conservation test
+\begin{equation}\label{eq:approx-cons}
+P_{igH}(A' \cup i') \;\in\; e^{\pm\delta}\bigl(P_H(A) + p_H(i)\bigr)
+\end{equation}
+for every gate $g$ on $A$ disjoint from a unary split $i = G(0, x_i)$ (with $\delta = 0$ for exact conservation).
+
+\begin{theorem}[Causal-history uniqueness, unary exchange rigidity, and sharp $\min(1, \delta\log n)$ stability]\label{thm:causal-stability}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Exact causal-history uniqueness ($\delta = 0$):} For vector labels ($r = 1$), the unique probability assignment at every history $H$ ending in list $L$ is the Born law $P_H(X) = \norm{\tau X}^2 / \sum_{Y \in L} \norm{\tau Y}^2$. For arbitrary matrix labels ($r \ge 1$), assignments correspond bijectively to families of normalized positive semidefinite Hermitian forms $q_H$ on $\tau W$ agreeing on untouched rows across every gate and across every second-slot split; if deleting up to two entries of the start $B$ preserves its row span, a single form works at every history. From a single $I_d$, two independent density matrices arise (one per initial slot), and $d^2 - 1$ selected readings on one shared final list reached by $AB'B'$ vs.\ $B'B'A$ force equality.
+\item \emph{Unary-exchange rigidity:} For vector labels with exact single operated conservation, write $f = p - q$ for deviation from Born and $E_t(a, b) = T_a^t - T_b^t$ for choosing wire $a$ vs.\ $b$ to split in unary slot $t \in \{S, R\}$. If for some fixed $k \ge 1$, $\prod_{i=1}^k E_{t_i}(a_i, b_i) f = 0$ holds on every disjoint family of $k$ pairs and every surviving wire, then $p = q$ identically at every history.
+\item \emph{Sharp memory-tolerant stability ($\delta > 0$):} Under~\eqref{eq:approx-cons} with arbitrary circuit memory, for sufficiently small $\delta \ge 0$ there is an effective constant $C_d$ (independent of start height and history length) such that at every history:
+\begin{align*}
+|p_{gH}(j) - p_H(j)| &\le C_d \delta\bigl(P_H(A) + p_H(j)\bigr) && (\text{spectator } j \notin A), \\
+\bigl|p(y) - \tfrac{|y|^2}{|x|^2} p(x)\bigr| &\le C_d \delta p(x) && (0 < |x|,\; |y| \le |x|), \\
+\norm{p - q}_{\mathrm{TV}} &\le C_d \min(1, \delta \log n) && (n \ge 2 \text{ nonzero entries}).
+\end{align*}
+Moreover, the order $\min(1, \delta \log n)$ is \textbf{sharp} (attained by power-deformed actual-list weights).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Two full levels of second-slot splits yield the scalar column $D$ with entries $(-\theta)^j$ ($j = 4, 5, 6, 7, 8$, multiplicities $1, 2, 3, 2, 1$); stopping exponent-$5$ branches at depth~$2$ and exponent-$7$ branches at depth~$4$ inside three levels of $D$ produces a fixed scalar split $E(x) = (T_s x)_{s \in J}$ commuting with $G$ in which every scalar $T_s$ occurs with a twin $T_t = T_s$ ($t \neq s$). Running any circuit on copy $s$ alongside a fixed reference circuit on twin $t$ forces the marked probability $w_s(X)$ to be independent of the circuit producing $X$ by simultaneous equality. Summing $F_H(X) = \sum_s w_s(X)$ yields an auxiliary actual-list law matching present readings, whence actual-list Born uniqueness~\cite{grayetz2026born} gives $F_H(X) = H_{q_H}(X)$ uniquely. Protected lists (surviving deletion of any two entries) persist under $G$ because any two output rows of~\eqref{eq:canon-gate} have nonzero determinant ($a^2 - b^2, \pm c(a + b)$), locking $q_H$ on all protected continuations and establishing all three conditions.
+
+(ii) Induct on the number $k$ of exchanges. Fixing $k - 1$ exchanges produces a signed law $u$ with one exchange and two commuting unary shifts $(X, Y)$ having uniform path variation bound $M$. At a fixed dimension-dependent shift $X^C Y^C u$, path readings become invariant under permutations and $\le 4$-letter replacements, yielding a finite de Finetti representation $\int \prod p_{t, j}\,d\mu$ supported on the $1$-parameter curve $p_j = r^j/(r^2 + r^3 + r^4)$ with $s = (r^2 + r^3 + r^4)^{-1} \in (0, 1]$. Decomposing by $l$-th roots of unity ($l = 2d$) gives simultaneous eigencomponents obeying $w(\theta^e P x) = r^e \chi(P)^{-1} w(x)$. Exact elimination over $44$ formal labels ($230$ rows, full column rank $171$ at $r = 2$ over $\F_5$) proves that skew pairings vanish outside a finite exceptional set $\mathcal{S} \subset (0, 1]$. Normalizing pairs via mass-$1$ zero-reading formal groups $H = (v - z_S \sum v_j)/(1 - 3z_S)$ kills every component outside $\mathcal{S}$, replacing the $k$-th exchange by finitely many shift factors $(D_t - z(t))$ and unary erasures until $k = 0$ yields $p = q$.
+
+(iii) Define $K_H(i, j) = p_{iH}(j) - p_H(j)$, $k_* = \sup |K_H(i, j)|/(p_H(i) + p_H(j))$, and $D = \sup_{|y| \le |x|} |p(y) - r p(x)|/(p(x) + p(y))$ ($r = |y|^2/|x|^2$). From~\eqref{eq:approx-cons}, modulo $O_{\mathrm{circuit}}(\delta m)$, $K$ is skew-symmetric, invariant under a third split, and additive across splits ($\sum_{u \in i'} K_{iH}(u, j) \simeq K_H(i, j)$). Splitting \emph{both} $x$ and $y$ through $M$ matched generations gives $X_M = p(x) - MK + O_M(\delta m)$ and $Y_M = p(y) + MK + O_M(\delta m)$, while matched leaves preserve the exact ratio $r$, forcing $|Y_M - rX_M| \le D(X_M + Y_M)$ and hence $k_* \le 2D/M + C_M \delta$. Simultaneously, bounded-depth signed probes and the first repeated remainder of a bounded matrix-digit expansion $y_{i+1} = \theta^{-k}(y_i - T_i x)$ give $p(y) \le 9 p(x)$ and linear transport $D \le C_d(\delta + k_*)$ with $C_d$ independent of $M$. Fixing $M > 4 C_d$ yields $k_* = O_d(\delta)$ and $D = O_d(\delta)$ without any $\log(1/\delta)$ loss. Finally, merging dyadic size bins from smaller scales upwards (replacing completed blocks by Born-proportioned totals) avoids accumulating worst-case errors across all $n$ cutoffs and sharpens the total-variation bound from $\delta \log^2 n$ to the sharp $C_d \min(1, \delta \log n)$.
+\end{proof}
+
+% ==============================================================================
+\begin{thebibliography}{99}\small
+% ==============================================================================
+
+\bibitem{almw2020}
+M.~Aka, M.~Luethi, P.~Michel, and A.~Wieser,
+\emph{Simultaneous supersingular reductions of CM elliptic curves},
+\href{https://arxiv.org/abs/2005.01537}{arXiv:2005.01537}, 2020.
+
+\bibitem{bpr2006}
+S.~Basu, R.~Pollack, and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Springer, Berlin, 2006.
+
+\bibitem{bhargava2004hcl2}
+M.~Bhargava,
+\emph{Higher composition laws II: On cubic analogues of Gauss composition},
+Ann.\ of Math.\ (2) \textbf{159} (2004), 865--886.
+
+\bibitem{bhargava2004hcl3}
+M.~Bhargava,
+\emph{Higher composition laws III: The parametrization of quartic rings},
+Ann.\ of Math.\ (2) \textbf{159} (2004), 1329--1360.
+
+\bibitem{bgw2020}
+T.~Bogart, J.~Goodrick, and K.~Woods,
+\emph{A parametric version of LLL and some consequences: parametric shortest and closest vector problems},
+SIAM J.\ Discrete Math.\ \textbf{34} (2020), 2363--2387.
+
+\bibitem{cy2026}
+X.~Chen and J.~Ye,
+\emph{Partition rank and analytic rank over finite fields},
+\href{https://arxiv.org/abs/2611.30721}{arXiv:2611.30721}, 2026.
+
+\bibitem{dav1951}
+H.~Davenport,
+\emph{On the class-number of binary cubic forms (I) and (II)},
+J.\ London Math.\ Soc.\ \textbf{26} (1951), 183--192, 192--198.
+
+\bibitem{dh1971}
+H.~Davenport and H.~Heilbronn,
+\emph{On the density of discriminants of cubic fields. II},
+Proc.\ Roy.\ Soc.\ London Ser.\ A \textbf{322} (1971), 405--420.
+
+\bibitem{df1964}
+B.~N.~Delone and D.~K.~Faddeev,
+\emph{The Theory of Irrationalities of the Third Degree},
+Transl.\ Math.\ Monogr.\ \textbf{10}, Amer.\ Math.\ Soc., Providence, RI, 1964.
+
+\bibitem{dimca2013}
+A.~Dimca,
+\emph{Syzygies of Jacobian ideals and defects of linear systems},
+Bull.\ Math.\ Soc.\ Sci.\ Math.\ Roumanie (N.S.) \textbf{56(104)} (2013), 191--203.
+
+\bibitem{ds2011}
+A.~Dimca and G.~Sticlaru,
+\emph{Koszul complexes and pole order filtrations},
+Proc.\ Edinb.\ Math.\ Soc.\ (2) \textbf{58} (2015), 333--354 (\href{https://arxiv.org/abs/1111.1533}{arXiv:1111.1533}).
+
+\bibitem{elmv2011}
+M.~Einsiedler, E.~Lindenstrauss, P.~Michel, and A.~Venkatesh,
+\emph{Distribution of periodic torus orbits and Duke's theorem for cubic fields},
+Ann.\ of Math.\ (2) \textbf{173} (2011), 815--885.
+
+\bibitem{eg2024}
+J.-H.~Evertse and K.~Gy\H{o}ry,
+\emph{General effective reduction theory of integral polynomials of given non-zero discriminant and its applications},
+\href{https://arxiv.org/abs/2409.02627}{arXiv:2409.02627}, 2024.
+
+\bibitem{fi2010}
+J.~Friedlander and H.~Iwaniec,
+\emph{Opera de Cribro},
+Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{57}, Providence, RI, 2010.
+
+\bibitem{ggs2002}
+W.~T.~Gan, B.~H.~Gross, and G.~Savin,
+\emph{Fourier coefficients of modular forms on $G_2$},
+Duke Math.\ J.\ \textbf{115} (2002), 105--169.
+
+\bibitem{grayetz2026beyond}
+J.~Gray and N.~Etz,
+\emph{Cubic Arithmetic Beyond Minimization: Norm Jets, Expressive Barriers, Complexity Towers, and Ternary Obstructions},
+2026.
+
+\bibitem{grayetz2026born}
+J.~Gray and N.~Etz,
+\emph{The Born Rule from Cubic Arithmetic},
+2026.
+
+\bibitem{lenstra1983}
+H.~W.~Lenstra Jr.,
+\emph{Integer programming with a fixed number of variables},
+Math.\ Oper.\ Res.\ \textbf{8} (1983), 538--548.
+
+\bibitem{ma1978}
+K.~L.~Manders and L.~M.~Adleman,
+\emph{NP-complete decision problems for binary quadratics},
+J.\ Comput.\ Syst.\ Sci.\ \textbf{16} (1978), 168--184.
+
+\bibitem{openai2026vojta}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 2026.
+
+\bibitem{openai2026sac}
+OpenAI,
+\emph{Synthetic arithmetic cohomology I: Construction and Riemann--Roch},
+preprint, December 2026.
+
+\bibitem{openai2026mm}
+OpenAI,
+\emph{Matrix multiplication lower bounds and spectral copying},
+preprint, December 2026.
+
+\end{thebibliography}
+
+\end{document}

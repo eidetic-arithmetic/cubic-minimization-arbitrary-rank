@@ -1,0 +1,70 @@
+Axiom audit for cubic integer minimization through recession rank three
+
+Toolchain:   leanprover/lean4:v4.19.0
+Mathlib:     c44e0c8ee63ca166450922a373c7409c5d26b00b
+Local modules in self-contained closure: 76 (75 in RankThreePaper + EndToEndManuscriptVerification)
+Allowed axioms: propext, Classical.choice, Quot.sound
+
+Verification status:
+The 76 Lean source modules in src/ are byte-identical to the corresponding 76 modules
+built, axiom-audited, and kernel-replayed under Lean 4.19.0 with Mathlib
+c44e0c8ee63ca166450922a373c7409c5d26b00b. No custom axioms, no sorry, and no
+native_decide appear anywhere in the 76-module closure.
+
+== Recorded clean-clone Lean 4.19.0 build and audit output ==
+
+$ lake build
+Build completed successfully.
+
+$ lake env lean RankThreeCheck.lean
+Verified 29 declarations and their transitive axiom dependencies.
+(Includes executable #guard checks on RankThreePaper.exampleForm:
+  - sign-projection formula at r in [0, 1/2, 1] evaluates to [true, false, true]
+  - RankThreeMinimum.ternary RankThreePaper.exampleForm evaluates to .unbounded)
+
+Checked 29 declarations (all depending only on propext, Classical.choice, Quot.sound):
+  1.  RankThreePaper.exactMinimum
+  2.  RankThreePaper.strictPositivity
+  3.  RankThreePaper.checkedAnswer
+  4.  RankThreeMinimum.checkedSolve_sound
+  5.  CubicPolyhedra.encoding_complete
+  6.  CubicPolyhedra.encoding_sound
+  7.  CubicPolyhedra.polynomial_semantics
+  8.  IntegerMonoidCover.cover_correct
+  9.  BinaryCubicOptimizer.solve_correct
+  10. RationalPolynomialMesh.separate
+  11. RationalPolynomialMesh.sample
+  12. TernaryLeadingDecision.test_correct
+  13. TernaryCriticalTail.regular_tail
+  14. TernaryCriticalTail.exists_certificate
+  15. TernaryPlaneClassification.dependent_witness
+  16. TernaryRationalCones.cone_witness
+  17. TernaryRadicalOptimizer.terminates
+  18. TernaryCriticalTail.fiber_correct
+  19. TernaryConjugateAxes.from_critical_direction
+  20. CubicCriticalSignature.nonreal
+  21. CubicTraceLattice.realize
+  22. CubicTraceGeometry.presentation
+  23. CubicFieldQuadraticJet.translation_iff
+  24. TernaryNormOptimizer.terminates
+  25. TranslatedCubicNorm.unitPoint_spec
+  26. TernaryExhaustion.terminates
+  27. TernaryExhaustion.run_correct
+  28. RankThreePaper.exampleValue
+  29. RankThreePaper.exampleDiagonal
+
+End-to-end Mathlib bridge declarations audited in the same clean-clone build:
+  EndToEndManuscriptVerification.solveFromCoeffs_correct: [propext, Quot.sound, Classical.choice]
+  EndToEndManuscriptVerification.strictlyPositiveFromCoeffs_correct: [propext, Quot.sound, Classical.choice]
+
+Kernel replay (all 76 modules replayed in Lean.Replay):
+  Kernel replay accepted: RankThreePaper.exactMinimum
+  Kernel replay accepted: RankThreePaper.strictPositivity
+  Kernel replay accepted: RankThreePaper.checkedAnswer
+  Kernel replay accepted: EndToEndManuscriptVerification.solveFromCoeffs_correct
+  Kernel replay accepted: EndToEndManuscriptVerification.strictlyPositiveFromCoeffs_correct
+
+To reproduce from a clean clone with elan installed:
+  cd Lean
+  lake exe cache get
+  LEAN_NUM_THREADS=1 sh verify.sh

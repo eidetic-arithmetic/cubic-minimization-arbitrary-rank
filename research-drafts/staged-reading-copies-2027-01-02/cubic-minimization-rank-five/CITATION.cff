@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this monograph, its Lean 4 formalization, or its verification scripts, please cite the paper below."
+title: "Cubic Integer Minimization in Recession Rank Five"
+type: software
+authors:
+  - family-names: Gray
+    given-names: Jason
+  - family-names: Etz
+    given-names: Nick
+version: "1.0"
+license: MIT
+preferred-citation:
+  type: manuscript
+  title: "Cubic Integer Minimization in Recession Rank Five"
+  authors:
+    - family-names: Gray
+      given-names: Jason
+    - family-names: Etz
+      given-names: Nick
+  year: 2026
